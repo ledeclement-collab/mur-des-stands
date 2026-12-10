@@ -1,6 +1,6 @@
 // Page : toujours la version en ligne quand il y a du réseau, la copie seulement hors connexion.
 // Les flux de chronométrage ne passent jamais par ce cache.
-const CACHE='mds-2be331702f';
+const CACHE='mds-446b45acac';
 const SHELL=['./','./index.html','./infos.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mds-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
