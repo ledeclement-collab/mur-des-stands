@@ -251,7 +251,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h13</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h43</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -530,8 +530,8 @@ const SRC=[['IMSA : comment fonctionne la recharge d\'énergie virtuelle en GTP'
 const LEX=[['Relais (stint)','Période entre deux arrêts. Limité par l\'énergie autorisée.'],['Double relais','Deux relais avec le même pilote ou le même train de pneus.'],['BoP','Balance of Performance : poids, puissance et énergie ajustés pour équilibrer les modèles.'],['Énergie virtuelle (VE)','Énergie maximale par relais, thermique + hybride, mesurée aux arbres de transmission.'],['Splash and dash','Arrêt très court, juste assez d\'énergie pour finir.'],['FCY','Full Course Yellow : tout le circuit à vitesse limitée.'],['Slow Zone','Au Mans, zone locale à 80 km/h autour d\'un incident.'],['Undercut','S\'arrêter avant un rival pour le doubler grâce aux pneus neufs.'],['Overcut','Rester en piste plus longtemps que le rival pour le doubler.'],['Stop and go','Pénalité : arrêt au stand sans aucune intervention.'],['Temps de conduite minimal','Chaque pilote doit rouler un temps minimum ; cela contraint les rotations.'],['Wave-by','En IMSA, les voitures retardataires peuvent repasser derrière la voiture de sécurité pour regagner un tour.']];
 // Couleurs simplifiées inspirées des livrées 2026 : [carrosserie, bande, rappel]
 // Livrées simplifiées : [carrosserie, 2e couleur, rappel, motif] (motifs : bande, split, zebre, patch, vague, gt)
-const LIV={wec:{'7':['#d8141f','#f4f4f4','#141414','vague'],'8':['#d8141f','#f4f4f4','#141414','vague'],'50':['#d40000','#ffd200','#141414','bande'],'51':['#d40000','#ffd200','#141414','bande'],'83':['#ffcf00','#d40000','#141414','bande'],'15':['#f2f2f2','#e2261c','#f6c400','patch'],'20':['#f2f2f2','#e2261c','#f6c400','patch'],'12':['#f2f2f2','#141414','#f6c400','split'],'38':['#f2f2f2','#141414','#f6c400','split'],'35':['#1f5fc4','#f4f4f4','#e4002b','split'],'36':['#1f5fc4','#f4f4f4','#e4002b','split'],'007':['#0f9488','#0a4b45','#d4e600','vague'],'009':['#0f9488','#0a4b45','#d4e600','vague'],'17':['#16181b','#e06a1a','#f4f4f4','vague'],'19':['#16181b','#e06a1a','#f4f4f4','vague'],'93':['#efefef','#141414','#e4002b','zebre'],'94':['#efefef','#141414','#e4002b','zebre']},
- imsa:{'6':['#f4f4f4','#d5001c','#141414','vague'],'7':['#f4f4f4','#141414','#d5001c','vague'],'5':['#f4f4f4','#1d4fa0','#f2a900','bande'],'31':['#e10600','#ffffff','#141414','vague'],'10':['#0f3d8c','#ffffff','#a8842c','bande'],'40':['#141414','#3fd07f','#ffffff','split'],'24':['#0b1f3a','#1c69d4','#e4002b','bande'],'25':['#e9edf2','#1c69d4','#0b1f3a','bande'],'60':['#f4f4f4','#d0021b','#141414','split'],'93':['#141414','#d0021b','#ffffff','split'],'23':['#0f9488','#0a4b45','#d4e600','vague']}};
+const LIV={wec:{'7':['#d8141f','#f4f4f4','#141414','vague'],'8':['#d8141f','#f4f4f4','#141414','vague'],'50':['#d40000','#ffd200','#141414','bande'],'51':['#d40000','#ffd200','#141414','bande'],'83':['#ffcf00','#d40000','#141414','bande'],'15':['#f4f4f4','#2b8ae0','#e7222e','mosaic','#16588e'],'20':['#f4f4f4','#ffd500','#e2261c','mosaic','#16181b'],'12':['#f2f2f2','#141414','#f6c400','split'],'38':['#f2f2f2','#141414','#f6c400','split'],'35':['#1f5fc4','#f4f4f4','#e4002b','split'],'36':['#1f5fc4','#f4f4f4','#e4002b','split'],'007':['#0f9488','#0a4b45','#d4e600','vague'],'009':['#0f9488','#0a4b45','#d4e600','vague'],'17':['#16181b','#e06a1a','#f4f4f4','vague'],'19':['#16181b','#e06a1a','#f4f4f4','vague'],'93':['#efefef','#141414','#e4002b','zebre'],'94':['#efefef','#141414','#e4002b','zebre']},
+ imsa:{'6':['#f4f4f4','#d5001c','#141414','vague'],'7':['#f4f4f4','#141414','#d5001c','vague'],'5':['#f4f4f4','#1d4fa0','#f2a900','bande'],'31':['#e10600','#ffffff','#141414','vague'],'10':['#0f3d8c','#ffffff','#a8842c','bande'],'40':['#141414','#3fd07f','#ffffff','split'],'24':['#f4f4f4','#2b8ae0','#e7222e','mosaic','#16588e','#16588e'],'25':['#f4f4f4','#2b8ae0','#e7222e','mosaic','#16588e','#e7222e'],'60':['#f4f4f4','#d0021b','#141414','split'],'93':['#141414','#d0021b','#ffffff','split'],'23':['#0f9488','#0a4b45','#d4e600','vague']}};
 const livOf=(ser,n,mk)=>(LIV[ser]||{})[String(n).split('/')[0]]||[MK[mk]||'#8a9099','#ffffff','#141414'];
 const lum=h=>{const v=parseInt(h.slice(1),16);return (.299*(v>>16)+.587*(v>>8&255)+.114*(v&255))/255};
 // Profil latéral d'un prototype, nez à gauche
@@ -544,6 +544,12 @@ function liveryMarks(l){
     case 'zebre':return [18,44,70,96,122,150,178,206,234,262].map((x,i)=>'<path d="M'+x+',20 L'+(x+12)+',20 L'+(x-6+(i%2)*6)+',80 L'+(x-18+(i%2)*6)+',80 Z" fill="'+s2+'"/>').join('')+'<rect x="0" y="62" width="300" height="4" fill="'+a+'"/>';
     case 'patch':return '<rect x="20" y="40" width="40" height="22" fill="'+s2+'"/><rect x="60" y="46" width="34" height="14" fill="'+a+'"/><rect x="112" y="30" width="30" height="20" fill="'+s2+'"/><rect x="150" y="50" width="38" height="14" fill="'+a+'"/><rect x="196" y="38" width="28" height="18" fill="'+s2+'"/><rect x="236" y="46" width="30" height="12" fill="'+a+'"/><rect x="270" y="54" width="20" height="10" fill="'+s2+'"/>';
     case 'vague':return '<path d="M0,64 C70,54 120,62 170,52 C214,44 252,46 300,36 L300,90 L0,90 Z" fill="'+s2+'"/><path d="M0,64 C70,54 120,62 170,52 C214,44 252,46 300,36 L300,40 C252,50 214,48 170,56 C120,66 70,58 0,68 Z" fill="'+a+'"/>';
+    case 'mosaic':{
+      // « Inception Design » : mosaïque de pixels aux couleurs M, plus dense vers l'avant, carbone apparent en bas
+      const cols=[s2,l[4]||s2,a];let m='<rect x="0" y="66" width="300" height="10" fill="#1d1f22"/><path d="M206,34 L242,40 L240,50 L204,46 Z" fill="#141414"/>';
+      let q=7;for(let i=0;i<46;i++){q=q*16807%2147483647;const r=q/2147483647;q=q*16807%2147483647;const r2=q/2147483647;
+        const x=Math.round(30+Math.pow(r,.7)*255),y=Math.round(40+r2*26);const sz=r2>.66?9:6;m+='<rect x="'+x+'" y="'+y+'" width="'+sz+'" height="'+sz+'" fill="'+cols[i%3]+'"/>'}
+      return m;}
     case 'gt':return '<rect x="0" y="56" width="300" height="4" fill="'+s2+'"/><rect x="0" y="62" width="300" height="4" fill="'+a+'"/><rect x="0" y="68" width="300" height="4" fill="'+s2+'"/>';
     default:return '<path d="M0,56 L300,50 L300,60 L0,66 Z" fill="'+s2+'"/><path d="M0,66 L300,60 L300,62.5 L0,68.5 Z" fill="'+a+'"/>';
   }
@@ -560,7 +566,7 @@ function carSide(l,w,num){
   +'<g clip-path="url(#'+cid+')">'+liveryMarks(l)+'</g>'
   // ouvertures et détails
   +'<path d="M92,48 C110,44 134,44 150,48 L148,56 C132,52 112,52 94,56 Z" fill="#000" opacity=".28"/>'
-  +'<path d="M152,26 C160,21 176,20 190,22 C198,24 204,29 208,34 L158,35 Z" fill="#14181d"/><path d="M164,25 C174,22.5 184,22.5 192,24 L190,27 C182,25.6 174,25.6 166,28 Z" fill="#fff" opacity=".35"/>'
+  +'<path d="M152,26 C160,21 176,20 190,22 C198,24 204,29 208,34 L158,35 Z" fill="#14181d"/>'+(l[5]?'<path d="M154,25 C161,21 176,20 190,22 L194,25.5 C181,23.5 166,23.8 157,28 Z" fill="'+l[5]+'"/>':'')+'<path d="M164,25 C174,22.5 184,22.5 192,24 L190,27 C182,25.6 174,25.6 166,28 Z" fill="#fff" opacity=".35"/>'
   +'<path d="M20,53 C34,46 52,45 64,45 C76,44 84,40 96,38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>'
   +'<path d="M266,72 L298,72 L296,75 L262,75 Z" fill="#111"/><ellipse cx="282" cy="57" rx="7" ry="2.6" fill="#fff6c9" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>'
   +(num?'<rect x="96" y="48" width="'+(String(num).length>2?32:26)+'" height="18" rx="3" fill="#fff" stroke="#111" stroke-width=".8"/><text x="'+(96+(String(num).length>2?16:13))+'" y="62" text-anchor="middle" style="font:700 15px Barlow Condensed,sans-serif;fill:#111;stroke:none">'+esc(num)+'</text>':'')
