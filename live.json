@@ -1,6 +1,20 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Nato Leads Cadillac Top Three in Second Session at Daytona",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/nato-leads-cadillac-top-three-in-second-session-at-daytona/"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Cadillac Locks Out Top Three In Second Session",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/11/cadillac-locks-out-top-three-in-second-session.html?utm_source=rss&utm_medium=rss&utm_campaign=cadillac-locks-out-top-three-in-second-session"
+  },
+  {
    "date": "2026-12-10",
    "series": "IMSA",
    "title": "Millroy Ready to “Move Forward” After Return to Wheel",
@@ -115,13 +129,6 @@
   {
    "date": "2026-12-09",
    "series": "IMSA",
-   "title": "Check Out First Photos as Teams Unload for IMSA Sanctioned Test",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/photography/check-out-first-photos-as-teams-unload-for-daytona-test/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
    "title": "IMSA Publishes 61-Car Daytona 24 Hours Entry List",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/09/imsa-publishes-61-car-daytona-24-hours-entry-list.html?utm_source=rss&utm_medium=rss&utm_campaign=imsa-publishes-61-car-daytona-24-hours-entry-list"
@@ -171,13 +178,6 @@
   {
    "date": "2026-12-09",
    "series": "IMSA",
-   "title": "GR GT3 Appears At IMSA Sanctioned Test",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/gr-gt3-appears-at-imsa-sanctioned-test.html?utm_source=rss&utm_medium=rss&utm_campaign=gr-gt3-appears-at-imsa-sanctioned-test"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
    "title": "61-car provisional entry for 65th Rolex 24 At Daytona",
    "source": "RACER",
    "url": "https://racer.com/2026/12/09/61-car-provisional-entry-for-65th-rolex-24-at-daytona"
@@ -209,6 +209,20 @@
    "title": "Max Verstappen unveils Rolex 24 at Daytona livery",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/max-verstappen-unveils-daytona-24-hours-livery/10881827/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-09",
+   "series": "IMSA",
+   "title": "Check Out First Photos as Teams Unload for IMSA Sanctioned Test",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/photography/check-out-first-photos-as-teams-unload-for-daytona-test/"
+  },
+  {
+   "date": "2026-12-09",
+   "series": "IMSA",
+   "title": "GR GT3 Appears At IMSA Sanctioned Test",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/09/gr-gt3-appears-at-imsa-sanctioned-test.html?utm_source=rss&utm_medium=rss&utm_campaign=gr-gt3-appears-at-imsa-sanctioned-test"
   },
   {
    "date": "2026-12-09",
@@ -545,23 +559,9 @@
    "title": "Jaminet completes 13 Autosport lineup for 2027 Rolex 24 at Daytona",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/jaminet-completes-13-autosport-lineup-for-2027-rolex-24-at-daytona/10875662/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-11-18",
-   "series": "WEC",
-   "title": "Why results don’t do justice to Genesis’ “rocketship” pace in WEC",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/why-results-dont-do-justice-to-genesis-rocketship-pace-in-wec/10875269/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-11-18",
-   "series": "IMSA",
-   "title": "United Autosports USA retains Sebring-winning LMP2 trio for 2027 IMSA campaign",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/united-autosports-usa-retains-sebring-winning-lmp2-trio-for-2027-imsa-campaign/10875177/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-10T21:28+00:00"
+ "updated": "2026-12-10T23:33+00:00"
 }
