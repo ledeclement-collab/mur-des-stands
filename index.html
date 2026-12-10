@@ -251,7 +251,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h10</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h13</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -270,6 +270,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
         <div><label for="lLoss">Temps perdu par arrêt (s)</label><input type="number" id="lLoss" min="0" placeholder="auto"></div>
         <div><label for="lTrack">Circuit</label><select id="lTrack"></select></div>
         <div><label for="lStint">Tours par relais</label><input type="number" id="lStint" min="1" placeholder="auto"></div>
+        <div style="flex:1;min-width:16em"><label for="lRelay">Relais WEC pour iPhone (adresse fournie après sa création)</label><input type="text" id="lRelay" spellcheck="false" placeholder="https://…workers.dev/wec"></div>
         <div style="flex:1;min-width:16em"><label for="lUrl">Adresse du flux, si le chronométrage officiel en change (IMSA : adresse du dossier)</label><input type="text" id="lUrl" spellcheck="false"></div>
       </div>
       <p class="note">Laissez « auto » : l'application part des valeurs connues du circuit, puis mesure elle-même, voiture par voiture, le temps perdu à chaque arrêt (tour d'entrée + tour de sortie − 2 tours normaux) et la longueur des relais.</p>
@@ -579,7 +580,7 @@ function carTop(l,x,y,sel){
 // Flux officiels (format documenté par des projets open source, non vérifiable hors course)
 const FEEDS={
  imsa:{name:'IMSA GTP',urls:['https://dcqsrdkhg933g.cloudfront.net/','https://scoring.imsa.com/scoring_data/'],loss:62,stint:32},
- wec:{name:'WEC Hypercar',urls:['https://storage.googleapis.com/fiawec-prod/assets/live/WEC/__data.json'],loss:72,stint:24}};
+ wec:{name:'WEC Hypercar',urls:['https://storage.googleapis.com/ecm-prod/live/WEC/data.json','https://storage.googleapis.com/fiawec-prod/assets/live/WEC/__data.json'],loss:72,stint:24}};
 
 // ================= Outils =================
 const $=s=>document.querySelector(s);
@@ -707,7 +708,7 @@ function simVM(){
 
 // ================= Direct (flux officiels) =================
 // Valeurs de départ par circuit (tour en course Hypercar/GTP, temps perdu par un arrêt complet), remplacées par la mesure dès que possible
-const TRACKS=[['qatar','Lusail (Qatar)',/qatar|lusail|losail/i,100,68],['imola','Imola',/imola/i,92,62],['silverstone','Silverstone',/silverstone/i,100,62],['spa','Spa-Francorchamps',/\bspa\b|francorchamps/i,127,66],['lemans','Le Mans',/^(?!.*(petit|lone star)).*(le mans|sarthe)/i,208,78],['interlagos','Interlagos (São Paulo)',/s[aã]o paulo|interlagos/i,83,58],['cota','Circuit of the Americas',/lone star|austin|americas|cota/i,108,62],['fuji','Fuji',/fuji/i,91,60],['bahrain','Bahreïn',/bahrain|sakhir/i,108,62],['daytona','Daytona',/daytona|rolex/i,96,56],['sebring','Sebring',/sebring/i,108,56],['longbeach','Long Beach',/long beach/i,72,50],['laguna','Laguna Seca',/laguna|monterey/i,78,52],['detroit','Detroit',/detroit/i,78,50],['glen','Watkins Glen',/glen/i,95,56],['roadamerica','Road America',/road america|elkhart/i,112,58],['indy','Indianapolis',/indianapolis|bricks|indy/i,80,56],['atlanta','Road Atlanta (Petit Le Mans)',/atlanta|petit le mans/i,71,52]];
+const TRACKS=[['qatar','Lusail (Qatar)',/qatar|lusail|losail/i,100,68],['imola','Imola',/imola/i,92,62],['silverstone','Silverstone',/silverstone/i,100,62],['spa','Spa-Francorchamps',/\bspa\b|francorchamps/i,127,66],['lemans','Le Mans',/^(?!.*(petit|lone star)).*(le mans|sarthe)/i,208,78],['interlagos','Interlagos (São Paulo)',/s[aã]o paulo|interlagos/i,83,58],['cota','Circuit of the Americas',/lone star|austin|americas|cota/i,108,62],['fuji','Fuji',/fuji/i,91,60],['bahrain','Bahreïn',/bahrain|sakhir/i,108,62],['monza','Monza',/monza/i,98,60],['barcelona','Barcelone',/barcelon|catalunya/i,100,62],['daytona','Daytona',/daytona|rolex/i,96,56],['sebring','Sebring',/sebring/i,108,56],['longbeach','Long Beach',/long beach/i,72,50],['laguna','Laguna Seca',/laguna|monterey/i,78,52],['detroit','Detroit',/detroit/i,78,50],['glen','Watkins Glen',/glen/i,95,56],['roadamerica','Road America',/road america|elkhart/i,112,58],['indy','Indianapolis',/indianapolis|bricks|indy/i,80,56],['atlanta','Road Atlanta (Petit Le Mans)',/atlanta|petit le mans/i,71,52]];
 function trackNow(){const k=$('#lTrack')?.value||'auto';if(k!=='auto')return TRACKS.find(t=>t[0]===k);return TRACKS.find(t=>t[2].test(lstate.session||''))||null}
 function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)return {name:null,loss:F.loss,stint:F.stint};return {name:t[1],loss:t[4],stint:Math.round((source==='wec'?3000:2850)/t[3])}}
 let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
@@ -748,12 +749,24 @@ async function readImsa(){
   }catch(e){lastErr=e}}
   throw lastErr;
 }
+// Flux public du site fiawec.com (format 2026). Sur iPhone il passe par un relais, car le fichier n'est lisible que depuis fiawec.com.
+const WEC_RELAY=window.MDS_WEC_RELAY||store.get('mds-wec-relay','');
+const titleCase=x=>String(x||'').toLowerCase().replace(/(^|[\s\-'])\S/g,m=>m.toUpperCase());
+function wecDriver(c){const d=(c.drivers||[]).find(x=>x.driverId===c.driverId);if(d&&(d.firstName||d.lastName))return (d.firstName||'')+' '+titleCase(d.lastName||'');const m=String(c.driver||'').match(/^([A-ZÀ-Ý' \-]+)\s+(.+)$/);return m?m[2]+' '+titleCase(m[1]):String(c.driver||'')}
 async function readWec(){
-  const url=($('#lUrl').value||'').trim()||FEEDS.wec.urls[0];
-  const d=await getJson(url);const p=d.params||{};
-  const rows=(d.entries||[]).filter(c=>/hyper|hy\b/i.test(String(c.category||'')))
-    .map(c=>({n:String(c.number),cls:c.category,pos:+c.categoryPosition||+c.ranking||0,laps:+c.lap||0,gap:String(pick(c,['classGap','gap'])??''),last:secs(c.lastlap),best:secs(c.bestlap),pits:c.pitstop!=null?+c.pitstop:null,comp:compFromFeed(pick(c,['tyreCompound','compound','tyre','tire'])),inPit:/in|pit/i.test(String(c.state||''))&&!/out|run/i.test(String(c.state||'')),driver:c.driver||'',model:c.car||'',team:c.team||''}));
-  return {rows,session:[p.eventName,p.sessionName].filter(Boolean).join(' · ')||'Session WEC',flag:String(p.racestate||''),remaining:secs(p.remaining),elapsed:secs(p.elapsed),key:String(p.sessionId||'')};
+  const custom=($('#lUrl').value||'').trim();
+  let urls=custom?[custom]:FEEDS.wec.urls;
+  if(!custom&&STANDALONE&&!desktop?.childProcess){if(!WEC_RELAY)throw new Error('sur iPhone, le direct WEC a besoin du relais (voir « Réglages du direct »)');urls=[WEC_RELAY]}
+  let d=null,lastErr;
+  for(const u of urls){try{d=await getJson(u+(u.includes('?')?'&':'?')+'t='+Date.now());if(d&&d.entries)break}catch(e){lastErr=e;d=null}}
+  if(!d)throw lastErr||new Error('flux WEC injoignable');
+  const p=d.params||{};
+  const rows=(d.entries||[]).filter(c=>c&&/hyper|hy\b/i.test(String(c.category||''))).map(c=>{
+    const gl=String(c.classGapLaps??'');const gap=+c.categoryPosition===1?'0':(gl&&gl!=='-'?gl:(c.classGapTime!=null?String((+c.classGapTime||0)/1000):String(pick(c,['classGap','gap'])??'')));
+    const st=String(c.state||'');
+    return {n:String(c.number),cls:c.category,pos:+c.categoryPosition||+c.ranking||0,laps:+c.lap||0,gap,last:c.lastlapTime?c.lastlapTime/1000:secs(c.lastlap),best:c.bestlapTime?c.bestlapTime/1000:secs(pick(c,['bestLap','bestlap'])),pits:c.pitstop!=null?+c.pitstop:null,comp:compFromFeed(pick(c,['tyreCompound','compound','tyre','tire'])),inPit:/^(in|pit)/i.test(st),driver:wecDriver(c),model:c.car||'',team:c.team||''}});
+  const flag=String(pick(p,['raceState','racestate'])||'')+(p.safetyCar&&p.safetyCar!=='N/A'&&!/^(green|chk)/i.test(String(p.raceState||''))?' '+p.safetyCar:'');
+  return {rows,session:[p.eventName,p.sessionName].filter(Boolean).join(' · ')||'Session WEC',flag,remaining:+p.remaining||0,elapsed:+pick(p,['elapsedTime','elapsed'])||0,key:String(p.sessionId||'')};
 }
 // « M » seul peut vouloir dire Michelin : on ne retient que des indications sans ambiguïté
 function compFromFeed(v){const x=String(v??'').trim();if(/soft|tendre/i.test(x)||/^S$/i.test(x))return 'S';if(/medium|médium/i.test(x))return 'M';if(/hard|dur/i.test(x)||/^H$/i.test(x))return 'H';if(/wet|rain|pluie|inter/i.test(x)||/^W$/i.test(x))return 'W';return ''}
@@ -1004,7 +1017,7 @@ function renderLiveBox(){
   }
   box.dataset.mode=live?'live':'ready';
   const now=Date.now()/1000;
-  if(!live){msg.innerHTML='<b>Prêt.</b> Lancez le direct pendant une séance '+FEEDS[source].name+'. Hors course, le flux montre la dernière séance disputée.'+(STANDALONE&&!desktop?.childProcess?' Gardez l\'app ouverte à l\'écran : l\'iPhone met le direct en pause quand elle passe en arrière-plan, il reprend dès votre retour.'+(source==='wec'?' Le site du WEC peut refuser la lecture depuis un téléphone ; dans ce cas, utilisez l\'application de bureau.':''):'');if(!$('#goLive')){btns.innerHTML='<button class="pri" id="goLive">Lancer le direct</button>';$('#goLive').onclick=startLive}return}
+  if(!live){msg.innerHTML='<b>Prêt.</b> Lancez le direct pendant une séance '+FEEDS[source].name+'. Hors course, le flux montre la dernière séance disputée.'+(STANDALONE&&!desktop?.childProcess?' Gardez l\'app ouverte à l\'écran : l\'iPhone met le direct en pause quand elle passe en arrière-plan, il reprend dès votre retour.'+(source==='wec'?(WEC_RELAY?' Le direct WEC passe par votre relais.':' Le direct WEC a besoin d\'un relais sur iPhone : ouvrez « Réglages du direct ».'):''):'');if(!$('#goLive')){btns.innerHTML='<button class="pri" id="goLive">Lancer le direct</button>';$('#goLive').onclick=startLive}return}
   const n=liveVM?liveVM.cars.length:0;
   msg.innerHTML=lstate.err?'<span class="err">'+esc(lstate.err)+'</span> · nouvel essai automatique'+(lstate.okAt?' · dernières données il y a '+Math.round(now-lstate.okAt)+' s':''):(lstate.okAt?'<span class="ok">En direct</span> · mis à jour il y a <b>'+Math.round(now-lstate.okAt)+' s</b> · '+n+' voitures'+(lstate.trackName?' · '+esc(lstate.trackName):'')+' · arrêt ≈ <b>'+lstate.lossUsed+' s</b> '+(lstate.lossAuto?'(mesuré, '+lstate.losses.length+' arrêts)':'(valeur du circuit)')+' · relais ≈ <b>'+lstate.stintUsed+' tours</b> '+(lstate.stintAuto?'(mesuré)':'(valeur du circuit)'):'Connexion…');
   if(!$('#stopLive')){btns.innerHTML='<button id="stopLive">Arrêter le direct</button>';$('#stopLive').onclick=stopLive}
@@ -1044,6 +1057,7 @@ $('#lTrack').value=store.get('mds-track','auto');$('#lTrack').addEventListener('
 document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.src===source)return;stopLive();source=b.dataset.src;store.set('mds-src',source);selN=null;prevPos={};liveVM=null;resetLive('');$('#lUrl').value=store.get('mds-url-'+source,'');$('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';render();renderLiveBox()}));
 ['#lLoss','#lStint'].forEach(s=>{$(s).value=store.get('mds'+s,'')||'';$(s).addEventListener('input',e=>{store.set('mds'+s,e.target.value);render()})});
 $('#lUrl').value=store.get('mds-url-'+source,'');$('#lUrl').addEventListener('change',e=>store.set('mds-url-'+source,e.target.value.trim()));
+$('#lRelay').value=WEC_RELAY;$('#lRelay').addEventListener('change',e=>{const v=e.target.value.trim();if(!v||/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/\-]*$/.test(v)){store.set('mds-wec-relay',v);location.reload()}});
 const roT=new ResizeObserver(()=>{if(R)render()});roT.observe($('#track'));roT.observe($('#gapFig'));
 
 // ================= Contenus statiques =================
