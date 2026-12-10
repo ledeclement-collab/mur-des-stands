@@ -1,17 +1,17 @@
-// Garde l'application disponible hors connexion. Les flux de chronométrage ne sont jamais mis en cache.
-const CACHE='mds-a6ae11da9c';
+// Page : toujours la version en ligne quand il y a du réseau, la copie seulement hors connexion.
+// Les flux de chronométrage ne passent jamais par ce cache.
+const CACHE='mds-58a83bd723';
 const SHELL=['./','./index.html','./infos.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mds-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+function fresh(req){return fetch(req,{cache:'no-store'}).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(req,cp))}return r})}
 self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET')return;
+  const req=e.request,u=new URL(req.url);
+  if(req.method!=='GET')return;
   const fonts=u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
-  if(u.origin!==location.origin&&!fonts)return; // chronométrage : toujours le réseau
-  if(u.pathname.endsWith('infos.json')||u.pathname.endsWith('live.json')){e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)));return}
-  e.respondWith(caches.open(CACHE).then(async c=>{
-    const hit=await c.match(e.request);
-    const net=fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(e.request,r.clone());return r}).catch(()=>hit);
-    return hit||net;
-  }));
+  if(u.origin!==location.origin&&!fonts)return;
+  const page=req.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
+  const data=u.pathname.endsWith('.json')||u.pathname.endsWith('.js');
+  if(page||data){e.respondWith(fresh(req).catch(()=>caches.match(req).then(h=>h||caches.match('./index.html'))));return}
+  e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(req);const net=fetch(req,{cache:'no-cache'}).then(r=>{if(r.ok||r.type==='opaque')c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));
 });
