@@ -1255,6 +1255,6 @@ function drawIcon(){const c=document.createElement('canvas');c.width=c.height=25
 if(window.claude?.use){window.claude.use('desktop').then(d=>{desktop=d;if(d?.app?.dock)d.app.dock.setIcon(drawIcon()).catch(()=>{});renderLiveBox();setupRefresh()}).catch(()=>setupRefresh())}else setupRefresh();
 }
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}</script>
 </body>
 </html>
