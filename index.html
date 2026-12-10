@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#d6001c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mur des stands">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Mur des stands endurance</title>
+<meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque jour : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-expert: a fan's pit-wall companion, dense like real timing, calm prose for the explanations
+   IDEA the team's pit-wall timing monitor and the printed classification sheet
+   PICTURE the lap unrolled as one long band, cars as coloured tokens, pit lane underneath, band turns yellow under caution
+   COLOUR white sheet / asphalt night, ink, Hypercar red, timing purple and green, caution yellow
+   TYPE Barlow Condensed (timing lettering) + Barlow
+   LAYOUT laptop: control bar, full-width track band, timing table + side panel; phone: stacked, table scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--ink:light-dark(#121417,#eef0f2);--mut:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#272b30);--panel:light-dark(#f4f5f7,#181b1f);--red:light-dark(#d6001c,#ff3b4f);--pur:light-dark(#8a19d6,#c071ff);--grn:light-dark(#00873e,#3fd07f);--yel:#ffd400;--asph:light-dark(#2a2e33,#22262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.08;margin:0 0 .5em;font-weight:700;text-wrap:balance}
+h3{font-size:22px;line-height:1.15;margin:1.4em 0 .4em;font-weight:600}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{background:var(--red);color:#fff;position:relative}
+header.top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-conic-gradient(#121417 0 25%,#fff 0 50%) 0 0/8px 8px;opacity:.9}
+header.top .wrap{padding-bottom:22px!important;padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+main.wrap{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:14px}
+header.top .brand{font:700 24px/1 "Barlow Condensed",sans-serif}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;font:600 18px/1 "Barlow Condensed",sans-serif;padding:12px;border-radius:6px;opacity:.85}
+nav.tabs a:hover{background:rgba(255,255,255,.14);opacity:1}
+nav.tabs a[aria-current=page]{background:#fff;color:#b00017;opacity:1}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+section.view{display:none;padding-block:24px 56px}
+section.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 16px/1 Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.fcy{background:var(--yel);color:#111;border-color:#c9a800}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:48px}
+.src{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.src button{border:0;border-radius:0;font-size:17px;padding:0 18px}
+.src button .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
+.clock{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.clock b{font:700 clamp(28px,3.4vw,40px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .sub{color:var(--mut);font-size:14px}
+.flag{display:inline-flex;align-items:center;font:700 18px/1 "Barlow Condensed",sans-serif;padding:8px 12px;border-radius:6px;background:var(--grn);color:#fff;white-space:nowrap}
+.flag.y{background:var(--yel);color:#111}.flag.r{background:var(--red)}.flag.c{background:var(--ink);color:var(--bg)}
+.livebox{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin:0 0 14px;display:none}
+.livebox.on{display:block}
+.livebox p{margin:4px 0}
+.status{font-size:15px}.status b{font-variant-numeric:tabular-nums}
+.ok{color:var(--grn);font-weight:600}.err{color:var(--red);font-weight:600}
+.track{position:relative;height:220px;border-radius:12px;background:var(--asph);overflow:hidden}
+.track svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:18px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px/1.2 Barlow,sans-serif;color:var(--mut);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
+td.w{white-space:normal}
+#tb tr{cursor:pointer}
+#tb tr:hover{background:var(--panel)}
+#tb tr.sel{background:color-mix(in srgb,var(--red) 12%,transparent)}
+#tb tr.chg td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:color-mix(in srgb,var(--yel) 55%,transparent)}to{background:transparent}}
+.carcell{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.car{display:block;flex:none;overflow:visible}
+.carcell .num{min-width:38px;font-size:15px;padding:4px 3px}
+.num{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);display:inline-block;min-width:44px;text-align:center;font:700 16px/1 "Barlow Condensed",sans-serif;padding:5px 4px;border-radius:4px;color:#fff}
+.up{color:var(--grn);font-weight:600}.dn{color:var(--red);font-weight:600}
+.pb{color:var(--grn);font-weight:600}.fl{color:var(--pur);font-weight:700}
+.meter{width:64px;height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:inline-block;vertical-align:middle}
+.meter i{display:block;height:100%;background:var(--grn)}
+.meter i.lo{background:var(--red)}
+.pit{font:700 13px/1 Barlow,sans-serif;background:var(--ink);color:var(--bg);padding:3px 6px;border-radius:4px}
+.panel{background:var(--panel);border-radius:12px;padding:16px}
+.panel h3{margin-top:0}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:15px;margin:0}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.kv dt{color:var(--mut)}
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font-size:14px}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.log time{font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+.fig{position:relative;min-height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.prose{max-width:70ch}
+.prose p{margin:.5em 0 1em}
+.callout{border-left:4px solid var(--red);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:1em 0}
+.stopbar{display:flex;height:48px;border-radius:8px;overflow:hidden;font:600 14px/1.1 Barlow,sans-serif;color:#fff}
+.stopbar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:0 16px 16px;background:var(--bg);overflow:hidden}
+.card .stage{margin:0 -16px 12px;padding:18px 16px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--lv) 22%,var(--bg)),var(--panel));border-bottom:4px solid var(--lv)}
+.card .stage .car{width:100%;height:auto}
+.champ .car{width:min(100%,260px);height:auto;margin:2px 0 8px}
+.focuscar{background:linear-gradient(180deg,color-mix(in srgb,var(--lv) 20%,var(--panel)),var(--panel));margin:-16px -16px 12px;padding:16px 16px 6px;border-radius:12px 12px 0 0;border-bottom:4px solid var(--lv)}
+.focuscar .car{width:100%;height:auto}
+.livnote{font-size:13px;color:var(--mut);margin-top:10px}
+.card h3{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card .sw{width:14px;height:14px;border-radius:3px;flex:none}
+.card ul{margin:8px 0 0;padding:0;list-style:none}
+.card li{padding:4px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.card li span{color:var(--mut);font-size:14px;white-space:nowrap}
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{font:600 15px/1.3 "Barlow Condensed",sans-serif;color:var(--mut)}
+.news a{font-weight:600;color:var(--ink);text-decoration:none}
+.news a:hover{text-decoration:underline}
+.tag{display:inline-block;font:600 13px/1 Barlow,sans-serif;padding:3px 7px;border-radius:4px;background:var(--panel);margin-right:6px}
+.champ{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:12px 0 20px}
+.champ div{background:var(--panel);border-radius:10px;padding:14px}
+.champ b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.champ span{font-size:14px;color:var(--mut)}
+.r1{background:#ffe680;color:#111;font-weight:700}.r2{background:#e3e5e8;color:#111;font-weight:600}.r3{background:#f2c49b;color:#111;font-weight:600}.rx{color:var(--mut)}
+.hbars{display:grid;gap:6px;margin:8px 0 18px}
+.hbar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.hbar .t{height:18px;border-radius:4px}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.next{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;background:var(--panel);border-radius:10px;padding:12px 16px;margin:14px 0 0}
+.next b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+textarea{width:100%;min-height:180px;font:15px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number],input[type=text]{font:16px Barlow,sans-serif;width:8em;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text]{width:100%}
+label{font-size:15px;color:var(--mut)}
+.form{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}
+.form div{display:grid;gap:4px}
+details{margin-top:10px}
+#v-live .bar .clock{display:none}
+.strip{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);margin:0 calc(-1*max(16px,4vw));padding:8px max(16px,4vw);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px}
+.strip .flag{font-size:16px;padding:6px 10px}
+.strip b{font:700 22px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip .it{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.strip .hint{flex-basis:100%;background:var(--yel);color:#111;border-radius:6px;padding:6px 10px;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 6px}
+#tbl.simple .d{display:none}
+.star{background:none;border:0;min-height:36px;min-width:36px;padding:0;font-size:20px;line-height:1;color:var(--mut);cursor:pointer}
+.star[aria-pressed=true]{color:#e8a400}
+#tb tr.fav td:first-child{box-shadow:inset 4px 0 0 #e8a400}
+#tb tr.det{cursor:default}#tb tr.det:hover{background:none}
+#tb tr.det td{white-space:normal;background:var(--panel);padding:12px}
+.unc{color:var(--mut);font-size:13px}
+.pw{list-style:none;margin:0;padding:0}
+.pw li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pw .bar2{grid-column:2;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pw .bar2 i{display:block;height:100%;background:var(--grn)}
+.pw .bar2 i.w{background:#e8a400}.pw .bar2 i.p{background:var(--red)}
+.duel{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:899px){#focus{display:none}}
+.detw{position:sticky;left:0;width:calc(100vw - 2*max(16px,4vw) - 24px);max-width:640px}
+@media(max-width:600px){#tbl.simple .m{display:none}#tbl .carcell .car{width:40px;height:13px}.strip .carcell .car{display:none}}
+.nextrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.nextrow div{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.nextrow b{font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.nextrow span{font-size:15px;opacity:.85}.nextrow strong{display:block;font:700 21px/1.15 "Barlow Condensed",sans-serif}
+.une{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.une a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:12px;padding:14px 16px;border-top:5px solid var(--red)}
+.une a b{display:block;font:600 21px/1.2 "Barlow Condensed",sans-serif;margin:6px 0}
+.une a:hover b{text-decoration:underline}
+.moves{list-style:none;padding:0;margin:0}.moves li{padding:8px 0;border-bottom:1px solid var(--line)}
+.new{display:inline-block;font:700 12px/1 Barlow,sans-serif;background:var(--grn);color:#fff;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.tba{color:var(--mut);font-style:italic}
+nav.tabs a .dotn{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#b00017;font:700 12px/18px Barlow,sans-serif;text-align:center;margin-left:6px;padding:0 4px}
+nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.track{height:200px}.news li{grid-template-columns:minmax(0,1fr);gap:2px}.src button{padding:0 10px;font-size:15px}.hbar{grid-template-columns:6.5em minmax(0,1fr) 3.5em}}
+@media(prefers-reduced-motion:reduce){#tb tr.chg td{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Mur des stands</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#live">Course en direct</a>
+    <a href="#infos" id="navInfos">Infos</a>
+    <a href="#saison" id="navSaison">Championnat 2027</a>
+    <a href="#comprendre">Comprendre la stratégie</a>
+    <a href="#championnats">Bilan 2026</a>
+    <a href="#plateau">Voitures &amp; pilotes</a>
+    <a href="#outil">Analyser à la main</a>
+  </nav>
+</div></header>
+
+<div id="installBar" hidden style="background:#121417;color:#fff;padding:14px max(16px,4vw);font-size:16px;line-height:1.4">
+  <b>Installer l'app sur votre iPhone :</b> touchez <span aria-label="Partager" style="display:inline-block;border:1.5px solid #fff;border-radius:4px;padding:0 5px;font-weight:700">⇪</span> Partager, en bas de Safari, puis « Sur l'écran d'accueil » et « Ajouter ».
+  <button id="installClose" style="margin-left:8px;min-height:36px;background:#fff;color:#111;border:0">Plus tard</button>
+</div>
+<main class="wrap">
+
+<section class="view" id="v-live">
+  <div class="src" role="group" aria-label="Source des données">
+    <button data-src="demo">Démo</button>
+    <button data-src="imsa"><span class="dot"></span>Direct IMSA</button>
+    <button data-src="wec"><span class="dot"></span>Direct WEC</button>
+  </div>
+  <div class="livebox" id="livebox">
+    <p id="liveMsg"></p>
+    <div class="ctrls" id="liveBtns" style="margin-top:8px"></div>
+    <details><summary>Réglages du direct</summary>
+      <div class="form">
+        <div><label for="lLoss">Temps perdu par arrêt (s)</label><input type="number" id="lLoss" min="0" placeholder="auto"></div>
+        <div><label for="lTrack">Circuit</label><select id="lTrack"></select></div>
+        <div><label for="lStint">Tours par relais</label><input type="number" id="lStint" min="1" placeholder="auto"></div>
+        <div style="flex:1;min-width:16em"><label for="lUrl">Adresse du flux, si le chronométrage officiel en change (IMSA : adresse du dossier)</label><input type="text" id="lUrl" spellcheck="false"></div>
+      </div>
+      <p class="note">Laissez « auto » : l'application part des valeurs connues du circuit, puis mesure elle-même, voiture par voiture, le temps perdu à chaque arrêt (tour d'entrée + tour de sortie − 2 tours normaux) et la longueur des relais.</p>
+    </details>
+  </div>
+  <div class="bar">
+    <div>
+      <h1 id="raceTitle">24 Heures du Mans</h1>
+      <div class="clock"><b id="clk">0:00:00</b><span class="sub" id="rem">restant</span><span class="flag" id="flag">Drapeau vert</span></div>
+    </div>
+    <div class="ctrls" id="demoCtrls">
+      <select id="raceSel" aria-label="Course simulée"></select>
+      <button class="pri" id="play">Pause</button>
+      <div class="seg" role="group" aria-label="Vitesse">
+        <button data-sp="1">×1</button><button data-sp="10">×10</button><button data-sp="60">×60</button><button data-sp="240">×240</button>
+      </div>
+      <button class="fcy" id="fcyBtn">Neutraliser (FCY)</button>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="track" id="track"><svg id="trackSvg" role="img" aria-label="Piste déroulée : position de chaque voiture dans le tour, voie des stands en bas"></svg></div>
+  <p class="note" id="srcNote"></p>
+
+  <div class="grid">
+    <div>
+      <div class="tools"><h2 style="margin:0">Classement piste et stratégique</h2>
+        <div class="seg" role="group" aria-label="Affichage" id="viewSeg"><button data-view="simple">Vue simple</button><button data-view="full">Vue complète</button></div></div>
+      <div class="scroll"><table id="tbl"><thead><tr>
+        <th><span class="note" title="Favoris">★</span></th><th class="n">Piste</th><th class="n" title="Classement corrigé des arrêts restants et du rythme">Strat.</th><th>Voiture</th><th class="n d">Tours</th><th class="n">Écart</th><th class="n d" title="Écart avec la voiture devant en piste">Interv.</th><th class="n d">Dernier</th><th class="n d" title="Médiane des tours propres récents (hors stands et drapeaux jaunes)">Rythme</th><th class="n d" title="Perte ou gain de temps par tour au fil du relais">Dégr.</th><th id="thE" class="m">Relais</th><th class="n d" id="thT">Pneus</th><th class="n d">Arrêts</th><th class="n m" title="Arrêts encore nécessaires jusqu'à l'arrivée">À faire</th><th class="n" title="Écart corrigé avec le premier du classement stratégique, avec sa marge d'erreur">Écart réel</th>
+      </tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note">Strat. = position corrigée : écart en piste, plus le temps des arrêts qui restent à faire (selon l'énergie encore à bord et la longueur de relais de chaque voiture), plus l'effet du rythme et de l'usure des pneus sur les deux prochains relais. La marge ± dit à quel point le calcul est sûr. Touchez ☆ pour suivre une voiture, touchez une ligne pour son détail. <span class="fl">Violet</span> = meilleur tour, <span class="pb">vert</span> = record personnel.</p>
+      <h3>Écart réel, tour après tour</h3>
+      <div class="fig" id="gapFig"><svg id="gapSvg" role="img" aria-label="Écart corrigé des six premières voitures du classement stratégique"></svg></div>
+      <div class="legend" id="gapLeg"></div>
+    </div>
+    <aside>
+      <div class="panel" id="focus"></div>
+      <div class="panel" style="margin-top:16px"><h3>Prochains arrêts</h3><ul class="pw" id="pitw"></ul></div>
+      <div class="panel" style="margin-top:16px"><h3>Duels stratégiques</h3><div id="duels"></div></div>
+      <div class="panel" style="margin-top:16px"><h3>Journal de course</h3><ul class="log" id="log"></ul></div>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="v-saison">
+  <div class="bar"><div><h1 id="sTitle">Championnat 2027</h1><p class="note" id="sSrc" style="margin:6px 0 0"></p></div>
+    <div class="seg" role="group" aria-label="Série" id="sSer"><button data-ser="wec" aria-pressed="true">WEC Hypercar</button><button data-ser="imsa">IMSA GTP</button></div></div>
+  <div class="nextrow" id="sNext"></div>
+  <div class="champ" id="sLead" style="margin-top:16px"></div>
+  <div class="cols">
+    <div><h3 style="margin-top:0">Calendrier et vainqueurs</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Course</th><th>Date</th><th>Vainqueur</th><th class="n">Points</th></tr></thead><tbody id="sCal"></tbody></table></div></div>
+    <div><h3 style="margin-top:0" id="sManT">Constructeurs</h3><div class="hbars" id="sMan"></div><div id="sTeamsWrap"><h3>Équipes</h3><div class="scroll"><table><thead><tr><th class="n">Pos</th><th>Voiture</th><th class="n">Pts</th></tr></thead><tbody id="sTeams"></tbody></table></div></div></div>
+  </div>
+  <h2 style="margin-top:28px">Classement des pilotes</h2>
+  <p class="note" id="sDrvNote"></p>
+  <div class="scroll"><table><thead id="sDrvHead"></thead><tbody id="sDrv"></tbody></table></div>
+  <details style="margin-top:18px"><summary>Barème des points</summary><div class="cols" style="margin-top:10px">
+    <div><h3 style="margin-top:0">WEC Hypercar</h3><div class="scroll"><table><thead><tr><th>Course</th><th class="n">1er</th><th class="n">2e</th><th class="n">3e</th><th class="n">4e</th><th class="n">5e</th><th class="n">6e</th><th class="n">7e</th><th class="n">8e</th><th class="n">9e</th><th class="n">10e</th></tr></thead><tbody>
+      <tr><td>6 heures</td><td class="n">25</td><td class="n">18</td><td class="n">15</td><td class="n">12</td><td class="n">10</td><td class="n">8</td><td class="n">6</td><td class="n">4</td><td class="n">2</td><td class="n">1</td></tr>
+      <tr><td>8 à 10 heures</td><td class="n">38</td><td class="n">27</td><td class="n">23</td><td class="n">18</td><td class="n">15</td><td class="n">12</td><td class="n">9</td><td class="n">6</td><td class="n">3</td><td class="n">2</td></tr>
+      <tr><td>24 Heures du Mans</td><td class="n">50</td><td class="n">36</td><td class="n">30</td><td class="n">24</td><td class="n">20</td><td class="n">16</td><td class="n">12</td><td class="n">8</td><td class="n">4</td><td class="n">2</td></tr></tbody></table></div>
+      <p class="note">Plus 1 point pour la pole. Constructeurs : seules les deux voitures les mieux classées de chaque marque marquent.</p></div>
+    <div><h3 style="margin-top:0">IMSA GTP</h3><p>Course : 350 points au vainqueur, puis 320, 300, 280, 260, 250… jusqu'à 10. Qualifications : 35, 32, 30, 28, 26, 25… Chaque voiture compte comme une équipe ; chaque constructeur marque avec sa voiture la mieux classée.</p><p class="note">Michelin Endurance Cup (Daytona, Sebring, Watkins Glen, Road America, Petit Le Mans) : 5-4-3-2 points à des pointages intermédiaires.</p></div>
+  </div></details>
+</section>
+<section class="view" id="v-comprendre">
+  <h1>Comment se gagne une course d'endurance</h1>
+  <p class="prose" style="font-size:18px">En Hypercar et en GTP, la voiture la plus rapide ne gagne pas forcément. Une course de 6 à 24 heures se joue sur trois budgets : l'énergie autorisée par relais, les pneus, et le temps perdu aux stands. Le classement affiché à la télévision ne dit pas qui est vraiment devant tant que tout le monde n'a pas fait le même nombre d'arrêts.</p>
+  <h3>Anatomie d'un arrêt au stand (Le Mans, ordre de grandeur)</h3>
+  <div class="stopbar" id="stopbar"></div>
+  <div class="legend" id="stopleg"></div>
+  <p class="note">Valeurs approximatives, elles changent selon le circuit et la BoP. En WEC, les pneus se changent une fois le ravitaillement terminé : un changement de pneus allonge donc l'arrêt, d'où l'intérêt d'enchaîner deux relais (ou plus) avec le même train.</p>
+  <div class="cols">
+  <div class="prose">
+    <h3>1. L'énergie virtuelle fixe la longueur des relais</h3>
+    <p>Depuis 2023, les Hypercar (WEC) et les GTP (IMSA) ne sont pas limitées par leur réservoir mais par une <strong>quantité d'énergie par relais</strong>, mesurée par des capteurs de couple sur les arbres de transmission. Elle additionne moteur thermique et hybride. Le chiffre est fixé par la Balance of Performance (BoP) pour chaque modèle et chaque course.</p>
+    <p>En WEC, le « réservoir virtuel » se recharge pendant le ravitaillement à un débit égal à l'énergie d'un relais divisée par 40 s, après un temps d'amarrage fixe : un plein prend environ 40 s, un demi-plein environ 20 s. En IMSA, dépasser l'énergie maximale d'un relais coûte un arrêt plus 100 s d'immobilisation.</p>
+    <div class="callout">Conséquence : économiser de l'énergie (lever le pied avant le freinage, « lift and coast ») allonge un relais d'un tour, parfois au point de supprimer un arrêt sur la course.</div>
+    <h3>2. Les pneus : allocation limitée</h3>
+    <p>Chaque voiture n'a droit qu'à un nombre limité de trains (en 2025, la FIA comptait 30 trains par voiture et par saison pour une Hypercar hybride). Les équipes « doublent » voire « triplent » les relais avec les mêmes gommes, et le rythme baisse au fil des tours : c'est la <strong>dégradation</strong>.</p>
+    <p>Michelin propose trois gommes sèches, <strong>tendre</strong>, <strong>médium</strong> et <strong>dure</strong>, plus un pneu pluie. Le tendre est le plus rapide mais s'use vite et convient au frais (la nuit) ; le dur résiste à la chaleur et permet de tripler les relais. En WEC, deux des trois gommes sont proposées à chaque course, les trois au Mans. Dans le direct, l'usure est mesurée pour chaque voiture et pour chaque gomme.</p>
+    <h3>3. Les neutralisations rebattent les cartes</h3>
+    <p><strong>FCY (Full Course Yellow)</strong> : tout le monde roule à 80 km/h ; s'arrêter à ce moment coûte beaucoup moins de temps, car les autres avancent lentement pendant que vous êtes aux stands. <strong>Voiture de sécurité</strong> : le peloton se regroupe et les écarts disparaissent. Au Mans, il y a trois voitures de sécurité et des <strong>Slow Zones</strong> locales.</p>
+    <p>En IMSA, une neutralisation standard ferme d'abord la voie des stands. Depuis 2026, la procédure « Short FCY » garde la voie des stands fermée pour une neutralisation dans les 30 premières minutes ou dans les 15 minutes qui suivent une relance ; un arrêt pendant la fermeture, au-delà du service d'urgence, coûte arrêt plus 60 s.</p>
+  </div>
+  <div class="prose">
+    <h3>4. Undercut, overcut, fenêtre d'arrêt</h3>
+    <p><strong>Undercut</strong> : s'arrêter un tour avant un rival pour profiter de pneus neufs et le doubler quand il s'arrête à son tour. <strong>Overcut</strong> : rester en piste plus longtemps, quand on roule vite en air libre. La <strong>fenêtre d'arrêt</strong> est l'intervalle de tours où un arrêt est possible sans tomber à court d'énergie ; en IMSA elle dure souvent une vingtaine de minutes.</p>
+    <h3>5. Jouer avec les drapeaux jaunes</h3>
+    <p>Deux écoles chez les stratèges IMSA : s'arrêter dès l'ouverture de la fenêtre en pariant que les neutralisations suivantes vous ramèneront devant, ou attendre pour un ravitaillement plus court et des pneus plus frais, au risque d'être piégé par un drapeau jaune. Raccourcir le relais du milieu, ou ajouter un arrêt pour des pneus neufs, sont des variantes courantes.</p>
+    <h3>6. Lire le vrai classement</h3>
+    <p>Pour savoir qui gagne vraiment : <em>écart réel ≈ écart affiché + (arrêts restants de la voiture − arrêts restants de l'autre) × temps perdu par arrêt</em>, puis tenir compte du rythme récent. C'est ce que calcule la colonne « Strat. » du direct.</p>
+    <h3>WEC et IMSA, ce qui change</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Sujet</th><th>WEC Hypercar</th><th>IMSA GTP</th></tr></thead>
+      <tbody>
+      <tr><td>Voitures</td><td class="w">LMH et LMDh</td><td class="w">LMDh (et LMH admises)</td></tr>
+      <tr><td>Limite de relais</td><td class="w">Énergie virtuelle par relais (BoP)</td><td class="w">Maximum Stint Energy (BoP)</td></tr>
+      <tr><td>Neutralisation</td><td class="w">FCY à 80 km/h, voiture(s) de sécurité, Slow Zones au Mans</td><td class="w">FCY avec voiture de sécurité, stands fermés au début</td></tr>
+      <tr><td>Points</td><td class="w">25 pour une victoire, barème doublé au Mans</td><td class="w">350 pour une victoire (le champion dépasse 3 000)</td></tr>
+      </tbody></table></div>
+  </div>
+  </div>
+  <h3>Lexique du mur des stands</h3>
+  <div class="scroll"><table><tbody id="lex"></tbody></table></div>
+  <h3>Sources consultées</h3>
+  <ul class="prose" id="srcStrat"></ul>
+</section>
+
+<section class="view" id="v-championnats">
+  <h1>Saison 2026 : Toyota en WEC, Cadillac en IMSA</h1>
+  <p class="prose">Classements définitifs 2026. Sources : pages saison de Wikipédia (recoupées avec IMSA, RACER, DailySportscar et Autosport).</p>
+  <div class="next"><span class="note">Prochaine course</span><b>Rolex 24 at Daytona</b><span>week-end du 28 au 31 janvier 2027 (essais « Roar » du 22 au 24 janvier)</span></div>
+  <h2 style="margin-top:28px">WEC Hypercar</h2>
+  <div class="champ">
+    <div data-car="wec:8"><b>Buemi, Hartley, Hirakawa</b><span>Champions pilotes, Toyota n°8, 115 pts, 3 victoires</span></div>
+    <div data-car="wec:7"><b>Toyota</b><span>Champion constructeurs, 215 pts, titre acquis à Barcelone</span></div>
+    <div data-car="wec:7"><b>Kobayashi, Conway, de Vries</b><span>Vainqueurs des 24 Heures du Mans (Toyota n°7, partie 14e)</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">Calendrier et vainqueurs</h3>
+      <div class="scroll"><table><thead><tr><th class="n">#</th><th>Course</th><th>Date</th><th>Vainqueur Hypercar</th></tr></thead><tbody id="wecCal"></tbody></table></div>
+      <p class="note">Qatar 1812 km (remplacé par Barcelone) et 8 Heures de Bahreïn annulés en raison de la guerre en Iran. LMGT3 : TF Sport n°33 (Catsburg, Edgar, Keating) champion des pilotes avec Jonny Edgar.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Constructeurs</h3>
+      <div class="hbars" id="wecMan"></div>
+    </div>
+  </div>
+  <h3>Pilotes (par équipage)</h3>
+  <div class="scroll"><table><thead><tr><th class="n">Pos</th><th>Équipage</th><th class="c">IMO</th><th class="c">SPA</th><th class="c">LMS</th><th class="c">SÃO</th><th class="c">COA</th><th class="c">FUJ</th><th class="c">CAT</th><th class="c">MNZ</th><th class="n">Pts</th></tr></thead><tbody id="wecDrv"></tbody></table></div>
+  <p class="note">Les pilotes qui ont manqué des manches ont moins de points que leurs équipiers : Vanthoor 79, Aitken 77, van der Linde 71, da Costa 44, Delétraz 26, Makowiecki 14, Lynn 8, Gunn 8, Vandoorne 6, Quinn 4, R. Taylor 2.</p>
+
+  <h2 style="margin-top:36px">IMSA GTP</h2>
+  <div class="champ">
+    <div data-car="imsa:31"><b>Jack Aitken</b><span>Champion pilotes, Cadillac Whelen n°31, 3 020 pts, devant Laurin Heinrich (2 859)</span></div>
+    <div data-car="imsa:10"><b>Cadillac</b><span>Champion constructeurs (3 244 pts) ; n°31 Action Express champion équipes</span></div>
+    <div data-car="imsa:7"><b>Porsche Penske n°7</b><span>Rolex 24 et 12 Heures de Sebring ; Michelin Endurance Cup (54 pts)</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">Calendrier et vainqueurs GTP</h3>
+      <div class="scroll"><table><thead><tr><th class="n">#</th><th>Course</th><th>Date</th><th>Vainqueur GTP</th></tr></thead><tbody id="imsaCal"></tbody></table></div>
+      <p class="note">Mosport (CTMP) et VIR sans GTP. Titres acquis dès le départ de Petit Le Mans.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Constructeurs</h3>
+      <div class="hbars" id="imsaMan"></div>
+      <h3>Équipes</h3>
+      <div class="scroll"><table><thead><tr><th class="n">Pos</th><th>Voiture</th><th class="n">Pts</th></tr></thead><tbody id="imsaTeams"></tbody></table></div>
+    </div>
+  </div>
+  <h3>Pilotes</h3>
+  <div class="scroll"><table><thead><tr><th class="n">Pos</th><th>Pilote(s)</th><th class="c">DAY</th><th class="c">SEB</th><th class="c">LBH</th><th class="c">LGA</th><th class="c">DET</th><th class="c">WGL</th><th class="c">ELK</th><th class="c">IMS</th><th class="c">ATL</th><th class="n">Pts</th></tr></thead><tbody id="imsaDrv"></tbody></table></div>
+</section>
+
+<section class="view" id="v-plateau">
+  <div class="bar"><h1 id="platTitle">Les voitures et leurs équipages</h1><div class="seg" role="group" aria-label="Saison" id="platSeason"><button data-season="new" aria-pressed="true">2027</button><button data-season="2026">2026</button></div></div>
+  <p class="prose" id="platIntro27">Plateau mis à jour automatiquement à chaque annonce. Arrivées de McLaren (MCL-HY, châssis Dallara, équipe United Autosports) et de Ford (GT41, base Oreca) en Hypercar ; départs de Peugeot et d'Alpine en WEC, et d'Acura en IMSA. McLaren roule pour l'instant dans sa livrée d'essais orange et noir, Ford dans sa livrée de présentation bleue : leurs livrées de course seront dévoilées avant le Qatar.</p>
+  <p class="prose" id="platIntro26" hidden>Plateau 2026. Porsche a quitté le WEC en Hypercar mais reste en IMSA ; Genesis (châssis Oreca) fait ses débuts en WEC. LMH : châssis et hybride libres, l'hybride peut entraîner l'avant. LMDh : châssis de l'un des quatre constructeurs agréés et hybride standard à l'arrière. Les manches indiquées sont celles disputées par les pilotes qui n'ont pas fait toute la saison.</p>
+  <h2 style="margin-top:24px">WEC Hypercar</h2>
+  <div class="cards" id="cardsWec"></div>
+  <p class="livnote">Silhouettes dessinées aux couleurs simplifiées des dernières livrées connues : carrosserie, bande et rappel de couleur. McLaren et Ford : livrées d'essais et de présentation, en attendant leurs livrées de course.</p>
+  <h2 style="margin-top:32px">IMSA GTP</h2>
+  <div class="cards" id="cardsImsa"></div>
+</section>
+
+<section class="view" id="v-infos">
+  <div class="bar" style="align-items:flex-end"><div><h1 id="infTitle">Ce qui change en 2027</h1><p class="note" id="infUpd" style="margin:6px 0 0"></p><p class="status" id="infLive" style="margin:4px 0 0"></p></div><div class="ctrls" id="infBtns"></div></div>
+  <div class="nextrow" id="infNext"></div>
+  <h2 style="margin-top:28px">À la une</h2>
+  <div class="une" id="infUne"></div>
+  <div class="cols" style="margin-top:8px">
+    <div><h3>Fil d'actualité</h3><div class="ctrls" id="infFilter" role="group" aria-label="Filtrer" style="margin-bottom:6px"></div><ul class="news" id="news"></ul></div>
+    <div><h3>Mouvements de l'intersaison</h3><ul class="moves" id="infMoves"></ul><h3>Encore à annoncer</h3><ul class="moves" id="infPending"></ul></div>
+  </div>
+  <h2 style="margin-top:32px">Équipages 2027</h2>
+  <p class="note">Mis à jour automatiquement : un nouveau pilote apparaît ici dès que son équipe l'annonce, marqué « nouveau » à votre visite suivante. Couleurs des nouvelles voitures provisoires, en attendant leurs livrées.</p>
+  <h3>WEC Hypercar</h3><div class="cards" id="lu-wec"></div>
+  <h3>IMSA GTP</h3><div class="cards" id="lu-imsa"></div>
+  <h2 style="margin-top:32px">Calendriers 2027</h2>
+  <div class="cols"><div><h3 style="margin-top:0">WEC</h3><div class="scroll"><table><tbody id="cal-wec"></tbody></table></div></div><div><h3 style="margin-top:0">IMSA (manches GTP)</h3><div class="scroll"><table><tbody id="cal-imsa"></tbody></table></div></div></div>
+</section>
+
+<section class="view" id="v-outil">
+  <h1>Analyser un classement à la main</h1>
+  <p class="prose">Si vous suivez une course sans l'application de bureau, recopiez ici une ligne par voiture depuis le chronométrage officiel. L'outil recalcule le classement en tenant compte des arrêts restants.</p>
+  <div class="form">
+    <div><label for="oRem">Temps restant (min)</label><input type="number" id="oRem" value="180" min="0"></div>
+    <div><label for="oLoss">Temps perdu par arrêt (s)</label><input type="number" id="oLoss" value="70" min="0"></div>
+    <div><label for="oStint">Tours par relais</label><input type="number" id="oStint" value="14" min="1"></div>
+    <div><label for="oLap">Temps au tour (s)</label><input type="number" id="oLap" value="210" min="30"></div>
+  </div>
+  <label for="oData">Données : numéro, tours, écart au premier en secondes, tours depuis le dernier arrêt (une voiture par ligne)</label>
+  <textarea id="oData" spellcheck="false"></textarea>
+  <div class="ctrls" style="margin:10px 0 18px"><button class="pri" id="oGo">Calculer</button><button id="oEx">Recharger l'exemple</button></div>
+  <div class="scroll"><table><thead><tr><th class="n">Piste</th><th class="n">Strat.</th><th>Voiture</th><th class="n">Écart piste</th><th class="n">Arrêts à faire</th><th class="n">Écart corrigé</th></tr></thead><tbody id="oOut"></tbody></table></div>
+  <p class="note" id="oMsg">Exemple fourni à titre d'illustration.</p>
+</section>
+</main>
+
+<script type="application/json" id="infos-data">{"updated": "2026-12-10", "season": 2027, "news": [{"date": "2026-12-08", "series": "WEC", "important": true, "title": "Liste des engagés 2027 : 35 voitures, Ford et McLaren arrivent en Hypercar, Peugeot et Alpine partent", "source": "DailySportscar", "url": "https://www.dailysportscar.com/2026/12/08/2027-fia-wec-entry-list-whats-new.html"}, {"date": "2026-12-08", "series": "IMSA", "important": false, "title": "Sébastien Bourdais et Pietro Fittipaldi pilotes titulaires de la Porsche JDC-Miller en 2027", "source": "RACER", "url": "https://racer.com/2026/12/08/bourdais-fittipaldi-team-up-at-jdc-miller-for-2027-imsa-season"}, {"date": "2026-12-07", "series": "IMSA", "important": false, "title": "BMW annonce ses équipages 2027 : Dan Harper monte en GTP", "source": "BimmerLife", "url": "https://bimmerlife.com/2026/12/07/bmw-m-motorsport-announces-2027-driver-lineups-harper-up-to-gtp/"}, {"date": "2026-12", "series": "IMSA", "important": false, "title": "Porsche Penske fixe ses équipages GTP 2027 : Estre et Heinrich dans la n°6", "source": "Particle", "url": "https://particle.news/story/porsche-penske-finalizes-2027-imsa-gtp-lineups"}, {"date": "2026-12", "series": "IMSA", "important": false, "title": "Aston Martin THOR Team finalise ses équipages IMSA 2027", "source": "Yahoo Sports", "url": "https://sports.yahoo.com/f1/articles/aston-martin-thor-team-heart-162125808.html"}, {"date": "2026-11-23", "series": "WEC", "important": true, "title": "Peugeot se retire du WEC, en pleine difficulté financière de Stellantis", "source": "Wikipédia (saison 2027)", "url": "https://en.wikipedia.org/wiki/2027_FIA_World_Endurance_Championship"}, {"date": "2026-06-12", "series": "WEC", "important": true, "title": "Calendrier WEC 2027 : 9 manches, retour de Silverstone, Qatar et Bahreïn au programme", "source": "Racecar.com", "url": "https://www.racecar.com/news/103777/motorsport/wec-expanded-wec-2027-calendar-as-2030-hypercar-vision-takes-shape"}, {"date": "2026-06", "series": "WEC", "important": false, "title": "Ford complète ses six pilotes Hypercar pour la GT41", "source": "Motorsport.com", "url": "https://www.motorsport.com/wec/news/imsa-stars-complete-fords-2027-wec-hypercar-line-up/10829406/"}, {"date": "2026-12", "series": "WEC", "important": false, "title": "McLaren confirme ses six pilotes pour son retour en Hypercar", "source": "Pit Debrief", "url": "https://www.pitdebrief.com/post/mclaren-confirms-six-driver-line-up-for-2027-fia-wec-hypercar-return/"}, {"date": "2026-03-19", "series": "IMSA", "important": false, "title": "Calendrier IMSA 2027 : 11 manches sur les mêmes circuits", "source": "RACER", "url": "https://racer.com/2026/03/19/imsa-reveals-2027-weathertech-sportscar-championship-calendar"}, {"date": "2026-01-13", "series": "IMSA", "important": false, "title": "Rolex 24 2027 : une semaine plus tard que d'habitude, du 28 au 31 janvier", "source": "IMSA", "url": "https://www.imsa.com/news/2026/01/13/daytona-international-speedway-announces-2027-rolex-24-date/"}, {"date": "2026-11-08", "series": "WEC", "important": false, "title": "Buemi, Hartley et Hirakawa champions 2026, Toyota conclut une saison dominante", "source": "DailySportscar", "url": "https://www.dailysportscar.com/2026/11/08/buemi-hartley-hirakawa-crowned-champions-as-toyota-caps-dominant-season.html"}, {"date": "2026-11-08", "series": "WEC", "important": false, "title": "Monza : la n°8 scelle le titre malgré une 11e place, Cadillac gagne une finale chaotique", "source": "Autosport", "url": "https://www.autosport.com/wec/news/wec-monza-8-toyota-seals-drivers-title-as-cadillac-wins-chaotic-finale/10872993/"}, {"date": "2026-10-12", "series": "IMSA", "important": false, "title": "Bilan GTP 2026 : Aitken mène Cadillac Whelen au titre", "source": "IMSA", "url": "https://www.imsa.com/news/2026/10/12/gtp-season-review-aitken-leads-cadillac-whelen-to-championship/"}, {"date": "2026-10-03", "series": "IMSA", "important": false, "title": "Petit Le Mans : Porsche Penske résiste à BMW pour la victoire", "source": "NBC Sports", "url": "https://nbcsports.com/motor-sports/news/petit-le-mans-results-recap-porsche-penske-motorsport-holds-off-bmw-for-win"}, {"date": "2026-09-06", "series": "WEC", "important": false, "title": "Austin : Ferrari gagne après l'abandon de la n°7 Toyota à dix minutes de la fin", "source": "Paddock News 24", "url": "https://www.paddocknews24.com/en/endurance/elms/wec-lone-star-le-mans-2026-highlights-as-ferrari-wins-after-toyota-heartbreak/"}, {"date": "2026-06-14", "series": "WEC", "important": false, "title": "Le Mans 2026 : Toyota reprend la couronne, 10,9 s devant la n°20 BMW", "source": "RACER", "url": "https://racer.com/2026/06/14/lm24-hour-24-toyota-reclaims-le-mans-glory"}], "changes": [["WEC", "Peugeot quitte le WEC en novembre 2026, en pleine difficulté financière de Stellantis."], ["WEC", "Alpine quitte le WEC après le changement de stratégie sportive du groupe Renault."], ["WEC", "McLaren arrive avec deux MCL-HY (châssis Dallara, équipe United Autosports) : son premier programme en catégorie reine depuis 1999 au Mans."], ["WEC", "Ford revient en catégorie reine avec la GT41, une LMDh sur base Oreca."], ["WEC", "Ferrari fait évoluer la 499P, rebaptisée 499 P2."], ["WEC", "Mike Conway, vainqueur du Mans 2026, prend sa retraite ; Kévin Estre le remplace chez Toyota."], ["WEC", "Laurens Vanthoor et Alex Lynn rejoignent McLaren ; Ricky Taylor et António Félix da Costa rejoignent Cadillac Jota."], ["WEC", "Victor Martins passe d'Alpine à Aston Martin ; Robert Kubica quitte AF Corse."], ["IMSA", "Dan Harper monte en GTP chez BMW ; Luke Browning rejoint Cadillac Whelen."], ["IMSA", "Sébastien Bourdais et Pietro Fittipaldi pilotent la Porsche JDC-Miller."], ["IMSA", "Norman Nato et Will Stevens rejoignent Cadillac Wayne Taylor Racing."]], "calendar": {"wec": [["Qatar 1812 km", "2027-03-27"], ["6 Heures d'Imola", "2027-04-11"], ["6 Heures de Silverstone", "2027-04-25"], ["6 Heures de Spa", "2027-05-15"], ["24 Heures du Mans", "2027-06-12"], ["6 Heures de São Paulo", "2027-07-11"], ["Lone Star Le Mans", "2027-09-12"], ["6 Heures de Fuji", "2027-09-26"], ["8 Heures de Bahreïn", "2027-11-06"]], "imsa": [["Rolex 24 at Daytona", "2027-01-30"], ["12 Heures de Sebring", "2027-03-20"], ["Long Beach", "2027-04-17"], ["Laguna Seca", "2027-05-02"], ["Detroit", "2027-06-05"], ["6 Heures de Watkins Glen", "2027-06-27"], ["6 Heures de Road America", "2027-08-08"], ["Indianapolis", "2027-09-19"], ["Petit Le Mans", "2027-10-09"]]}, "lineups": {"wec": [{"n": "7", "mk": "Toyota", "model": "TR010 Hybrid", "team": "Toyota Racing", "drv": ["K. Estre", "K. Kobayashi", "N. de Vries"]}, {"n": "8", "mk": "Toyota", "model": "TR010 Hybrid", "team": "Toyota Racing", "drv": ["S. Buemi", "B. Hartley", "R. Hirakawa"]}, {"n": "50", "mk": "Ferrari", "model": "499 P2", "team": "Ferrari AF Corse", "drv": ["N. Nielsen", "à annoncer", "à annoncer"]}, {"n": "51", "mk": "Ferrari", "model": "499 P2", "team": "Ferrari AF Corse", "drv": ["A. Giovinazzi", "A. Pier Guidi", "à annoncer"]}, {"n": "83", "mk": "Ferrari", "model": "499 P2", "team": "AF Corse", "drv": ["P. Hanson", "Y. Ye", "à annoncer"]}, {"n": "15", "mk": "BMW", "model": "M Hybrid V8", "team": "BMW M Team WRT", "drv": ["K. Magnussen", "R. Marciello", "D. Vanthoor"]}, {"n": "20", "mk": "BMW", "model": "M Hybrid V8", "team": "BMW M Team WRT", "drv": ["R. Frijns", "R. Rast", "S. van der Linde"]}, {"n": "12", "mk": "Cadillac", "model": "V-Series.R", "team": "Cadillac Hertz Team Jota", "drv": ["A. F. da Costa", "N. Nato", "W. Stevens"]}, {"n": "38", "mk": "Cadillac", "model": "V-Series.R", "team": "Cadillac Hertz Team Jota", "drv": ["J. Aitken", "E. Bamber", "R. Taylor"]}, {"n": "59", "mk": "McLaren", "model": "MCL-HY", "team": "McLaren United AS", "drv": ["M. Jakobsen", "M. Jensen", "G. Saucy"]}, {"n": "95", "mk": "McLaren", "model": "MCL-HY", "team": "McLaren United AS", "drv": ["L. Fornaroli", "A. Lynn", "L. Vanthoor"]}, {"n": "66", "mk": "Ford", "model": "GT41", "team": "Ford Racing", "drv": ["T. Blomqvist", "M. Campbell", "L. Sargeant"]}, {"n": "67", "mk": "Ford", "model": "GT41", "team": "Ford Racing", "drv": ["S. Priaulx", "M. Rockenfeller", "N. Yelloly"]}, {"n": "17", "mk": "Genesis", "model": "GMR-001", "team": "Genesis Magma Racing", "drv": ["P. Derani", "M. Jaubert", "A. Lotterer"]}, {"n": "19", "mk": "Genesis", "model": "GMR-001", "team": "Genesis Magma Racing", "drv": ["P.-L. Chatin", "M. Jaminet", "D. Juncadella"]}, {"n": "007", "mk": "Aston Martin", "model": "Valkyrie", "team": "Aston Martin THOR Team", "drv": ["H. Tincknell", "V. Martins", "à annoncer"]}, {"n": "009", "mk": "Aston Martin", "model": "Valkyrie", "team": "Aston Martin THOR Team", "drv": ["M. Sørensen", "à annoncer", "à annoncer"]}], "imsa": [{"n": "6", "mk": "Porsche", "model": "963", "team": "Porsche Penske Motorsport", "drv": ["K. Estre", "L. Heinrich", "L. Vanthoor (Rolex 24)"]}, {"n": "7", "mk": "Porsche", "model": "963", "team": "Porsche Penske Motorsport", "drv": ["J. Andlauer", "F. Nasr", "à annoncer"]}, {"n": "5", "mk": "Porsche", "model": "963", "team": "JDC-Miller MotorSports", "drv": ["S. Bourdais", "P. Fittipaldi", "B. Aron", "E. Trulli"]}, {"n": "31", "mk": "Cadillac", "model": "V-Series.R", "team": "Cadillac Whelen (Action Express)", "drv": ["J. Aitken", "E. Bamber", "L. Browning", "F. Vesti"]}, {"n": "10", "mk": "Cadillac", "model": "V-Series.R", "team": "Cadillac Wayne Taylor Racing", "drv": ["F. Albuquerque", "W. Stevens", "R. Taylor"]}, {"n": "40", "mk": "Cadillac", "model": "V-Series.R", "team": "Cadillac Wayne Taylor Racing", "drv": ["L. Delétraz", "N. Nato", "J. Taylor"]}, {"n": "24", "mk": "BMW", "model": "M Hybrid V8", "team": "BMW M Team WRT", "drv": ["D. Harper", "D. Vanthoor", "K. Magnussen", "R. Marciello"]}, {"n": "25", "mk": "BMW", "model": "M Hybrid V8", "team": "BMW M Team WRT", "drv": ["R. Frijns", "R. Rast", "S. van der Linde", "M. Wittmann"]}, {"n": "23", "mk": "Aston Martin", "model": "Valkyrie", "team": "Aston Martin THOR Team", "drv": ["R. De Angelis", "R. Gunn", "A. Riberas"]}]}, "pending": ["IMSA : Acura Meyer Shank Racing n'a pas encore publié ses équipages GTP 2027.", "WEC : Ferrari et Aston Martin n'ont pas encore attribué tous leurs baquets."]}</script>
+<script>window.MDS_STANDALONE=true</script>
+<script>
+{
+// ================= Données =================
+const MK={Toyota:'#e2231a',Ferrari:'#f2b600',BMW:'#1c69d4',Cadillac:'#a8842c',Alpine:'#ff4fa0','Aston Martin':'#00665e',Peugeot:'#7fae1f',Genesis:'#c8642a',Porsche:'#6b7078',Acura:'#00a3b4'};
+const WEC=[
+ {n:'7',mk:'Toyota',model:'TR010 Hybrid',team:'Toyota Racing',drv:[['M. Conway'],['K. Kobayashi'],['N. de Vries']],p:-.0022},
+ {n:'8',mk:'Toyota',model:'TR010 Hybrid',team:'Toyota Racing',drv:[['S. Buemi'],['B. Hartley'],['R. Hirakawa']],p:-.0025},
+ {n:'50',mk:'Ferrari',model:'499P',team:'Ferrari AF Corse',drv:[['A. Fuoco'],['M. Molina'],['N. Nielsen']],p:-.0018},
+ {n:'51',mk:'Ferrari',model:'499P',team:'Ferrari AF Corse',drv:[['J. Calado'],['A. Giovinazzi'],['A. Pier Guidi']],p:-.0016},
+ {n:'83',mk:'Ferrari',model:'499P',team:'AF Corse',drv:[['P. Hanson'],['R. Kubica'],['Y. Ye']],p:.0006},
+ {n:'15',mk:'BMW',model:'M Hybrid V8',team:'BMW M Team WRT',drv:[['K. Magnussen'],['R. Marciello'],['D. Vanthoor','manches 2–8']],p:-.0014},
+ {n:'20',mk:'BMW',model:'M Hybrid V8',team:'BMW M Team WRT',drv:[['R. Frijns'],['R. Rast'],['S. van der Linde','manches 2–8']],p:-.0014},
+ {n:'12',mk:'Cadillac',model:'V-Series.R',team:'Cadillac Hertz Team Jota',drv:[['N. Nato'],['W. Stevens'],['L. Delétraz','manches 2–3'],['R. Taylor','manche 5'],['A. Lynn','manches 7–8']],p:-.0008},
+ {n:'38',mk:'Cadillac',model:'V-Series.R',team:'Cadillac Hertz Team Jota',drv:[['E. Bamber'],['S. Bourdais'],['J. Aitken','manches 2–8']],p:-.001},
+ {n:'35',mk:'Alpine',model:'A424',team:'Alpine Endurance Team',drv:[['F. Habsburg'],['C. Milesi'],['A. F. da Costa','manches 1–5']],p:-.0004},
+ {n:'36',mk:'Alpine',model:'A424',team:'Alpine Endurance Team',drv:[['J. Gounon'],['V. Martins'],['F. Makowiecki','manches 1–5']],p:-.0006},
+ {n:'007',mk:'Aston Martin',model:'Valkyrie',team:'Aston Martin THOR Team',drv:[['T. Gamble'],['H. Tincknell'],['R. Gunn','Le Mans']],p:.0025},
+ {n:'009',mk:'Aston Martin',model:'Valkyrie',team:'Aston Martin THOR Team',drv:[['A. Riberas'],['M. Sørensen'],['R. De Angelis','Le Mans']],p:.003},
+ {n:'17',mk:'Genesis',model:'GMR-001',team:'Genesis Magma Racing',drv:[['P. Derani'],['M. Jaubert'],['A. Lotterer']],p:.004},
+ {n:'19',mk:'Genesis',model:'GMR-001',team:'Genesis Magma Racing',drv:[['P.-L. Chatin'],['M. Jaminet'],['D. Juncadella']],p:.0045},
+ {n:'93',mk:'Peugeot',model:'9X8',team:'Peugeot TotalEnergies',drv:[['N. Cassidy'],['P. di Resta'],['S. Vandoorne','manches 1–6'],['A. Quinn','manches 7–8']],p:.0016},
+ {n:'94',mk:'Peugeot',model:'9X8',team:'Peugeot TotalEnergies',drv:[['L. Duval'],['M. Jakobsen'],['T. Pourchaire']],p:.0012}];
+const IMSA=[
+ {n:'6',mk:'Porsche',model:'963',team:'Porsche Penske Motorsport',drv:[['K. Estre'],['L. Vanthoor','sauf Indianapolis'],['M. Campbell','Daytona, Sebring, Petit Le Mans'],['L. Heinrich','Indianapolis']],p:-.0015},
+ {n:'7',mk:'Porsche',model:'963',team:'Porsche Penske Motorsport',drv:[['J. Andlauer'],['F. Nasr'],['L. Heinrich','Daytona, Sebring, Petit Le Mans']],p:-.0018},
+ {n:'5',mk:'Porsche',model:'963',team:'JDC-Miller MotorSports',drv:[['T. van der Helm'],['L. Heinrich','Long Beach à Watkins Glen, Road America'],['K. Frederick','5 courses'],['N. Pino','Daytona, Sebring'],['N. Müller','Indianapolis, Petit Le Mans']],p:-.0004},
+ {n:'31',mk:'Cadillac',model:'V-Series.R',team:'Cadillac Whelen (Action Express)',drv:[['J. Aitken'],['E. Bamber','8 courses'],['F. Vesti','6 courses'],['C. Zilisch','Daytona']],p:-.002},
+ {n:'10',mk:'Cadillac',model:'V-Series.R',team:'Cadillac Wayne Taylor Racing',drv:[['F. Albuquerque'],['R. Taylor'],['W. Stevens','Daytona, Sebring, Petit Le Mans']],p:-.0010},
+ {n:'40',mk:'Cadillac',model:'V-Series.R',team:'Cadillac Wayne Taylor Racing',drv:[['L. Delétraz'],['J. Taylor'],['C. Herta','Daytona, Sebring, Petit Le Mans']],p:-.0008},
+ {n:'24',mk:'BMW',model:'M Hybrid V8',team:'BMW M Team WRT',drv:[['S. van der Linde'],['D. Vanthoor'],['R. Frijns','Daytona, Sebring, Petit Le Mans'],['R. Rast','Daytona']],p:-.0010},
+ {n:'25',mk:'BMW',model:'M Hybrid V8',team:'BMW M Team WRT',drv:[['P. Eng'],['M. Wittmann'],['K. Magnussen','Daytona, Sebring, Petit Le Mans'],['R. Marciello','Daytona']],p:-.0004},
+ {n:'60',mk:'Acura',model:'ARX-06',team:'Acura Meyer Shank Racing',drv:[['T. Blomqvist'],['C. Braun'],['S. Dixon','Daytona, Sebring, Petit Le Mans'],['A. J. Allmendinger','Daytona']],p:-.0006},
+ {n:'93',mk:'Acura',model:'ARX-06',team:'Acura Meyer Shank Racing',drv:[['N. Yelloly'],['R. van der Zande'],['Á. Palou','Daytona, Sebring, Petit Le Mans'],['K. Ohta','Daytona, Watkins Glen']],p:-.0012},
+ {n:'23',mk:'Aston Martin',model:'Valkyrie',team:'Aston Martin THOR Team',drv:[['R. De Angelis'],['R. Gunn'],['A. Riberas','Daytona, Sebring, Petit Le Mans'],['M. Sørensen','Daytona']],p:.0024}];
+const SPEC={McLaren:'LMDh · V6 2,9 l turbo, châssis Dallara',Ford:'LMDh · V8 5,4 l (Coyote), base Oreca',Toyota:'LMH · V6 3,5 l turbo + hybride avant',Ferrari:'LMH · V6 3,0 l turbo + hybride avant',BMW:'LMDh · V8 4,0 l turbo',Cadillac:'LMDh · V8 5,5 l atmosphérique',Alpine:'LMDh · V6 3,4 l turbo','Aston Martin':'LMH · V12 6,5 l atmosphérique, sans hybride',Peugeot:'LMH · V6 2,6 l turbo + hybride avant',Genesis:'LMDh · V8 3,2 l turbo',Porsche:'LMDh · V8 4,6 l turbo',Acura:'LMDh · V6 2,4 l turbo'};
+const RACES=[
+ {id:'lm',s:'WEC',name:'24 Heures du Mans',h:24,lap:208,tr:36,fuel:40,tyre:26,stint:14,start:9},
+ {id:'spa',s:'WEC',name:'6 Heures de Spa',h:6,lap:127,tr:30,fuel:40,tyre:26,stint:25,start:2.4},
+ {id:'fuji',s:'WEC',name:'6 Heures de Fuji',h:6,lap:91,tr:24,fuel:40,tyre:26,stint:34,start:2.4},
+ {id:'day',s:'IMSA',name:'Rolex 24 at Daytona',h:24,lap:96,tr:30,fuel:34,tyre:22,stint:36,start:9},
+ {id:'seb',s:'IMSA',name:'12 Heures de Sebring',h:12,lap:108,tr:28,fuel:34,tyre:22,stint:31,start:4.5},
+ {id:'plm',s:'IMSA',name:'Petit Le Mans (10 h)',h:10,lap:71,tr:26,fuel:34,tyre:22,stint:44,start:4}];
+const WEC_CAL=[['1','6 Heures d\'Imola','19 avr.','n°8 Toyota (Buemi, Hartley, Hirakawa)'],['2','6 Heures de Spa','9 mai','n°20 BMW (Frijns, Rast, van der Linde)'],['3','24 Heures du Mans','13–14 juin','n°7 Toyota (Conway, Kobayashi, de Vries)'],['4','6 Heures de São Paulo','12 juil.','n°15 BMW (Magnussen, Marciello, Vanthoor)'],['5','Lone Star Le Mans','6 sept.','n°50 Ferrari (Fuoco, Molina, Nielsen)'],['6','6 Heures de Fuji','27 sept.','n°8 Toyota (Buemi, Hartley, Hirakawa)'],['7','6 Heures de Barcelone','18 oct.','n°8 Toyota (Buemi, Hartley, Hirakawa)'],['8','6 Heures de Monza','8 nov.','n°38 Cadillac Jota (Aitken, Bamber, Bourdais)']];
+const IMSA_CAL=[['1','Rolex 24 at Daytona','24–25 janv.','n°7 Porsche Penske (Andlauer, Heinrich, Nasr)'],['2','12 Heures de Sebring','21 mars','n°7 Porsche Penske (Andlauer, Heinrich, Nasr)'],['3','Long Beach (1 h 40)','18 avr.','n°93 Acura MSR (Yelloly, van der Zande)'],['4','Laguna Seca (2 h 40)','3 mai','n°5 JDC-Miller Porsche (Heinrich, van der Helm)'],['5','Detroit (1 h 40)','30 mai','n°31 Cadillac Whelen (Aitken, Bamber)'],['6','6 Heures de Watkins Glen','28 juin','n°31 Cadillac Whelen (Aitken, Bamber, Vesti)'],['8','6 Heures de Road America','2 août','n°10 Cadillac WTR (Albuquerque, R. Taylor)'],['10','Indianapolis (2 h 40)','20 sept.','n°24 BMW WRT (van der Linde, Vanthoor)'],['11','Petit Le Mans (10 h)','3 oct.','n°6 Porsche Penske (Estre, L. Vanthoor, Campbell)']];
+const WEC_DRV=[[1,'8','Buemi, Hartley, Hirakawa','1 10 3 17 6 1 1 10',115],[2,'7','Conway, Kobayashi, de Vries','3 5 1 12 Ret 8 2 11',97],[3,'15','Magnussen, Marciello','7 2 Ret 1 8 3 7 5',85],[4,'38','Bamber, Bourdais','8 Ret Ret 4 2 5 4 1',81],[5,'20','Frijns, Rast','5 1 2 8 12 13 14 7',81],[8,'51','Calado, Giovinazzi, Pier Guidi','2 Ret 5 2 11 10 15 3',74],[9,'50','Fuoco, Molina, Nielsen','6 3 Ret 7 1 Ret 3 9',72],[11,'12','Nato, Stevens','13 9 4 3 9 7 6 Ret',58],[12,'35','Habsburg, Milesi','4 12 6 10 3 4 10 Ret',57],[13,'36','Gounon, Martins','11 11 9 11 5 2 8 2',54],[14,'83','Hanson, Kubica, Ye','10 6 7 5 14 12 5 6',49],[16,'007','Gamble, Tincknell','9 4 8 6 4 14 Ret 12',42],[18,'94','Duval, Jakobsen, Pourchaire','12 Ret 10 14 10 6 13 4',24],[20,'17','Derani, Jaubert, Lotterer','15 8 Ret 15 7 15 16 13',11],[21,'93','Cassidy, di Resta','16 7 11 16 16 Ret 12 8',10],[25,'009','Riberas, Sørensen','14 Ret 13 9 13 9 9 14',6],[28,'19','Chatin, Jaminet, Juncadella','17 13 12 13 15 11 11 Ret',0]];
+const WEC_MAN=[['Toyota',215],['BMW',172],['Ferrari',150],['Cadillac',143],['Alpine',122],['Aston Martin',58],['Peugeot',42],['Genesis',14]];
+const IMSA_DRV=[[1,'31','Jack Aitken','2 3 2 2 1 1 8 2 7',3020],[2,'5/7','Laurin Heinrich','1 1 6 1 11 3 2 3 8',2859],[3,'93','Nick Yelloly, Renger van der Zande','5 6 1 5 4 2 4 7 10',2723],[4,'6','Kévin Estre','4 2 3 6 8 6 10 3 1',2709],[5,'31','Earl Bamber','2 3 – 2 1 1 8 2 7',2672],[6,'24','Sheldon van der Linde, Dries Vanthoor','3 5 5 9 9 4 11 1 2',2650],[7,'7','Julien Andlauer, Felipe Nasr','1 1 4 7 5 5 6 11 8',2638],[8,'40','Louis Delétraz, Jordan Taylor','6 7 8 10 6 8 3 4 3',2556],[9,'5','Tijmen van der Helm','7 8 6 1 11 3 2 9 9',2525],[10,'60','Tom Blomqvist, Colin Braun','9 4 7 4 7 10 9 5 6',2465],[11,'10','Filipe Albuquerque, Ricky Taylor','11 11 10 11 3 7 1 6 4',2448],[12,'6','Laurens Vanthoor','4 2 3 6 8 6 10 – 1',2386],[13,'25','Philipp Eng, Marco Wittmann','8 10 11 3 2 9 7 10 11',2338],[14,'23','Roman De Angelis, Ross Gunn','10 9 9 8 10 11 5 8 5',2242],[15,'31','Frederik Vesti','2 3 2 – – 1 8 – 7',1931]];
+const IMSA_MAN=[['Cadillac',3244],['Porsche',3156],['Acura',2973],['BMW',2960],['Aston Martin',2616]];
+const IMSA_TEAMS=[['31','Cadillac Whelen',3020],['93','Acura Meyer Shank Racing',2723],['6','Porsche Penske Motorsport',2709],['24','BMW M Team WRT',2650],['7','Porsche Penske Motorsport',2638],['40','Cadillac Wayne Taylor Racing',2556],['5','JDC-Miller MotorSports',2525],['60','Acura Meyer Shank Racing',2465],['10','Cadillac Wayne Taylor Racing',2448],['25','BMW M Team WRT',2338],['23','Aston Martin THOR Team',2242]];
+const SRC=[['IMSA : comment fonctionne la recharge d\'énergie virtuelle en GTP','https://www.imsa.com/news/2023/09/27/high-tech-pit-stops-how-does-gtp-virtual-energy-replenishment-work/'],['Motorsport.com : l\'énergie virtuelle, principe central des Hypercar','https://www.motorsport.com/imsa/news/how-virtual-energy-has-become-a-defining-principle-in-hypercar-racing/10531672/'],['RACER : stratégies alternatives en GTP','https://racer.com/2023/01/28/insight-alternate-strategies-and-new-thinking-for-gtp-race-plans/'],['RACER : fenêtre d\'arrêt limitée à Long Beach','https://racer.com/2024/04/15/for-imsa-teams-long-beachs-limited-pitstop-window-still-means-wide-strategy-options/'],['Sportscar365 : les calculs d\'un arrêt au stand','https://sportscar365.com/imsa/iwsc/michelin-imsa-insider-pit-stop-math/'],['FIA : informations techniques Hypercar (énergie par relais, ravitaillement)','https://api.fia.com/sites/default/files/wec_2025_d06_hypercar_technical_information_12022025.pdf'],['RACER : mise à jour du règlement IMSA 2026','https://racer.com/2025/11/15/imsa-issues-2026-regulation-update'],['FIA : Hypercar expliquée','https://www.fia.com/news/hypercar-explained']];
+const LEX=[['Relais (stint)','Période entre deux arrêts. Limité par l\'énergie autorisée.'],['Double relais','Deux relais avec le même pilote ou le même train de pneus.'],['BoP','Balance of Performance : poids, puissance et énergie ajustés pour équilibrer les modèles.'],['Énergie virtuelle (VE)','Énergie maximale par relais, thermique + hybride, mesurée aux arbres de transmission.'],['Splash and dash','Arrêt très court, juste assez d\'énergie pour finir.'],['FCY','Full Course Yellow : tout le circuit à vitesse limitée.'],['Slow Zone','Au Mans, zone locale à 80 km/h autour d\'un incident.'],['Undercut','S\'arrêter avant un rival pour le doubler grâce aux pneus neufs.'],['Overcut','Rester en piste plus longtemps que le rival pour le doubler.'],['Stop and go','Pénalité : arrêt au stand sans aucune intervention.'],['Temps de conduite minimal','Chaque pilote doit rouler un temps minimum ; cela contraint les rotations.'],['Wave-by','En IMSA, les voitures retardataires peuvent repasser derrière la voiture de sécurité pour regagner un tour.']];
+// Couleurs simplifiées inspirées des livrées 2026 : [carrosserie, bande, rappel]
+const LIV={wec:{'7':['#e10a1e','#f4f4f4','#141414'],'8':['#f4f4f4','#e10a1e','#141414'],'50':['#d40000','#141414','#ffd200'],'51':['#d40000','#ffd200','#141414'],'83':['#ffd200','#d40000','#141414'],'15':['#0b1f3a','#1c69d4','#e4002b'],'20':['#e9edf2','#1c69d4','#0b1f3a'],'12':['#f6c400','#141414','#ffffff'],'38':['#141414','#f6c400','#ffffff'],'35':['#0a2a5e','#2b7de9','#ff4fa0'],'36':['#0a2a5e','#ff4fa0','#2b7de9'],'007':['#00594f','#cedc00','#ffffff'],'009':['#00594f','#ffffff','#cedc00'],'17':['#3a1f14','#c8642a','#f2e6d8'],'19':['#f2e6d8','#c8642a','#3a1f14'],'93':['#1b1d1f','#c4d600','#ffffff'],'94':['#1b1d1f','#ffffff','#c4d600']},
+ imsa:{'6':['#f4f4f4','#d5001c','#141414'],'7':['#f4f4f4','#141414','#d5001c'],'5':['#f4f4f4','#1d4fa0','#f2a900'],'31':['#e10600','#ffffff','#141414'],'10':['#0f3d8c','#ffffff','#a8842c'],'40':['#141414','#3fd07f','#ffffff'],'24':['#0b1f3a','#1c69d4','#e4002b'],'25':['#e9edf2','#1c69d4','#0b1f3a'],'60':['#f4f4f4','#d0021b','#141414'],'93':['#141414','#d0021b','#ffffff'],'23':['#00594f','#cedc00','#ffffff']}};
+const livOf=(ser,n,mk)=>(LIV[ser]||{})[String(n).split('/')[0]]||[MK[mk]||'#8a9099','#ffffff','#141414'];
+const lum=h=>{const v=parseInt(h.slice(1),16);return (.299*(v>>16)+.587*(v>>8&255)+.114*(v&255))/255};
+// Profil latéral d'un prototype, nez à gauche
+function carSide(l,w,num){
+  const h=Math.round(w*52/160);
+  return '<svg class="car" viewBox="0 0 160 52" width="'+w+'" height="'+h+'" aria-hidden="true">'
+  +'<ellipse cx="82" cy="47.5" rx="76" ry="3.6" fill="#000" opacity=".2"/>'
+  +'<path d="M4,38C4,33 8,30 16,28L52,23C60,22 66,20 72,15C78,10 86,9 96,9L108,9C114,9 118,12 121,17L136,19L143,5L156,5L157,34C157,38 155,40 151,40L138,40C137,33 131,28 124,28C117,28 111,33 110,40L50,40C49,33 43,28 36,28C29,28 23,33 22,40L8,40C5,40 4,39 4,38Z" fill="'+l[0]+'" stroke="rgba(0,0,0,.45)" stroke-width=".8"/>'
+  +'<path d="M7,34.5L150,27L151,32.5L8,39.5Z" fill="'+l[1]+'"/>'
+  +'<path d="M141.5,12L143,5L156,5L156,12Z" fill="'+l[2]+'"/>'
+  +'<path d="M4.5,37.5L20,36.5L19,39.6L8,40C5.5,40 4.5,39 4.5,37.5Z" fill="'+l[2]+'"/>'
+  +'<path d="M16,28L52,23C60,22 66,20 72,15" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/>'
+  +'<path d="M75,16.5C79,12 86,11 95,11L106,11C110,11 113,13 115,16.5Z" fill="#12161b"/>'
+  +'<path d="M84,13.2L101,12.5L100,14.2L84,14.8Z" fill="#fff" opacity=".4"/>'
+  +[36,124].map(x=>'<circle cx="'+x+'" cy="40" r="10" fill="#111"/><circle cx="'+x+'" cy="40" r="5.6" fill="#8a9099"/><circle cx="'+x+'" cy="40" r="2" fill="#2a2e33"/>').join('')
+  +(num?'<circle cx="92" cy="27" r="8.5" fill="#fff" stroke="#111" stroke-width=".8"/><text x="92" y="30.2" text-anchor="middle" style="font:700 '+(String(num).length>2?7:9)+'px Barlow Condensed,sans-serif;fill:#111;stroke:none">'+esc(num)+'</text>':'')
+  +'</svg>';
+}
+// Vue de dessus, avant vers la droite
+function carTop(l,x,y,sel){
+  return '<g transform="translate('+(x-22)+','+(y-10)+')">'
+  +(sel?'<rect x="-3" y="-3" width="50" height="26" rx="8" fill="none" stroke="#fff" stroke-width="2"/>':'')
+  +'<rect x="8" y="0" width="7" height="3.5" rx="1" fill="#0c0c0c"/><rect x="8" y="16.5" width="7" height="3.5" rx="1" fill="#0c0c0c"/><rect x="30" y="0" width="7" height="3.5" rx="1" fill="#0c0c0c"/><rect x="30" y="16.5" width="7" height="3.5" rx="1" fill="#0c0c0c"/>'
+  +'<path d="M3,5C3,3 5,2.5 8,2.5L32,3C38,3.5 42,7 43.5,10C42,13 38,16.5 32,17L8,17.5C5,17.5 3,17 3,15Z" fill="'+l[0]+'" stroke="rgba(0,0,0,.55)" stroke-width=".7"/>'
+  +'<rect x="5" y="8.6" width="37" height="2.8" fill="'+l[1]+'"/>'
+  +'<rect x="0.5" y="2" width="4.5" height="16" rx="1" fill="'+l[2]+'" stroke="rgba(0,0,0,.4)" stroke-width=".5"/>'
+  +'<ellipse cx="25" cy="10" rx="6.5" ry="3.8" fill="#12161b"/><ellipse cx="27" cy="9" rx="2.6" ry="1.2" fill="#fff" opacity=".35"/></g>';
+}
+// Flux officiels (format documenté par des projets open source, non vérifiable hors course)
+const FEEDS={
+ imsa:{name:'IMSA GTP',urls:['https://dcqsrdkhg933g.cloudfront.net/','https://scoring.imsa.com/scoring_data/'],loss:62,stint:32},
+ wec:{name:'WEC Hypercar',urls:['https://storage.googleapis.com/fiawec-prod/assets/live/WEC/__data.json'],loss:72,stint:24}};
+
+// ================= Outils =================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const fmtL=s=>{if(!s||!isFinite(s))return '–';const m=Math.floor(s/60),x=s-m*60;return (m?m+':':'')+(m?x.toFixed(3).padStart(6,'0'):x.toFixed(3))};
+const fmtG=s=>!isFinite(s)?'–':s<.05?'–':(s>=60?'+'+Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0'):'+'+s.toFixed(1));
+const secs=t=>{if(t==null||t==='')return null;if(typeof t==='number')return t;let tot=0;for(const p of String(t).replace(/^\+/,'').trim().split(':')){const v=parseFloat(p);if(isNaN(v))return null;tot=tot*60+v}return tot};
+const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PERF={Toyota:-.0023,Ferrari:-.0017,Porsche:-.0016,BMW:-.0013,Cadillac:-.001,Acura:-.0008,Alpine:-.0005,McLaren:.0012,Ford:.0018,Peugeot:.0014,'Aston Martin':.0027,Genesis:.0035};
+const normDrv=d=>Array.isArray(d)?d.map(x=>Array.isArray(x)?x:[String(x)]):[];
+// Plateau de la saison en cours (fichier d'infos, tenu à jour), sinon plateau 2026
+function grid(ser){const L=(typeof INF!=='undefined'&&INF.data&&INF.data.lineups&&INF.data.lineups[ser])||null;
+  if(L&&L.length)return L.map((c,i)=>({n:String(c.n),mk:c.mk,model:c.model,team:c.team,drv:normDrv(c.drv),p:(PERF[c.mk]??0)+((i*37)%7-3)*.00012}));
+  return ser==='wec'?WEC:IMSA}
+const mkOf=(series,n,txt)=>{const list=grid(series).concat(series==='wec'?WEC:IMSA);const e=list.find(c=>c.n===String(n));if(e)return e;const t=String(txt||'');const mk=Object.keys(MK).find(k=>t.toLowerCase().includes(k.toLowerCase().split(' ')[0]))||'';return {n:String(n),mk,model:t,team:'',drv:[]}};
+const mkName=m=>m||'Voiture';
+const colOf=m=>MK[m]||'#8a9099';
+const drvTxt=d=>Array.isArray(d)?d.map(x=>x[0]).join(', '):String(d||'');
+
+// ================= Simulation (démo) =================
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=rnd();return u-3};
+let R,cars,t,fcy,fcyT,fcyEnd,simLog,best,running=true,speed=store.get('mds-speed',60),gapHistSim,lastLeaderLap;
+// Gommes Michelin (Hypercar / GTP) : valeurs de départ, remplacées en direct par l'usure mesurée
+const COMP={S:{n:'Tendre',c:'#e10600',t:'#fff',pace:-.0035,deg:1.6},M:{n:'Médium',c:'#f2c200',t:'#111',pace:0,deg:1},H:{n:'Dur',c:'#f4f4f4',t:'#111',pace:.003,deg:.6},W:{n:'Pluie',c:'#1c69d4',t:'#fff',pace:.06,deg:.8}};
+const RACE_COMPS={lm:['S','M','H'],spa:['S','M'],fuji:['M','H'],day:['S','M'],seb:['M','H'],plm:['M','H']};
+const compBadge=(k,stale)=>k&&COMP[k]?'<span title="'+COMP[k].n+(stale?' (à confirmer)':'')+'" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;background:'+COMP[k].c+';color:'+COMP[k].t+';box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);vertical-align:middle;'+(stale?'opacity:.45':'')+'">'+(k==='H'?'D':k==='W'?'P':k)+'</span>':'';
+function simComp(c){const al=RACE_COMPS[R.id]||['M','H'];if(c.prof==='tyre')return al[al.length-1];if(c.prof==='early')return al[0];return al.includes('M')?'M':al[0]}
+function newLapT(c){
+  if(fcy) return R.lap*1.55*(1+c.p*.2);
+  const K=COMP[c.comp]||COMP.M;const deg=.032*K.deg*c.tyre*(R.lap/100),save=c.prof==='save'?R.lap*.005:0;
+  return R.lap*(1+c.p+K.pace)+deg+save+gauss()*.35*(R.lap/100)+(c.cold?1.8:0)+(rnd()<.06?rnd()*2.5:0);
+}
+function setup(id){
+  R=RACES.find(r=>r.id===id)||RACES[0];seed=R.id.length*977+13;
+  const src=grid(R.s==='WEC'?'wec':'imsa'),profs=['std','std','save','tyre','early'];
+  cars=src.map((c,i)=>({...c,prof:profs[i%5],cons:(100/R.stint)*(1+(rnd()-.5)*.03),dist:-(i*.004),laps:0,E:100,tyre:0,stintsOnTyre:0,stops:0,pit:0,pitLoss:0,hist:[],last:0,best:0,lapStart:0,lapT:0,cold:false}));
+  cars.forEach(c=>{c.comp=simComp(c);c.lapT=newLapT(c)});
+  t=0;fcy=false;fcyT=0;fcyEnd=0;simLog=[];best=0;gapHistSim=[];lastLeaderLap=0;
+  while(t<R.start*3600) step(2,true);
+  addSim('Reprise de la démo à '+fmtT(t)+' de course');
+}
+const pitsClosed=()=>fcy&&R.s==='IMSA'&&(t-fcyT)<R.lap*2;
+function addSim(m){simLog.unshift([fmtT(t),m]);if(simLog.length>80)simLog.pop()}
+const paceSim=c=>median(c.hist.slice(-8))||R.lap*(1+c.p);
+function startFcy(auto){if(fcy)return;fcy=true;fcyT=t;fcyEnd=t+(240+rnd()*360);cars.forEach(c=>{if(!c.pit){const f=c.dist-Math.floor(c.dist);c.lapT=newLapT(c);c.lapStart=t-f*c.lapT}});addSim((R.s==='WEC'?'FCY':'Voiture de sécurité')+(auto?' : incident en piste':' déclenchée')+(R.s==='IMSA'?' · stands fermés':''))}
+function endFcy(){fcy=false;
+  if(R.s==='IMSA'){const run=cars.filter(c=>!c.pit).sort((a,b)=>b.dist-a.dist),g=1.2/R.lap;for(let i=1;i<run.length;i++){const a=run[i-1],b=run[i];if(a.dist-b.dist<1&&a.dist-b.dist>g)b.dist=a.dist-g}}
+  cars.forEach(c=>{if(!c.pit){const f=c.dist-Math.floor(c.dist);c.lapT=newLapT(c);c.lapStart=t-f*c.lapT}});
+  addSim('Drapeau vert, relance'+(R.s==='IMSA'?' : peloton regroupé':''))}
+function doPit(c){
+  const closed=pitsClosed(),remLaps=(R.h*3600-t)/paceSim(c);
+  const add=Math.max(8,Math.min(100,(remLaps+.6)*c.cons)-c.E);
+  const change=c.stintsOnTyre+1>=(c.prof==='tyre'?3:2)&&remLaps>R.stint*.35;
+  const tm=R.tr+4+R.fuel*(add/100)+(change?R.tyre:0)+(closed?60:0)+gauss()*1.2;
+  c.pit=tm;c.pitLoss=tm;c.E=Math.min(100,c.E+add);c.stops++;
+  if(change){c.tyre=0;c.stintsOnTyre=0;c.cold=true;c.comp=simComp(c)}else{c.stintsOnTyre++;c.cold=false}
+  addSim('#'+c.n+' '+c.mk+' aux stands : '+(add<60?'complément':'plein')+(change?' + 4 pneus '+COMP[c.comp].n.toLowerCase()+'s':', mêmes pneus')+' ('+tm.toFixed(1)+' s)'+(closed?' · stands fermés, pénalité 60 s':'')+(fcy&&!closed?' · arrêt sous neutralisation':''));
+}
+function lapDone(c){
+  const pl=c.pitLoss;c.pitLoss=0;const lt=c.lapT+pl;c.laps++;c.last=lt;c.tyre++;c.cold=false;
+  if(!c.wasFcy&&!fcy&&!pl){c.hist.push(lt);if(c.hist.length>12)c.hist.shift();c.pb=!c.best||lt<c.best;if(c.pb)c.best=lt;
+    if(!best||lt<best){best=lt;c.fl=true;cars.forEach(o=>{if(o!==c)o.fl=false});if(t>R.start*3600)addSim('Meilleur tour : #'+c.n+' en '+fmtL(lt))}}
+  c.wasFcy=fcy;
+  const cons=c.cons*(c.prof==='save'?.96:1)*(fcy?.35:1),left=c.E/cons,finish=(R.h*3600-t)/paceSim(c);
+  if(left<finish-.2&&(left<1.15||(c.prof==='early'&&left<2.15)||(fcy&&!pitsClosed()&&c.E<55))) doPit(c);
+  c.lapStart=t+(c.pit||0);c.lapT=newLapT(c);
+}
+function step(dt,silent){
+  t+=dt;
+  if(!fcy&&rnd()<dt/(3600*1.5)) startFcy(true);
+  if(fcy&&t>=fcyEnd) endFcy();
+  for(const c of cars){
+    if(c.pit>0){c.pit-=dt;if(c.pit<=0){c.pit=0;c.lapStart=t;c.lapT=newLapT(c)}continue}
+    c.dist+=dt/c.lapT;c.E=Math.max(0,c.E-dt/c.lapT*c.cons*(c.prof==='save'?.96:1)*(fcy?.35:1));
+    if(Math.floor(c.dist)>c.laps) lapDone(c);
+  }
+  const lead=Math.max(...cars.map(c=>c.laps));
+  if(lead>lastLeaderLap){lastLeaderLap=lead;const vm=simVM();gapHistSim.push(Object.fromEntries(vm.cars.map(c=>[c.n,c.gapProj])));if(gapHistSim.length>400)gapHistSim.shift()}
+  if(t>=R.h*3600&&running&&!silent){running=false;$('#play').textContent='Rejouer';addSim('Drapeau à damier')}
+}
+// Classement stratégique commun : écart + arrêts restants × perte − avantage de rythme
+function strategic(list,rem,loss,stint,refPace){
+  list.forEach(c=>{
+    const st=c.stint||stint,ls=c.loss??loss;
+    const lapsRem=rem/c.pace,onBoard=Math.max(0,c.lapsLeft);
+    c.need=Math.max(0,(lapsRem-onBoard)/st);c.owe=Math.max(0,Math.ceil(c.need-1e-9));
+    const hz=Math.min(rem,st*2*refPace)/refPace;
+    // usure : le rythme se dégrade en moyenne de deg × (âge moyen des pneus à venir − âge actuel)
+    const degCost=(c.deg||0)*Math.max(0,st/2-(+c.tyre||0))*Math.min(hz,st);
+    c.net=c.gap+c.need*ls+(c.pace-refPace)*hz+degCost+(c.inPit?c.pitRemain||0:0);
+    c.unc=Math.round((c.sd||0)*Math.sqrt(Math.max(1,hz))+(c.unk?ls*.5:0)+(c.stintGuess?ls*.25:0)+(c.lossGuess?Math.min(c.need,3)*8:0));
+  });
+  const mn=Math.min(...list.map(c=>c.net));
+  list.forEach(c=>c.gapProj=c.net-mn);
+  [...list].sort((a,b)=>a.net-b.net).forEach((c,i)=>c.sPos=i+1);
+  const byT=[...list].sort((a,b)=>a.tPos-b.tPos);byT.forEach((c,i)=>c.interval=i?c.gap-byT[i-1].gap:0);
+}
+function simVM(){
+  const rem=Math.max(0,R.h*3600-t),leadD=Math.max(...cars.map(c=>c.dist));
+  const list=cars.map(c=>{const p=paceSim(c),cons=c.cons*(c.prof==='save'?.96:1);
+    return {src:c,n:c.n,mk:c.mk,model:c.model,team:c.team,drv:drvTxt(c.drv),laps:c.laps,dist:c.dist,gap:(leadD-c.dist)*R.lap,lapsDown:Math.floor(leadD)-Math.floor(c.dist),last:c.last,lastCls:c.fl?'fl':c.pb?'pb':'',pace:p,best:c.best,lapsLeft:c.E/cons,ePct:c.E,eEst:false,tyre:c.tyre,stops:c.stops,inPit:c.pit>0,pitRemain:c.pit,prof:c.prof,x:c.dist-Math.floor(c.dist),stint:R.stint,loss:R.tr+R.fuel*.9+R.tyre*.5,sd:.35*R.lap/100,deg:.032*(COMP[c.comp]||COMP.M).deg*R.lap/100,comp:c.comp,degSrc:'sim'}});
+  [...list].sort((a,b)=>b.dist-a.dist).forEach((c,i)=>c.tPos=i+1);
+  strategic(list,rem,R.tr+R.fuel*.9+R.tyre*.5,R.stint,R.lap);
+  const yellow=fcy;
+  return {cars:list,title:R.name+' · '+(R.s==='WEC'?'WEC Hypercar':'IMSA GTP'),clock:fmtT(t),remain:'restant '+fmtT(rem),flag:fcy?(R.s==='WEC'?'FCY':'Voiture de sécurité')+(pitsClosed()?' · stands fermés':''):(t>=R.h*3600?'Drapeau à damier':'Drapeau vert'),fk:yellow?'y':t>=R.h*3600?'c':'',yellow,log:simLog,hist:gapHistSim,tyreKnown:true,eLabel:'Énergie relais',loss:R.tr+R.fuel*.9+R.tyre*.5,fcyLoss:Math.round((R.tr+R.fuel*.9+R.tyre*.5)/1.55)};
+}
+
+// ================= Direct (flux officiels) =================
+// Valeurs de départ par circuit (tour en course Hypercar/GTP, temps perdu par un arrêt complet), remplacées par la mesure dès que possible
+const TRACKS=[['qatar','Lusail (Qatar)',/qatar|lusail|losail/i,100,68],['imola','Imola',/imola/i,92,62],['silverstone','Silverstone',/silverstone/i,100,62],['spa','Spa-Francorchamps',/\bspa\b|francorchamps/i,127,66],['lemans','Le Mans',/^(?!.*(petit|lone star)).*(le mans|sarthe)/i,208,78],['interlagos','Interlagos (São Paulo)',/s[aã]o paulo|interlagos/i,83,58],['cota','Circuit of the Americas',/lone star|austin|americas|cota/i,108,62],['fuji','Fuji',/fuji/i,91,60],['bahrain','Bahreïn',/bahrain|sakhir/i,108,62],['daytona','Daytona',/daytona|rolex/i,96,56],['sebring','Sebring',/sebring/i,108,56],['longbeach','Long Beach',/long beach/i,72,50],['laguna','Laguna Seca',/laguna|monterey/i,78,52],['detroit','Detroit',/detroit/i,78,50],['glen','Watkins Glen',/glen/i,95,56],['roadamerica','Road America',/road america|elkhart/i,112,58],['indy','Indianapolis',/indianapolis|bricks|indy/i,80,56],['atlanta','Road Atlanta (Petit Le Mans)',/atlanta|petit le mans/i,71,52]];
+function trackNow(){const k=$('#lTrack')?.value||'auto';if(k!=='auto')return TRACKS.find(t=>t[0]===k);return TRACKS.find(t=>t[2].test(lstate.session||''))||null}
+function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)return {name:null,loss:F.loss,stint:F.stint};return {name:t[1],loss:t[4],stint:Math.round((source==='wec'?3000:2850)/t[3])}}
+let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
+const lstate={key:'',cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',okAt:0,err:'',errN:0,remAt:0,rem:0,elapsed:0,session:'',flag:'',top3:''};
+function resetLive(key){Object.assign(lstate,{key,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
+function addLive(m){const d=new Date();lstate.log.unshift([String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
+async function fetchText(url,ua){
+  if(!/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/?=&%\-]*$/.test(url)) throw new Error('adresse refusée');
+  const plat=await desktop.os.platform().catch(()=> 'darwin');
+  const cmd=(plat==='win32'?'curl.exe':'curl')+' -s -L --compressed -m 10 -A "'+(ua||'Mozilla/5.0')+'" "'+url+'"';
+  const r=await desktop.childProcess.exec(cmd,{timeout:15000});
+  if(r.code!==0||!r.stdout) throw new Error('flux injoignable'+(r.code?' (code '+r.code+')':''));
+  return r.stdout;
+}
+const unjsonp=s=>JSON.parse(s.slice(s.indexOf('(')+1,s.lastIndexOf(')')));
+const STANDALONE=!!window.MDS_STANDALONE;
+const canLive=()=>!!(desktop?.childProcess||STANDALONE);
+// JSONP par balise <script> : marche hors application de bureau, car un script peut venir d'un autre site
+function scriptJsonp(url,cbName){return new Promise((ok,ko)=>{const el=document.createElement('script');const done=(v,e)=>{clearTimeout(tm);delete window[cbName];el.remove();e?ko(e):ok(v)};const tm=setTimeout(()=>done(null,new Error('flux injoignable (délai dépassé)')),12000);window[cbName]=d=>done(d);el.onerror=()=>done(null,new Error('flux injoignable'));el.src=url+(url.includes('?')?'&':'?')+'_='+Date.now();document.head.appendChild(el)})}
+async function getJsonp(base,name){
+  if(desktop?.childProcess)return unjsonp(await fetchText(base+name+'_JSONP.json?callback=cb'));
+  const cb='jsonp'+name;return scriptJsonp(base+name+'_JSONP.json?callback='+cb,cb);
+}
+async function getJson(url){
+  if(desktop?.childProcess)return JSON.parse(await fetchText(url));
+  const r=await fetch(url,{cache:'no-store'}).catch(()=>{throw new Error('le site du WEC refuse la lecture depuis le téléphone')});
+  if(!r.ok)throw new Error('flux injoignable (HTTP '+r.status+')');return r.json();
+}
+const pick=(o,ks)=>{for(const k of ks){if(o&&o[k]!=null&&o[k]!=='')return o[k]}return null};
+async function readImsa(){
+  const custom=($('#lUrl').value||'').trim();const bases=custom?[custom]:FEEDS.imsa.urls;let lastErr;
+  for(const b of bases){try{
+    const base=b.endsWith('/')?b:b+'/';
+    const rr=await getJsonp(base,'RaceResults');
+    let si={};try{si=await getJsonp(base,'SessionInfo')}catch(e){}
+    const rows=(rr.B||[]).filter(c=>/gtp/i.test(c.C||'')).map(c=>({n:String(c.N),cls:c.C,pos:+c.PIC||+c.A||0,laps:+c.L||0,gap:c.PIC==1?'0':String(c.DIC??''),last:secs(c.LL),best:secs(pick(c,['BL','BT'])),pits:c.PS!=null?+c.PS:null,comp:compFromFeed(pick(c,['TC','TY','Tire','Compound'])),inPit:!!c.P&&c.P!=='0',driver:c.F||'',model:c.V||'',team:pick(c,['T','TN'])||''}));
+    return {rows,session:[si.E,si.S].filter(Boolean).join(' · ')||'Session IMSA',flag:String(si.F||''),remaining:secs(si.TR),elapsed:secs(pick(si,['TE','ET'])),key:String(si.E||'')+'|'+String(si.S||'')};
+  }catch(e){lastErr=e}}
+  throw lastErr;
+}
+async function readWec(){
+  const url=($('#lUrl').value||'').trim()||FEEDS.wec.urls[0];
+  const d=await getJson(url);const p=d.params||{};
+  const rows=(d.entries||[]).filter(c=>/hyper|hy\b/i.test(String(c.category||'')))
+    .map(c=>({n:String(c.number),cls:c.category,pos:+c.categoryPosition||+c.ranking||0,laps:+c.lap||0,gap:String(pick(c,['classGap','gap'])??''),last:secs(c.lastlap),best:secs(c.bestlap),pits:c.pitstop!=null?+c.pitstop:null,comp:compFromFeed(pick(c,['tyreCompound','compound','tyre','tire'])),inPit:/in|pit/i.test(String(c.state||''))&&!/out|run/i.test(String(c.state||'')),driver:c.driver||'',model:c.car||'',team:c.team||''}));
+  return {rows,session:[p.eventName,p.sessionName].filter(Boolean).join(' · ')||'Session WEC',flag:String(p.racestate||''),remaining:secs(p.remaining),elapsed:secs(p.elapsed),key:String(p.sessionId||'')};
+}
+// « M » seul peut vouloir dire Michelin : on ne retient que des indications sans ambiguïté
+function compFromFeed(v){const x=String(v??'').trim();if(/soft|tendre/i.test(x)||/^S$/i.test(x))return 'S';if(/medium|médium/i.test(x))return 'M';if(/hard|dur/i.test(x)||/^H$/i.test(x))return 'H';if(/wet|rain|pluie|inter/i.test(x)||/^W$/i.test(x))return 'W';return ''}
+const flagKind=f=>{const s=f.toLowerCase();if(/chk|check|finish|^c$/.test(s))return 'c';if(/red|^r$/.test(s))return 'r';if(/fcy|yel|caution|sc|^y$|slow/.test(s))return 'y';return ''};
+const flagFr=f=>{const k=flagKind(f);return k==='c'?'Drapeau à damier':k==='r'?'Drapeau rouge':k==='y'?'Neutralisation ('+f+')':f?'Drapeau vert':'Drapeau inconnu'};
+function gapToSecs(g,pace){const s=String(g||'').trim();if(!s||s==='0'||s==='-')return 0;const m=s.match(/(\d+)\s*(l|lap|laps|tour|tours)\b/i);if(m)return +m[1]*(pace||100);const v=secs(s);return v==null?NaN:v}
+function ingest(d){
+  if(d.key!==lstate.key){resetLive(d.key);addLive('Session détectée : '+d.session)}
+  const now=Date.now()/1000,yellow=flagKind(d.flag)==='y';
+  lstate.session=d.session;lstate.flag=d.flag;lstate.rem=d.remaining||0;lstate.remAt=now;lstate.elapsed=d.elapsed||0;
+  if(d.flag!==lstate.lastFlag){if(lstate.lastFlag)addLive('Drapeau : '+flagFr(d.flag));lstate.lastFlag=d.flag}
+  for(const r of d.rows){
+    let s=lstate.cars[r.n];
+    if(!s){s=lstate.cars[r.n]={L:[],hist:[],stops:[],losses:[],laps:r.laps,pits:r.pits??0,inPitAt:null,fromStart:r.laps<3,best:0,wasPit:false,outNext:false,yLap:false}}
+    if(yellow)s.yLap=true;
+    if(r.laps>s.laps){
+      const kind=(s.wasPit||r.inPit)?'in':s.outNext?'out':'';
+      if(r.last)s.L.push({lap:r.laps,t:r.last,pit:kind,y:s.yLap});
+      if(s.L.length>80)s.L.shift();
+      if(r.last&&s.yLap&&!kind)lstate.yLaps.push(r.last);
+      if(kind==='out'){s.outNext=false;const a=s.L[s.L.length-2],b=s.L[s.L.length-1];const p=cleanPace(s);
+        if(a&&a.pit==='in'&&b&&p&&!a.y&&!b.y){const ls=a.t+b.t-2*p;if(ls>15&&ls<220){s.losses.push(ls);lstate.losses.push(ls);addLive('#'+r.n+' : arrêt mesuré, ≈ '+Math.round(ls)+' s perdues')}}}
+      s.hist=s.L.filter(x=>!x.pit&&!x.y).map(x=>x.t).slice(-14);
+      s.wasPit=false;s.yLap=yellow;s.laps=r.laps;
+    }
+    if(r.comp){if(r.comp!==s.comp&&s.comp)addLive('#'+r.n+' : pneus '+COMP[r.comp].n.toLowerCase()+'s');s.comp=r.comp;if(!r.inPit&&!s.inPitAt)s.compStale=false}
+    if(r.inPit&&!s.inPitAt){const ls=s.stops.length?s.stops[s.stops.length-1]:0;const pts=s.L.filter(x=>!x.pit&&!x.y&&x.lap>ls).map(x=>[x.lap,x.t]);if(s.comp&&!s.compStale&&pts.length>=5)lstate.compDeg[s.comp].push(slopeOf(pts));if(s.comp)s.compStale=true;s.inPitAt=now;s.wasPit=true;addLive('#'+r.n+' entre aux stands (tour '+r.laps+')')}
+    if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps)}}
+    if(r.pits!=null&&r.pits>s.pits){for(let i=s.pits;i<r.pits;i++)s.stops.push(r.laps);s.pits=r.pits}
+    if(r.best)s.best=r.best;
+    s.row=r;
+  }
+  const rows=d.rows.filter(r=>r.pos>0).sort((a,b)=>a.pos-b.pos);
+  if(rows[0]&&rows[0].n!==lstate.lastLeader){if(lstate.lastLeader)addLive('Nouveau leader : #'+rows[0].n);lstate.lastLeader=rows[0].n}
+  lstate.okAt=now;lstate.err='';lstate.errN=0;
+  liveVM=buildLiveVM(rows);
+  const top=liveVM.cars.filter(c=>c.sPos<=3).sort((a,b)=>a.sPos-b.sPos).map(c=>c.n).join(',');
+  if(lstate.top3&&top!==lstate.top3)addLive('Podium stratégique : '+top.split(',').map(n=>'#'+n).join(', '));
+  lstate.top3=top;
+  const lead=rows[0]?rows[0].laps:0;
+  if(lead>lstate.leaderLaps){lstate.leaderLaps=lead;lstate.hist.push(Object.fromEntries(liveVM.cars.map(c=>[c.n,c.gapProj])));if(lstate.hist.length>400)lstate.hist.shift()}
+}
+function cleanPace(s){const h=s.hist.length?s.hist:s.L.filter(x=>!x.pit&&!x.y).map(x=>x.t);if(!h.length)return null;const mn=Math.min(...h);const ok=h.filter(x=>x<mn*1.07).slice(-10);return median(ok)}
+function sdOf(a){if(a.length<3)return null;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))}
+function slopeOf(pts){if(pts.length<5)return 0;const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;let num=0,den=0;for(const [x,y] of pts){num+=(x-mx)*(y-my);den+=(x-mx)**2}return den?Math.max(-.1,Math.min(.5,num/den)):0}
+function degFor(k,stintLaps,classPace){
+  if(stintLaps.length>=5)return {deg:slopeOf(stintLaps),degSrc:'mesurée'};
+  const base=.04*classPace/100;
+  if(k&&lstate.compDeg[k]&&lstate.compDeg[k].length)return {deg:median(lstate.compDeg[k]),degSrc:'mesurée sur les '+COMP[k].n.toLowerCase()+'s'};
+  if(k)return {deg:base*COMP[k].deg,degSrc:'valeur type des '+COMP[k].n.toLowerCase()+'s'};
+  return {deg:base,degSrc:'valeur type'};
+}
+function buildLiveVM(rows){
+  const now=Date.now()/1000,T=trackDefaults();
+  const allHist=rows.flatMap(r=>lstate.cars[r.n].hist.slice(-8));
+  const classPace=median(allHist)||(trackNow()?trackNow()[3]:100);
+  const carStints=n=>{const s=lstate.cars[n];const marks=(s.fromStart?[0]:[]).concat(s.stops);const out=[];for(let i=1;i<marks.length;i++){const d=marks[i]-marks[i-1];if(d>4)out.push(d)}return out};
+  const allSt=rows.flatMap(r=>carStints(r.n));
+  const stintIn=+$('#lStint').value,lossIn=+$('#lLoss').value;
+  const classStint=stintIn>0?stintIn:(allSt.length>=3?Math.round(median(allSt)):T.stint);
+  const classLoss=lossIn>0?lossIn:(lstate.losses.length>=2?Math.round(median(lstate.losses)):lstate.pitDur.length>=3?Math.round(median(lstate.pitDur)+8):T.loss);
+  lstate.stintUsed=classStint;lstate.lossUsed=classLoss;lstate.stintAuto=!(stintIn>0)&&allSt.length>=3;lstate.lossAuto=!(lossIn>0)&&(lstate.losses.length>=2||lstate.pitDur.length>=3);lstate.trackName=T.name;
+  const fcyF=lstate.yLaps.length>=4?Math.max(1.15,median(lstate.yLaps)/classPace):1.55;
+  const bestAll=Math.min(...rows.map(r=>lstate.cars[r.n].best||Infinity));
+  const list=rows.map(r=>{const s=lstate.cars[r.n];const p=cleanPace(s)||classPace;
+    const known=s.fromStart||s.stops.length>0;const lastStop=s.stops.length?s.stops[s.stops.length-1]:0;const since=known?r.laps-lastStop:null;
+    const own=carStints(r.n);const st=stintIn>0?stintIn:own.length?Math.round(median(own)):classStint;
+    const ls=lossIn>0?lossIn:s.losses.length?median(s.losses):classLoss;
+    const stintLaps=s.L.filter(x=>!x.pit&&!x.y&&x.lap>lastStop).map(x=>[x.lap,x.t]);
+    const e=mkOf(source,r.n,r.model+' '+r.team);
+    const gap=gapToSecs(r.gap,classPace);
+    return {n:r.n,mk:e.mk,model:e.model||r.model,team:e.team||r.team,drv:r.driver?r.driver+(e.drv&&e.drv.length?' · équipage : '+drvTxt(e.drv):''):drvTxt(e.drv),laps:r.laps,gap:isFinite(gap)?gap:0,lapsDown:/l/i.test(r.gap)?parseInt(r.gap)||0:0,gapRaw:r.gap,last:r.last,lastCls:r.last&&r.last<=bestAll+.001?'fl':r.last&&s.best&&r.last<=s.best+.001?'pb':'',pace:p,best:s.best,
+      lapsLeft:known?Math.max(0,st-since):st/2,ePct:known?Math.max(0,100*(1-since/st)):50,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
+      stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!(allSt.length>=3),lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace)}});
+  const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
+  strategic(list,rem,classLoss,classStint,list[0]?list[0].pace:classPace);
+  list.forEach(c=>{c.x=.97-((c.gap%c.pace)/c.pace)*.94});
+  return {cars:list,stint:classStint,loss:classLoss,classPace,fcyLoss:Math.round(classLoss/fcyF)};
+}
+async function poll(){
+  if(!live)return;
+  try{const d=source==='imsa'?await readImsa():await readWec();if(!d.rows.length)throw new Error('aucune voiture '+FEEDS[source].name+' dans le flux (pas de session en cours ?)');ingest(d)}
+  catch(e){lstate.err=String(e.message||e);lstate.errN++}
+  render();
+  clearTimeout(pollTimer);pollTimer=setTimeout(poll,lstate.err?Math.min(30000,5000*lstate.errN):5000);
+}
+function startLive(){live=true;addLive('Connexion au flux '+FEEDS[source].name+'…');poll();renderLiveBox()}
+function stopLive(){live=false;clearTimeout(pollTimer);renderLiveBox()}
+function liveViewModel(){
+  const now=Date.now()/1000;
+  if(!liveVM) return {cars:[],title:FEEDS[source].name+' en direct',clock:'–',remain:'',flag:'En attente du flux',fk:'c',yellow:false,log:lstate.log,hist:[],tyreKnown:false,eLabel:'Relais (estimé)'};
+  const vm=buildLiveVM(liveVM.cars.map(c=>lstate.cars[c.n].row).filter(Boolean).sort((a,b)=>a.pos-b.pos));
+  const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
+  return {cars:vm.cars,title:lstate.session+' · '+FEEDS[source].name,clock:lstate.elapsed?fmtT(lstate.elapsed+(flagKind(lstate.flag)==='c'?0:now-lstate.remAt)):fmtT(rem),remain:lstate.elapsed?'restant '+fmtT(rem):'restant',flag:flagFr(lstate.flag),fk:flagKind(lstate.flag),yellow:flagKind(lstate.flag)==='y',log:lstate.log,hist:lstate.hist,tyreKnown:false,eLabel:'Relais (estimé)',loss:vm.loss,fcyLoss:vm.fcyLoss};
+}
+
+// ================= Rendu =================
+let selN=null,prevPos={};
+const curSer=()=>source==='demo'?(R&&R.s==='WEC'?'wec':'imsa'):source;
+const badge=(l,n)=>'<span class="num" style="background:'+l[0]+';color:'+(lum(l[0])>.6?'#111':'#fff')+';box-shadow:inset 0 -3px 0 '+l[1]+'">'+esc(n)+'</span>';
+const sw=(c,ser,w)=>{const l=livOf(ser||curSer(),c.n,c.mk);return '<span class="carcell">'+carSide(l,w||58)+badge(l,c.n)+'</span>'};
+function renderTrack(vm){
+  const s=$('#trackSvg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const band=H*.5,y0=H*.1,pitY=H*.82,pad=24,L=W-pad*2;
+  let h='<rect x="'+pad+'" y="'+y0+'" width="'+L+'" height="'+band+'" rx="6" fill="'+(vm.yellow?'#ffd400':'#3a3f46')+'"/>';
+  for(let i=0;i*14<L;i++){const w=Math.min(14,L-i*14);h+='<rect x="'+(pad+i*14)+'" y="'+(y0-5)+'" width="'+w+'" height="5" fill="'+(i%2?'#fff':'#d6001c')+'"/><rect x="'+(pad+i*14)+'" y="'+(y0+band)+'" width="'+w+'" height="5" fill="'+(i%2?'#d6001c':'#fff')+'"/>'}
+  const nPit=vm.cars.filter(c=>c.inPit).length,PL=Math.min(L*.7,Math.max(L*.16,nPit*48+10));
+  h+='<rect x="'+pad+'" y="'+(pitY-12)+'" width="'+PL+'" height="24" rx="4" fill="#5a6069"/>';
+  if(source==='demo')for(let i=0;i<8;i++)h+='<rect x="'+(pad-6)+'" y="'+(y0+i*band/8)+'" width="6" height="'+band/8+'" fill="'+(i%2?'#fff':'#111')+'"/>';
+  h+='<text x="'+(pad+PL+8)+'" y="'+(pitY+5)+'" style="fill:#cfd3d8;stroke:none">Voie des stands</text>';
+  h+='<text x="'+(W-pad)+'" y="'+(y0-10)+'" text-anchor="end" style="fill:#cfd3d8;stroke:none">'+(source==='demo'?'Un tour, ligne d\'arrivée à gauche':'Écart au leader sur un tour, leader à droite')+'</text>';
+  let k=0;
+  [...vm.cars].sort((a,b)=>a.tPos-b.tPos).forEach((c,i)=>{let x,y;
+    if(c.inPit){x=pad+26+k*48;y=pitY;k++}else{x=pad+Math.max(0,Math.min(1,c.x))*L;y=y0+band*(.22+.56*((i%3)/2))}
+    const r=12;
+    h+=carTop(livOf(curSer(),c.n,c.mk),x,y,selN===c.n);
+    if(!c.inPit)h+='<text x="'+x+'" y="'+(y-r-3)+'" text-anchor="middle" style="fill:'+(vm.yellow?'#111':'#fff')+';font-weight:600;stroke:none">'+esc(c.n)+'</text>';
+  });
+  if(!vm.cars.length)h+='<text x="'+W/2+'" y="'+(y0+band/2+5)+'" text-anchor="middle" style="fill:#cfd3d8;stroke:none">Aucune donnée pour l\'instant</text>';
+  s.innerHTML=h;
+}
+let favs=new Set(store.get('mds-fav',[])||[]);let view=store.get('mds-view',innerWidth<700?'simple':'full');
+const fmtU=c=>c.unc>=1?' <span class="unc">±'+c.unc+'</span>':'';
+let holdUntil=0;
+function renderTable(vm){
+  if(performance.now()<holdUntil)return;
+  $('#tbl').classList.toggle('simple',view==='simple');
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+  const rows=[...vm.cars].sort((a,b)=>a.tPos-b.tPos);
+  if(!rows.length){$('#tb').innerHTML='<tr><td colspan="15" class="w note">Le tableau se remplira dès la première réponse du chronométrage.</td></tr>';return}
+  const lead=rows[0],narrow=innerWidth<900;
+  $('#tb').innerHTML=rows.map(c=>{
+    const d=c.tPos-c.sPos,arrow=d>0?'<span class="up">▲'+d+'</span>':d<0?'<span class="dn">▼'+(-d)+'</span>':'';
+    const gap=c===lead?'Leader':c.lapsDown>=1?'+'+c.lapsDown+' t.':fmtG(c.gap);
+    const key=c.tPos+'/'+c.sPos,chg=source!=='demo'&&prevPos[c.n]&&prevPos[c.n]!==key;prevPos[c.n]=key;
+    const fav=favs.has(c.n);
+    const relais=c.inPit?'<span class="pit">STAND</span>':c.unk?'<span class="note">après son prochain arrêt</span>':'<span class="meter"><i class="'+(c.ePct<20?'lo':'')+'" style="width:'+c.ePct.toFixed(0)+'%"></i></span> '+Math.floor(c.lapsLeft)+' t.';
+    let tr='<tr data-n="'+esc(c.n)+'" class="'+(selN===c.n?'sel ':'')+(chg?'chg ':'')+(fav?'fav':'')+'"><td><button class="star" data-star="'+esc(c.n)+'" aria-pressed="'+fav+'" aria-label="Suivre la voiture '+esc(c.n)+'">'+(fav?'★':'☆')+'</button></td><td class="n">'+c.tPos+'</td><td class="n">'+c.sPos+' '+arrow+'</td><td>'+sw(c)+' '+compBadge(c.comp,c.compStale)+' <span class="d">'+esc(mkName(c.mk))+'</span>'+(c.inPit?' <span class="pit">STAND</span>':'')+'</td><td class="n d">'+c.laps+'</td><td class="n">'+gap+'</td><td class="n d">'+(c===lead?'–':c.interval>=0&&c.interval<3600?fmtG(c.interval):'–')+'</td><td class="n d '+c.lastCls+'">'+fmtL(c.last)+'</td><td class="n d">'+fmtL(c.pace)+'</td><td class="n d">'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2):'–')+'</td><td class="m">'+relais+'</td><td class="n d">'+c.tyre+'</td><td class="n d">'+c.stops+'</td><td class="n m">'+c.owe+'</td><td class="n">'+(c.sPos===1?'–':fmtG(c.gapProj)+fmtU(c))+'</td></tr>';
+    if(narrow&&selN===c.n)tr+='<tr class="det"><td colspan="15"><div class="detw">'+focusHTML(c,vm,true)+'</div></td></tr>';
+    return tr;
+  }).join('');
+}
+function explain(c,vm,loss){
+  const ahead=vm.cars.find(x=>x.sPos===c.sPos-1);
+  if(!ahead)return 'En tête du classement stratégique : à rythme et arrêts égaux, c\'est elle qui gagnerait.';
+  const diff=c.owe-ahead.owe,pd=c.pace-ahead.pace,gapT=c.gap-ahead.gap;
+  let s='Devant elle au classement stratégique : #'+esc(ahead.n)+'. ';
+  s+='En piste, l\'écart est de '+(gapT>=0?'+'+gapT.toFixed(1)+' s':(-gapT).toFixed(1)+' s d\'avance')+'. ';
+  if(diff>0)s+='Elle doit encore '+diff+' arrêt'+(diff>1?'s':'')+' de plus (≈ '+Math.round(diff*loss)+' s). ';
+  else if(diff<0)s+='Elle a '+(-diff)+' arrêt'+(-diff>1?'s':'')+' de moins à faire (≈ '+Math.round(-diff*loss)+' s gagnées). ';
+  else s+='Même nombre d\'arrêts à faire. ';
+  s+='Rythme '+(pd<0?'plus rapide de '+(-pd).toFixed(2):'plus lent de '+pd.toFixed(2))+' s/tour.';
+  return s;
+}
+function focusHTML(c,vm,compact){
+  const loss=c.loss||vm.loss||lstate.lossUsed;
+  const prof=source==='demo'?{std:'Standard',save:'Économie d\'énergie',tyre:'Triple relais de pneus',early:'Arrêt anticipé (undercut)'}[c.prof]:null;
+  const left=Math.floor(c.lapsLeft),fl=livOf(curSer(),c.n,c.mk);
+  const win=c.inPit?'aux stands':c.unk?'–':left<=2?'ouverte':'dans ≈ '+Math.max(0,left-2)+' tour'+(left-2>1?'s':'')+' (≈ '+Math.round(Math.max(0,left-2)*c.pace/60)+' min)';
+  return (compact?'':'<div class="focuscar" style="--lv:'+fl[0]+'">'+carSide(fl,300,c.n)+'</div>')+'<h3 style="margin-top:0">'+badge(fl,c.n)+' '+esc(c.team||mkName(c.mk))+'</h3><p class="note" style="margin:0 0 10px">'+esc(mkName(c.mk))+' '+esc(c.model)+(c.drv?' · '+esc(c.drv):'')+'</p><dl class="kv">'+(prof?'<dt>Stratégie</dt><dd>'+prof+'</dd>':'')
+  +'<dt>'+(c.eEst?'Relais (estimé)':'Énergie restante')+'</dt><dd>'+(c.unk?'connu après son prochain arrêt':(c.eEst?'≈ ':'')+c.ePct.toFixed(0)+' % · '+left+' tours')+'</dd>'
+  +'<dt>Fenêtre d\'arrêt</dt><dd>'+win+'</dd>'
+  +'<dt>Relais type</dt><dd>'+(c.stint||'–')+' tours'+(c.stintGuess?' (estimé)':'')+'</dd>'
+  +'<dt>Temps perdu par arrêt</dt><dd>≈ '+Math.round(loss)+' s'+(c.lossGuess?' (estimé)':'')+'</dd>'
+  +'<dt>Rythme</dt><dd>'+fmtL(c.pace)+(c.sd?' (±'+c.sd.toFixed(2)+')':'')+'</dd>'
+  +'<dt>Pneus</dt><dd>'+(c.comp?compBadge(c.comp,c.compStale)+' '+COMP[c.comp].n+(c.compStale?' (à confirmer après l\'arrêt)':''):'inconnus')+'</dd>'+'<dt>Usure des pneus</dt><dd>'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2)+' s/tour':'–')+(c.degSrc&&c.degSrc!=='sim'?' <span class="note">('+esc(c.degSrc)+')</span>':'')+'</dd>'
+  +'<dt>Meilleur tour</dt><dd>'+fmtL(c.best)+'</dd><dt>Arrêts faits / à faire</dt><dd>'+c.stops+' / '+c.owe+'</dd><dt>Piste → stratégique</dt><dd>'+c.tPos+' → '+c.sPos+(c.unc?' (±'+c.unc+' s)':'')+'</dd></dl>'+(source==='demo'?'':'<div class="ctrls" style="margin-top:10px" role="group" aria-label="Pneus montés"><span class="note">Pneus vus à la télé :</span>'+['S','M','H','W'].map(k=>'<button data-comp="'+esc(c.n)+':'+k+'" aria-pressed="'+(c.comp===k&&!c.compStale)+'" style="min-height:40px;padding:0 10px">'+compBadge(k)+' '+COMP[k].n+'</button>').join('')+'</div>')+'<p style="margin:12px 0 0;font-size:15px">'+explain(c,vm,loss)+'</p>';
+}
+function renderFocus(vm){
+  const el=$('#focus');if(!vm.cars.length){el.innerHTML='<h3>Voiture suivie</h3><p class="note">Touchez une ligne du tableau pour suivre une voiture.</p>';return}
+  const c=vm.cars.find(x=>x.n===selN)||vm.cars.find(x=>x.sPos===1);if(innerWidth>=900)selN=c.n;
+  el.innerHTML=focusHTML(c,vm,false);
+}
+function renderStrip(vm){
+  const lead=[...vm.cars].sort((a,b)=>a.tPos-b.tPos)[0],sl=[...vm.cars].sort((a,b)=>a.sPos-b.sPos)[0];
+  const mine=vm.cars.filter(c=>favs.has(c.n)).sort((a,b)=>a.tPos-b.tPos).slice(0,3);
+  let h='<span class="flag'+(vm.fk?' '+vm.fk:'')+'">'+esc(vm.flag)+'</span><span class="it"><b>'+esc(vm.remain.replace('restant ','')||'–')+'</b><span class="note">restant</span></span><span class="it note">'+esc(vm.clock)+' écoulé</span>';
+  if(lead)h+='<span class="it"><span class="note">En tête</span>'+sw(lead,null,40)+'</span>';
+  if(sl&&lead&&sl.n!==lead.n)h+='<span class="it"><span class="note">Vrai leader</span>'+sw(sl,null,40)+'</span>';
+  h+=mine.map(c=>'<span class="it">★ '+sw(c,null,40)+' P'+c.tPos+' → '+c.sPos+(c.inPit?' · stand':c.unk?'':' · arrêt '+(c.lapsLeft<=2?'imminent':'dans '+Math.max(0,Math.floor(c.lapsLeft)-2)+' t.'))+'</span>').join('');
+  if(vm.yellow&&vm.fcyLoss&&vm.loss)h+='<span class="hint">Neutralisation : s\'arrêter maintenant coûte ≈ '+vm.fcyLoss+' s au lieu de ≈ '+Math.round(vm.loss)+' s. Les voitures dont la fenêtre est proche ont intérêt à rentrer.</span>';
+  $('#strip').innerHTML=h;
+}
+function renderPitWindows(vm){
+  const L=[...vm.cars].filter(c=>!c.unk||c.inPit).sort((a,b)=>(b.inPit-a.inPit)||(a.lapsLeft-b.lapsLeft)).slice(0,8);
+  $('#pitw').innerHTML=L.length?L.map(c=>{const prog=Math.min(100,Math.max(0,100*(1-c.lapsLeft/(c.stint||1))));const left=Math.floor(c.lapsLeft);
+    const txt=c.inPit?'aux stands':left<=2?'fenêtre ouverte':'dans '+(left-2)+' tour'+(left-2>1?'s':'')+' · ≈ '+Math.round((left-2)*c.pace/60)+' min';
+    return '<li>'+sw(c,null,40)+'<span>'+esc(txt)+'</span><span class="bar2"><i class="'+(c.inPit?'p':left<=2?'w':'')+'" style="width:'+prog+'%"></i></span></li>'}).join(''):'<li class="note">Connu après les premiers arrêts.</li>';
+}
+function renderDuels(vm){
+  const S=[...vm.cars].sort((a,b)=>a.sPos-b.sPos);const out=[];
+  for(let i=1;i<S.length&&out.length<4;i++){const a=S[i-1],b=S[i];const d=b.gapProj-a.gapProj;if(d>20)continue;
+    const od=b.owe-a.owe,pd=b.pace-a.pace;
+    let t='<b>#'+esc(a.n)+'</b> devant <b>#'+esc(b.n)+'</b> de '+d.toFixed(1)+' s réels'+((a.unc||b.unc)?' (±'+Math.max(a.unc||0,b.unc||0)+')':'')+'. ';
+    t+=od<0?'#'+esc(b.n)+' a un arrêt de moins à faire. ':od>0?'#'+esc(b.n)+' doit encore s\'arrêter une fois de plus. ':'';
+    t+=Math.abs(pd)>.05?'#'+esc(b.n)+' roule '+(pd<0?'plus vite':'plus lentement')+' de '+Math.abs(pd).toFixed(2)+' s/tour.':'Rythmes équivalents.';
+    out.push('<div class="duel">'+t+'</div>')}
+  $('#duels').innerHTML=out.join('')||'<p class="note">Aucun duel serré pour l\'instant (moins de 20 s d\'écart réel).</p>';
+}
+function renderGap(vm){
+  const s=$('#gapSvg');const W=s.clientWidth,H=s.clientHeight;const hist=vm.hist.slice(-120);
+  if(!W||hist.length<2){s.innerHTML='<text x="16" y="30">La courbe apparaît après deux tours du leader.</text>';$('#gapLeg').innerHTML='';return}
+  const top=[...vm.cars].sort((a,b)=>a.sPos-b.sPos).slice(0,6);
+  const ml=44,mr=12,mt=10,mb=26;let mx=0;
+  hist.forEach(g=>top.forEach(c=>{if(g[c.n]!=null&&g[c.n]<400)mx=Math.max(mx,g[c.n])}));mx=Math.max(10,Math.ceil(mx/10)*10);
+  const X=i=>ml+(W-ml-mr)*i/(hist.length-1),Y=v=>mt+(H-mt-mb)*Math.min(v,mx)/mx;
+  let h='';const ticks=W<520?2:4;
+  for(let i=0;i<=ticks;i++){const v=mx*i/ticks;h+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(v)+' s</text>'}
+  h+='<text x="'+ml+'" y="'+(H-6)+'">Il y a '+hist.length+' tours</text><text x="'+(W-mr)+'" y="'+(H-6)+'" text-anchor="end">maintenant</text>';
+  top.forEach(c=>{const pts=hist.map((g,i)=>g[c.n]==null?null:X(i)+','+Y(g[c.n])).filter(Boolean).join(' ');h+='<polyline points="'+pts+'" fill="none" stroke="'+colOf(c.mk)+'" stroke-width="'+(c.n===selN?3.5:2)+'"/>'});
+  s.innerHTML=h;
+  $('#gapLeg').innerHTML=top.map(c=>'<span><i style="background:'+colOf(c.mk)+'"></i>#'+esc(c.n)+' '+esc(mkName(c.mk))+'</span>').join('')+'<span class="note">Plus haut = plus près de la victoire</span>';
+}
+function renderLiveBox(){
+  const box=$('#livebox'),msg=$('#liveMsg'),btns=$('#liveBtns');
+  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===source));
+  $('#demoCtrls').style.display=source==='demo'?'':'none';
+  box.classList.toggle('on',source!=='demo');
+  $('#srcNote').textContent=source==='demo'?'Démo : le plateau 2027 est réel, les rythmes, arrêts et neutralisations sont simulés. Passez sur « Direct IMSA » ou « Direct WEC » pendant une course.':'Direct : données du chronométrage officiel, mises à jour toutes les 5 secondes. L\'énergie n\'est pas publiée : elle est estimée à partir des tours parcourus depuis le dernier arrêt. Si vous rejoignez une course en cours, chaque voiture devient lisible après son premier arrêt observé.';
+  if(source==='demo'){box.dataset.mode='';return}
+  if(!canLive()){
+    if(box.dataset.mode==='install')return;box.dataset.mode='install';
+    msg.innerHTML='<b>Le direct fonctionne dans l\'application de bureau.</b> Une page web n\'a pas le droit de lire les sites de chronométrage ; installée depuis l\'application Claude pour ordinateur, cette page interroge elle-même le chronométrage officiel toutes les 5 secondes.';
+    btns.innerHTML='';
+    const st=desktop?.install?desktop.install.state():Promise.resolve('unavailable');
+    st.then(s=>{if(s==='available'||(s==='installed'&&desktop.install.open)){const b=document.createElement('button');b.className='pri';b.textContent=s==='available'?'Installer comme application':'Ouvrir l\'application';b.onclick=()=>desktop.install[s==='available'?'request':'open']().then(renderLiveBox,()=>{});btns.replaceChildren(b)}else btns.innerHTML='<span class="note">Ouvrez cette page dans l\'application Claude pour ordinateur, puis choisissez « Installer comme application » dans son menu.</span>'}).catch(()=>{});
+    return;
+  }
+  box.dataset.mode=live?'live':'ready';
+  const now=Date.now()/1000;
+  if(!live){msg.innerHTML='<b>Prêt.</b> Lancez le direct pendant une séance '+FEEDS[source].name+'. Hors course, le flux montre la dernière séance disputée.'+(STANDALONE&&!desktop?.childProcess?' Gardez l\'app ouverte à l\'écran : l\'iPhone met le direct en pause quand elle passe en arrière-plan, il reprend dès votre retour.'+(source==='wec'?' Le site du WEC peut refuser la lecture depuis un téléphone ; dans ce cas, utilisez l\'application de bureau.':''):'');if(!$('#goLive')){btns.innerHTML='<button class="pri" id="goLive">Lancer le direct</button>';$('#goLive').onclick=startLive}return}
+  const n=liveVM?liveVM.cars.length:0;
+  msg.innerHTML=lstate.err?'<span class="err">'+esc(lstate.err)+'</span> · nouvel essai automatique'+(lstate.okAt?' · dernières données il y a '+Math.round(now-lstate.okAt)+' s':''):(lstate.okAt?'<span class="ok">En direct</span> · mis à jour il y a <b>'+Math.round(now-lstate.okAt)+' s</b> · '+n+' voitures'+(lstate.trackName?' · '+esc(lstate.trackName):'')+' · arrêt ≈ <b>'+lstate.lossUsed+' s</b> '+(lstate.lossAuto?'(mesuré, '+lstate.losses.length+' arrêts)':'(valeur du circuit)')+' · relais ≈ <b>'+lstate.stintUsed+' tours</b> '+(lstate.stintAuto?'(mesuré)':'(valeur du circuit)'):'Connexion…');
+  if(!$('#stopLive')){btns.innerHTML='<button id="stopLive">Arrêter le direct</button>';$('#stopLive').onclick=stopLive}
+}
+function render(){
+  const vm=source==='demo'?simVM():liveViewModel();
+  $('#raceTitle').textContent=vm.title;$('#clk').textContent=vm.clock;$('#rem').textContent=vm.remain;
+  const f=$('#flag');f.className='flag'+(vm.fk?' '+vm.fk:'');f.textContent=vm.flag;
+  $('#thE').textContent='Relais';$('#thT').textContent=vm.tyreKnown?'Pneus':'Tours relais';
+  renderStrip(vm);renderTrack(vm);renderTable(vm);renderFocus(vm);renderGap(vm);renderPitWindows(vm);renderDuels(vm);
+  $('#log').innerHTML=vm.log.slice(0,50).map(([tt,m])=>'<li><time>'+esc(tt)+'</time>'+esc(m)+'</li>').join('')||'<li class="note">Rien pour l\'instant.</li>';
+  if(source!=='demo')renderLiveBox();
+}
+let lastReal=performance.now();
+function loop(now){
+  const dtReal=Math.min(.5,(now-lastReal)/1000);lastReal=now;
+  if(source==='demo'&&running&&R&&$('#v-live').classList.contains('on')){let d=dtReal*speed;while(d>0){const s=Math.min(1,d);step(s);d-=s}}
+  requestAnimationFrame(loop);
+}
+let tick=0;
+setInterval(()=>{if(!$('#v-live').classList.contains('on'))return;if(source==='demo'){render();return}if(++tick%3)return;if(live&&liveVM){const vm=liveViewModel();$('#clk').textContent=vm.clock;$('#rem').textContent=vm.remain}renderLiveBox()},300);
+
+// ================= Contrôles =================
+$('#raceSel').innerHTML=RACES.map(r=>'<option value="'+r.id+'">'+r.s+' · '+esc(r.name)+'</option>').join('');
+$('#raceSel').value=store.get('mds-race','lm');
+$('#raceSel').addEventListener('change',e=>{store.set('mds-race',e.target.value);selN=null;running=true;$('#play').textContent='Pause';setup(e.target.value);render()});
+$('#play').addEventListener('click',()=>{if(t>=R.h*3600){setup(R.id);running=true}else running=!running;$('#play').textContent=running?'Pause':'Lecture'});
+document.querySelectorAll('[data-sp]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.sp===speed);b.addEventListener('click',()=>{speed=+b.dataset.sp;store.set('mds-speed',speed);document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
+$('#fcyBtn').addEventListener('click',()=>{if(fcy)fcyEnd=t;else startFcy(false);render()});
+$('#tb').addEventListener('pointerdown',()=>{holdUntil=performance.now()+700});
+$('#tb').addEventListener('click',e=>{holdUntil=0;const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;favs.has(n)?favs.delete(n):favs.add(n);store.set('mds-fav',[...favs]);render();return}
+  const tr=e.target.closest('tr[data-n]');if(tr){selN=(innerWidth<900&&selN===tr.dataset.n)?null:tr.dataset.n;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-comp]');if(!b)return;e.stopPropagation();const [n,k]=b.dataset.comp.split(':');const s=lstate.cars[n];if(s){s.comp=k;s.compStale=false;addLive('#'+n+' : pneus '+COMP[k].n.toLowerCase()+'s (saisis à la main)')}holdUntil=0;render()},true);
+$('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;store.set('mds-view',view);render()}});
+$('#lTrack').innerHTML='<option value="auto">Détection automatique</option>'+TRACKS.map(t=>'<option value="'+t[0]+'">'+esc(t[1])+'</option>').join('');
+$('#lTrack').value=store.get('mds-track','auto');$('#lTrack').addEventListener('change',e=>{store.set('mds-track',e.target.value);render()});
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.src===source)return;stopLive();source=b.dataset.src;store.set('mds-src',source);selN=null;prevPos={};liveVM=null;resetLive('');$('#lUrl').value=store.get('mds-url-'+source,'');$('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';render();renderLiveBox()}));
+['#lLoss','#lStint'].forEach(s=>{$(s).value=store.get('mds'+s,'')||'';$(s).addEventListener('input',e=>{store.set('mds'+s,e.target.value);render()})});
+$('#lUrl').value=store.get('mds-url-'+source,'');$('#lUrl').addEventListener('change',e=>store.set('mds-url-'+source,e.target.value.trim()));
+const roT=new ResizeObserver(()=>{if(R)render()});roT.observe($('#track'));roT.observe($('#gapFig'));
+
+// ================= Contenus statiques =================
+const stops=[['Entrée et sortie de la voie des stands',36,'#5a6069'],['Amarrage',4,'#8a19d6'],['Ravitaillement (plein)',40,'#d6001c'],['4 pneus',26,'#121417']];
+const tot=stops.reduce((a,s)=>a+s[1],0);
+$('#stopbar').innerHTML=stops.map(s=>'<div style="width:'+(s[1]/tot*100)+'%;background:'+s[2]+'" title="'+s[0]+'">'+s[1]+' s</div>').join('');
+$('#stopleg').innerHTML=stops.map(s=>'<span><i style="background:'+s[2]+'"></i>'+s[0]+'</span>').join('')+'<span><b>Total ≈ '+tot+' s</b>, contre ≈ '+(tot-26)+' s sans pneus</span>';
+$('#lex').innerHTML=LEX.map(l=>'<tr><td><b>'+esc(l[0])+'</b></td><td class="w">'+esc(l[1])+'</td></tr>').join('');
+$('#srcStrat').innerHTML=SRC.map(s=>'<li><a href="'+esc(s[1])+'">'+esc(s[0])+'</a></li>').join('');
+const cal=rows=>rows.map(r=>'<tr><td class="n">'+r[0]+'</td><td class="w">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="w">'+esc(r[3])+'</td></tr>').join('');
+$('#wecCal').innerHTML=cal(WEC_CAL);$('#imsaCal').innerHTML=cal(IMSA_CAL);
+const res=v=>{const k=v==='1'?'r1':v==='2'?'r2':v==='3'?'r3':(v==='Ret'||v==='–')?'rx':'';return '<td class="c '+k+'">'+esc(v)+'</td>'};
+const mkByNum=(list,n)=>(list.find(c=>c.n===n.split('/')[0])||{}).mk;
+$('#wecDrv').innerHTML=WEC_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(WEC,r[1])},'wec')+' '+esc(r[2])+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4]+'</b></td></tr>').join('');
+$('#imsaDrv').innerHTML=IMSA_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(IMSA,r[1])},'imsa')+' '+esc(r[2])+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4].toLocaleString('fr-FR')+'</b></td></tr>').join('');
+const bars=(rows)=>{const mx=rows[0][1];return rows.map(r=>'<div class="hbar"><span>'+esc(r[0])+'</span><div class="t" style="width:'+(r[1]/mx*100)+'%;background:'+colOf(r[0])+'"></div><b>'+r[1].toLocaleString('fr-FR')+'</b></div>').join('')};
+$('#wecMan').innerHTML=bars(WEC_MAN);$('#imsaMan').innerHTML=bars(IMSA_MAN);
+$('#imsaTeams').innerHTML=IMSA_TEAMS.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+sw({n:r[0],mk:mkByNum(IMSA,r[0])},'imsa')+' '+esc(r[1])+'</td><td class="n">'+r[2].toLocaleString('fr-FR')+'</td></tr>').join('');
+const card=(c,ser)=>{const l=livOf(ser,c.n,c.mk);return '<div class="card" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+(SPEC[c.mk]?' · '+esc(SPEC[c.mk]):'')+'</div><ul>'+c.drv.map(d=>'<li class="'+(/annoncer|^tba$/i.test(d[0])?'tba':'')+'">'+esc(d[0])+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</li>').join('')+'</ul></div>'};
+let platSeason='new';
+function renderPlateau(){
+  const nw=platSeason==='new',cur=(typeof INF!=='undefined'&&INF.data&&INF.data.season)||2027,season=nw?cur:2026;
+  $('#platTitle').textContent='Les voitures et leurs équipages '+season;
+  $('#platSeason button[data-season=new]').textContent=String(cur);
+  $('#platIntro27').hidden=!nw;$('#platIntro26').hidden=nw;
+  $('#cardsWec').innerHTML=(nw?grid('wec'):WEC).map(c=>card(c,'wec')).join('');$('#cardsImsa').innerHTML=(nw?grid('imsa'):IMSA).map(c=>card(c,'imsa')).join('');
+  document.querySelectorAll('#platSeason button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===platSeason));
+}
+$('#platSeason').addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b){platSeason=b.dataset.season;renderPlateau()}});
+document.querySelectorAll('[data-car]').forEach(el=>{const [ser,n]=el.dataset.car.split(':');const e=(ser==='wec'?WEC:IMSA).find(c=>c.n===n);el.insertAdjacentHTML('afterbegin',carSide(livOf(ser,n,e&&e.mk),260,n))});
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fd=d=>{const p=String(d).split('-');return (p[2]?+p[2]+' ':'')+(MOIS[+p[1]-1]||'')+' '+p[0]};
+
+
+// ================= Infos (fichier infos.json, mis à jour chaque jour) =================
+MK.McLaren='#ff8000';MK.Ford='#1a4fa0';
+Object.assign(LIV.wec,{'59':['#ff7a00','#141414','#ffffff'],'95':['#141414','#ff7a00','#ffffff'],'66':['#0b2a6b','#2f6fd6','#ffffff'],'67':['#2f6fd6','#0b2a6b','#ffffff']});
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'#';
+let infFilter='tout';
+const dayDiff=iso=>{const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)};
+function renderInfos(D){
+  if(!D||!D.news)return;
+  const seen=store.get('mds-seen',null),first=!seen,seenSet=new Set(seen||[]),ids=[];
+  const isNew=id=>{ids.push(id);return !first&&!seenSet.has(id)};
+  $('#infTitle').textContent='Ce qui change en '+(D.season||'');
+  $('#infUpd').textContent='Mis à jour le '+fd(D.updated)+' · vérification automatique chaque jour dans la presse spécialisée';
+  $('#infNext').innerHTML=['wec','imsa'].map(k=>{const r=(D.calendar?.[k]||[]).find(x=>dayDiff(x[1])>=0);if(!r)return '';const dd=dayDiff(r[1]);return '<div><span><strong>'+esc(r[0])+'</strong>'+(k==='wec'?'WEC':'IMSA')+' · '+fd(r[1])+'</span><b>'+(dd===0?'Aujourd\'hui':'J−'+dd)+'</b></div>'}).join('');
+  const news=[...D.news].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  let nNew=0;const nid=n=>'n:'+n.url;
+  $('#infUne').innerHTML=news.filter(n=>n.important).slice(0,4).map(n=>'<a href="'+esc(safeUrl(n.url))+'"><span class="tag">'+esc(n.series)+'</span><span class="note">'+esc(fd(n.date))+'</span><b>'+esc(n.title)+'</b><span class="note">'+esc(n.source)+'</span></a>').join('');
+  $('#infFilter').innerHTML=['tout','WEC','IMSA'].map(f=>'<button data-f="'+f+'" aria-pressed="'+(infFilter===f)+'">'+(f==='tout'?'Tout':f)+'</button>').join('');
+  $('#news').innerHTML=news.filter(n=>infFilter==='tout'||String(n.series).includes(infFilter)).map(n=>{const nw=isNew(nid(n));if(nw)nNew++;return '<li><time>'+esc(fd(n.date))+'</time><div><span class="tag">'+esc(n.series)+'</span><a href="'+esc(safeUrl(n.url))+'">'+esc(n.title)+'</a>'+(n.en?' <span class="note">(en anglais)</span>':'')+(nw?'<span class="new">nouveau</span>':'')+'<div class="note">'+esc(n.source)+'</div></div></li>'}).join('');
+  $('#infMoves').innerHTML=(D.changes||[]).map(c=>'<li><span class="tag">'+esc(c[0])+'</span>'+esc(c[1])+'</li>').join('');
+  $('#infPending').innerHTML=(D.pending||[]).map(c=>'<li>'+esc(c)+'</li>').join('')||'<li class="note">Tous les équipages sont connus.</li>';
+  ['wec','imsa'].forEach(k=>{
+    $('#lu-'+k).innerHTML=(D.lineups?.[k]||[]).map(c=>{const l=livOf(k,c.n,c.mk);
+      return '<div class="card" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+'</div><ul>'+(c.drv||[]).map(d=>{const tba=/annoncer|tba/i.test(d);const nw=!tba&&isNew('d:'+k+':'+c.n+':'+d);if(nw)nNew++;return '<li class="'+(tba?'tba':'')+'">'+esc(d)+(nw?'<span class="new">nouveau</span>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
+    $('#cal-'+k).innerHTML=(D.calendar?.[k]||[]).map((r,i)=>{const dd=dayDiff(r[1]);return '<tr class="'+(dd<0?'rx':'')+'"><td class="n">'+(i+1)+'</td><td class="w">'+esc(r[0])+'</td><td>'+esc(fd(r[1]))+'</td><td class="n note">'+(dd<0?'terminé':'J−'+dd)+'</td></tr>'}).join('');
+  });
+  renderPlateau();renderSeason();
+  const nav=$('#navInfos');nav.innerHTML='Infos'+(nNew?'<span class="dotn">'+nNew+'</span>':'');
+  if(first)store.set('mds-seen',ids);
+  INF.ids=ids;
+}
+const INF={data:null,ids:[]};
+try{INF.data=JSON.parse($('#infos-data').textContent)}catch(e){}
+renderInfos(INF.data);
+INF.ready=fetch('infos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.news&&String(d.updated)>=String(INF.data?.updated||'')){INF.data=d;renderInfos(d)}}).catch(()=>{});
+$('#infFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){infFilter=b.dataset.f;renderInfos(INF.data)}});
+// Analyse le tableau des engagés (Hypercar / GTP) d'une page saison Wikipédia (wikitext)
+const MAKES=['Aston Martin','Toyota','Ferrari','BMW','Cadillac','McLaren','Ford','Genesis','Porsche','Acura','Alpine','Peugeot','Lamborghini'];
+function wikiCell(line){
+  let x=line.replace(/^[|!]\s*/,'');
+  x=x.replace(/<ref[^>]*\/>/g,'').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g,'');
+  x=x.replace(/\{\{\s*tooltip\s*\|([^|}]*)\|[^}]*\}\}/ig,'$1');
+  x=x.replace(/\{\{flagicon image\|[^}]*\}\}/ig,'').replace(/\{\{flagicon\|[^}]*\}\}/ig,'').replace(/\{\{tire\|[^}]*\}\}/ig,'');
+  // retire les attributs de cellule (rowspan=..., align=..., nowrap) avant le dernier |
+  if(/^(\s*(rowspan|colspan|align|style|nowrap)[^|]*)\|/i.test(x)||/^\s*\|/.test(x)) x=x.replace(/^[^[{]*?\|(?!\|)/,'').replace(/^\|/,'');
+  x=x.replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g,'$1').replace(/\[\[([^\]]*)\]\]/g,'$1');
+  x=x.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/'''?/g,'').replace(/\s+/g,' ').trim();
+  return x;
+}
+function shortName(n){
+  if(/^(TBA|TBC|TBD)$/i.test(n)||!n)return 'à annoncer';
+  const p=n.split(' ');if(p.length<2)return n;
+  const f=p[0].split('-').map(s=>s[0]+'.').join('-');return f+' '+p.slice(1).join(' ');
+}
+function parseEntries(wt,section){
+  const lines=wt.split('\n');
+  let i=lines.findIndex(l=>new RegExp('^===\\s*'+section).test(l.trim()));if(i<0)return [];
+  while(i<lines.length&&!lines[i].startsWith('{|'))i++;
+  const cars=[];let team='',carTxt='',buf=[],cur=null;
+  const isRounds=s=>/^(All|TBC|–|-|\d[\d,–\-\s]*)$/i.test(s);
+  const isNum=s=>/^\d{1,3}$/.test(s);
+  for(i++;i<lines.length;i++){
+    const L=lines[i].trim();
+    if(L.startsWith('|}'))break;
+    if(L.startsWith('|-')||L.startsWith('!')||L.startsWith('<!--')||!L.startsWith('|'))continue;
+    const c=wikiCell(L);
+    if(isNum(c)&&/rowspan|align|tooltip|center/i.test(L)){
+      const named=buf.filter(Boolean);
+      if(named.length>=2){team=named[0];carTxt=named[1]}else if(named.length===1){team=named[0]}
+      buf=[];cur={n:c,team,car:carTxt,drv:[]};cars.push(cur);continue;
+    }
+    if(!cur||buf.length){ // en-tête d'une nouvelle équipe
+      if(cur&&cur.drv.length&&!isRounds(c)&&/rowspan/i.test(L)){buf.push(c);continue}
+      if(!cur){buf.push(c);continue}
+    }
+    if(/rowspan/i.test(L)&&!isRounds(c)){buf.push(c);continue}
+    if(isRounds(c))continue;
+    if(c)cur.drv.push(shortName(c));else cur.drv.push('à annoncer');
+  }
+  return cars.map(c=>{const mk=MAKES.find(m=>c.car.toLowerCase().startsWith(m.toLowerCase()))||MAKES.find(m=>c.team.toLowerCase().includes(m.toLowerCase()))||'';
+    return {n:c.n,mk,model:mk?c.car.slice(mk.length).trim()||c.car:c.car,team:c.team,drv:c.drv}}).filter(c=>c.drv.length);
+}
+
+// Lit un tableau de classement (pilotes, équipes ou constructeurs) d'une page saison Wikipédia
+function parseStandings(wt,heading){
+  const lines=wt.split('\n');
+  const h=lines.findIndex(l=>/^=+/.test(l.trim())&&new RegExp(heading,'i').test(l));if(h<0)return null;
+  let i=h+1;while(i<lines.length&&!/^\{\|.*wikitable/.test(lines[i].trim())){if(/^=+[^=]/.test(lines[i].trim())&&i>h+1)return null;i++}
+  if(i>=lines.length)return null;
+  const rows=[];let cur=[];
+  for(i++;i<lines.length;i++){const L=lines[i].trim();
+    if(L.startsWith('|}')){if(cur.length)rows.push(cur);break}
+    if(L.startsWith('|-')){if(cur.length)rows.push(cur);cur=[];continue}
+    if(L.startsWith('|+')||!/^[|!]/.test(L))continue;
+    // plusieurs cellules sur une ligne : !! ou ||
+    const parts=L.slice(1).split(/\s*(?:\|\||!!)\s*/);
+    for(const p of parts){const raw=L[0]+p;cur.push({h:L[0]==='!',t:wikiCell(raw).replace(/<br\s*\/?>/gi,', '),raw})}
+  }
+  if(!rows.length)return null;
+  const head=rows[0].map(c=>c.t);const pIdx=head.findIndex(t=>/^points?$/i.test(t)||/^pts$/i.test(t));if(pIdx<0)return null;
+  const nameIdx=head.findIndex(t=>/driver|manufacturer|team|pilote/i.test(t));
+  const teamIdx=head.findIndex((t,k)=>k!==nameIdx&&/^team$|^car$/i.test(t));
+  const first=Math.max(nameIdx,teamIdx)+1;const rounds=head.slice(first,pIdx);
+  const out=[];
+  for(const r of rows.slice(1)){
+    if(r.length<pIdx||!/^\d+$/.test(r[0].t.replace(/^rowspan=\S+\s*/,'')))continue;
+    const pts=parseFloat(String(r[pIdx]?.t||'').replace(/[^\d.]/g,''));if(isNaN(pts))continue;
+    out.push({pos:+r[0].t.replace(/\D/g,''),name:r[nameIdx].raw.replace(/<br\s*\/?>/gi,'\n').split('\n').map(x=>wikiCell(x)).filter(Boolean).join(', '),team:teamIdx>=0?r[teamIdx].t:'',res:r.slice(first,pIdx).map(c=>c.t||''),pts});
+  }
+  return out.length?{rounds,rows:out}:null;
+}
+// Regroupe les pilotes d'un même équipage (même équipe, mêmes résultats, mêmes points)
+function crews(st){const m=new Map();for(const r of st.rows){const k=r.team+'|'+r.res.join(',')+'|'+r.pts;if(!m.has(k))m.set(k,{...r,names:[]});m.get(k).names.push(...r.name.split(', ').map(n=>shortName(n)))}return [...m.values()].sort((a,b)=>b.pts-a.pts||a.pos-b.pos)}
+
+// ---- Championnat de la saison en cours ----
+var sSer='wec',CH={live:{}};
+var roundPts=(ser,name)=>ser==='imsa'?385:(/24 Heures/i.test(name)?51:/1812|8 Heures|10 Heures/i.test(name)?39:26);
+function cutFrom(wt,re){const L=wt.split('\n');const i=L.findIndex(l=>re.test(l));return i<0?'':L.slice(i).join('\n')}
+function standingsFrom(ser,wt){
+  if(!wt)return null;
+  if(ser==='wec'){const d=parseStandings(wt,'Hypercar World Endurance Drivers'),m=parseStandings(wt,'Hypercar World Endurance Manufacturers');
+    return d?{rounds:d.rounds,drivers:crews(d).map(c=>({pos:c.pos,names:c.names,team:c.team,res:c.res,pts:c.pts})),makers:m?m.rows.map(r=>({pos:r.pos,name:r.name,res:r.res,pts:r.pts})):[]}:null}
+  const d=parseStandings(cutFrom(wt,/^=+\s*Drivers.? Championships/i),'Standings: Grand Touring Prototype');
+  const t=parseStandings(cutFrom(wt,/^=+\s*Teams.? Championships/i),'Standings: Grand Touring Prototype');
+  const m=parseStandings(cutFrom(wt,/^=+\s*Manufacturers.? Championships/i),'Standings: Grand Touring Prototype');
+  return d?{rounds:d.rounds,drivers:d.rows.map(r=>({pos:r.pos,names:r.name.split(', ').map(shortName),team:'',res:r.res,pts:r.pts})),teams:t?t.rows.map(r=>({pos:r.pos,name:r.name,pts:r.pts})):[],makers:m?m.rows.map(r=>({pos:r.pos,name:r.name,res:r.res,pts:r.pts})):[]}:null;
+}
+function carFor(ser,names,team){const g=grid(ser);const sur=n=>String(n).split(' ').slice(-1)[0].toLowerCase();
+  const S=new Set((names||[]).map(sur));const hit=g.find(c=>c.drv.some(d=>S.has(sur(d[0]))));if(hit)return hit;
+  const m=String(team||'').match(/#(\d+)/);return m?g.find(c=>c.n===m[1]):null}
+function renderSeason(){
+  if(!CH)return;
+  const D=INF.data||{};const season=D.season||2027,cal=(D.calendar&&D.calendar[sSer])||[];
+  $('#navSaison').textContent='Championnat '+season;$('#sTitle').textContent='Championnat '+season+' · '+(sSer==='wec'?'WEC Hypercar':'IMSA GTP');
+  document.querySelectorAll('#sSer button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ser===sSer));
+  const st=CH.live[sSer]||(D.standings&&D.standings[sSer])||null;
+  const done=st?st.rounds.reduce((k,_,i)=>st.drivers.some(r=>r.res[i]&&r.res[i]!=='–')?i+1:k,0):0;
+  $('#sSrc').textContent=st?(CH.live[sSer]?'Classement relu sur Wikipédia à l\'ouverture de l\'app':'Classement de la mise à jour quotidienne')+' · '+done+' manche'+(done>1?'s':'')+' courue'+(done>1?'s':'')+' sur '+cal.length:'Avant-saison : le classement apparaîtra ici dès la première course.';
+  const nx=cal.findIndex(r=>dayDiff(r[1])>=0);
+  $('#sNext').innerHTML=nx>=0?'<div><span><strong>'+esc(cal[nx][0])+'</strong>Manche '+(nx+1)+' sur '+cal.length+' · '+fd(cal[nx][1])+'</span><b>'+(dayDiff(cal[nx][1])===0?'Aujourd\'hui':'J−'+dayDiff(cal[nx][1]))+'</b></div>':'<div><span><strong>Saison terminée</strong></span></div>';
+  const remain=cal.slice(done).reduce((a,r)=>a+roundPts(sSer,r[0]),0);
+  // pilotes
+  const rounds=st?st.rounds:cal.map(r=>r[0].replace(/^(\d+ Heures (de |du |d')?|Rolex 24 at )/i,'').slice(0,3).toUpperCase());
+  let rows=st&&st.drivers.length?st.drivers:grid(sSer).map((c,i)=>({pos:'–',names:c.drv.map(d=>d[0]).filter(n=>!/annoncer/i.test(n)),team:c.team,res:[],pts:0,car:c}));
+  const lead=rows.length?Math.max(...rows.map(r=>r.pts)):0;
+  $('#sDrvHead').innerHTML='<tr><th class="n">Pos</th><th>Pilotes</th>'+rounds.map(r=>'<th class="c">'+esc(r)+'</th>').join('')+'<th class="n">Pts</th><th class="n">Écart</th><th>Titre</th></tr>';
+  $('#sDrv').innerHTML=rows.map(r=>{const c=r.car||carFor(sSer,r.names,r.team);const gap=lead-r.pts;
+    const chance=!st?'':gap===0?'<span class="ok">en tête</span>':(r.pts+remain>=lead?'<span class="note">possible</span>':'<span class="rx">hors course</span>');
+    return '<tr><td class="n">'+esc(r.pos)+'</td><td>'+(c?sw(c,sSer,46)+' ':'')+esc((r.names||[]).join(', '))+'</td>'+rounds.map((_,i)=>res(String(r.res[i]||'–'))).join('')+'<td class="n"><b>'+r.pts.toLocaleString('fr-FR')+'</b></td><td class="n">'+(st&&gap?'−'+gap.toLocaleString('fr-FR'):'–')+'</td><td>'+chance+'</td></tr>'}).join('');
+  $('#sDrvNote').textContent=st?'Il reste au plus '+remain.toLocaleString('fr-FR')+' points à prendre par équipage ('+(cal.length-done)+' course'+(cal.length-done>1?'s':'')+'). « Hors course » : même en gagnant tout, l\'équipage ne peut plus rattraper le leader.':'Plateau '+season+' à 0 point : les résultats se rempliront automatiquement après chaque course.';
+  // leaders
+  const top=st&&st.drivers.length?[...st.drivers].sort((a,b)=>b.pts-a.pts):[];
+  const mk=st&&st.makers&&st.makers.length?[...st.makers].sort((a,b)=>b.pts-a.pts):[];
+  $('#sLead').innerHTML=top.length?'<div>'+(carFor(sSer,top[0].names,top[0].team)?carSide(livOf(sSer,carFor(sSer,top[0].names,top[0].team).n,carFor(sSer,top[0].names,top[0].team).mk),260):'')+'<b>'+esc(top[0].names.join(', '))+'</b><span>Leaders pilotes, '+top[0].pts.toLocaleString('fr-FR')+' pts'+(top[1]?', '+(top[0].pts-top[1].pts).toLocaleString('fr-FR')+' d\'avance':'')+'</span></div>'+(mk[0]?'<div><b>'+esc(mk[0].name)+'</b><span>En tête des constructeurs, '+mk[0].pts.toLocaleString('fr-FR')+' pts</span></div>':'')+'<div><b>'+remain.toLocaleString('fr-FR')+' pts</b><span>encore en jeu au maximum pour un équipage</span></div>':'<div><b>'+grid(sSer).length+' voitures</b><span>au départ de la saison '+season+'</span></div><div><b>'+cal.length+' courses</b><span>de '+esc(cal[0]?cal[0][0]:'')+' à '+esc(cal.length?cal[cal.length-1][0]:'')+'</span></div><div><b>'+remain.toLocaleString('fr-FR')+' pts</b><span>maximum possible pour un équipage sur la saison</span></div>';
+  // calendrier
+  $('#sCal').innerHTML=cal.map((r,i)=>{const w=st&&st.drivers.find(x=>String(x.res[i])==='1');const c=w&&carFor(sSer,w.names,w.team);const dd=dayDiff(r[1]);
+    return '<tr class="'+(i<done?'':'')+'"><td class="n">'+(i+1)+'</td><td class="w">'+esc(r[0])+'</td><td>'+esc(fd(r[1]))+'</td><td class="w">'+(w?(c?sw(c,sSer,40)+' ':'')+esc(w.names.join(', ')):(dd<0&&i>=done?'<span class="note">résultat à venir</span>':'<span class="note">J−'+dd+'</span>'))+'</td><td class="n note">'+roundPts(sSer,r[0])+'</td></tr>'}).join('');
+  // constructeurs
+  const makers=mk.length?mk:[...new Set(grid(sSer).map(c=>c.mk))].map(n=>({name:n,pts:0}));const mx=Math.max(1,...makers.map(m=>m.pts));
+  $('#sMan').innerHTML=makers.map(m=>'<div class="hbar"><span>'+esc(m.name)+'</span><div class="t" style="width:'+Math.max(2,m.pts/mx*100)+'%;background:'+colOf(m.name)+'"></div><b>'+m.pts.toLocaleString('fr-FR')+'</b></div>').join('');
+  const teams=sSer==='imsa'?(st&&st.teams&&st.teams.length?st.teams:grid('imsa').map(c=>({name:'#'+c.n+' '+c.team,pts:0}))):null;
+  $('#sTeamsWrap').hidden=!teams;
+  if(teams)$('#sTeams').innerHTML=teams.map((t,i)=>{const n=(String(t.name).match(/#(\d+)/)||[])[1];const c=n&&grid('imsa').find(x=>x.n===n);return '<tr><td class="n">'+(st?t.pos||i+1:'–')+'</td><td>'+(c?sw(c,'imsa',40)+' ':'')+esc(String(t.name).replace(/^#\d+\s*/,''))+'</td><td class="n">'+t.pts.toLocaleString('fr-FR')+'</td></tr>'}).join('');
+}
+$('#sSer').addEventListener('click',e=>{const b=e.target.closest('[data-ser]');if(b){sSer=b.dataset.ser;renderSeason()}});
+renderSeason();
+
+// ---- Actualisation à chaque ouverture ----
+const UA_APP='MurDesStands/1.0 (endurance app)';
+const FEEDS_NEWS=[['Sportscar365','https://sportscar365.com/feed/'],['DailySportscar','https://www.dailysportscar.com/feed/'],['RACER','https://racer.com/feed/'],['Motorsport.com','https://www.motorsport.com/rss/wec/news/']];
+const canDesk=()=>!!desktop?.childProcess;
+async function wikiText(page){
+  if(canDesk())return fetchText('https://en.wikipedia.org/w/index.php?title='+page+'&action=raw',UA_APP);
+  const r=await fetch('https://en.wikipedia.org/w/api.php?action=parse&page='+page+'&prop=wikitext&format=json&formatversion=2&origin=*');
+  if(!r.ok)throw new Error('Wikipédia injoignable');const j=await r.json();if(!j.parse)throw new Error('page introuvable');return j.parse.wikitext;
+}
+const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function parseFeed(xml,src){
+  const doc=new DOMParser().parseFromString(xml,'text/xml');const out=[];
+  doc.querySelectorAll('item').forEach(it=>{
+    const t=it.querySelector('title')?.textContent?.trim()||'',url=it.querySelector('link')?.textContent?.trim()||'';
+    const cats=[...it.querySelectorAll('category')].map(c=>c.textContent).join(' ');const all=t+' '+cats;
+    if(!/^https:\/\//.test(url)||!/\b(WEC|IMSA|WeatherTech|Le Mans|Hypercar|GTP|LMDh|Daytona|Sebring|Petit Le Mans)\b/i.test(all))return;
+    if(/Super Trofeo|GT Open|NASCAR|IndyCar|NHRA|Formula 1|\bF1\b/i.test(cats)&&!/\b(WEC|IMSA|Hypercar|GTP)\b/i.test(all))return;
+    const d=new Date(it.querySelector('pubDate')?.textContent||'');
+    const iI=/\b(IMSA|WeatherTech|Daytona|Sebring|GTP|Petit Le Mans)\b/i.test(all),iW=/\b(WEC|Le Mans|Hypercar|FIA)\b/i.test(all);const series=iI&&iW?'WEC · IMSA':iI?'IMSA':'WEC';
+    out.push({date:isNaN(d)?isoLocal(new Date()):isoLocal(d),series,title:t,source:src,url,en:true,important:false});
+  });
+  return out;
+}
+async function translateTitles(items){
+  const cache=store.get('mds-tr',{})||{};const todo=items.filter(n=>n.en&&!cache[n.url]).slice(0,30);
+  if(todo.length){try{const sample=await window.claude?.use?.('sample');if(sample){
+    const res=await sample.json('Traduis en français ces titres d\'actualité de sport automobile d\'endurance. Garde les noms propres, numéros et noms de courses. Réponds uniquement par un tableau JSON de chaînes, dans le même ordre.\n'+JSON.stringify(todo.map(n=>n.title)),{modelTier:'quick'});
+    if(Array.isArray(res))todo.forEach((n,i)=>{if(typeof res[i]==='string'&&res[i].trim())cache[n.url]=res[i].trim()});store.set('mds-tr',cache)}}catch(e){}}
+  items.forEach(n=>{if(n.en&&cache[n.url]){n.title=cache[n.url];n.en=false}});
+}
+let refreshing=false;
+async function refreshInfos(manual){
+  if(refreshing)return;refreshing=true;await INF.ready;if(!INF.data){refreshing=false;return}
+  const st=$('#infLive');st.textContent='Actualisation en cours…';
+  const D=JSON.parse(JSON.stringify(INF.data));const done=[];let errs=0;
+  const season=D.season||new Date().getFullYear();
+  try{const [w,i]=await Promise.all([wikiText(season+'_FIA_World_Endurance_Championship'),wikiText(season+'_IMSA_SportsCar_Championship')]);
+    const lw=parseEntries(w,'Hypercar'),li=parseEntries(i,'Grand Touring Prototype');
+    if(lw.length>=5){D.lineups.wec=lw;done.push('équipages WEC')}if(li.length>=4){D.lineups.imsa=li;done.push('équipages IMSA')}
+    const sw_=standingsFrom('wec',w),si_=standingsFrom('imsa',i);if(sw_){CH.live.wec=sw_;done.push('classement WEC')}if(si_){CH.live.imsa=si_;done.push('classement IMSA')}
+  }catch(e){errs++}
+  if(!canDesk()&&STANDALONE){ // iPhone : actualités relues toutes les heures par le robot du site (live.json)
+    try{const L=await fetch('live.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);
+      if(L&&Array.isArray(L.news)){const fr=L.fr||{};const seenU=new Set(D.news.map(n=>n.url));
+        const add=L.news.filter(n=>/^https:\/\//.test(n.url)&&!seenU.has(n.url)).map(n=>({...n,title:fr[n.url]||n.title,en:!fr[n.url],important:false}));
+        D.news=D.news.concat(add);if(add.length)done.push(add.length+' articles des sites spécialisés')}}catch(e){errs++}
+  }
+  if(canDesk()){
+    const got=await Promise.all(FEEDS_NEWS.map(([src,u])=>fetchText(u,UA_APP).then(x=>parseFeed(x,src)).catch(()=>{errs++;return []})));
+    const fresh=got.flat();const seenU=new Set(D.news.map(n=>n.url)),seenT=new Set(D.news.map(n=>n.title.toLowerCase()));
+    const add=fresh.filter(n=>!seenU.has(n.url)&&!seenT.has(n.title.toLowerCase())&&(seenU.add(n.url),true));
+    await translateTitles(add);
+    D.news=D.news.concat(add);if(add.length)done.push(add.length+' articles des sites spécialisés');
+  }
+  INF.data=D;renderInfos(D);
+  const h=new Date();
+  st.innerHTML=done.length?'<span class="ok">Actualisé à '+String(h.getHours()).padStart(2,'0')+'h'+String(h.getMinutes()).padStart(2,'0')+'</span> : '+esc(done.join(', '))+(errs?' · certaines sources n\'ont pas répondu':''):'<span class="err">Actualisation impossible</span> (pas de connexion ?) : infos de la dernière mise à jour quotidienne.';
+  refreshing=false;
+}
+async function setupRefresh(){
+  const st=$('#infLive'),btns=$('#infBtns');
+  if(canDesk()){
+    const perm=await (desktop.permissions?.state?.('full-access')||Promise.resolve('prompt')).catch(()=>'prompt');
+    btns.innerHTML='<button id="infRef">Actualiser</button>';$('#infRef').onclick=()=>refreshInfos(true);
+    if(perm==='granted')refreshInfos();else st.textContent='Cliquez « Actualiser » une première fois pour autoriser l\'application ; ensuite les infos se mettront à jour seules à chaque ouverture.';
+  }else if(STANDALONE){btns.innerHTML='<button id="infRef">Actualiser</button>';$('#infRef').onclick=()=>refreshInfos(true);refreshInfos()}
+  else st.textContent='Dans cette page web, les infos viennent de la mise à jour quotidienne. Dans l\'application de bureau ou sur iPhone, elles s\'actualisent à chaque ouverture.';
+}
+// une fois l'onglet Infos ouvert, ce qui était nouveau devient lu (badges visibles jusqu'à la prochaine visite)
+function markSeen(){if(INF.ids.length)store.set('mds-seen',[...new Set([...(store.get('mds-seen',[])||[]),...INF.ids])]);$('#navInfos').textContent='Infos'}
+
+// ================= Outil manuel =================
+const EX='7, 241, 0, 9\n8, 241, 18.4, 2\n50, 241, 41.0, 12\n20, 240, 12.5, 1\n51, 240, 55.2, 6\n38, 240, 70.9, 13\n12, 239, 30.0, 0';
+function calc(){
+  const rem=+$('#oRem').value*60,loss=+$('#oLoss').value,st=+$('#oStint').value,lap=+$('#oLap').value;
+  const rows=$('#oData').value.split('\n').map(l=>l.split(/[,;\t]/).map(x=>x.trim())).filter(r=>r.length>=4&&r[0]);
+  if(!rows.length||!st||!lap){$('#oOut').innerHTML='';$('#oMsg').textContent='Aucune ligne lisible : il faut 4 valeurs par ligne, séparées par des virgules.';return}
+  const maxL=Math.max(...rows.map(r=>+r[1]||0));
+  const cs=rows.map(r=>{const laps=+r[1]||0,gap=+r[2]||0,since=+r[3]||0;const owe=Math.max(0,Math.ceil((rem/lap-Math.max(0,st-since))/st-1e-9));return {n:r[0],g:(maxL-laps)*lap+gap,owe}});
+  const minOwe=Math.min(...cs.map(c=>c.owe));cs.forEach(c=>c.corr=c.g+(c.owe-minOwe)*loss);
+  const bst=Math.min(...cs.map(c=>c.corr));
+  [...cs].sort((a,b)=>a.g-b.g).forEach((c,i)=>c.tp=i+1);[...cs].sort((a,b)=>a.corr-b.corr).forEach((c,i)=>c.sp=i+1);
+  $('#oOut').innerHTML=[...cs].sort((a,b)=>a.tp-b.tp).map(c=>{const d=c.tp-c.sp;return '<tr><td class="n">'+c.tp+'</td><td class="n">'+c.sp+' '+(d>0?'<span class="up">▲'+d+'</span>':d<0?'<span class="dn">▼'+(-d)+'</span>':'')+'</td><td>#'+esc(c.n)+'</td><td class="n">'+fmtG(c.g)+'</td><td class="n">'+c.owe+'</td><td class="n">'+fmtG(c.corr-bst)+'</td></tr>'}).join('');
+  $('#oMsg').textContent='Écart corrigé = écart en piste + arrêts de plus que la voiture qui en a le moins × '+loss+' s. Ne tient pas compte du rythme ni des pneus.';
+}
+$('#oData').value=store.get('mds-odata',EX);
+$('#oGo').addEventListener('click',()=>{store.set('mds-odata',$('#oData').value);calc()});
+$('#oEx').addEventListener('click',()=>{$('#oData').value=EX;store.set('mds-odata',EX);calc()});
+['#oRem','#oLoss','#oStint','#oLap'].forEach(s=>$(s).addEventListener('input',calc));
+calc();
+
+// ================= Navigation =================
+const VIEWS=['live','infos','saison','comprendre','championnats','plateau','outil'];
+function route(){let h=location.hash.slice(1);if(h==='actus')h='infos';const v=VIEWS.includes(h)?h:'live';if(v==='infos')setTimeout(markSeen,1500);
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='live'&&R)render()}
+addEventListener('hashchange',route);
+let lastRef=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(live){clearTimeout(pollTimer);poll()}if((STANDALONE||canDesk())&&Date.now()-lastRef>10*60*1000){lastRef=Date.now();refreshInfos()}});
+setup($('#raceSel').value);
+$('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';
+route();render();renderLiveBox();requestAnimationFrame(loop);
+
+// Bandeau d'installation sur iPhone (version hébergée ouverte dans Safari)
+if(STANDALONE&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!store.get('mds-install-later',false)){$('#installBar').hidden=false;$('#installClose').onclick=()=>{$('#installBar').hidden=true;store.set('mds-install-later',true)}}
+// ================= Application de bureau =================
+function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d6001c';g.fillRect(0,0,256,256);const s=32;for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?'#ffffff':'#121417';g.fillRect(64+x*s,64+y*s,s,s)}g.fillStyle='#ffffff';g.fillRect(56,64,8,140);return c.toDataURL('image/png')}
+if(window.claude?.use){window.claude.use('desktop').then(d=>{desktop=d;if(d?.app?.dock)d.app.dock.setIcon(drawIcon()).catch(()=>{});renderLiveBox();setupRefresh()}).catch(()=>setupRefresh())}else setupRefresh();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
