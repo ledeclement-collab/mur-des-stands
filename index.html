@@ -251,7 +251,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h05</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h10</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -1359,13 +1359,6 @@ function parseFeed(xml,src){
   });
   return out;
 }
-async function translateTitles(items){
-  const cache=store.get('mds-tr',{})||{};const todo=items.filter(n=>n.en&&!cache[n.url]).slice(0,30);
-  if(todo.length){try{const sample=await window.claude?.use?.('sample');if(sample){
-    const res=await sample.json('Traduis en français ces titres d\'actualité de sport automobile d\'endurance. Garde les noms propres, numéros et noms de courses. Réponds uniquement par un tableau JSON de chaînes, dans le même ordre.\n'+JSON.stringify(todo.map(n=>n.title)),{modelTier:'quick'});
-    if(Array.isArray(res))todo.forEach((n,i)=>{if(typeof res[i]==='string'&&res[i].trim())cache[n.url]=res[i].trim()});store.set('mds-tr',cache)}}catch(e){}}
-  items.forEach(n=>{if(n.en&&cache[n.url]){n.title=cache[n.url];n.en=false}});
-}
 let refreshing=false;
 async function refreshInfos(manual){
   if(refreshing)return;refreshing=true;await INF.ready;if(!INF.data){refreshing=false;return}
@@ -1387,7 +1380,6 @@ async function refreshInfos(manual){
     const got=await Promise.all(FEEDS_NEWS.map(([src,u])=>fetchText(u,UA_APP).then(x=>parseFeed(x,src)).catch(()=>{errs++;return []})));
     const fresh=got.flat();const seenU=new Set(D.news.map(n=>n.url)),seenT=new Set(D.news.map(n=>n.title.toLowerCase()));
     const add=fresh.filter(n=>!seenU.has(n.url)&&!seenT.has(n.title.toLowerCase())&&(seenU.add(n.url),true));
-    await translateTitles(add);
     D.news=D.news.concat(add);if(add.length)done.push(add.length+' articles des sites spécialisés');
   }
   INF.data=D;renderInfos(D);
