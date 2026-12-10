@@ -236,7 +236,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 19h24</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 19h30</p>
 </div>
 <main class="wrap">
 
@@ -335,6 +335,8 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
     <h3>2. Les pneus : allocation limitée</h3>
     <p>Chaque voiture n'a droit qu'à un nombre limité de trains (en 2025, la FIA comptait 30 trains par voiture et par saison pour une Hypercar hybride). Les équipes « doublent » voire « triplent » les relais avec les mêmes gommes, et le rythme baisse au fil des tours : c'est la <strong>dégradation</strong>.</p>
     <p>Michelin propose trois gommes sèches, <strong>tendre</strong>, <strong>médium</strong> et <strong>dure</strong>, plus un pneu pluie. Le tendre est le plus rapide mais s'use vite et convient au frais (la nuit) ; le dur résiste à la chaleur et permet de tripler les relais. En WEC, deux des trois gommes sont proposées à chaque course, les trois au Mans. Dans le direct, l'usure est mesurée pour chaque voiture et pour chaque gomme.</p>
+    <h3>Les pilotes d'une même voiture</h3>
+    <p>Chaque voiture a deux à quatre pilotes qui se relaient, et ils n'ont pas tous le même rythme : quelques dixièmes au tour suffisent pour perdre ou gagner une demi-minute sur un relais. Le chronométrage indique qui est au volant ; l'application attribue chaque tour à son pilote, calcule le rythme de chacun et projette la suite de la course avec le pilote actuel jusqu'à son arrêt, puis avec la moyenne de l'équipage.</p>
     <h3>3. Les neutralisations rebattent les cartes</h3>
     <p><strong>FCY (Full Course Yellow)</strong> : tout le monde roule à 80 km/h ; s'arrêter à ce moment coûte beaucoup moins de temps, car les autres avancent lentement pendant que vous êtes aux stands. <strong>Voiture de sécurité</strong> : le peloton se regroupe et les écarts disparaissent. Au Mans, il y a trois voitures de sécurité et des <strong>Slow Zones</strong> locales.</p>
     <p>En IMSA, une neutralisation standard ferme d'abord la voie des stands. Depuis 2026, la procédure « Short FCY » garde la voie des stands fermée pour une neutralisation dans les 30 premières minutes ou dans les 15 minutes qui suivent une relance ; un arrêt pendant la fermeture, au-delà du service d'urgence, coûte arrêt plus 60 s.</p>
@@ -574,16 +576,27 @@ const COMP={S:{n:'Tendre',c:'#e10600',t:'#fff',pace:-.0035,deg:1.6},M:{n:'Médiu
 const RACE_COMPS={lm:['S','M','H'],spa:['S','M'],fuji:['M','H'],day:['S','M'],seb:['M','H'],plm:['M','H']};
 const compBadge=(k,stale)=>k&&COMP[k]?'<span title="'+COMP[k].n+(stale?' (à confirmer)':'')+'" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;background:'+COMP[k].c+';color:'+COMP[k].t+';box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);vertical-align:middle;'+(stale?'opacity:.45':'')+'">'+(k==='H'?'D':k==='W'?'P':k)+'</span>':'';
 function simComp(c){const al=RACE_COMPS[R.id]||['M','H'];if(c.prof==='tyre')return al[al.length-1];if(c.prof==='early')return al[0];return al.includes('M')?'M':al[0]}
+// Rythme par pilote : tours propres attribués au pilote au volant
+function crewPaces(stats,current,fallback){
+  const rows=Object.entries(stats||{}).map(([name,v])=>{const a=v.laps.slice(-15);const mn=a.length?Math.min(...a):0;const ok=a.filter(x=>x<mn*1.07);return {name,laps:v.laps.length,pace:ok.length>=3?median(ok):null,secs:v.secs||0}});
+  const known=rows.filter(r=>r.pace);const best=known.length?Math.min(...known.map(r=>r.pace)):null;
+  rows.forEach(r=>{r.delta=r.pace&&best?r.pace-best:null;r.now=r.name===current});
+  rows.sort((a,b)=>(a.pace??1e9)-(b.pace??1e9));
+  const cur=rows.find(r=>r.now&&r.pace);
+  // relais à venir : moyenne des pilotes connus, pondérée à parts égales (rotation inconnue à l'avance)
+  const fut=known.length?known.reduce((a,r)=>a+r.pace,0)/known.length:fallback;
+  return {rows,paceNow:cur?cur.pace:fallback,paceFut:fut||fallback,spread:known.length>=2?Math.max(...known.map(r=>r.pace))-best:0};
+}
 function newLapT(c){
   if(fcy) return R.lap*1.55*(1+c.p*.2);
   const K=COMP[c.comp]||COMP.M;const deg=.032*K.deg*c.tyre*(R.lap/100),save=c.prof==='save'?R.lap*.005:0;
-  return R.lap*(1+c.p+K.pace)+deg+save+gauss()*.35*(R.lap/100)+(c.cold?1.8:0)+(rnd()<.06?rnd()*2.5:0);
+  return R.lap*(1+c.p+K.pace+(c.dOff?c.dOff[c.di]||0:0))+deg+save+gauss()*.35*(R.lap/100)+(c.cold?1.8:0)+(rnd()<.06?rnd()*2.5:0);
 }
 function setup(id){
   R=RACES.find(r=>r.id===id)||RACES[0];seed=R.id.length*977+13;
   const src=grid(R.s==='WEC'?'wec':'imsa'),profs=['std','std','save','tyre','early'];
   cars=src.map((c,i)=>({...c,prof:profs[i%5],cons:(100/R.stint)*(1+(rnd()-.5)*.03),dist:-(i*.004),laps:0,E:100,tyre:0,stintsOnTyre:0,stops:0,pit:0,pitLoss:0,hist:[],last:0,best:0,lapStart:0,lapT:0,cold:false}));
-  cars.forEach(c=>{c.comp=simComp(c);c.lapT=newLapT(c)});
+  cars.forEach(c=>{c.comp=simComp(c);c.dn=(c.drv||[]).map(d=>Array.isArray(d)?d[0]:d).filter(n=>n&&!/annoncer/i.test(n));if(!c.dn.length)c.dn=['Pilote 1','Pilote 2','Pilote 3'];c.dOff=c.dn.map((_,k)=>k===0?-.0008:(rnd()-.35)*.0045);c.di=0;c.dStint=0;c.dStats={};c.lapT=newLapT(c)});
   t=0;fcy=false;fcyT=0;fcyEnd=0;simLog=[];best=0;gapHistSim=[];lastLeaderLap=0;
   while(t<R.start*3600) step(2,true);
   addSim('Reprise de la démo à '+fmtT(t)+' de course');
@@ -603,11 +616,12 @@ function doPit(c){
   const tm=R.tr+4+R.fuel*(add/100)+(change?R.tyre:0)+(closed?60:0)+gauss()*1.2;
   c.pit=tm;c.pitLoss=tm;c.E=Math.min(100,c.E+add);c.stops++;
   if(change){c.tyre=0;c.stintsOnTyre=0;c.cold=true;c.comp=simComp(c)}else{c.stintsOnTyre++;c.cold=false}
-  addSim('#'+c.n+' '+c.mk+' aux stands : '+(add<60?'complément':'plein')+(change?' + 4 pneus '+COMP[c.comp].n.toLowerCase()+'s':', mêmes pneus')+' ('+tm.toFixed(1)+' s)'+(closed?' · stands fermés, pénalité 60 s':'')+(fcy&&!closed?' · arrêt sous neutralisation':''));
+  c.dStint++;let swap='';if(c.dStint>=2&&c.dn.length>1){c.dStint=0;c.di=(c.di+1)%c.dn.length;swap=' · '+c.dn[c.di]+' prend le volant'}
+  addSim('#'+c.n+' '+c.mk+' aux stands : '+(add<60?'complément':'plein')+(change?' + 4 pneus '+COMP[c.comp].n.toLowerCase()+'s':', mêmes pneus')+' ('+tm.toFixed(1)+' s)'+(closed?' · stands fermés, pénalité 60 s':'')+(fcy&&!closed?' · arrêt sous neutralisation':'')+swap);
 }
 function lapDone(c){
   const pl=c.pitLoss;c.pitLoss=0;const lt=c.lapT+pl;c.laps++;c.last=lt;c.tyre++;c.cold=false;
-  if(!c.wasFcy&&!fcy&&!pl){c.hist.push(lt);if(c.hist.length>12)c.hist.shift();c.pb=!c.best||lt<c.best;if(c.pb)c.best=lt;
+  if(!c.wasFcy&&!fcy&&!pl){c.hist.push(lt);if(c.hist.length>12)c.hist.shift();const dn=c.dn[c.di];(c.dStats[dn]=c.dStats[dn]||{laps:[],secs:0}).laps.push(lt);c.dStats[dn].secs+=lt;c.pb=!c.best||lt<c.best;if(c.pb)c.best=lt;
     if(!best||lt<best){best=lt;c.fl=true;cars.forEach(o=>{if(o!==c)o.fl=false});if(t>R.start*3600)addSim('Meilleur tour : #'+c.n+' en '+fmtL(lt))}}
   c.wasFcy=fcy;
   const cons=c.cons*(c.prof==='save'?.96:1)*(fcy?.35:1),left=c.E/cons,finish=(R.h*3600-t)/paceSim(c);
@@ -634,9 +648,11 @@ function strategic(list,rem,loss,stint,refPace){
     const lapsRem=rem/c.pace,onBoard=Math.max(0,c.lapsLeft);
     c.need=Math.max(0,(lapsRem-onBoard)/st);c.owe=Math.max(0,Math.ceil(c.need-1e-9));
     const hz=Math.min(rem,st*2*refPace)/refPace;
+    // rythme effectif sur l'horizon : pilote actuel jusqu'à son arrêt, puis moyenne de l'équipage
+    const nowL=Math.min(Math.max(0,c.lapsLeft),hz),pn=c.paceNow||c.pace,pf=c.paceFut||c.pace;c.paceEff=hz>0?(nowL*pn+(hz-nowL)*pf)/hz:c.pace;
     // usure : le rythme se dégrade en moyenne de deg × (âge moyen des pneus à venir − âge actuel)
     const degCost=(c.deg||0)*Math.max(0,st/2-(+c.tyre||0))*Math.min(hz,st);
-    c.net=c.gap+c.need*ls+(c.pace-refPace)*hz+degCost+(c.inPit?c.pitRemain||0:0);
+    c.net=c.gap+c.need*ls+((c.paceEff||c.pace)-refPace)*hz+degCost+(c.inPit?c.pitRemain||0:0);
     c.unc=Math.round((c.sd||0)*Math.sqrt(Math.max(1,hz))+(c.unk?ls*.5:0)+(c.stintGuess?ls*.25:0)+(c.lossGuess?Math.min(c.need,3)*8:0));
   });
   const mn=Math.min(...list.map(c=>c.net));
@@ -647,7 +663,7 @@ function strategic(list,rem,loss,stint,refPace){
 function simVM(){
   const rem=Math.max(0,R.h*3600-t),leadD=Math.max(...cars.map(c=>c.dist));
   const list=cars.map(c=>{const p=paceSim(c),cons=c.cons*(c.prof==='save'?.96:1);
-    return {src:c,n:c.n,mk:c.mk,model:c.model,team:c.team,drv:drvTxt(c.drv),laps:c.laps,dist:c.dist,gap:(leadD-c.dist)*R.lap,lapsDown:Math.floor(leadD)-Math.floor(c.dist),last:c.last,lastCls:c.fl?'fl':c.pb?'pb':'',pace:p,best:c.best,lapsLeft:c.E/cons,ePct:c.E,eEst:false,tyre:c.tyre,stops:c.stops,inPit:c.pit>0,pitRemain:c.pit,prof:c.prof,x:c.dist-Math.floor(c.dist),stint:R.stint,loss:R.tr+R.fuel*.9+R.tyre*.5,sd:.35*R.lap/100,deg:.032*(COMP[c.comp]||COMP.M).deg*R.lap/100,comp:c.comp,degSrc:'sim'}});
+    return {src:c,n:c.n,mk:c.mk,model:c.model,team:c.team,drv:drvTxt(c.drv),laps:c.laps,dist:c.dist,gap:(leadD-c.dist)*R.lap,lapsDown:Math.floor(leadD)-Math.floor(c.dist),last:c.last,lastCls:c.fl?'fl':c.pb?'pb':'',pace:p,best:c.best,lapsLeft:c.E/cons,ePct:c.E,eEst:false,tyre:c.tyre,stops:c.stops,inPit:c.pit>0,pitRemain:c.pit,prof:c.prof,x:c.dist-Math.floor(c.dist),stint:R.stint,loss:R.tr+R.fuel*.9+R.tyre*.5,sd:.35*R.lap/100,deg:.032*(COMP[c.comp]||COMP.M).deg*R.lap/100,comp:c.comp,degSrc:'sim',driver:c.dn[c.di],...crewPaces(c.dStats,c.dn[c.di],p)}});
   [...list].sort((a,b)=>b.dist-a.dist).forEach((c,i)=>c.tPos=i+1);
   strategic(list,rem,R.tr+R.fuel*.9+R.tyre*.5,R.stint,R.lap);
   const yellow=fcy;
@@ -716,11 +732,14 @@ function ingest(d){
   if(d.flag!==lstate.lastFlag){if(lstate.lastFlag)addLive('Drapeau : '+flagFr(d.flag));lstate.lastFlag=d.flag}
   for(const r of d.rows){
     let s=lstate.cars[r.n];
-    if(!s){s=lstate.cars[r.n]={L:[],hist:[],stops:[],losses:[],laps:r.laps,pits:r.pits??0,inPitAt:null,fromStart:r.laps<3,best:0,wasPit:false,outNext:false,yLap:false}}
+    if(!s){s=lstate.cars[r.n]={dStats:{},driver:r.driver||'',L:[],hist:[],stops:[],losses:[],laps:r.laps,pits:r.pits??0,inPitAt:null,fromStart:r.laps<3,best:0,wasPit:false,outNext:false,yLap:false}}
     if(yellow)s.yLap=true;
+    if(r.driver&&r.driver!==s.driver){if(s.driver)addLive('#'+r.n+' : '+r.driver+' prend le volant');s.driver=r.driver}
+    if(s.driver&&s.dStats[s.driver]){s.dStats[s.driver].secs+=Math.max(0,Math.min(30,now-(s.seenAt||now)))}else if(s.driver){s.dStats[s.driver]={laps:[],secs:0}}s.seenAt=now;
     if(r.laps>s.laps){
       const kind=(s.wasPit||r.inPit)?'in':s.outNext?'out':'';
-      if(r.last)s.L.push({lap:r.laps,t:r.last,pit:kind,y:s.yLap});
+      if(r.last)s.L.push({lap:r.laps,t:r.last,pit:kind,y:s.yLap,d:s.driver||r.driver||''});
+      if(r.last&&!kind&&!s.yLap&&(s.driver||r.driver)){const dn=s.driver||r.driver;(s.dStats[dn]=s.dStats[dn]||{laps:[],secs:0}).laps.push(r.last);if(s.dStats[dn].laps.length>60)s.dStats[dn].laps.shift()}
       if(s.L.length>80)s.L.shift();
       if(r.last&&s.yLap&&!kind)lstate.yLaps.push(r.last);
       if(kind==='out'){s.outNext=false;const a=s.L[s.L.length-2],b=s.L[s.L.length-1];const p=cleanPace(s);
@@ -776,7 +795,7 @@ function buildLiveVM(rows){
     const gap=gapToSecs(r.gap,classPace);
     return {n:r.n,mk:e.mk,model:e.model||r.model,team:e.team||r.team,drv:r.driver?r.driver+(e.drv&&e.drv.length?' · équipage : '+drvTxt(e.drv):''):drvTxt(e.drv),laps:r.laps,gap:isFinite(gap)?gap:0,lapsDown:/l/i.test(r.gap)?parseInt(r.gap)||0:0,gapRaw:r.gap,last:r.last,lastCls:r.last&&r.last<=bestAll+.001?'fl':r.last&&s.best&&r.last<=s.best+.001?'pb':'',pace:p,best:s.best,
       lapsLeft:known?Math.max(0,st-since):st/2,ePct:known?Math.max(0,100*(1-since/st)):50,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
-      stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!(allSt.length>=3),lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace)}});
+      stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!(allSt.length>=3),lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace),driver:s.driver||r.driver||'',...crewPaces(s.dStats,s.driver||r.driver,p)}});
   const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
   strategic(list,rem,classLoss,classStint,list[0]?list[0].pace:classPace);
   list.forEach(c=>{c.x=.97-((c.gap%c.pace)/c.pace)*.94});
@@ -840,7 +859,7 @@ function renderTable(vm){
     const key=c.tPos+'/'+c.sPos,chg=source!=='demo'&&prevPos[c.n]&&prevPos[c.n]!==key;prevPos[c.n]=key;
     const fav=favs.has(c.n);
     const relais=c.inPit?'<span class="pit">STAND</span>':c.unk?'<span class="note">après son prochain arrêt</span>':'<span class="meter"><i class="'+(c.ePct<20?'lo':'')+'" style="width:'+c.ePct.toFixed(0)+'%"></i></span> '+Math.floor(c.lapsLeft)+' t.';
-    let tr='<tr data-n="'+esc(c.n)+'" class="'+(selN===c.n?'sel ':'')+(chg?'chg ':'')+(fav?'fav':'')+'"><td><button class="star" data-star="'+esc(c.n)+'" aria-pressed="'+fav+'" aria-label="Suivre la voiture '+esc(c.n)+'">'+(fav?'★':'☆')+'</button></td><td class="n">'+c.tPos+'</td><td class="n">'+c.sPos+' '+arrow+'</td><td>'+sw(c)+' '+compBadge(c.comp,c.compStale)+' <span class="d">'+esc(mkName(c.mk))+'</span>'+(c.inPit?' <span class="pit">STAND</span>':'')+'</td><td class="n d">'+c.laps+'</td><td class="n">'+gap+'</td><td class="n d">'+(c===lead?'–':c.interval>=0&&c.interval<3600?fmtG(c.interval):'–')+'</td><td class="n d '+c.lastCls+'">'+fmtL(c.last)+'</td><td class="n d">'+fmtL(c.pace)+'</td><td class="n d">'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2):'–')+'</td><td class="m">'+relais+'</td><td class="n d">'+c.tyre+'</td><td class="n d">'+c.stops+'</td><td class="n m">'+c.owe+'</td><td class="n">'+(c.sPos===1?'–':fmtG(c.gapProj)+fmtU(c))+'</td></tr>';
+    let tr='<tr data-n="'+esc(c.n)+'" class="'+(selN===c.n?'sel ':'')+(chg?'chg ':'')+(fav?'fav':'')+'"><td><button class="star" data-star="'+esc(c.n)+'" aria-pressed="'+fav+'" aria-label="Suivre la voiture '+esc(c.n)+'">'+(fav?'★':'☆')+'</button></td><td class="n">'+c.tPos+'</td><td class="n">'+c.sPos+' '+arrow+'</td><td>'+sw(c)+' '+compBadge(c.comp,c.compStale)+' <span class="d">'+esc(mkName(c.mk))+(c.driver?' <span class="note">· '+esc(String(c.driver).split(' ').slice(-1)[0])+'</span>':'')+'</span>'+(c.inPit?' <span class="pit">STAND</span>':'')+'</td><td class="n d">'+c.laps+'</td><td class="n">'+gap+'</td><td class="n d">'+(c===lead?'–':c.interval>=0&&c.interval<3600?fmtG(c.interval):'–')+'</td><td class="n d '+c.lastCls+'">'+fmtL(c.last)+'</td><td class="n d">'+fmtL(c.pace)+'</td><td class="n d">'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2):'–')+'</td><td class="m">'+relais+'</td><td class="n d">'+c.tyre+'</td><td class="n d">'+c.stops+'</td><td class="n m">'+c.owe+'</td><td class="n">'+(c.sPos===1?'–':fmtG(c.gapProj)+fmtU(c))+'</td></tr>';
     if(narrow&&selN===c.n)tr+='<tr class="det"><td colspan="15"><div class="detw">'+focusHTML(c,vm,true)+'</div></td></tr>';
     return tr;
   }).join('');
@@ -869,7 +888,13 @@ function focusHTML(c,vm,compact){
   +'<dt>Temps perdu par arrêt</dt><dd>≈ '+Math.round(loss)+' s'+(c.lossGuess?' (estimé)':'')+'</dd>'
   +'<dt>Rythme</dt><dd>'+fmtL(c.pace)+(c.sd?' (±'+c.sd.toFixed(2)+')':'')+'</dd>'
   +'<dt>Pneus</dt><dd>'+(c.comp?compBadge(c.comp,c.compStale)+' '+COMP[c.comp].n+(c.compStale?' (à confirmer après l\'arrêt)':''):'inconnus')+'</dd>'+'<dt>Usure des pneus</dt><dd>'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2)+' s/tour':'–')+(c.degSrc&&c.degSrc!=='sim'?' <span class="note">('+esc(c.degSrc)+')</span>':'')+'</dd>'
-  +'<dt>Meilleur tour</dt><dd>'+fmtL(c.best)+'</dd><dt>Arrêts faits / à faire</dt><dd>'+c.stops+' / '+c.owe+'</dd><dt>Piste → stratégique</dt><dd>'+c.tPos+' → '+c.sPos+(c.unc?' (±'+c.unc+' s)':'')+'</dd></dl>'+(source==='demo'?'':'<div class="ctrls" style="margin-top:10px" role="group" aria-label="Pneus montés"><span class="note">Pneus vus à la télé :</span>'+['S','M','H','W'].map(k=>'<button data-comp="'+esc(c.n)+':'+k+'" aria-pressed="'+(c.comp===k&&!c.compStale)+'" style="min-height:40px;padding:0 10px">'+compBadge(k)+' '+COMP[k].n+'</button>').join('')+'</div>')+'<p style="margin:12px 0 0;font-size:15px">'+explain(c,vm,loss)+'</p>';
+  +'<dt>Meilleur tour</dt><dd>'+fmtL(c.best)+'</dd><dt>Arrêts faits / à faire</dt><dd>'+c.stops+' / '+c.owe+'</dd><dt>Piste → stratégique</dt><dd>'+c.tPos+' → '+c.sPos+(c.unc?' (±'+c.unc+' s)':'')+'</dd></dl>'+driversHTML(c)+(source==='demo'?'':'<div class="ctrls" style="margin-top:10px" role="group" aria-label="Pneus montés"><span class="note">Pneus vus à la télé :</span>'+['S','M','H','W'].map(k=>'<button data-comp="'+esc(c.n)+':'+k+'" aria-pressed="'+(c.comp===k&&!c.compStale)+'" style="min-height:40px;padding:0 10px">'+compBadge(k)+' '+COMP[k].n+'</button>').join('')+'</div>')+'<p style="margin:12px 0 0;font-size:15px">'+explain(c,vm,loss)+'</p>';
+}
+function driversHTML(c){
+  const rows=(c.rows||[]).filter(r=>r.laps>0);if(!rows.length)return c.driver?'<p class="note" style="margin:10px 0 0">Au volant : '+esc(c.driver)+'. Les écarts entre pilotes apparaîtront après quelques tours de chacun.</p>':'';
+  const st=c.stint||14,gap=(c.paceNow&&c.paceFut)?(c.paceFut-c.paceNow):0;
+  let msg='';if(Math.abs(gap)>.05&&rows.filter(r=>r.pace).length>=2)msg=gap>0?'Le pilote au volant est plus rapide que la moyenne de l\'équipage : la voiture perdra ≈ '+Math.round(gap*st)+' s par relais quand il sortira.':'Le pilote au volant est plus lent que la moyenne de l\'équipage : la voiture regagnera ≈ '+Math.round(-gap*st)+' s par relais avec ses équipiers.';
+  return '<h3 style="margin:14px 0 6px;font-size:19px">Pilotes</h3><div class="scroll"><table><thead><tr><th>Pilote</th><th class="n">Tours</th><th class="n">Rythme</th><th class="n">Écart</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+(r.now?'<b>'+esc(r.name)+'</b> <span class="pit">au volant</span>':esc(r.name))+'</td><td class="n">'+r.laps+'</td><td class="n">'+(r.pace?fmtL(r.pace):'<span class="note">–</span>')+'</td><td class="n">'+(r.delta==null?'–':r.delta<.005?'<span class="pb">réf.</span>':'+'+r.delta.toFixed(2))+'</td></tr>').join('')+'</tbody></table></div>'+(msg?'<p style="margin:8px 0 0;font-size:15px">'+msg+'</p>':'')+'<p class="note" style="margin:6px 0 0">Rythme : médiane des tours propres de chaque pilote (hors stands et drapeaux jaunes).</p>';
 }
 function renderFocus(vm){
   const el=$('#focus');if(!vm.cars.length){el.innerHTML='<h3>Voiture suivie</h3><p class="note">Touchez une ligne du tableau pour suivre une voiture.</p>';return}
@@ -899,6 +924,7 @@ function renderDuels(vm){
     let t='<b>#'+esc(a.n)+'</b> devant <b>#'+esc(b.n)+'</b> de '+d.toFixed(1)+' s réels'+((a.unc||b.unc)?' (±'+Math.max(a.unc||0,b.unc||0)+')':'')+'. ';
     t+=od<0?'#'+esc(b.n)+' a un arrêt de moins à faire. ':od>0?'#'+esc(b.n)+' doit encore s\'arrêter une fois de plus. ':'';
     t+=Math.abs(pd)>.05?'#'+esc(b.n)+' roule '+(pd<0?'plus vite':'plus lentement')+' de '+Math.abs(pd).toFixed(2)+' s/tour.':'Rythmes équivalents.';
+    const sw_=(c)=>c.paceFut&&c.paceNow?c.paceFut-c.paceNow:0;if(Math.abs(sw_(b)-sw_(a))>.1)t+=' Après les changements de pilote, '+(sw_(b)<sw_(a)?'#'+esc(b.n):'#'+esc(a.n))+' devrait gagner ≈ '+Math.abs(sw_(b)-sw_(a)).toFixed(2)+' s/tour.';
     out.push('<div class="duel">'+t+'</div>')}
   $('#duels').innerHTML=out.join('')||'<p class="note">Aucun duel serré pour l\'instant (moins de 20 s d\'écart réel).</p>';
 }
