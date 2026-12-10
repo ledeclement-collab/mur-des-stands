@@ -249,7 +249,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 19h41</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 19h47</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -526,24 +526,42 @@ const IMSA_TEAMS=[['31','Cadillac Whelen',3020],['93','Acura Meyer Shank Racing'
 const SRC=[['IMSA : comment fonctionne la recharge d\'énergie virtuelle en GTP','https://www.imsa.com/news/2023/09/27/high-tech-pit-stops-how-does-gtp-virtual-energy-replenishment-work/'],['Motorsport.com : l\'énergie virtuelle, principe central des Hypercar','https://www.motorsport.com/imsa/news/how-virtual-energy-has-become-a-defining-principle-in-hypercar-racing/10531672/'],['RACER : stratégies alternatives en GTP','https://racer.com/2023/01/28/insight-alternate-strategies-and-new-thinking-for-gtp-race-plans/'],['RACER : fenêtre d\'arrêt limitée à Long Beach','https://racer.com/2024/04/15/for-imsa-teams-long-beachs-limited-pitstop-window-still-means-wide-strategy-options/'],['Sportscar365 : les calculs d\'un arrêt au stand','https://sportscar365.com/imsa/iwsc/michelin-imsa-insider-pit-stop-math/'],['FIA : informations techniques Hypercar (énergie par relais, ravitaillement)','https://api.fia.com/sites/default/files/wec_2025_d06_hypercar_technical_information_12022025.pdf'],['RACER : mise à jour du règlement IMSA 2026','https://racer.com/2025/11/15/imsa-issues-2026-regulation-update'],['FIA : Hypercar expliquée','https://www.fia.com/news/hypercar-explained']];
 const LEX=[['Relais (stint)','Période entre deux arrêts. Limité par l\'énergie autorisée.'],['Double relais','Deux relais avec le même pilote ou le même train de pneus.'],['BoP','Balance of Performance : poids, puissance et énergie ajustés pour équilibrer les modèles.'],['Énergie virtuelle (VE)','Énergie maximale par relais, thermique + hybride, mesurée aux arbres de transmission.'],['Splash and dash','Arrêt très court, juste assez d\'énergie pour finir.'],['FCY','Full Course Yellow : tout le circuit à vitesse limitée.'],['Slow Zone','Au Mans, zone locale à 80 km/h autour d\'un incident.'],['Undercut','S\'arrêter avant un rival pour le doubler grâce aux pneus neufs.'],['Overcut','Rester en piste plus longtemps que le rival pour le doubler.'],['Stop and go','Pénalité : arrêt au stand sans aucune intervention.'],['Temps de conduite minimal','Chaque pilote doit rouler un temps minimum ; cela contraint les rotations.'],['Wave-by','En IMSA, les voitures retardataires peuvent repasser derrière la voiture de sécurité pour regagner un tour.']];
 // Couleurs simplifiées inspirées des livrées 2026 : [carrosserie, bande, rappel]
-const LIV={wec:{'7':['#e10a1e','#f4f4f4','#141414'],'8':['#f4f4f4','#e10a1e','#141414'],'50':['#d40000','#141414','#ffd200'],'51':['#d40000','#ffd200','#141414'],'83':['#ffd200','#d40000','#141414'],'15':['#0b1f3a','#1c69d4','#e4002b'],'20':['#e9edf2','#1c69d4','#0b1f3a'],'12':['#f6c400','#141414','#ffffff'],'38':['#141414','#f6c400','#ffffff'],'35':['#0a2a5e','#2b7de9','#ff4fa0'],'36':['#0a2a5e','#ff4fa0','#2b7de9'],'007':['#00594f','#cedc00','#ffffff'],'009':['#00594f','#ffffff','#cedc00'],'17':['#3a1f14','#c8642a','#f2e6d8'],'19':['#f2e6d8','#c8642a','#3a1f14'],'93':['#1b1d1f','#c4d600','#ffffff'],'94':['#1b1d1f','#ffffff','#c4d600']},
- imsa:{'6':['#f4f4f4','#d5001c','#141414'],'7':['#f4f4f4','#141414','#d5001c'],'5':['#f4f4f4','#1d4fa0','#f2a900'],'31':['#e10600','#ffffff','#141414'],'10':['#0f3d8c','#ffffff','#a8842c'],'40':['#141414','#3fd07f','#ffffff'],'24':['#0b1f3a','#1c69d4','#e4002b'],'25':['#e9edf2','#1c69d4','#0b1f3a'],'60':['#f4f4f4','#d0021b','#141414'],'93':['#141414','#d0021b','#ffffff'],'23':['#00594f','#cedc00','#ffffff']}};
+// Livrées simplifiées : [carrosserie, 2e couleur, rappel, motif] (motifs : bande, split, zebre, patch, vague, gt)
+const LIV={wec:{'7':['#d8141f','#f4f4f4','#141414','vague'],'8':['#d8141f','#f4f4f4','#141414','vague'],'50':['#d40000','#ffd200','#141414','bande'],'51':['#d40000','#ffd200','#141414','bande'],'83':['#ffcf00','#d40000','#141414','bande'],'15':['#f2f2f2','#e2261c','#f6c400','patch'],'20':['#f2f2f2','#e2261c','#f6c400','patch'],'12':['#f2f2f2','#141414','#f6c400','split'],'38':['#f2f2f2','#141414','#f6c400','split'],'35':['#1f5fc4','#f4f4f4','#e4002b','split'],'36':['#1f5fc4','#f4f4f4','#e4002b','split'],'007':['#0f9488','#0a4b45','#d4e600','vague'],'009':['#0f9488','#0a4b45','#d4e600','vague'],'17':['#16181b','#e06a1a','#f4f4f4','vague'],'19':['#16181b','#e06a1a','#f4f4f4','vague'],'93':['#efefef','#141414','#e4002b','zebre'],'94':['#efefef','#141414','#e4002b','zebre']},
+ imsa:{'6':['#f4f4f4','#d5001c','#141414','vague'],'7':['#f4f4f4','#141414','#d5001c','vague'],'5':['#f4f4f4','#1d4fa0','#f2a900','bande'],'31':['#e10600','#ffffff','#141414','vague'],'10':['#0f3d8c','#ffffff','#a8842c','bande'],'40':['#141414','#3fd07f','#ffffff','split'],'24':['#0b1f3a','#1c69d4','#e4002b','bande'],'25':['#e9edf2','#1c69d4','#0b1f3a','bande'],'60':['#f4f4f4','#d0021b','#141414','split'],'93':['#141414','#d0021b','#ffffff','split'],'23':['#0f9488','#0a4b45','#d4e600','vague']}};
 const livOf=(ser,n,mk)=>(LIV[ser]||{})[String(n).split('/')[0]]||[MK[mk]||'#8a9099','#ffffff','#141414'];
 const lum=h=>{const v=parseInt(h.slice(1),16);return (.299*(v>>16)+.587*(v>>8&255)+.114*(v&255))/255};
 // Profil latéral d'un prototype, nez à gauche
+// Profil d'un prototype Hypercar / GTP, avant à droite (dessin, pas une photo)
+const BODY="M22,72 L17,54 C19,48 34,45 52,45 C64,45 72,41 86,38 L124,33 C134,25 150,20 170,20 C188,20 200,25 210,34 L246,41 C262,44 276,50 288,58 L296,65 C297,70 294,72 289,72 L262,72 A24,24 0 0 0 214,72 L88,72 A24,24 0 0 0 40,72 Z";
+function liveryMarks(l){
+  const [b,s2,a,pat]=l;
+  switch(pat){
+    case 'split':return '<path d="M150,0 L300,0 L300,90 L118,90 Z" fill="'+s2+'"/><path d="M146,0 L152,0 L120,90 L114,90 Z" fill="'+a+'"/>';
+    case 'zebre':return [18,44,70,96,122,150,178,206,234,262].map((x,i)=>'<path d="M'+x+',20 L'+(x+12)+',20 L'+(x-6+(i%2)*6)+',80 L'+(x-18+(i%2)*6)+',80 Z" fill="'+s2+'"/>').join('')+'<rect x="0" y="62" width="300" height="4" fill="'+a+'"/>';
+    case 'patch':return '<rect x="20" y="40" width="40" height="22" fill="'+s2+'"/><rect x="60" y="46" width="34" height="14" fill="'+a+'"/><rect x="112" y="30" width="30" height="20" fill="'+s2+'"/><rect x="150" y="50" width="38" height="14" fill="'+a+'"/><rect x="196" y="38" width="28" height="18" fill="'+s2+'"/><rect x="236" y="46" width="30" height="12" fill="'+a+'"/><rect x="270" y="54" width="20" height="10" fill="'+s2+'"/>';
+    case 'vague':return '<path d="M0,64 C70,54 120,62 170,52 C214,44 252,46 300,36 L300,90 L0,90 Z" fill="'+s2+'"/><path d="M0,64 C70,54 120,62 170,52 C214,44 252,46 300,36 L300,40 C252,50 214,48 170,56 C120,66 70,58 0,68 Z" fill="'+a+'"/>';
+    case 'gt':return '<rect x="0" y="56" width="300" height="4" fill="'+s2+'"/><rect x="0" y="62" width="300" height="4" fill="'+a+'"/><rect x="0" y="68" width="300" height="4" fill="'+s2+'"/>';
+    default:return '<path d="M0,56 L300,50 L300,60 L0,66 Z" fill="'+s2+'"/><path d="M0,66 L300,60 L300,62.5 L0,68.5 Z" fill="'+a+'"/>';
+  }
+}
 function carSide(l,w,num){
-  const h=Math.round(w*52/160);
-  return '<svg class="car" viewBox="0 0 160 52" width="'+w+'" height="'+h+'" aria-hidden="true">'
-  +'<ellipse cx="82" cy="47.5" rx="76" ry="3.6" fill="#000" opacity=".2"/>'
-  +'<path d="M4,38C4,33 8,30 16,28L52,23C60,22 66,20 72,15C78,10 86,9 96,9L108,9C114,9 118,12 121,17L136,19L143,5L156,5L157,34C157,38 155,40 151,40L138,40C137,33 131,28 124,28C117,28 111,33 110,40L50,40C49,33 43,28 36,28C29,28 23,33 22,40L8,40C5,40 4,39 4,38Z" fill="'+l[0]+'" stroke="rgba(0,0,0,.45)" stroke-width=".8"/>'
-  +'<path d="M7,34.5L150,27L151,32.5L8,39.5Z" fill="'+l[1]+'"/>'
-  +'<path d="M141.5,12L143,5L156,5L156,12Z" fill="'+l[2]+'"/>'
-  +'<path d="M4.5,37.5L20,36.5L19,39.6L8,40C5.5,40 4.5,39 4.5,37.5Z" fill="'+l[2]+'"/>'
-  +'<path d="M16,28L52,23C60,22 66,20 72,15" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/>'
-  +'<path d="M75,16.5C79,12 86,11 95,11L106,11C110,11 113,13 115,16.5Z" fill="#12161b"/>'
-  +'<path d="M84,13.2L101,12.5L100,14.2L84,14.8Z" fill="#fff" opacity=".4"/>'
-  +[36,124].map(x=>'<circle cx="'+x+'" cy="40" r="10" fill="#111"/><circle cx="'+x+'" cy="40" r="5.6" fill="#8a9099"/><circle cx="'+x+'" cy="40" r="2" fill="#2a2e33"/>').join('')
-  +(num?'<circle cx="92" cy="27" r="8.5" fill="#fff" stroke="#111" stroke-width=".8"/><text x="92" y="30.2" text-anchor="middle" style="font:700 '+(String(num).length>2?7:9)+'px Barlow Condensed,sans-serif;fill:#111;stroke:none">'+esc(num)+'</text>':'')
+  const h=Math.round(w*90/300),[b,s2,a]=l,dark=lum(b)<.35,cid='mb'+(carSide.n=(carSide.n||0)+1);
+  const wheel=x=>'<circle cx="'+x+'" cy="70" r="19" fill="#0d0d0d"/><circle cx="'+x+'" cy="70" r="17" fill="none" stroke="#f2c200" stroke-width="1.2" opacity=".85"/><circle cx="'+x+'" cy="70" r="11.5" fill="#2b2f35"/>'+[0,60,120].map(r=>'<rect x="'+(x-1.4)+'" y="'+(70-11)+'" width="2.8" height="22" fill="#5b6168" transform="rotate('+r+' '+x+' 70)"/>').join('')+'<circle cx="'+x+'" cy="70" r="3.2" fill="#9aa0a6"/>';
+  return '<svg class="car" viewBox="0 0 300 90" width="'+w+'" height="'+h+'" aria-hidden="true"><defs><clipPath id="'+cid+'"><path d="'+BODY+'"/></clipPath></defs>'
+  +'<ellipse cx="156" cy="86" rx="146" ry="4.5" fill="#000" opacity=".22"/>'
+  // dérive et aileron arrière
+  +'<path d="M150,24 L30,18 L26,44 L110,40 Z" fill="'+(dark?s2:b)+'" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>'
+  +'<rect x="8" y="12" width="56" height="7" rx="2" fill="'+(dark?'#2a2e33':'#16181b')+'"/><rect x="10" y="10" width="10" height="40" rx="2" fill="'+a+'" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>'
+  +'<path d="'+BODY+'" fill="'+b+'" stroke="rgba(0,0,0,.5)" stroke-width="1"/>'
+  +'<g clip-path="url(#'+cid+')">'+liveryMarks(l)+'</g>'
+  // ouvertures et détails
+  +'<path d="M92,48 C110,44 134,44 150,48 L148,56 C132,52 112,52 94,56 Z" fill="#000" opacity=".28"/>'
+  +'<path d="M152,26 C160,21 176,20 190,22 C198,24 204,29 208,34 L158,35 Z" fill="#14181d"/><path d="M164,25 C174,22.5 184,22.5 192,24 L190,27 C182,25.6 174,25.6 166,28 Z" fill="#fff" opacity=".35"/>'
+  +'<path d="M20,53 C34,46 52,45 64,45 C76,44 84,40 96,38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>'
+  +'<path d="M266,72 L298,72 L296,75 L262,75 Z" fill="#111"/><ellipse cx="282" cy="57" rx="7" ry="2.6" fill="#fff6c9" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>'
+  +(num?'<rect x="96" y="48" width="'+(String(num).length>2?32:26)+'" height="18" rx="3" fill="#fff" stroke="#111" stroke-width=".8"/><text x="'+(96+(String(num).length>2?16:13))+'" y="62" text-anchor="middle" style="font:700 15px Barlow Condensed,sans-serif;fill:#111;stroke:none">'+esc(num)+'</text>':'')
+  +wheel(64)+wheel(238)
   +'</svg>';
 }
 // Vue de dessus, avant vers la droite
@@ -1059,7 +1077,7 @@ const fd=d=>{const p=String(d).split('-');return (p[2]?+p[2]+' ':'')+(MOIS[+p[1]
 
 // ================= Infos (fichier infos.json, mis à jour chaque jour) =================
 MK.McLaren='#ff8000';MK.Ford='#1a4fa0';
-Object.assign(LIV.wec,{'59':['#ff7a00','#141414','#ffffff'],'95':['#141414','#ff7a00','#ffffff'],'66':['#0b2a6b','#2f6fd6','#ffffff'],'67':['#2f6fd6','#0b2a6b','#ffffff']});
+Object.assign(LIV.wec,{'59':['#ff7a00','#141414','#ffffff','split'],'95':['#141414','#ff7a00','#ffffff','split'],'66':['#0b2a6b','#2f6fd6','#ffffff','gt'],'67':['#2f6fd6','#0b2a6b','#ffffff','gt']});
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'#';
 let infFilter='tout';
 const dayDiff=iso=>{const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)};
