@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Mur des stands">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Mur des stands endurance</title>
-<meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque jour : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Chaque voiture a sa fiche de saison : pilotes, résultats course par course, victoires et podiums. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
+<meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque jour : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Chaque voiture a sa fiche de saison : pilotes, résultats course par course, victoires et podiums. Chaque pilote a sa fiche de carrière tirée de Wikipédia. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -152,6 +152,8 @@ label{font-size:15px;color:var(--mut)}
 .form{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}
 .form div{display:grid;gap:4px}
 details{margin-top:10px}
+.dname{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--mut);text-underline-offset:3px}
+.dname:hover{color:var(--red)}
 .card[data-sheet],[data-sheet]{cursor:pointer}
 .card[data-sheet]:hover{border-color:var(--mut)}
 #carDlg{border:0;padding:0;border-radius:16px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -249,7 +251,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 20h00</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h05</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -856,6 +858,7 @@ function liveViewModel(){
 let selN=null,prevPos={};
 const curSer=()=>source==='demo'?(R&&R.s==='WEC'?'wec':'imsa'):source;
 const badge=(l,n)=>'<span class="num" style="background:'+l[0]+';color:'+(lum(l[0])>.6?'#111':'#fff')+';box-shadow:inset 0 -3px 0 '+l[1]+'">'+esc(n)+'</span>';
+const pl=(name,ctx)=>{const n=String(name||'');if(!n||/annoncer|^tba$/i.test(n))return esc(n);const clean=n.replace(/\s*\(.*\)$/,'');return '<button type="button" class="dname" data-pilot="'+esc(clean)+'"'+(ctx?' data-ctx="'+esc(ctx)+'"':'')+'>'+esc(n)+'</button>'};
 const sw=(c,ser,w)=>{const S=ser||curSer();const l=livOf(S,c.n,c.mk);return '<span class="carcell" data-sheet="'+S+':'+esc(String(c.n).split('/')[0])+'" title="Fiche de la voiture">'+carSide(l,w||58)+badge(l,c.n)+'</span>'};
 function renderTrack(vm){
   const s=$('#trackSvg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -933,7 +936,7 @@ function driversHTML(c){
   const bestAll=Math.min(...rows.map(r=>r.best||Infinity));
   let msg='';if(Math.abs(gap)>.05&&rows.filter(r=>r.pace).length>=2)msg=gap>0?'Le pilote au volant est plus rapide que la moyenne de l\'équipage : la voiture perdra ≈ '+Math.round(gap*st)+' s par relais quand il sortira.':'Le pilote au volant est plus lent que la moyenne de l\'équipage : la voiture regagnera ≈ '+Math.round(-gap*st)+' s par relais avec ses équipiers.';
   const tbl='<h3 style="margin:14px 0 6px;font-size:19px">Pilotes</h3><div class="scroll"><table><thead><tr><th>Pilote</th><th class="n">Meilleur</th><th class="n">Rythme</th><th class="n">Écart</th><th class="n">Dernier</th><th class="n">Tours</th><th class="n">Au volant</th></tr></thead><tbody>'
-    +rows.map(r=>'<tr><td>'+(r.now?'<b>'+esc(r.name)+'</b> <span class="pit">au volant</span>':esc(r.name))+'</td><td class="n'+(r.best&&r.best<=bestAll+.001?' pb':'')+'">'+fmtL(r.best)+'</td><td class="n">'+(r.pace?fmtL(r.pace):'<span class="note">–</span>')+'</td><td class="n">'+(r.delta==null?'–':r.delta<.005?'<span class="pb">réf.</span>':'+'+r.delta.toFixed(2))+'</td><td class="n">'+fmtL(r.last)+'</td><td class="n">'+r.laps+'</td><td class="n">'+(r.secs?fmtDur(r.secs):'–')+'</td></tr>').join('')+'</tbody></table></div>';
+    +rows.map(r=>'<tr><td>'+(r.now?'<b>'+pl(r.name,curSer()+':'+c.n)+'</b> <span class="pit">au volant</span>':pl(r.name,curSer()+':'+c.n))+'</td><td class="n'+(r.best&&r.best<=bestAll+.001?' pb':'')+'">'+fmtL(r.best)+'</td><td class="n">'+(r.pace?fmtL(r.pace):'<span class="note">–</span>')+'</td><td class="n">'+(r.delta==null?'–':r.delta<.005?'<span class="pb">réf.</span>':'+'+r.delta.toFixed(2))+'</td><td class="n">'+fmtL(r.last)+'</td><td class="n">'+r.laps+'</td><td class="n">'+(r.secs?fmtDur(r.secs):'–')+'</td></tr>').join('')+'</tbody></table></div>';
   const log=(c.lapLog||[]).slice(-12).reverse();
   const chips=log.length?'<h3 style="margin:14px 0 6px;font-size:19px">Derniers tours</h3><div style="display:flex;flex-wrap:wrap;gap:6px">'+log.map(x=>{const cls=x.t<=bestAll+.001?'fl':'';const tag=x.pit?' · stand':x.y?' · jaune':'';return '<span style="display:inline-flex;gap:6px;align-items:baseline;padding:5px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap'+(x.pit||x.y?';opacity:.6':'')+'"><span class="note">T'+x.lap+'</span><b class="'+cls+'">'+fmtL(x.t)+'</b><span class="note">'+esc(initials(x.d))+tag+'</span></span>'}).join('')+'</div>':'';
   return tbl+(msg?'<p style="margin:8px 0 0;font-size:15px">'+msg+'</p>':'')+chips+'<p class="note" style="margin:6px 0 0">Rythme : médiane des tours propres de chaque pilote (hors stands et drapeaux jaunes). Temps au volant : depuis le début du suivi.</p>';
@@ -1054,12 +1057,12 @@ const cal=rows=>rows.map(r=>'<tr><td class="n">'+r[0]+'</td><td class="w">'+esc(
 $('#wecCal').innerHTML=cal(WEC_CAL);$('#imsaCal').innerHTML=cal(IMSA_CAL);
 const res=v=>{const k=v==='1'?'r1':v==='2'?'r2':v==='3'?'r3':(v==='Ret'||v==='–')?'rx':'';return '<td class="c '+k+'">'+esc(v)+'</td>'};
 const mkByNum=(list,n)=>(list.find(c=>c.n===n.split('/')[0])||{}).mk;
-$('#wecDrv').innerHTML=WEC_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(WEC,r[1])},'wec')+' '+esc(r[2])+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4]+'</b></td></tr>').join('');
-$('#imsaDrv').innerHTML=IMSA_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(IMSA,r[1])},'imsa')+' '+esc(r[2])+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4].toLocaleString('fr-FR')+'</b></td></tr>').join('');
+$('#wecDrv').innerHTML=WEC_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(WEC,r[1])},'wec')+' '+r[2].split(', ').map(x=>pl(x,'wec:'+r[1])).join(', ')+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4]+'</b></td></tr>').join('');
+$('#imsaDrv').innerHTML=IMSA_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw({n:r[1],mk:mkByNum(IMSA,r[1])},'imsa')+' '+r[2].split(', ').map(x=>pl(x,'imsa:'+r[1].split('/')[0])).join(', ')+'</td>'+r[3].split(' ').map(res).join('')+'<td class="n"><b>'+r[4].toLocaleString('fr-FR')+'</b></td></tr>').join('');
 const bars=(rows)=>{const mx=rows[0][1];return rows.map(r=>'<div class="hbar"><span>'+esc(r[0])+'</span><div class="t" style="width:'+(r[1]/mx*100)+'%;background:'+colOf(r[0])+'"></div><b>'+r[1].toLocaleString('fr-FR')+'</b></div>').join('')};
 $('#wecMan').innerHTML=bars(WEC_MAN);$('#imsaMan').innerHTML=bars(IMSA_MAN);
 $('#imsaTeams').innerHTML=IMSA_TEAMS.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+sw({n:r[0],mk:mkByNum(IMSA,r[0])},'imsa')+' '+esc(r[1])+'</td><td class="n">'+r[2].toLocaleString('fr-FR')+'</td></tr>').join('');
-const card=(c,ser)=>{const l=livOf(ser,c.n,c.mk);return '<div class="card" role="button" tabindex="0" data-sheet="'+ser+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+(SPEC[c.mk]?' · '+esc(SPEC[c.mk]):'')+'</div><ul>'+c.drv.map(d=>'<li class="'+(/annoncer|^tba$/i.test(d[0])?'tba':'')+'">'+esc(d[0])+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</li>').join('')+'</ul></div>'};
+const card=(c,ser)=>{const l=livOf(ser,c.n,c.mk);return '<div class="card" role="button" tabindex="0" data-sheet="'+ser+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+(SPEC[c.mk]?' · '+esc(SPEC[c.mk]):'')+'</div><ul>'+c.drv.map(d=>'<li class="'+(/annoncer|^tba$/i.test(d[0])?'tba':'')+'">'+pl(d[0],ser+':'+c.n)+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</li>').join('')+'</ul></div>'};
 let platSeason='new';
 function renderPlateau(){
   const nw=platSeason==='new',cur=(typeof INF!=='undefined'&&INF.data&&INF.data.season)||2027,season=nw?cur:2026;
@@ -1097,7 +1100,7 @@ function renderInfos(D){
   $('#infPending').innerHTML=(D.pending||[]).map(c=>'<li>'+esc(c)+'</li>').join('')||'<li class="note">Tous les équipages sont connus.</li>';
   ['wec','imsa'].forEach(k=>{
     $('#lu-'+k).innerHTML=(D.lineups?.[k]||[]).map(c=>{const l=livOf(k,c.n,c.mk);
-      return '<div class="card" role="button" tabindex="0" data-sheet="'+k+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+'</div><ul>'+(c.drv||[]).map(d=>{const tba=/annoncer|tba/i.test(d);const nw=!tba&&isNew('d:'+k+':'+c.n+':'+d);if(nw)nNew++;return '<li class="'+(tba?'tba':'')+'">'+esc(d)+(nw?'<span class="new">nouveau</span>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
+      return '<div class="card" role="button" tabindex="0" data-sheet="'+k+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+'</div><ul>'+(c.drv||[]).map(d=>{const tba=/annoncer|tba/i.test(d);const nw=!tba&&isNew('d:'+k+':'+c.n+':'+d);if(nw)nNew++;return '<li class="'+(tba?'tba':'')+'">'+pl(d,k+':'+c.n)+(nw?'<span class="new">nouveau</span>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
     $('#cal-'+k).innerHTML=(D.calendar?.[k]||[]).map((r,i)=>{const dd=dayDiff(r[1]);return '<tr class="'+(dd<0?'rx':'')+'"><td class="n">'+(i+1)+'</td><td class="w">'+esc(r[0])+'</td><td>'+esc(fd(r[1]))+'</td><td class="n note">'+(dd<0?'terminé':'J−'+dd)+'</td></tr>'}).join('');
   });
   renderPlateau();renderSeason();
@@ -1222,7 +1225,7 @@ function renderSeason(){
   $('#sDrvHead').innerHTML='<tr><th class="n">Pos</th><th>Pilotes</th>'+rounds.map(r=>'<th class="c">'+esc(r)+'</th>').join('')+'<th class="n">Pts</th><th class="n">Écart</th><th>Titre</th></tr>';
   $('#sDrv').innerHTML=rows.map(r=>{const c=r.car||carFor(sSer,r.names,r.team);const gap=lead-r.pts;
     const chance=!st?'':gap===0?'<span class="ok">en tête</span>':(r.pts+remain>=lead?'<span class="note">possible</span>':'<span class="rx">hors course</span>');
-    return '<tr><td class="n">'+esc(r.pos)+'</td><td>'+(c?sw(c,sSer,46)+' ':'')+esc((r.names||[]).join(', '))+'</td>'+rounds.map((_,i)=>res(String(r.res[i]||'–'))).join('')+'<td class="n"><b>'+r.pts.toLocaleString('fr-FR')+'</b></td><td class="n">'+(st&&gap?'−'+gap.toLocaleString('fr-FR'):'–')+'</td><td>'+chance+'</td></tr>'}).join('');
+    return '<tr><td class="n">'+esc(r.pos)+'</td><td>'+(c?sw(c,sSer,46)+' ':'')+(r.names||[]).map(x=>pl(x,c?sSer+':'+c.n:sSer)).join(', ')+'</td>'+rounds.map((_,i)=>res(String(r.res[i]||'–'))).join('')+'<td class="n"><b>'+r.pts.toLocaleString('fr-FR')+'</b></td><td class="n">'+(st&&gap?'−'+gap.toLocaleString('fr-FR'):'–')+'</td><td>'+chance+'</td></tr>'}).join('');
   $('#sDrvNote').textContent=st?'Il reste au plus '+remain.toLocaleString('fr-FR')+' points à prendre par équipage ('+(cal.length-done)+' course'+(cal.length-done>1?'s':'')+'). « Hors course » : même en gagnant tout, l\'équipage ne peut plus rattraper le leader.':'Plateau '+season+' à 0 point : les résultats se rempliront automatiquement après chaque course.';
   // leaders
   const top=st&&st.drivers.length?[...st.drivers].sort((a,b)=>b.pts-a.pts):[];
@@ -1240,6 +1243,47 @@ function renderSeason(){
 }
 $('#sSer').addEventListener('click',e=>{const b=e.target.closest('[data-ser]');if(b){sSer=b.dataset.ser;renderSeason()}});
 renderSeason();
+
+// ---- Fiche carrière d'un pilote (données Wikipédia) ----
+const NAT={GBR:'britannique',FRA:'français',USA:'américain',DNK:'danois',CHE:'suisse',DEU:'allemand',ITA:'italien',ESP:'espagnol',JPN:'japonais',NLD:'néerlandais',NZL:'néo-zélandais',BEL:'belge',BRA:'brésilien',AUT:'autrichien',PRT:'portugais',CAN:'canadien',ZAF:'sud-africain',POL:'polonais',CHN:'chinois',AUS:'australien',CHL:'chilien',MEX:'mexicain',ARG:'argentin',SWE:'suédois',FIN:'finlandais',MCO:'monégasque',IRL:'irlandais'};
+let PIL=null,PILidx=null;
+const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z\s.\-]/g,'').trim();
+const pkey=n=>{const w=nrm(n).replace(/\./g,' ').split(/[\s\-]+/).filter(Boolean);return w.length?w[0][0]+'|'+w[w.length-1]:''};
+async function loadPil(){if(PIL)return PIL;try{const r=await fetch('pilotes.json');PIL=r.ok?await r.json():{}}catch(e){PIL={}}
+  PILidx={k:{},last:{}};for(const [t,v] of Object.entries(PIL)){v.title=t;PILidx.k[pkey(v.n)]=v;const l=nrm(v.n).split(/\s+/).pop();(PILidx.last[l]=PILidx.last[l]||[]).push(v)}return PIL}
+function findPil(name,ctx){if(!PILidx)return null;const n=String(name||'');const k=pkey(n);if(n.includes(' ')&&PILidx.k[k])return PILidx.k[k];
+  const last=nrm(n).replace(/\./g,' ').split(/\s+/).filter(Boolean).pop();const c=PILidx.last[last]||[];if(c.length===1)return c[0];
+  if(ctx){const [ser,num]=ctx.split(':');const car=[...grid(ser),...(ser==='wec'?WEC:IMSA)].find(x=>x.n===num);if(car)for(const d of car.drv){const dn=Array.isArray(d)?d[0]:d;if(nrm(dn).endsWith(last)&&PILidx.k[pkey(dn)])return PILidx.k[pkey(dn)]}}
+  return PILidx.k[k]||null}
+const frPos=p=>{const x=String(p||'').trim();if(!x)return '–';const m=x.match(/^(\d+)(st|nd|rd|th)(.*)$/i);if(m)return (m[1]==='1'?'1er':m[1]+'e')+m[3];if(/^dnf|^ret/i.test(x))return 'Abandon';if(/^nc/i.test(x))return 'Non classé'+(x.includes('†')?' †':'');if(/^dsq/i.test(x))return 'Disqualifié';if(/^dns/i.test(x))return 'Non partant';return x};
+const ENDU=/WEC|Endurance|Le Mans|IMSA|WeatherTech|ELMS|Asian|Sportscar|Rolex|Sebring|Daytona|Petit|LMP|Hypercar|Intercontinental|Michelin Pilot|GT World|Super GT|DTM|Nürburgring|Spa 24|Bathurst/i;
+let pilEndu=true;
+async function openPilot(name,ctx){
+  await loadPil();const v=findPil(name,ctx);const dlg=$('#carDlg');
+  let h='<div class="cdHead"><h2 id="cdTitle" style="margin:0;font-size:24px">'+esc(v?v.n:name)+'</h2><button id="cdClose" aria-label="Fermer">Fermer</button></div>';
+  if(!v){h+='<p>Pas de fiche Wikipédia trouvée pour ce pilote.</p>';$('#cdBody').innerHTML=h;$('#cdClose').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();return}
+  const age=v.b?Math.floor((Date.now()-new Date(v.b+'T12:00:00'))/31557600000):null;
+  const cars=[];for(const ser of ['wec','imsa'])for(const c of grid(ser))for(const d of c.drv){const dn=Array.isArray(d)?d[0]:d;if(findPil(dn,ser+':'+c.n)===v)cars.push([ser,c])}
+  const num=x=>parseInt(x)||0;
+  const champs=v.car.filter(r=>/^1st/i.test(r[7])&&num(r[3])>1).map(r=>r[0]+' · '+r[1]);
+  const lmWins=v.lm.filter(r=>/^1st/i.test(r[4])),lmPods=v.lm.filter(r=>/^(1st|2nd|3rd)/i.test(r[4])),lmCls=v.lm.filter(r=>/^1st/i.test(r[5])&&!/^1st/i.test(r[4]));
+  const wins=v.car.reduce((a,r)=>a+num(r[4]),0),pods=v.car.reduce((a,r)=>a+num(r[5]),0);
+  const yrs=v.car.map(r=>parseInt(r[0])).filter(Boolean);
+  h+='<p style="margin:12px 0 4px;font-size:17px">Pilote '+esc(NAT[v.c]||v.c)+(v.b?', né le '+esc(fd(v.b))+' ('+age+' ans)':'')+'.'+(yrs.length?' En course depuis '+Math.min(...yrs)+'.':'')+'</p>';
+  if(cars.length)h+='<div class="ctrls" style="margin:8px 0">'+cars.map(([ser,c])=>'<span class="carcell" data-sheet="'+ser+':'+esc(c.n)+':cur" title="Fiche de la voiture">'+carSide(livOf(ser,c.n,c.mk),70)+badge(livOf(ser,c.n,c.mk),c.n)+' <span class="note">'+esc(c.mk)+' '+(ser==='wec'?'WEC':'IMSA')+' '+((INF.data&&INF.data.season)||2027)+'</span></span>').join('')+'</div>';
+  h+='<div class="stats"><div><b>'+champs.length+'</b><span>Titre'+(champs.length>1?'s':'')+'</span></div><div><b>'+lmWins.length+'</b><span>Victoire'+(lmWins.length>1?'s':'')+' au Mans</span></div><div><b>'+v.lm.length+'</b><span>Départ'+(v.lm.length>1?'s':'')+' au Mans</span></div><div><b>'+wins+'</b><span>Victoires en carrière</span></div><div><b>'+pods+'</b><span>Podiums en carrière</span></div></div>';
+  if(champs.length||lmWins.length||lmCls.length)h+='<h3 style="margin:14px 0 6px">Palmarès</h3><ul class="moves">'+champs.map(x=>'<li>Champion · '+esc(x)+'</li>').join('')+lmWins.map(r=>'<li>Vainqueur des 24 Heures du Mans '+esc(r[0])+' <span class="note">· '+esc(r[2])+'</span></li>').join('')+lmCls.map(r=>'<li>Vainqueur de catégorie au Mans '+esc(r[0])+' <span class="note">· '+esc(r[3])+', '+esc(r[2])+'</span></li>').join('')+'</ul>';
+  if(v.lm.length)h+='<h3 style="margin:16px 0 6px">24 Heures du Mans</h3><div class="scroll"><table><thead><tr><th class="n">Année</th><th>Équipe</th><th>Voiture</th><th>Catégorie</th><th class="c">Général</th><th class="c">Catégorie</th></tr></thead><tbody>'+[...v.lm].reverse().map(r=>'<tr><td class="n">'+esc(r[0])+'</td><td class="w">'+esc(r[1])+'</td><td class="w">'+esc(r[2])+'</td><td>'+esc(r[3])+'</td>'+res(frPos(r[4]).replace('1er','1').replace(/^(\d+)e$/,'$1'))+'<td class="c">'+esc(frPos(r[5]))+'</td></tr>').join('')+'</tbody></table></div>';
+  const rows=[...v.car].reverse().filter(r=>!pilEndu||ENDU.test(r[1]));
+  h+='<div class="tools" style="margin-top:16px"><h3 style="margin:0">Carrière saison par saison</h3><div class="seg" role="group" aria-label="Filtre"><button id="pfE" aria-pressed="'+pilEndu+'">Endurance</button><button id="pfA" aria-pressed="'+!pilEndu+'">Tout</button></div></div>';
+  h+='<div class="scroll"><table><thead><tr><th class="n">Saison</th><th>Championnat</th><th>Équipe</th><th class="n">Courses</th><th class="n">Vict.</th><th class="n">Podiums</th><th class="n">Points</th><th class="c">Classement</th></tr></thead><tbody>'+(rows.map(r=>{const nr=!/^\d+$/.test(r[3]||'');return '<tr><td class="n">'+esc(r[0])+'</td><td class="w">'+esc(r[1])+'</td><td class="w">'+esc(r[2])+'</td>'+(nr?'<td colspan="5" class="note w">'+esc(r[3]||'')+'</td>':'<td class="n">'+esc(r[3])+'</td><td class="n">'+esc(r[4])+'</td><td class="n">'+esc(r[5])+'</td><td class="n">'+esc(r[6])+'</td><td class="c'+(/^1st/i.test(r[7])?' r1':/^2nd/i.test(r[7])?' r2':/^3rd/i.test(r[7])?' r3':'')+'">'+esc(frPos(r[7]))+'</td>')+'</tr>'}).join('')||'<tr><td colspan="8" class="note">Aucune saison dans ce filtre.</td></tr>')+'</tbody></table></div>';
+  h+='<p class="note" style="margin-top:10px">Source : <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(v.title.replace(/ /g,'_'))+'">fiche Wikipédia de '+esc(v.n)+'</a> (en anglais), relevée le 10 décembre 2026. « Victoires » et « podiums » additionnent toutes les catégories et séries.</p>';
+  $('#cdBody').innerHTML=h;$('#cdBody').scrollTop=0;
+  $('#cdClose').onclick=()=>dlg.close();
+  $('#pfE').onclick=()=>{pilEndu=true;openPilot(name,ctx)};$('#pfA').onclick=()=>{pilEndu=false;openPilot(name,ctx)};
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+}
+document.addEventListener('click',e=>{const b=e.composedPath().find(el=>el.dataset&&el.dataset.pilot);if(!b)return;e.preventDefault();e.stopPropagation();openPilot(b.dataset.pilot,b.dataset.ctx||'')},true);
 
 // ---- Fiche saison d'une voiture ----
 const PTS_WEC={6:[25,18,15,12,10,8,6,4,2,1],8:[38,27,23,18,15,12,9,6,3,2],24:[50,36,30,24,20,16,12,8,4,2]};
@@ -1274,7 +1318,7 @@ function openSheet(ser,n,season){
   h+='<p style="margin:0 0 4px"><b>'+esc(c.team)+'</b>'+(SPEC[c.mk]?' · <span class="note">'+esc(SPEC[c.mk])+'</span>':'')+'</p>';
   h+='<div class="ctrls" style="margin:8px 0">'+(hasOther?'<button data-sheet="'+ser+':'+esc(c.n)+':'+other+'">Voir la saison '+other+'</button>':'')+'<button id="cdFav" aria-pressed="'+favs.has(c.n)+'">'+(favs.has(c.n)?'★ Suivie en direct':'☆ Suivre en direct')+'</button></div>';
   h+='<div class="stats"><div><b>'+(d.champ?d.champ.pos:'–')+'</b><span>Place au championnat'+(d.champ?' ('+d.champ.pts.toLocaleString('fr-FR')+' pts)':'')+'</span></div>'+(d.teamChamp?'<div><b>'+d.teamChamp.pos+'</b><span>Classement équipes ('+d.teamChamp.pts.toLocaleString('fr-FR')+' pts)</span></div>':'')+'<div><b>'+wins+'</b><span>Victoire'+(wins>1?'s':'')+'</span></div><div><b>'+pods+'</b><span>Podium'+(pods>1?'s':'')+'</span></div><div><b>'+(fin.length?Math.min(...fin):'–')+'</b><span>Meilleur résultat</span></div><div><b>'+dnf+'</b><span>Abandon'+(dnf>1?'s':'')+'</span></div></div>';
-  h+='<h3 style="margin:14px 0 6px">Pilotes</h3><ul class="moves">'+drv.map(x=>'<li class="'+(/annoncer/i.test(x[0])?'tba':'')+'">'+esc(x[0])+(x[1]?' <span class="note">· '+esc(x[1])+'</span>':'')+'</li>').join('')+'</ul>';
+  h+='<h3 style="margin:14px 0 6px">Pilotes</h3><ul class="moves">'+drv.map(x=>'<li class="'+(/annoncer/i.test(x[0])?'tba':'')+'">'+pl(x[0],ser+':'+c.n)+(x[1]?' <span class="note">· '+esc(x[1])+'</span>':'')+'</li>').join('')+'</ul>';
   h+='<h3 style="margin:16px 0 6px">Résultats course par course</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Course</th><th>Date</th><th class="c">Résultat</th><th class="n">Points</th></tr></thead><tbody>'
    +d.cal.map((r,i)=>{const v=String(d.res[i]||'');const has=v&&v!=='–';const dd=r.iso?dayDiff(r.iso):null;
      return '<tr><td class="n">'+(i+1)+'</td><td class="w">'+esc(r.name)+'</td><td>'+esc(r.date)+'</td>'+(has?res(v):'<td class="c note">'+(dd!=null&&dd>=0?'J−'+dd:r.done?'–':'à venir')+'</td>')+'<td class="n">'+(has&&parseInt(v)?racePts(ser,r.name,v):'')+'</td></tr>'}).join('')+'</tbody></table></div>';
