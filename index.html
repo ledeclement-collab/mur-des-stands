@@ -152,6 +152,10 @@ label{font-size:15px;color:var(--mut)}
 .form{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}
 .form div{display:grid;gap:4px}
 details{margin-top:10px}
+.sertabs{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:10px 0;margin:16px 0 12px;border-bottom:1px solid var(--line)}
+.sertabs button{min-height:48px;font:700 19px/1 "Barlow Condensed",sans-serif;border-radius:10px}
+.sertabs button[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.sertabs button[aria-selected=true] .note{color:#fff;opacity:.85}
 .dname{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--mut);text-underline-offset:3px}
 .dname:hover{color:var(--red)}
 .card[data-sheet],[data-sheet]{cursor:pointer}
@@ -251,7 +255,7 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 10/12/2026 23h43</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 11/12/2026 06h50</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -432,13 +436,16 @@ nav.tabs a[aria-current=page] .dotn{background:#b00017;color:#fff}summary{cursor
 
 <section class="view" id="v-plateau">
   <div class="bar"><h1 id="platTitle">Les voitures et leurs équipages</h1><div class="seg" role="group" aria-label="Saison" id="platSeason"><button data-season="new" aria-pressed="true">2027</button><button data-season="2026">2026</button></div></div>
+  <div class="sertabs" role="tablist" aria-label="Championnat" id="platSer"><button role="tab" data-pser="wec" aria-selected="true">WEC Hypercar <span class="note" id="platNwec"></span></button><button role="tab" data-pser="imsa" aria-selected="false">IMSA GTP <span class="note" id="platNimsa"></span></button></div>
   <p class="prose" id="platIntro27">Plateau mis à jour automatiquement à chaque annonce. Arrivées de McLaren (MCL-HY, châssis Dallara, équipe United Autosports) et de Ford (GT41, base Oreca) en Hypercar ; départs de Peugeot et d'Alpine en WEC, et d'Acura en IMSA. McLaren roule pour l'instant dans sa livrée d'essais orange et noir, Ford dans sa livrée de présentation bleue : leurs livrées de course seront dévoilées avant le Qatar.</p>
   <p class="prose" id="platIntro26" hidden>Plateau 2026. Porsche a quitté le WEC en Hypercar mais reste en IMSA ; Genesis (châssis Oreca) fait ses débuts en WEC. LMH : châssis et hybride libres, l'hybride peut entraîner l'avant. LMDh : châssis de l'un des quatre constructeurs agréés et hybride standard à l'arrière. Les manches indiquées sont celles disputées par les pilotes qui n'ont pas fait toute la saison.</p>
-  <h2 style="margin-top:24px">WEC Hypercar</h2>
+  <div id="platWec">
   <div class="cards" id="cardsWec"></div>
   <p class="livnote">Silhouettes dessinées aux couleurs simplifiées des dernières livrées connues : carrosserie, bande et rappel de couleur. McLaren et Ford : livrées d'essais et de présentation, en attendant leurs livrées de course.</p>
-  <h2 style="margin-top:32px">IMSA GTP</h2>
+  </div>
+  <div id="platImsa" hidden>
   <div class="cards" id="cardsImsa"></div>
+  </div>
 </section>
 
 <section class="view" id="v-infos">
@@ -1091,7 +1098,11 @@ function renderPlateau(){
   $('#platIntro27').hidden=!nw;$('#platIntro26').hidden=nw;
   $('#cardsWec').innerHTML=(nw?grid('wec'):WEC).map(c=>card(c,'wec')).join('');$('#cardsImsa').innerHTML=(nw?grid('imsa'):IMSA).map(c=>card(c,'imsa')).join('');
   document.querySelectorAll('#platSeason button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===platSeason));
+  $('#platNwec').textContent='('+(nw?grid('wec'):WEC).length+')';$('#platNimsa').textContent='('+(nw?grid('imsa'):IMSA).length+')';showPlatSer();
 }
+let platSer=store.get('mds-platser','wec');
+function showPlatSer(){$('#platWec').hidden=platSer!=='wec';$('#platImsa').hidden=platSer!=='imsa';document.querySelectorAll('#platSer button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pser===platSer)))}
+$('#platSer').addEventListener('click',e=>{const b=e.target.closest('[data-pser]');if(!b)return;platSer=b.dataset.pser;store.set('mds-platser',platSer);showPlatSer();const t=$('#platSer');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})});
 $('#platSeason').addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b){platSeason=b.dataset.season;renderPlateau()}});
 document.querySelectorAll('[data-car]').forEach(el=>{const [ser,n]=el.dataset.car.split(':');const e=(ser==='wec'?WEC:IMSA).find(c=>c.n===n);el.insertAdjacentHTML('afterbegin',carSide(livOf(ser,n,e&&e.mk),260,n))});
 const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
