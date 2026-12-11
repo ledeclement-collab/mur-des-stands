@@ -1,6 +1,6 @@
 // Page : toujours la version en ligne quand il y a du réseau, la copie seulement hors connexion.
 // Les flux de chronométrage ne passent jamais par ce cache.
-const CACHE='mds-88816bf87e';
+const CACHE='mds-31397c475c';
 const SHELL=['./','./index.html','./infos.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mds-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -15,3 +15,8 @@ self.addEventListener('fetch',e=>{
   if(page||data){e.respondWith(fresh(req).catch(()=>caches.match(req).then(h=>h||caches.match('./index.html'))));return}
   e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(req);const net=fetch(req,{cache:'no-cache'}).then(r=>{if(r.ok||r.type==='opaque')c.put(req,r.clone());return r}).catch(()=>hit);return hit||net}));
 });
+// Notifications envoyées par le relais : on les affiche, et un toucher ouvre l'app au bon onglet.
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():''}}
+  e.waitUntil(self.registration.showNotification(d.title||'Mur des stands',{body:d.body||'',tag:d.tag||undefined,icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'#live'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL('./'+((e.notification.data&&e.notification.data.url)||''),self.registration.scope).href;
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if('focus' in c){if('navigate' in c)c.navigate(u).catch(()=>{});return c.focus()}}return clients.openWindow(u)}))});
