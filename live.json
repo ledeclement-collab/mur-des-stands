@@ -2,10 +2,31 @@
  "news": [
   {
    "date": "2026-12-12",
+   "series": "WEC",
+   "title": "WEC Champions Crowned at FIA Awards in Shanghai",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/wec-champions-crowned-at-fia-awards-in-shanghai/"
+  },
+  {
+   "date": "2026-12-12",
+   "series": "WEC",
+   "title": "World Champions Crowned At FIA Gala",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/12/world-champions-crowned-at-fia-gala.html?utm_source=rss&utm_medium=rss&utm_campaign=world-champions-crowned-at-fia-gala"
+  },
+  {
+   "date": "2026-12-12",
    "series": "IMSA",
    "title": "Daytona Sanctioned Test, Friday Notebook",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
+  },
+  {
+   "date": "2026-12-12",
+   "series": "IMSA",
+   "title": "Updated Valkyrie notches up first laps at IMSA Daytona test",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/12/updated-valkyrie-notches-up-first-laps-at-imsa-daytona-test"
   },
   {
    "date": "2026-12-12",
@@ -62,13 +83,6 @@
    "title": "BMW’s Vanthoor Paces Night Session at Daytona",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/bmws-vanthoor-paces-night-session-at-daytona/"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Daytona Thursday Notebook",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/daytona-thursday-notebook-24/"
   },
   {
    "date": "2026-12-11",
@@ -142,17 +156,24 @@
   },
   {
    "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "IMSA teams collect precious data in mixed conditions on opening day of Daytona test",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/imsa-teams-collect-precious-data-in-mixed-conditions-on-opening-day-of-daytona-test"
-  },
-  {
-   "date": "2026-12-11",
    "series": "WEC",
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Daytona Thursday Notebook",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/daytona-thursday-notebook-24/"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "IMSA teams collect precious data in mixed conditions on opening day of Daytona test",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/11/imsa-teams-collect-precious-data-in-mixed-conditions-on-opening-day-of-daytona-test"
   },
   {
    "date": "2026-12-11",
@@ -538,30 +559,9 @@
    "title": "Ericsson brothers team up in TR3 Racing’s return for Lamborghini Temerario GT3’s Rolex 24 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/ericsson-brothers-team-up-in-tr3-racings-return-for-lamborghini-temerario-gt3s-rolex-24-debut/10880539/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-03",
-   "series": "WEC",
-   "title": "Ford GT41 under time pressure: Three years to chase Le Mans glory",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/ford-gt41-under-time-pressure-three-years-to-chase-le-mans-glory/10880072/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-03",
-   "series": "IMSA",
-   "title": "Callum Ilott moves to LMP2 with Bryan Herta Autosport with PR1/Mathiasen for 2027 IMSA season",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/callum-ilott-moves-to-lmp2-with-bryan-herta-autosport-with-pr1-mathiasen-for-2027-imsa-season/10880227/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-03",
-   "series": "IMSA",
-   "title": "NBC Sports announces 2027 IMSA slate highlighted by expanded Rolex 24 network coverage",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/nbc-sports-announces-2027-imsa-slate-highlighted-by-expanded-rolex-24-network-coverage/10880214/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-12T16:18+00:00"
+ "updated": "2026-12-12T18:09+00:00"
 }
