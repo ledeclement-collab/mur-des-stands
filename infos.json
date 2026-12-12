@@ -1,7 +1,23 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "season": 2027,
  "news": [
+  {
+   "date": "2026-12-09",
+   "series": "IMSA",
+   "important": false,
+   "title": "Daytona : IMSA publie la liste de 61 voitures pour les 24 Heures de Daytona",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/09/imsa-publishes-61-car-daytona-24-hours-entry-list.html"
+  },
+  {
+   "date": "2026-12-04",
+   "series": "WEC",
+   "important": false,
+   "title": "Signatech revient en LMP2 en 2027 ; son projet d'Hypercar Genesis est repoussé à 2028",
+   "source": "Endurance-Info",
+   "url": "https://www.endurance-info.com/auto/article/122266-signatech-revient-en-lmp2-avec-lhypercar-en-ligne-de-mire"
+  },
   {
    "date": "2026-12-08",
    "series": "WEC",
@@ -203,6 +219,10 @@
   [
    "IMSA",
    "Acura met en pause son programme GTP en usine après 2026 ; Meyer Shank Racing s'arrête aussi en IMSA."
+  ],
+  [
+   "WEC",
+   "Signatech (ex-Alpine Endurance Team) quitte l'Hypercar pour 2027 et revient en LMP2 ; son projet de Genesis privé est repoussé à 2028."
   ]
  ],
  "calendar": {
