@@ -302,7 +302,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 12/12/2026 17h13</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 12/12/2026 17h22</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -704,7 +704,14 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=rnd();return u-3};
 let R,cars,t,fcy,fcyT,fcyEnd,simLog,best,running=true,speed=store.get('mds-speed',60),gapHistSim,lastLeaderLap;
 // Gommes Michelin (Hypercar / GTP) : valeurs de départ, remplacées en direct par l'usure mesurée
-const COMP={S:{n:'Tendre',c:'#e10600',t:'#fff',pace:-.0035,deg:1.6},M:{n:'Médium',c:'#f2c200',t:'#111',pace:0,deg:1},H:{n:'Dur',c:'#f4f4f4',t:'#111',pace:.003,deg:.6},W:{n:'Pluie',c:'#1c69d4',t:'#fff',pace:.06,deg:.8}};
+const COMP={S:{n:'Tendre',c:'#e10600',t:'#fff',pace:-.0035,deg:1.6,sets:1},M:{n:'Médium',c:'#f2c200',t:'#111',pace:0,deg:1,sets:2},H:{n:'Dur',c:'#f4f4f4',t:'#111',pace:.003,deg:.6,sets:3},W:{n:'Pluie',c:'#1c69d4',t:'#fff',pace:.06,deg:.8,sets:1}};
+// Pneus : nombre de relais qu'un train tient, temps ajouté par un changement des 4 pneus, et relais raccourci si l'usure devient trop forte
+const TYRE_T={wec:26,imsa:22};
+function applyTyres(c,stintsOnSet,tyreT){
+  const K=COMP[c.comp]||null,sets=K?K.sets:2;c.sets=sets;c.tyreT=tyreT;c.setStints=Math.max(0,stintsOnSet||0)%sets;c.tyreChangeIn=sets-1-c.setStints;c.tyreKnownComp=!!K;
+  // un pneu est « fini » quand il perd ≈ 2 s au tour par rapport au neuf : au-delà, mieux vaut s'arrêter
+  if(c.deg>0&&K){const life=Math.floor(2/c.deg);if(life>=8&&life<c.stint){c.fuelStint=c.stint;c.stint=life;c.tyreLimited=true}}
+}
 const RACE_COMPS={lm:['S','M','H'],spa:['S','M'],fuji:['M','H'],day:['S','M'],seb:['M','H'],plm:['M','H']};
 const compBadge=(k,stale)=>k&&COMP[k]?'<span title="'+COMP[k].n+(stale?' (à confirmer)':'')+'" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;background:'+COMP[k].c+';color:'+COMP[k].t+';box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);vertical-align:middle;'+(stale?'opacity:.45':'')+'">'+(k==='H'?'D':k==='W'?'P':k)+'</span>':'';
 function simComp(c){const al=RACE_COMPS[R.id]||['M','H'];if(c.prof==='tyre')return al[al.length-1];if(c.prof==='early')return al[0];return al.includes('M')?'M':al[0]}
@@ -785,7 +792,9 @@ function strategic(list,rem,loss,stint,refPace){
     const nowL=Math.min(Math.max(0,c.lapsLeft),hz),pn=c.paceNow||c.pace,pf=c.paceFut||c.pace;c.paceEff=hz>0?(nowL*pn+(hz-nowL)*pf)/hz:c.pace;
     // usure : le rythme se dégrade en moyenne de deg × (âge moyen des pneus à venir − âge actuel)
     const degCost=(c.deg||0)*Math.max(0,st/2-(+c.tyre||0))*Math.min(hz,st);
-    c.net=c.gap+c.need*ls+((c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
+    // le temps perdu mesuré mêle arrêts avec et sans pneus (un sur deux en moyenne) : on sépare les deux
+    const TT=c.tyreT||0,lsF=Math.max(0,ls-TT/2),tyreChanges=c.tyreKnownComp?Math.floor(((c.setStints||0)+c.need)/(c.sets||2)):c.need/2;c.tyreChanges=c.tyreKnownComp?tyreChanges:Math.round(tyreChanges);
+    c.net=c.gap+c.need*lsF+tyreChanges*TT+((c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
     c.unc=Math.round((c.sd||0)*Math.sqrt(Math.max(1,hz))+(c.unk?ls*.5:0)+(c.stintGuess?ls*.25:0)+(c.lossGuess?Math.min(c.need,3)*8:0));
   });
   const mn=Math.min(...list.map(c=>c.net));
@@ -798,6 +807,7 @@ function simVM(){
   const list=cars.map(c=>{const p=paceSim(c),cons=c.cons*(c.prof==='save'?.96:1);
     return {src:c,n:c.n,mk:c.mk,model:c.model,team:c.team,drv:drvTxt(c.drv),laps:c.laps,dist:c.dist,gap:(leadD-c.dist)*R.lap,lapsDown:Math.floor(leadD)-Math.floor(c.dist),last:c.last,lastCls:c.fl?'fl':c.pb?'pb':'',pace:p,best:c.best,lapsLeft:c.E/cons,ePct:c.E,eEst:false,tyre:c.tyre,stops:c.stops,inPit:c.pit>0,pitRemain:c.pit,prof:c.prof,x:c.dist-Math.floor(c.dist),stint:R.stint,loss:R.tr+R.fuel*.9+R.tyre*.5,sd:.35*R.lap/100,deg:.032*(COMP[c.comp]||COMP.M).deg*R.lap/100,comp:c.comp,degSrc:'sim',driver:c.dn[c.di],lapLog:c.lapLog||[],...crewPaces(c.dStats,c.dn[c.di],p)}});
   [...list].sort((a,b)=>b.dist-a.dist).forEach((c,i)=>c.tPos=i+1);
+  list.forEach(c=>applyTyres(c,c.src.stintsOnTyre,R.tyre));
   strategic(list,rem,R.tr+R.fuel*.9+R.tyre*.5,R.stint,R.lap);
   const yellow=fcy;
   return {cars:list,title:R.name+' · '+(R.s==='WEC'?'WEC Hypercar':'IMSA GTP'),clock:fmtT(t),remain:'restant '+fmtT(rem),flag:fcy?(R.s==='WEC'?'FCY':'Voiture de sécurité')+(pitsClosed()?' · stands fermés':''):(t>=R.h*3600?'Drapeau à damier':'Drapeau vert'),fk:yellow?'y':t>=R.h*3600?'c':'',yellow,log:simLog,hist:gapHistSim,tyreKnown:true,eLabel:'Énergie relais',loss:R.tr+R.fuel*.9+R.tyre*.5,fcyLoss:Math.round((R.tr+R.fuel*.9+R.tyre*.5)/1.55)};
@@ -894,7 +904,7 @@ function ingest(d){
       s.hist=s.L.filter(x=>!x.pit&&!x.y).map(x=>x.t).slice(-14);
       s.wasPit=false;s.yLap=yellow;s.laps=r.laps;
     }
-    if(r.comp){if(r.comp!==s.comp&&s.comp)addLive('#'+r.n+' : pneus '+COMP[r.comp].n.toLowerCase()+'s');s.comp=r.comp;if(!r.inPit&&!s.inPitAt)s.compStale=false}
+    if(r.comp){if(r.comp!==s.comp&&s.comp)addLive('#'+r.n+' : pneus '+COMP[r.comp].n.toLowerCase()+'s');if(r.comp!==s.comp)s.compSince=s.stops.length;s.comp=r.comp;if(!r.inPit&&!s.inPitAt)s.compStale=false}
     if(r.inPit&&!s.inPitAt){const ls=s.stops.length?s.stops[s.stops.length-1]:0;const pts=s.L.filter(x=>!x.pit&&!x.y&&x.lap>ls).map(x=>[x.lap,x.t]);if(s.comp&&!s.compStale&&pts.length>=5)lstate.compDeg[s.comp].push(slopeOf(pts));if(s.comp)s.compStale=true;s.inPitAt=now;s.wasPit=true;addLive('#'+r.n+' entre aux stands (tour '+r.laps+')')}
     if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap)}}
     if(r.pits!=null&&r.pits>s.pits){for(let i=s.pits;i<r.pits;i++){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap||(now-(lstate.yEnd||0)<90))}s.pits=r.pits}
@@ -950,6 +960,7 @@ function buildLiveVM(rows){
       lapsLeft:known?Math.max(0,st-since):st/2,ePct:known?Math.max(0,100*(1-since/st)):50,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
       stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!(allSt.length>=3),lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace),driver:s.driver||r.driver||'',lapLog:s.L.slice(-40),...crewPaces(s.dStats,s.driver||r.driver,p)}});
   const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
+  list.forEach(c=>{const s=lstate.cars[c.n];applyTyres(c,s.stops.length-(s.compSince||0),TYRE_T[source]||22);if(c.tyreLimited){const since=c.unk?null:c.fuelStint-c.lapsLeft;if(since!=null){c.lapsLeft=Math.max(0,c.stint-since);c.ePct=Math.max(0,100*(1-since/c.stint))}}});
   strategic(list,rem,classLoss,classStint,list[0]?list[0].pace:classPace);
   list.forEach(c=>{c.x=.97-((c.gap%c.pace)/c.pace)*.94});
   return {cars:list,stint:classStint,loss:classLoss,classPace,fcyLoss:Math.round(classLoss/fcyF)};
@@ -1041,7 +1052,8 @@ function focusHTML(c,vm,compact){
   return (compact?'':'<div class="focuscar" style="--lv:'+fl[0]+'">'+carSide(fl,300,c.n)+'</div>')+'<h3 style="margin-top:0">'+badge(fl,c.n)+' '+esc(c.team||mkName(c.mk))+'</h3><p class="note" style="margin:0 0 10px">'+esc(mkName(c.mk))+' '+esc(c.model)+(c.drv?' · '+esc(c.drv):'')+'</p><dl class="kv">'+(prof?'<dt>Stratégie</dt><dd>'+prof+'</dd>':'')
   +'<dt>'+(c.eEst?'Relais (estimé)':'Énergie restante')+'</dt><dd>'+(c.unk?'connu après son prochain arrêt':(c.eEst?'≈ ':'')+c.ePct.toFixed(0)+' % · '+left+' tours')+'</dd>'
   +'<dt>Fenêtre d\'arrêt</dt><dd>'+win+'</dd>'
-  +'<dt>Relais type</dt><dd>'+(c.stint||'–')+' tours'+(c.stintGuess?' (estimé)':'')+'</dd>'
+  +'<dt>Relais type</dt><dd>'+(c.stint||'–')+' tours'+(c.tyreLimited?' <span class="note">(limité par l\'usure des '+COMP[c.comp].n.toLowerCase()+'s ; le carburant permettrait '+c.fuelStint+' tours)</span>':c.stintGuess?' (estimé)':'')+'</dd>'
+  +'<dt>Train de pneus</dt><dd>'+(c.tyreKnownComp?COMP[c.comp].n+' : '+c.sets+' relais par train · ':'Gomme inconnue : on compte un changement tous les deux arrêts. Indiquez les pneus vus à la télé ci-dessous pour affiner · ')+(!c.tyreKnownComp?'':c.tyreChangeIn<=0?'<b>changement au prochain arrêt</b> (+'+c.tyreT+' s)':'changement dans '+(c.tyreChangeIn+1)+' arrêts')+(c.tyreChanges!=null?' · '+(c.tyreKnownComp?'':'≈ ')+c.tyreChanges+' changement'+(c.tyreChanges>1?'s':'')+' d\'ici l\'arrivée':'')+'</dd>'
   +'<dt>Temps perdu par arrêt</dt><dd>≈ '+Math.round(loss)+' s'+(c.lossGuess?' (estimé)':'')+'</dd>'
   +'<dt>Rythme</dt><dd>'+fmtL(c.pace)+(c.sd?' (±'+c.sd.toFixed(2)+')':'')+'</dd>'
   +'<dt>Pneus</dt><dd>'+(c.comp?compBadge(c.comp,c.compStale)+' '+COMP[c.comp].n+(c.compStale?' (à confirmer après l\'arrêt)':''):'inconnus')+'</dd>'+'<dt>Usure des pneus</dt><dd>'+(c.deg?(c.deg>0?'+':'')+c.deg.toFixed(2)+' s/tour':'–')+(c.degSrc&&c.degSrc!=='sim'?' <span class="note">('+esc(c.degSrc)+')</span>':'')+'</dd>'
@@ -1158,7 +1170,7 @@ $('#fcyBtn').addEventListener('click',()=>{if(fcy)fcyEnd=t;else startFcy(false);
 $('#tb').addEventListener('pointerdown',()=>{holdUntil=performance.now()+700});
 $('#tb').addEventListener('click',e=>{holdUntil=0;const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;favs.has(n)?favs.delete(n):favs.add(n);store.set('mds-fav',[...favs]);render();return}
   const tr=e.target.closest('tr[data-n]');if(tr){selN=(innerWidth<900&&selN===tr.dataset.n)?null:tr.dataset.n;render()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-comp]');if(!b)return;e.stopPropagation();const [n,k]=b.dataset.comp.split(':');const s=lstate.cars[n];if(s){s.comp=k;s.compStale=false;addLive('#'+n+' : pneus '+COMP[k].n.toLowerCase()+'s (saisis à la main)')}holdUntil=0;render()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-comp]');if(!b)return;e.stopPropagation();const [n,k]=b.dataset.comp.split(':');const s=lstate.cars[n];if(s){if(s.comp!==k)s.compSince=s.stops.length;s.comp=k;s.compStale=false;addLive('#'+n+' : pneus '+COMP[k].n.toLowerCase()+'s (saisis à la main)')}holdUntil=0;render()},true);
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;store.set('mds-view',view);render()}});
 $('#lTrack').innerHTML='<option value="auto">Détection automatique</option>'+TRACKS.map(t=>'<option value="'+t[0]+'">'+esc(t[1])+'</option>').join('');
 $('#lTrack').value=store.get('mds-track','auto');$('#lTrack').addEventListener('change',e=>{store.set('mds-track',e.target.value);render()});
