@@ -18,9 +18,11 @@ jobs:
         run: python3 scripts/update_news.py
       - name: Relire les qualifications (WEC et IMSA)
         run: python3 scripts/update_qualifs.py || true
+      - name: Fiches des nouveaux pilotes
+        run: python3 scripts/update_pilotes.py || true
       - name: Publier si nouveau
         run: |
           git config user.name "robot-actualites"
           git config user.email "actions@users.noreply.github.com"
-          git add live.json qualifs.json
+          git add live.json qualifs.json pilotes.json scripts/pilotes_etat.json
           git diff --cached --quiet || (git commit -m "Actualités $(date -u +%Y-%m-%dT%H:%MZ)" && git push)

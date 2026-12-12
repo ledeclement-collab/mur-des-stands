@@ -299,7 +299,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 12/12/2026 00h35</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 12/12/2026 12h37</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -1161,9 +1161,17 @@ $('#imsaDrv').innerHTML=IMSA_DRV.map(r=>'<tr><td class="n">'+r[0]+'</td><td>'+sw
 const bars=(rows)=>{const mx=rows[0][1];return rows.map(r=>'<div class="hbar"><span>'+esc(r[0])+'</span><div class="t" style="width:'+(r[1]/mx*100)+'%;background:'+colOf(r[0])+'"></div><b>'+r[1].toLocaleString('fr-FR')+'</b></div>').join('')};
 $('#wecMan').innerHTML=bars(WEC_MAN);$('#imsaMan').innerHTML=bars(IMSA_MAN);
 $('#imsaTeams').innerHTML=IMSA_TEAMS.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+sw({n:r[0],mk:mkByNum(IMSA,r[0])},'imsa')+' '+esc(r[1])+'</td><td class="n">'+r[2].toLocaleString('fr-FR')+'</td></tr>').join('');
-const card=(c,ser)=>{const l=livOf(ser,c.n,c.mk);return '<div class="card" role="button" tabindex="0" data-sheet="'+ser+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+(SPEC[c.mk]?' · '+esc(SPEC[c.mk]):'')+'</div><ul>'+c.drv.map(d=>'<li class="'+(/annoncer|^tba$/i.test(d[0])?'tba':'')+'">'+pl(d[0],ser+':'+c.n)+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</li>').join('')+'</ul></div>'};
+const card=(c,ser)=>{const l=livOf(ser,c.n,c.mk);return '<div class="card" role="button" tabindex="0" data-sheet="'+ser+':'+esc(c.n)+'" style="--lv:'+l[0]+'"><div class="stage">'+carSide(l,300,c.n)+'</div><h3>'+badge(l,c.n)+' '+esc(c.mk)+' '+esc(c.model)+'</h3><div class="note">'+esc(c.team)+(SPEC[c.mk]?' · '+esc(SPEC[c.mk]):'')+'</div><ul>'+c.drv.map(d=>'<li class="'+(/annoncer|^tba$/i.test(d[0])?'tba':'')+'">'+pl(d[0],ser+':'+c.n)+(platSeason==='new'&&isNewDrv(ser,c.n,d[0])?' <span class="qtag g" style="margin-left:6px">nouveau</span>':'')+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</li>').join('')+'</ul></div>'};
 let platSeason='new';
+// Pilote nouvellement placé dans une voiture (annonce ou transfert) : signalé 10 jours
+var lseen=null,lfirst=false;
+const lkey=(ser,n,nm)=>ser+':'+n+':'+String(nm).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^.*?([a-z\-']+)$/,'$1');
+function markLineups(){if(lseen===null){const s0=store.get('mds-lineup-seen',null);lfirst=!s0;lseen=s0||{}}const now=Date.now();let ch=false;
+  for(const ser of ['wec','imsa'])for(const c of grid(ser))for(const d of c.drv){const nm=String(Array.isArray(d)?d[0]:d);if(!nm||/annoncer|^tba$/i.test(nm))continue;const k=lkey(ser,c.n,nm);if(!(k in lseen)){lseen[k]=lfirst?0:now;ch=true}}
+  if(ch)store.set('mds-lineup-seen',lseen);lfirst=false}
+function isNewDrv(ser,n,nm){if(!lseen)return false;const t=lseen[lkey(ser,n,nm)];return !!t&&Date.now()-t<10*864e5}
 function renderPlateau(){
+  try{markLineups()}catch(e){}
   const nw=platSeason==='new',cur=(typeof INF!=='undefined'&&INF.data&&INF.data.season)||2027,season=nw?cur:2026;
   $('#platTitle').textContent='Les voitures et leurs équipages '+season;
   $('#platSeason button[data-season=new]').textContent=String(cur);
@@ -1353,7 +1361,9 @@ const NAT={GBR:'britannique',FRA:'français',USA:'américain',DNK:'danois',CHE:'
 let PIL=null,PILidx=null;
 const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z\s.\-]/g,'').trim();
 const pkey=n=>{const w=nrm(n).replace(/\./g,' ').split(/[\s\-]+/).filter(Boolean);return w.length?w[0][0]+'|'+w[w.length-1]:''};
-async function loadPil(){if(PIL)return PIL;try{const r=await fetch('pilotes.json');PIL=r.ok?await r.json():{}}catch(e){PIL={}}
+async function loadPil(){if(PIL)return PIL;
+  if(typeof canDesk==='function'&&canDesk()){try{PIL=JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/pilotes.json?t='+Date.now(),UA_APP))}catch(e){PIL=null}}
+  if(!PIL){try{const r=await fetch('pilotes.json',{cache:'no-store'});PIL=r.ok?await r.json():{}}catch(e){PIL={}}}
   PILidx={k:{},last:{}};for(const [t,v] of Object.entries(PIL)){v.title=t;PILidx.k[pkey(v.n)]=v;const l=nrm(v.n).split(/\s+/).pop();(PILidx.last[l]=PILidx.last[l]||[]).push(v)}return PIL}
 function findPil(name,ctx){if(!PILidx)return null;const n=String(name||'');const k=pkey(n);if(n.includes(' ')&&PILidx.k[k])return PILidx.k[k];
   const last=nrm(n).replace(/\./g,' ').split(/\s+/).filter(Boolean).pop();const c=PILidx.last[last]||[];if(c.length===1)return c[0];
@@ -1365,7 +1375,14 @@ let pilEndu=true;
 async function openPilot(name,ctx){
   await loadPil();const v=findPil(name,ctx);const dlg=$('#carDlg');
   let h='<div class="cdHead"><h2 id="cdTitle" style="margin:0;font-size:24px">'+esc(v?v.n:name)+'</h2><button id="cdClose" aria-label="Fermer">Fermer</button></div>';
-  if(!v){h+='<p>Pas de fiche Wikipédia trouvée pour ce pilote.</p>';$('#cdBody').innerHTML=h;$('#cdClose').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();return}
+  const carsOf=match=>{const out=[];for(const ser of ['wec','imsa'])for(const c of grid(ser))for(const d of c.drv){const dn=Array.isArray(d)?d[0]:d;if(match(dn,ser,c))out.push([ser,c])}return out};
+  const carChips=L=>L.length?'<div class="ctrls" style="margin:8px 0">'+L.map(([ser,c])=>'<span class="carcell" data-sheet="'+ser+':'+esc(c.n)+':cur" title="Fiche de la voiture">'+carSide(livOf(ser,c.n,c.mk),70)+badge(livOf(ser,c.n,c.mk),c.n)+' <span class="note">'+esc(c.mk)+' '+(ser==='wec'?'WEC':'IMSA')+' '+((INF.data&&INF.data.season)||2027)+'</span></span>').join('')+'</div>':'';
+  if(!v||!v.t){
+    const last=nrm(name).replace(/\./g,' ').split(/\s+/).filter(Boolean).pop();
+    const L=v?carsOf((dn,ser,c)=>findPil(dn,ser+':'+c.n)===v):carsOf(dn=>nrm(dn).replace(/\./g,' ').split(/\s+/).filter(Boolean).pop()===last);
+    h+=(v&&v.c?'<p style="margin:12px 0 4px;font-size:17px">Pilote '+esc(NAT[v.c]||v.c)+'.</p>':'')+(L.length?'<p style="margin:10px 0 0">Engagé en '+((INF.data&&INF.data.season)||2027)+' :</p>'+carChips(L):'')
+      +'<p class="note">'+(v?'Ce pilote n\'a pas encore de page Wikipédia. Sa fiche se complétera toute seule (carrière, Le Mans) dès qu\'elle existera.':'Pilote annoncé récemment : sa fiche (carrière, Le Mans) est créée automatiquement dans l\'heure qui suit, à partir de Wikipédia.')+'</p>';
+    $('#cdBody').innerHTML=h;$('#cdClose').onclick=()=>dlg.close();if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}return}
   const age=v.b?Math.floor((Date.now()-new Date(v.b+'T12:00:00'))/31557600000):null;
   const cars=[];for(const ser of ['wec','imsa'])for(const c of grid(ser))for(const d of c.drv){const dn=Array.isArray(d)?d[0]:d;if(findPil(dn,ser+':'+c.n)===v)cars.push([ser,c])}
   const num=x=>parseInt(x)||0;
@@ -1374,14 +1391,15 @@ async function openPilot(name,ctx){
   const wins=v.car.reduce((a,r)=>a+num(r[4]),0),pods=v.car.reduce((a,r)=>a+num(r[5]),0);
   const yrs=v.car.map(r=>parseInt(r[0])).filter(Boolean);
   h+='<p style="margin:12px 0 4px;font-size:17px">Pilote '+esc(NAT[v.c]||v.c)+(v.b?', né le '+esc(fd(v.b))+' ('+age+' ans)':'')+'.'+(yrs.length?' En course depuis '+Math.min(...yrs)+'.':'')+'</p>';
-  if(cars.length)h+='<div class="ctrls" style="margin:8px 0">'+cars.map(([ser,c])=>'<span class="carcell" data-sheet="'+ser+':'+esc(c.n)+':cur" title="Fiche de la voiture">'+carSide(livOf(ser,c.n,c.mk),70)+badge(livOf(ser,c.n,c.mk),c.n)+' <span class="note">'+esc(c.mk)+' '+(ser==='wec'?'WEC':'IMSA')+' '+((INF.data&&INF.data.season)||2027)+'</span></span>').join('')+'</div>';
+  if(v.new&&Date.now()-Date.parse(v.new)<14*864e5)h+='<p style="margin:8px 0 0"><span class="qtag g">nouveau</span> Fiche créée le '+esc(fd(v.new))+', après l\'annonce de son engagement.</p>';
+  h+=carChips(cars);
   h+='<div class="stats"><div><b>'+champs.length+'</b><span>Titre'+(champs.length>1?'s':'')+'</span></div><div><b>'+lmWins.length+'</b><span>Victoire'+(lmWins.length>1?'s':'')+' au Mans</span></div><div><b>'+v.lm.length+'</b><span>Départ'+(v.lm.length>1?'s':'')+' au Mans</span></div><div><b>'+wins+'</b><span>Victoires en carrière</span></div><div><b>'+pods+'</b><span>Podiums en carrière</span></div></div>';
   if(champs.length||lmWins.length||lmCls.length)h+='<h3 style="margin:14px 0 6px">Palmarès</h3><ul class="moves">'+champs.map(x=>'<li>Champion · '+esc(x)+'</li>').join('')+lmWins.map(r=>'<li>Vainqueur des 24 Heures du Mans '+esc(r[0])+' <span class="note">· '+esc(r[2])+'</span></li>').join('')+lmCls.map(r=>'<li>Vainqueur de catégorie au Mans '+esc(r[0])+' <span class="note">· '+esc(r[3])+', '+esc(r[2])+'</span></li>').join('')+'</ul>';
   if(v.lm.length)h+='<h3 style="margin:16px 0 6px">24 Heures du Mans</h3><div class="scroll"><table><thead><tr><th class="n">Année</th><th>Équipe</th><th>Voiture</th><th>Catégorie</th><th class="c">Général</th><th class="c">Catégorie</th></tr></thead><tbody>'+[...v.lm].reverse().map(r=>'<tr><td class="n">'+esc(r[0])+'</td><td class="w">'+esc(r[1])+'</td><td class="w">'+esc(r[2])+'</td><td>'+esc(r[3])+'</td>'+res(frPos(r[4]).replace('1er','1').replace(/^(\d+)e$/,'$1'))+'<td class="c">'+esc(frPos(r[5]))+'</td></tr>').join('')+'</tbody></table></div>';
   const rows=[...v.car].reverse().filter(r=>!pilEndu||ENDU.test(r[1]));
   h+='<div class="tools" style="margin-top:16px"><h3 style="margin:0">Carrière saison par saison</h3><div class="seg" role="group" aria-label="Filtre"><button id="pfE" aria-pressed="'+pilEndu+'">Endurance</button><button id="pfA" aria-pressed="'+!pilEndu+'">Tout</button></div></div>';
   h+='<div class="scroll"><table><thead><tr><th class="n">Saison</th><th>Championnat</th><th>Équipe</th><th class="n">Courses</th><th class="n">Vict.</th><th class="n">Podiums</th><th class="n">Points</th><th class="c">Classement</th></tr></thead><tbody>'+(rows.map(r=>{const nr=!/^\d+$/.test(r[3]||'');return '<tr><td class="n">'+esc(r[0])+'</td><td class="w">'+esc(r[1])+'</td><td class="w">'+esc(r[2])+'</td>'+(nr?'<td colspan="5" class="note w">'+esc(r[3]||'')+'</td>':'<td class="n">'+esc(r[3])+'</td><td class="n">'+esc(r[4])+'</td><td class="n">'+esc(r[5])+'</td><td class="n">'+esc(r[6])+'</td><td class="c'+(/^1st/i.test(r[7])?' r1':/^2nd/i.test(r[7])?' r2':/^3rd/i.test(r[7])?' r3':'')+'">'+esc(frPos(r[7]))+'</td>')+'</tr>'}).join('')||'<tr><td colspan="8" class="note">Aucune saison dans ce filtre.</td></tr>')+'</tbody></table></div>';
-  h+='<p class="note" style="margin-top:10px">Source : <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(v.title.replace(/ /g,'_'))+'">fiche Wikipédia de '+esc(v.n)+'</a> (en anglais), relevée le 10 décembre 2026. « Victoires » et « podiums » additionnent toutes les catégories et séries.</p>';
+  h+='<p class="note" style="margin-top:10px">Source : <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(v.title.replace(/ /g,'_'))+'">fiche Wikipédia de '+esc(v.n)+'</a> (en anglais), relue chaque semaine. « Victoires » et « podiums » additionnent toutes les catégories et séries.</p>';
   $('#cdBody').innerHTML=h;$('#cdBody').scrollTop=0;
   $('#cdClose').onclick=()=>dlg.close();
   $('#pfE').onclick=()=>{pilEndu=true;openPilot(name,ctx)};$('#pfA').onclick=()=>{pilEndu=false;openPilot(name,ctx)};
