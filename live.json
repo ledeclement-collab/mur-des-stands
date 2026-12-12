@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-12",
+   "series": "IMSA",
+   "title": "Nato, Wayne Taylor Racing Cadillac stand fastest overall as Daytona IMSA Test concludes",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/nato-cadillac-stand-fastest-overall-as-daytona-imsa-test-concludes/10882361/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
    "date": "2026-12-11",
    "series": "IMSA",
    "title": "Daytona Friday Notebook",
@@ -552,16 +559,9 @@
    "title": "Myers Riley Motorsports adds Matt Campbell to 2027 Daytona 24 roster",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/myers-riley-motorsports-adds-matt-campbell-to-2027-daytona-24-roster/10880206/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-02",
-   "series": "WEC",
-   "title": "Ford GT41's naturally-aspirated V8 earns \"best-sounding\" praise from Logan Sargeant",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/ford-gt41s-naturally-aspirated-v8-earns-best-sounding-praise-from-logan-sargeant/10879842/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-11T23:19+00:00"
+ "updated": "2026-12-12T01:46+00:00"
 }
