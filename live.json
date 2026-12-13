@@ -108,13 +108,6 @@
   {
    "date": "2026-12-11",
    "series": "IMSA",
-   "title": "BMW’s Vanthoor Paces Night Session at Daytona",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/bmws-vanthoor-paces-night-session-at-daytona/"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
    "title": "Porsche Penske Bookends IMSA Sanctioned Test With 1-2 In  Final Session",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/11/porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session.html?utm_source=rss&utm_medium=rss&utm_campaign=porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session"
@@ -181,6 +174,13 @@
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "BMW’s Vanthoor Paces Night Session at Daytona",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/bmws-vanthoor-paces-night-session-at-daytona/"
   },
   {
    "date": "2026-12-11",
@@ -563,5 +563,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-13T17:18+00:00"
+ "updated": "2026-12-13T19:21+00:00"
 }
