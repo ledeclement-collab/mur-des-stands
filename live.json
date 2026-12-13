@@ -219,13 +219,6 @@
   },
   {
    "date": "2026-12-10",
-   "series": "IMSA",
-   "title": "Millroy Back Behind The Wheel For The First Time Since Shanghai Accident",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/10/millroy-back-behind-the-wheel-for-the-first-time-since-shanghai-accident.html?utm_source=rss&utm_medium=rss&utm_campaign=millroy-back-behind-the-wheel-for-the-first-time-since-shanghai-accident"
-  },
-  {
-   "date": "2026-12-10",
    "series": "WEC · IMSA",
    "title": "FIA locks in 2030 WEC Hypercar framework, but major questions remain",
    "source": "Motorsport.com",
@@ -251,6 +244,13 @@
    "title": "Full 2027 Rolex 24 at Daytona entry list",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/full-2027-rolex-24-at-daytona-entry-list/10881916/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-10",
+   "series": "IMSA",
+   "title": "Millroy Back Behind The Wheel For The First Time Since Shanghai Accident",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/10/millroy-back-behind-the-wheel-for-the-first-time-since-shanghai-accident.html?utm_source=rss&utm_medium=rss&utm_campaign=millroy-back-behind-the-wheel-for-the-first-time-since-shanghai-accident"
   },
   {
    "date": "2026-12-10",
@@ -563,5 +563,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-13T15:18+00:00"
+ "updated": "2026-12-13T17:18+00:00"
 }
