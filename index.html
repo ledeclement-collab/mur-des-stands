@@ -262,6 +262,13 @@ tr.qout td{color:var(--mut)}
 .nopt{color:var(--ink);display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35;min-height:44px;cursor:pointer}.nopt input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--red)}
 .linkbtn{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}
 .heat td,.heat th{min-width:4.4em}.rpseek{display:flex;align-items:center;gap:8px;flex:1 1 16em;font-size:15px}.rpseek input{flex:1;min-width:8em}#rpPos{font-variant-numeric:tabular-nums;white-space:nowrap}#bWtab tr.bwr td{border-bottom:0;padding-bottom:2px}#bWtab tr.bwn td{font-size:13px;color:var(--mut);white-space:normal;padding-top:0}#bWtab td,#bWtab th{min-width:4em}.heat td:first-child{min-width:7em}
+.prlist{list-style:none;margin:0;padding:0}.prlist li{display:grid;grid-template-columns:2.2em 12px minmax(0,1fr) minmax(5em,9em) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prrk{font:700 26px/1 "Barlow Condensed",sans-serif;text-align:center}.prmk{width:12px;height:36px;border-radius:3px;background:var(--c)}
+.prname{display:flex;flex-direction:column;gap:2px;min-width:0}.prname b{font:700 21px/1.1 "Barlow Condensed",sans-serif}.prname .note{font-size:13px}
+.prbar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}.prbar i{display:block;height:100%;border-radius:5px}
+.prrange{position:relative;height:14px;background:var(--panel);border-radius:7px}.prrange i{position:absolute;top:2px;bottom:2px;border-radius:5px;opacity:.55}.prrange b{position:absolute;top:-2px;width:3px;height:18px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.prlist.fc li{grid-template-columns:2.2em 12px minmax(0,1fr) minmax(5em,10em)}.prwhy{grid-column:3/-1;font-size:14px}.prwhy summary{min-height:30px;font-size:14px;color:var(--red)}.prwhy ul{margin:4px 0;padding-left:18px}
+@media(max-width:600px){.prlist li{grid-template-columns:1.8em 10px minmax(0,1fr) 5.5em}.prsp{grid-column:3/-1}.prlist.fc li{grid-template-columns:1.8em 10px minmax(0,1fr) 6em}}
 tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
 #qRes table td,#qLiveTb td{vertical-align:middle}
 .qgrp td{white-space:normal}
@@ -275,6 +282,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     <a href="#live">Course en direct</a>
     <a href="#qualifs">Qualifications</a>
     <a href="#bop">BoP</a>
+    <a href="#forces">Power ranking</a>
     <a href="#infos" id="navInfos">Infos</a>
     <a href="#saison" id="navSaison">Championnat 2027</a>
     <a href="#comprendre">Comprendre la stratégie</a>
@@ -298,11 +306,12 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
 </nav>
 <div class="moresheet" id="moreSheet" hidden>
   <a href="#" id="openNotif">Notifications</a>
+  <a href="#forces">Power ranking constructeurs</a>
   <a href="#bop">Équilibre des performances (BoP)</a>
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 12/12/2026 23h44</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 13/12/2026 21h13</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -401,10 +410,22 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <div id="bPace"></div>
 </section>
 
+<section class="view" id="v-forces">
+  <div class="bar"><div><h1>Power ranking constructeurs</h1><p class="note" style="margin:6px 0 0">Quelle marque est vraiment la plus rapide, course après course ? Pas forcément la première au championnat.</p></div></div>
+  <div class="sertabs" role="tablist" aria-label="Championnat" id="prSer"><button role="tab" data-prser="wec" aria-selected="true">WEC Hypercar</button><button role="tab" data-prser="imsa" aria-selected="false">IMSA GTP</button></div>
+  <div class="qchips" id="prYears" role="group" aria-label="Saison"></div>
+  <h2 style="margin-top:8px">Classement des forces</h2>
+  <div id="prNow"></div>
+  <details class="qhelp"><summary>Comment c'est calculé</summary><p>Pour chaque course, on prend le meilleur tour de chaque marque en qualifs et en course, et on mesure son écart en % avec la marque la plus rapide. La moyenne des deux donne l'indice de vitesse de la course. Le classement fait la moyenne de toutes les courses, en donnant plus de poids aux plus récentes : chaque course plus ancienne compte 20 % de moins. Il suit donc la forme du moment. La petite courbe montre l'indice course par course : en haut, la marque la plus rapide ce jour-là.</p><p class="note">Limites : un meilleur tour ne dit pas tout sur le rythme d'un relais, et la BoP change à chaque course. C'est une mesure de vitesse pure, pas un pronostic de résultats.</p></details>
+  <h2 style="margin-top:26px" id="prFcT">Prévisionnel 2027</h2>
+  <div id="prFc"></div>
+</section>
+
 <section class="view" id="v-saison">
   <div class="bar"><div><h1 id="sTitle">Championnat 2027</h1><p class="note" id="sSrc" style="margin:6px 0 0"></p></div>
     <div class="seg" role="group" aria-label="Série" id="sSer"><button data-ser="wec" aria-pressed="true">WEC Hypercar</button><button data-ser="imsa">IMSA GTP</button></div></div>
   <div class="nextrow" id="sNext"></div>
+  <p style="margin:10px 0 0"><a href="#forces">Qui est vraiment le plus rapide ? Voir le power ranking et le prévisionnel</a></p>
   <div id="sProg"></div>
   <div class="champ" id="sLead" style="margin-top:16px"></div>
   <div class="cols">
@@ -1998,14 +2019,94 @@ function rpBox(){
   msg.innerHTML='<b>Rejeu</b> de la vraie course, avec les données officielles du chronométrage IMSA tour par tour. Le classement stratégique calcule comme en direct, sans connaître la suite. Vitesse <b>×'+RP.speed+'</b> : une heure de course en '+(3600/RP.speed<60?Math.round(3600/RP.speed)+' s':fmtDur(3600/RP.speed))+'.';
 }
 
-const VIEWS=['bop','live','qualifs','infos','saison','comprendre','championnats','plateau','outil'];
+// ================= Power ranking constructeurs =================
+// Indice de vitesse d'une marque sur une course : moyenne de son écart (en %) au meilleur tour en qualifs et au meilleur tour en course.
+// Classement : moyenne pondérée, les courses récentes comptant plus (×0,8 par course d'ancienneté).
+function powerRank(ser,season){
+  const R=paceTable(ser,season,'race'),Q=paceTable(ser,season,'qualif');
+  const rnds=[...new Set([...R.cols,...Q.cols].map(c=>c.rnd))].sort((a,b)=>a-b);
+  const names={};[...R.cols,...Q.cols].forEach(c=>names[c.rnd]=c.name);
+  const makes=[...new Set([...R.makes,...Q.makes].map(m=>m.m))];
+  const v=(m,r)=>{const a=R.cell[m+'|'+r],b=Q.cell[m+'|'+r];return a!=null&&b!=null?(a+b)/2:a!=null?a:b!=null?b:null};
+  const idxOf=(m,upto)=>{let s=0,w=0;const rs=rnds.filter(r=>r<=upto);rs.forEach((r,i)=>{const x=v(m,r);if(x==null)return;const k=Math.pow(.8,rs.length-1-i);s+=k*x;w+=k});return w?s/w:null};
+  const last=rnds[rnds.length-1],prev=rnds[rnds.length-2];
+  const rows=makes.map(m=>{const ser_=rnds.map(r=>v(m,r));const got=ser_.filter(x=>x!=null);
+    return {m,idx:idxOf(m,last),prevIdx:prev!=null?idxOf(m,prev):null,mean:got.length?got.reduce((a,b)=>a+b,0)/got.length:null,n:got.length,series:ser_,best:rnds.filter(r=>v(m,r)!=null&&v(m,r)<.0005).length}}).filter(r=>r.idx!=null).sort((a,b)=>a.idx-b.idx);
+  const prevOrder=prev!=null?[...rows].filter(r=>r.prevIdx!=null).sort((a,b)=>a.prevIdx-b.prevIdx).map(r=>r.m):[];
+  rows.forEach((r,i)=>{r.rank=i+1;const p=prevOrder.indexOf(r.m);r.move=p>=0?p+1-r.rank:null});
+  return {rows,rnds,names};
+}
+// Prévisionnel 2027 : niveau 2026 (forme de fin de saison et moyenne), corrigé par ce qu'on sait de l'intersaison.
+const FORE27={
+ wec:{newcomer:.75,items:{
+  Toyota:{adj:0,unc:.25,why:'Voiture inchangée ; Kévin Estre remplace Mike Conway, parti à la retraite.'},
+  Ferrari:{adj:-.15,unc:.3,why:'La 499 P2 utilise plusieurs « jokers » d\'évolution (nouvelle carrosserie) après une saison 2026 parfois en retrait. La BoP reprendra une partie du gain.',src:'https://sportscar365.com/lemans/wec/ferrari-reveals-499-p2-name-for-updated-hypercar/'},
+  BMW:{adj:0,unc:.25,why:'Pas d\'évolution prévue pour 2027 : BMW veut exploiter la grosse mise à jour de 2026 (aéro et refroidissement).',src:'https://sportscar365.com/lemans/wec/bmw-rules-out-evo-joker-for-2027-hints-at-2028-changes/'},
+  Cadillac:{adj:0,unc:.25,why:'Pas d\'annonce technique ; équipages renforcés (da Costa, Taylor).'},
+  Genesis:{adj:-.15,unc:.35,why:'Deuxième saison : l\'équipe connaît mieux la voiture et dispose de jokers d\'évolution, mais doit encore grandir.',src:'https://sportscar365.com/lemans/wec/derani-genesis-next-step-will-be-critical-to-ensure-sucess/'},
+  'Aston Martin':{adj:0,unc:.3,why:'Pas d\'annonce technique ; Victor Martins arrive d\'Alpine.'},
+  McLaren:{adj:0,unc:.5,why:'Nouvelle venue (châssis Dallara, équipe United Autosports). Essai de 30 heures réussi dès l\'été 2026, programme jugé en avance. Une première saison reste presque toujours difficile.',src:'https://sportscar365.com/lemans/wec/mclaren-has-great-buzz-after-completing-30-hour-mcl-hy-test/'},
+  Ford:{adj:0,unc:.5,why:'Nouvelle venue (base Oreca, comme l\'Alpine qui était rapide en 2026). Essai de 30 heures bouclé à Aragon ; l\'équipe travaille encore la fiabilité des systèmes.',src:'https://sportscar365.com/lemans/wec/rockenfeller-developing-ford-gt41s-systems-the-biggest-focus/'}}},
+ imsa:{newcomer:.75,test:{label:'essai officiel de Daytona (10-12 déc. 2026)',src:'https://imsa.results.alkamelcloud.com/',gap:{Cadillac:0,BMW:.31,Porsche:.36,'Aston Martin':.53},w:.35},items:{
+  Porsche:{adj:0,unc:.25,why:'Championne des équipes en 2026 ; la JDC-Miller passe en version 2026.'},
+  Cadillac:{adj:0,unc:.25,why:'Championne 2026 (pilotes et constructeurs). Meilleur tour de l\'essai de Daytona.'},
+  BMW:{adj:0,unc:.25,why:'Pas d\'évolution pour 2027. Dan Harper arrive en GTP.',src:'https://sportscar365.com/lemans/wec/bmw-rules-out-evo-joker-for-2027-hints-at-2028-changes/'},
+  'Aston Martin':{adj:0,unc:.3,why:'Valkyrie au poids plancher toute la saison 2026 ; peu de marge de BoP supplémentaire.'}}}
+};
+function forecast(ser){
+  const F=FORE27[ser],P=powerRank(ser,2026);const lineup=[...new Set(grid(ser).map(c=>c.mk))];
+  const base={};P.rows.forEach(r=>base[r.m]=(r.idx+r.mean)/2);
+  const out=lineup.map(m=>{const it=F.items[m]||{adj:0,unc:.4,why:''};const nc=base[m]==null;let x=nc?F.newcomer:base[m];let why=[nc?'Nouvelle venue : on part d\'un retard type de première saison (+'+F.newcomer.toFixed(2).replace('.',',')+' %, comme Genesis en 2026).':'Niveau 2026 : +'+base[m].toFixed(2).replace('.',',')+' %.'];
+    if(F.test&&F.test.gap[m]!=null){x=x*(1-F.test.w)+F.test.gap[m]*F.test.w;why.push('Essai de Daytona : +'+F.test.gap[m].toFixed(2).replace('.',',')+' % (compte pour '+Math.round(F.test.w*100)+' %, car on n\'y montre pas tout).')}
+    x+=it.adj||0;if(it.why)why.push(it.why);return {m,x,unc:it.unc,why,src:it.src,nc}});
+  // la BoP rapproche les voitures : l'écart prévu est resserré
+  const mn=Math.min(...out.map(o=>o.x));out.forEach(o=>o.x=(o.x-mn)*.8);
+  return out.sort((a,b)=>a.x-b.x);
+}
+// Après quelques courses 2027, la prévision cède la place aux chronos : la prévision vaut deux courses.
+function blended(ser,season){const P=powerRank(ser,season);const F=forecast(ser);const k=2;
+  return F.map(f=>{const r=P.rows.find(x=>x.m===f.m);const n=r?r.n:0;const x=r?(f.x*k+r.mean*n)/(k+n):f.x;return {...f,x,n,unc:f.unc*k/(k+n)}}).sort((a,b)=>a.x-b.x)}
+let prSer=store.get('mds-prser','wec'),prSeason=null;
+const pct=x=>'+'+x.toFixed(2).replace('.',',')+' %';
+function spark(vals){const v=vals.map(x=>x==null?null:Math.min(2,x));const W=120,H=28;const n=v.length;if(n<2)return '';const X=i=>4+(W-8)*i/(n-1),Y=x=>3+(H-6)*x/2;let d='',on=false;v.forEach((x,i)=>{if(x==null){on=false;return}d+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1);on=true});
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><line x1="4" x2="'+(W-4)+'" y1="3" y2="3" stroke="var(--grn)" stroke-dasharray="2 3"/><path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'+v.map((x,i)=>x==null?'':'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x).toFixed(1)+'" r="'+(x<.0005?3:2)+'" fill="'+(x<.0005?'var(--grn)':'var(--ink)')+'"/>').join('')+'</svg>'}
+function champPos(ser,season,m){
+  if(String(season)==='2026'){const L=ser==='wec'?WEC_MAN:IMSA_MAN;const i=L.findIndex(x=>x[0]===m);return i>=0?i+1:null}
+  const st=(CH.live&&CH.live[ser])||(INF.data&&INF.data.standings&&INF.data.standings[ser]);const mk=st&&st.makers;if(!mk)return null;const r=mk.find(x=>x.name===m);return r?r.pos:null}
+const mkChip=m=>'<span class="prmk" style="--c:'+colOf(m)+'"></span>';
+function renderPR(){
+  document.querySelectorAll('#prSer [data-prser]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.prser===prSer)));
+  const cur=String((INF.data&&INF.data.season)||2027);const ys=[...new Set(['2026',...qSeasonsFor(prSer),cur])].sort();
+  if(!prSeason||!ys.includes(String(prSeason)))prSeason=qSeasonsFor(prSer).includes(cur)?cur:'2026';
+  $('#prYears').innerHTML=ys.map(y=>'<button data-pry="'+y+'" aria-pressed="'+(y===String(prSeason))+'">Saison '+y+'</button>').join('');
+  const P=powerRank(prSer,prSeason);let h='';
+  if(!P.rows.length)h='<p class="note">Le classement apparaîtra après la première course de la saison '+prSeason+'. En attendant, regardez le prévisionnel ci-dessous.</p>';
+  else{
+    const mx=Math.max(.5,...P.rows.map(r=>r.idx));const lastName=P.names[P.rnds[P.rnds.length-1]]||'';
+    h+='<p class="note" style="margin:0 0 8px">Après '+P.rnds.length+' course'+(P.rnds.length>1?'s':'')+(lastName?' (dernière : '+esc(lastName)+')':'')+'. Mis à jour automatiquement après chaque séance.</p><ol class="prlist">'+P.rows.map(r=>{const cp=champPos(prSer,prSeason,r.m);
+      return '<li><span class="prrk">'+r.rank+'</span>'+mkChip(r.m)+'<span class="prname"><b>'+esc(r.m)+'</b><span class="note">'+(r.idx<.0005?'référence':pct(r.idx)+' (≈ '+(r.idx).toFixed(2).replace('.',',')+' s au tour)')+(r.move?' · <span class="'+(r.move>0?'up':'dn')+'">'+(r.move>0?'▲':'▼')+Math.abs(r.move)+'</span>':'')+'</span><span class="note">'+(r.best?r.best+' fois la plus rapide · ':'')+(cp?cp+(cp===1?'er':'e')+' au championnat':'')+'</span></span><span class="prbar"><i style="width:'+Math.max(2,100*(1-r.idx/mx/1.15))+'%;background:'+colOf(r.m)+'"></i></span><span class="prsp">'+spark(r.series)+'</span></li>'}).join('')+'</ol>';
+    const fastest=P.rows[0],champ=P.rows.slice().sort((a,b)=>(champPos(prSer,prSeason,a.m)||99)-(champPos(prSer,prSeason,b.m)||99))[0];
+    if(fastest&&champ&&fastest.m!==champ.m&&champPos(prSer,prSeason,champ.m))h+='<div class="qstake">La plus rapide n\'est pas la première au championnat : <b>'+esc(fastest.m)+'</b> est devant au chrono, <b>'+esc(champ.m)+'</b> mène au classement des constructeurs. En endurance, les points se gagnent aussi avec la fiabilité, les arrêts et la stratégie.</div>';
+  }
+  $('#prNow').innerHTML=h;
+  // prévisionnel
+  const B=String(prSeason)==='2026'?null:blended(prSer,prSeason);const F=B||forecast(prSer);const fmx=Math.max(.6,...F.map(f=>f.x+f.unc));
+  $('#prFcT').textContent=B&&B.some(f=>f.n)?'Prévisionnel 2027, corrigé par les courses déjà disputées':'Prévisionnel 2027';
+  $('#prFc').innerHTML='<ol class="prlist fc">'+F.map((f,i)=>{const lo=Math.max(0,f.x-f.unc),hi=f.x+f.unc;
+    return '<li><span class="prrk">'+(i+1)+'</span>'+mkChip(f.m)+'<span class="prname"><b>'+esc(f.m)+'</b>'+(f.nc?' <span class="qtag g">nouveau</span>':'')+'<span class="note">'+(f.x<.0005?'référence':'≈ '+pct(f.x))+' · entre '+pct(lo).replace('+0,00 %','0 %')+' et '+pct(hi)+'</span></span><span class="prrange"><i style="left:'+(100*lo/fmx)+'%;width:'+Math.max(2,100*(hi-lo)/fmx)+'%;background:'+colOf(f.m)+'"></i><b style="left:'+(100*f.x/fmx)+'%"></b></span><details class="prwhy"><summary>Pourquoi</summary><ul>'+f.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+(f.src?'<a href="'+esc(f.src)+'">source</a>':'')+'</details></li>'}).join('')+'</ol>'
+    +'<p class="note">Lecture : écart de vitesse prévu avec la marque la plus rapide, et la fourchette probable (barre). Point de départ : le niveau de chaque marque en 2026 (forme de fin de saison et moyenne). Ajouts : les nouveautés annoncées pendant l\'intersaison'+(FORE27[prSer].test?' et l\'essai officiel de Daytona':'')+'. L\'écart est resserré de 20 %, parce que la BoP rapproche les voitures. Ce n\'est pas un pronostic de résultats : la fiabilité, les arrêts et la chance comptent autant que la vitesse. Dès les premières courses, la prévision se mélange aux vrais chronos : elle compte pour deux courses, puis pèse de moins en moins.</p>';
+}
+$('#prSer').addEventListener('click',e=>{const b=e.target.closest('[data-prser]');if(!b)return;prSer=b.dataset.prser;store.set('mds-prser',prSer);prSeason=null;renderPR()});
+$('#prYears').addEventListener('click',e=>{const b=e.target.closest('[data-pry]');if(b){prSeason=b.dataset.pry;renderPR()}});
+
+const VIEWS=['forces','bop','live','qualifs','infos','saison','comprendre','championnats','plateau','outil'];
 function route(){let h=location.hash.slice(1);if(h==='actus')h='infos';const v=VIEWS.includes(h)?h:'live';if(v==='infos')setTimeout(markSeen,1500);
   const dlg=$('#carDlg');if(dlg&&dlg.open)dlg.close();
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav.tabs a,.bottomnav a,.moresheet a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#bnMore').classList.toggle('on',['comprendre','championnats','outil','bop'].includes(v));$('#moreSheet').hidden=true;$('#bnMore').setAttribute('aria-expanded','false');
+  $('#bnMore').classList.toggle('on',['comprendre','championnats','outil','bop','forces'].includes(v));$('#moreSheet').hidden=true;$('#bnMore').setAttribute('aria-expanded','false');
   if(route.prev&&route.prev!==v)window.scrollTo(0,0);route.prev=v;
-  if(v==='live'&&R)render();if(v==='qualifs')renderQualifs();if(v==='bop')renderBop()}
+  if(v==='live'&&R)render();if(v==='qualifs')renderQualifs();if(v==='bop')renderBop();if(v==='forces')renderPR()}
 addEventListener('hashchange',route);
 $('#bnMore').addEventListener('click',e=>{e.stopPropagation();const sh=$('#moreSheet');sh.hidden=!sh.hidden;$('#bnMore').setAttribute('aria-expanded',String(!sh.hidden))});
 document.addEventListener('click',e=>{const sh=$('#moreSheet');if(!sh.hidden&&!e.target.closest('#moreSheet,#bnMore')){sh.hidden=true;$('#bnMore').setAttribute('aria-expanded','false')}});
