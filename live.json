@@ -177,17 +177,17 @@
   },
   {
    "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Daytona offers front stretch grandstand tickets for Rolex 24",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/daytona-offers-front-stretch-grandstand-tickets-for-rolex-24"
-  },
-  {
-   "date": "2026-12-11",
    "series": "WEC",
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Daytona offers front stretch grandstand tickets for Rolex 24",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/11/daytona-offers-front-stretch-grandstand-tickets-for-rolex-24"
   },
   {
    "date": "2026-12-11",
@@ -563,5 +563,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-13T13:33+00:00"
+ "updated": "2026-12-13T15:18+00:00"
 }
