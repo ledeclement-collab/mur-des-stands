@@ -312,7 +312,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 14h55</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 15h03</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -934,7 +934,7 @@ function ingest(d){
     }
     if(r.comp){if(r.comp!==s.comp&&s.comp)addLive('#'+r.n+' : pneus '+COMP[r.comp].n.toLowerCase()+'s');if(r.comp!==s.comp)s.compSince=s.stops.length;s.comp=r.comp;if(!r.inPit&&!s.inPitAt)s.compStale=false}
     if(r.inPit&&!s.inPitAt){const ls=s.stops.length?s.stops[s.stops.length-1]:0;const pts=s.L.filter(x=>!x.pit&&!x.y&&x.lap>ls).map(x=>[x.lap,x.t]);if(s.comp&&!s.compStale&&pts.length>=5)lstate.compDeg[s.comp].push(slopeOf(pts));if(s.comp)s.compStale=true;s.inPitAt=now;s.wasPit=true;addLive('#'+r.n+' entre aux stands (tour '+r.laps+')')}
-    if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap);(s.stopYc=s.stopYc||[]).push(s.yCum||0)}}
+    if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;if(s.stops.length){(s.stopDur=s.stopDur||[])[s.stops.length-1]=dur}if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap);(s.stopYc=s.stopYc||[]).push(s.yCum||0)}}
     if(r.pits!=null&&r.pits>s.pits){for(let i=s.pits;i<r.pits;i++){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap||(now-(lstate.yEnd||0)<90));(s.stopYc=s.stopYc||[]).push(s.yCum||0)}s.pits=r.pits}
     if(r.best)s.best=r.best;
     s.row=r;
@@ -967,7 +967,13 @@ function buildLiveVM(rows){
   const classPace=median(allHist)||(trackNow()?trackNow()[3]:100);
   // un relais arrêté pendant une neutralisation est écourté par choix : seuls les relais finis sous drapeau vert disent l'autonomie réelle
   const FF=(window.MDS_TUNE||{}).ff??.4;
-  const stintsOf=n=>{const s=lstate.cars[n],y=s.stopY||[],yc=s.stopYc||[],o={all:[],green:[]};let prev=s.fromStart?0:null,prevY=0;s.stops.forEach((m,i)=>{if(prev!=null){const d=m-prev-(1-FF)*((yc[i]||0)-prevY);if(m-prev>4){o.all.push(d);if(!y[i])o.green.push(d)}}prev=m;prevY=yc[i]||0});return o};
+  // un arrêt plus court qu'un plein complet n'a rempli qu'une partie du réservoir (ravitaillement partiel, pneus seuls…)
+  const PD=lstate.pitDur.filter(d=>d>8&&d<240),FULL=PD.length>=4?PD.slice().sort((a,b)=>a-b)[Math.floor(.75*(PD.length-1))]:null,BASE=FULL?Math.min(FULL*.6,PD.slice().sort((a,b)=>a-b)[Math.floor(.05*(PD.length-1))]):null;
+  // la durée d'un arrêt dépend surtout des pneus (changés ou gardés) : un plein sans pneus reste un plein.
+  // Seul un arrêt beaucoup plus court que la normale trahit un ravitaillement éclair, des pneus seuls ou une pénalité.
+  const TUf=window.MDS_TUNE||{},FTH=TUf.fth??.5,FSV=TUf.fsv??.35;
+  const fillOf=d=>{if(!FULL||d==null||TUf.nofill)return 1;return d<FULL*FTH?FSV:1};
+  const stintsOf=n=>{const s=lstate.cars[n],y=s.stopY||[],yc=s.stopYc||[],o={all:[],green:[]};let prev=s.fromStart?0:null,prevY=0;const sd=s.stopDur||[];s.stops.forEach((m,i)=>{if(prev!=null){const fs=i>0?fillOf(sd[i-1]):1;const d=(m-prev-(1-FF)*((yc[i]||0)-prevY))/(fs>=.5?fs:1);if(m-prev>4&&(i===0||fs>=.5)){o.all.push(d);if(!y[i])o.green.push(d)}}prev=m;prevY=yc[i]||0});return o};
   const q75=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(.75*(b.length-1))]};
   const carStints=n=>{const o=stintsOf(n);return o.green.length>=3?o.green:[]};
   const SO=rows.map(r=>stintsOf(r.n)),gAll=SO.flatMap(o=>o.green),aAll=SO.flatMap(o=>o.all);
@@ -983,7 +989,7 @@ function buildLiveVM(rows){
   const fcyF=lstate.yLaps.length>=4?Math.max(1.15,median(lstate.yLaps)/classPace):1.55;
   const bestAll=Math.min(...rows.map(r=>lstate.cars[r.n].best||Infinity));
   const list=rows.map(r=>{const s=lstate.cars[r.n];const p=cleanPace(s)||classPace;
-    const known=s.fromStart||s.stops.length>0;const lastStop=s.stops.length?s.stops[s.stops.length-1]:0;const yAtStop=(s.stopYc&&s.stopYc.length)?s.stopYc[s.stopYc.length-1]:0;const since=known?r.laps-lastStop-(1-FF)*((s.yCum||0)-yAtStop):null;
+    const known=s.fromStart||s.stops.length>0;const lastStop=s.stops.length?s.stops[s.stops.length-1]:0;const yAtStop=(s.stopYc&&s.stopYc.length)?s.stopYc[s.stopYc.length-1]:0;const lastFill=s.stops.length?fillOf((s.stopDur||[])[s.stops.length-1]):1;const since=known?r.laps-lastStop-(1-FF)*((s.yCum||0)-yAtStop):null;
     const own=carStints(r.n);const ownM=own.length?median(own):null;
     // la BoP fixe l'énergie par relais marque par marque : on regroupe les relais des voitures d'une même marque
     const mkS=!(window.MDS_TUNE||{}).mk?null:makeStint(mkOf(source,r.n,r.model+' '+r.team).mk);
@@ -994,7 +1000,7 @@ function buildLiveVM(rows){
     const e=mkOf(source,r.n,r.model+' '+r.team);
     const gap=gapToSecs(r.gap,classPace);
     return {n:r.n,mk:e.mk,model:e.model||r.model,team:e.team||r.team,drv:r.driver?r.driver+(e.drv&&e.drv.length?' · équipage : '+drvTxt(e.drv):''):drvTxt(e.drv),laps:r.laps,gap:isFinite(gap)?gap:0,lapsDown:/l/i.test(r.gap)?parseInt(r.gap)||0:0,gapRaw:r.gap,last:r.last,lastCls:r.last&&r.last<=bestAll+.001?'fl':r.last&&s.best&&r.last<=s.best+.001?'pb':'',pace:p,best:s.best,
-      lapsLeft:known?Math.max(0,st-since):st/2,ePct:known?Math.max(0,100*(1-since/st)):50,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
+      lapsLeft:known?Math.max(0,st*lastFill-since):st/2,ePct:known?Math.max(0,100*(lastFill-since/st)):50,lastFill,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
       stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!allSt.length,lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace),driver:s.driver||r.driver||'',lapLog:s.L.slice(-40),...crewPaces(s.dStats,s.driver||r.driver,p)}});
   const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
   list.forEach(c=>{const s=lstate.cars[c.n];applyTyres(c,s.stops.length-(s.compSince||0),TYRE_T[source]||22);if(c.tyreLimited){const since=c.unk?null:c.fuelStint-c.lapsLeft;if(since!=null){c.lapsLeft=Math.max(0,c.stint-since);c.ePct=Math.max(0,100*(1-since/c.stint))}}});
@@ -1107,6 +1113,8 @@ function stratRead(c,vm){
   const out=[],loss=Math.round(c.loss||vm.loss||60),fl=vm.fcyLoss||Math.round(loss/1.55),rem=c.remT||0,lapsRem=rem/(c.pace||100);
   const cars=vm.cars,ahead=cars.find(x=>x.tPos===c.tPos-1),sAhead=cars.find(x=>x.sPos===c.sPos-1),sBehind=cars.find(x=>x.sPos===c.sPos+1);
   if(c.inPit)return [['stand','Au stand : les secondes perdues ici se rattrapent rarement en piste. Un arrêt réussi vaut un dépassement.']];
+  // 0. dernier arrêt très court : réservoir pas plein
+  if(c.lastFill!=null&&c.lastFill<1&&!c.unk)out.push(['fuel','Son dernier arrêt a été très court, moins de la moitié d\'un arrêt normal : ravitaillement éclair, pneus seuls ou pénalité. Le réservoir n\'est pas plein, il lui reste ≈ '+Math.floor(c.lapsLeft)+' tours avant de devoir revenir.','spaBMW']);
   // 1. carburant et arrivée
   if(rem>60&&!c.unk){
     if(c.need<=.001)out.push(['fuel','Peut finir sans s\'arrêter : ≈ '+Math.floor(c.lapsLeft)+' tours d\'autonomie pour ≈ '+Math.ceil(lapsRem)+' tours à faire.']);
