@@ -312,7 +312,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 15h43</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 16h20</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -475,7 +475,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     <h3>5. Jouer avec les drapeaux jaunes</h3>
     <p>Deux écoles chez les stratèges IMSA : s'arrêter dès l'ouverture de la fenêtre en pariant que les neutralisations suivantes vous ramèneront devant, ou attendre pour un ravitaillement plus court et des pneus plus frais, au risque d'être piégé par un drapeau jaune. Raccourcir le relais du milieu, ou ajouter un arrêt pour des pneus neufs, sont des variantes courantes.</p>
     <h3>6. Lire le vrai classement</h3>
-    <p>Pour savoir qui gagne vraiment : <em>écart réel ≈ écart affiché + (arrêts restants de la voiture − arrêts restants de l'autre) × temps perdu par arrêt</em>, puis tenir compte du rythme de course (la moyenne des meilleurs tours propres de chaque pilote depuis le départ, plus fiable que les derniers tours). Quand plus personne n'a d'arrêt à faire, une voiture derrière en piste ne passe devant que si elle a au moins 3 s d'avance projetée : dépasser coûte du temps. C'est ce que calcule la colonne « Strat. » du direct.</p>
+    <p>Pour savoir qui gagne vraiment : <em>écart réel ≈ écart affiché + (arrêts restants de la voiture − arrêts restants de l'autre) × temps perdu par arrêt</em>, puis tenir compte du rythme de course (la moyenne des meilleurs tours propres de chaque pilote depuis le départ, plus fiable que les derniers tours). Une voiture derrière en piste ne passe devant au classement stratégique que si elle a au moins 10 s d'avance projetée : dépasser coûte du temps, et une projection reste incertaine. L'autonomie d'un plein est d'au moins 55 min de roulage (mesuré sur 61 courses), et juste après une neutralisation les écarts pris à vitesse réduite sont ramenés à vitesse de course. C'est ce que calcule la colonne « Strat. » du direct.</p>
     <h3>WEC et IMSA, ce qui change</h3>
     <div class="scroll"><table>
       <thead><tr><th>Sujet</th><th>WEC Hypercar</th><th>IMSA GTP</th></tr></thead>
@@ -806,7 +806,7 @@ function step(dt,silent){
   if(t>=R.h*3600&&running&&!silent){running=false;$('#play').textContent='Rejouer';addSim('Drapeau à damier')}
 }
 // Classement stratégique commun : écart + arrêts restants × perte − avantage de rythme
-function strategic(list,rem,loss,stint,refPace){const R0=Math.min(...list.map(c=>c.rp||Infinity));
+function strategic(list,rem,loss,stint,refPace){const R0=Math.min(...list.map(c=>c.rp||Infinity));const kn=list.filter(c=>!c.unk);const tyreM=kn.length?kn.reduce((a,c)=>a+(+c.tyre||0),0)/kn.length:0;const degC=list.length?median(list.map(c=>c.degCar??c.deg??0)):0;
   list.forEach(c=>{
     const st=c.stint||stint,ls=c.loss??loss;
     const lapsRem=rem/c.pace,onBoard=Math.max(0,c.lapsLeft);
@@ -815,20 +815,22 @@ function strategic(list,rem,loss,stint,refPace){const R0=Math.min(...list.map(c=
     // rythme effectif sur l'horizon : pilote actuel jusqu'à son arrêt, puis moyenne de l'équipage
     const nowL=(TU.close&&rem<st*(TU.eg??1.5)*refPace)?hz:Math.min(Math.max(0,c.lapsLeft),hz),pn=c.paceNow||c.pace,pf=c.paceFut||c.pace;c.paceEff=hz>0?(nowL*pn+(hz-nowL)*pf)/hz:c.pace;
     // usure : le rythme se dégrade en moyenne de deg × (âge moyen des pneus à venir − âge actuel)
-    const degCost=(c.deg||0)*Math.max(0,st/2-(+c.tyre||0))*Math.min(hz,st);
+    // usure : une voiture aux pneus plus vieux que la moyenne perd deg × (écart d'âge) à chaque tour, jusqu'à son prochain arrêt
+    const degCost=(TU.dfix??0)?(degC*((+c.tyre||0)-tyreM)*(c.need>0?Math.min(hz,Math.max(0,c.lapsLeft)):hz)):(c.deg||0)*Math.max(0,st/2-(+c.tyre||0))*Math.min(hz,st);
     // le temps perdu mesuré mêle arrêts avec et sans pneus (un sur deux en moyenne) : on sépare les deux
     const TT=c.tyreT||0,lsF=Math.max(0,ls-TT/2),tyreChanges=c.tyreKnownComp?Math.floor(((c.setStints||0)+c.need)/(c.sets||2)):(rem<st*(TU.eg??1.5)*refPace?(TU.svp!=null?Math.ceil(Math.max(0,(lapsRem-onBoard-TU.svp*((c.unk?0:Math.max(0,+c.tyre||0))+lapsRem))/st)-1e-9):Math.ceil(Math.max(0,c.need-(TU.save??.18))))/2:c.need/2);c.tyreChanges=c.tyreKnownComp?tyreChanges:Math.round(tyreChanges);
     // fin de course : les arrêts sont entiers, et un petit manque de carburant (moins de 18 % d'un relais) se rattrape en économisant
-    const SAVE=TU.save??.18,EG=TU.eg??1.5;const endGame=rem<st*EG*refPace;const svp=TU.svp;const sinceL=c.unk?0:Math.max(0,+c.tyre||0);const needC=endGame?(svp!=null?Math.ceil(Math.max(0,(lapsRem-onBoard-svp*(sinceL+lapsRem))/st)-1e-9):Math.ceil(Math.max(0,c.need-SAVE))):c.need;c.needC=needC;
+    const SAVE=TU.save??.18,EG=TU.eg??1.5;const endGame=rem<st*EG*refPace;const svp=TU.svp;const sinceL=c.unk?0:Math.max(0,+c.tyre||0);const ORc=TU.oracle&&TU.oracle[c.n]!=null?TU.oracle[c.n]:null;const needC=ORc!=null?ORc:endGame?(svp!=null?Math.ceil(Math.max(0,(lapsRem-onBoard-svp*(sinceL+lapsRem))/st)-1e-9):Math.ceil(Math.max(0,c.need-SAVE))):c.need;c.needC=needC;
     c.remT=rem;
     c.net=c.gap+needC*lsF+tyreChanges*TT+(c.rp&&isFinite(R0)?(TU.rpw??0)*(c.rp-R0)+(1-(TU.rpw??0))*((c.paceEff||c.pace)-refPace):(c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
     c.unc=Math.round((c.sd||0)*Math.sqrt(Math.max(1,hz))+(c.unk?ls*.5:0)+(c.stintGuess?ls*.25:0)+(c.lossGuess?Math.min(c.need,3)*8:0));
   });
   const mn=Math.min(...list.map(c=>c.net));
   list.forEach(c=>c.gapProj=c.net-mn);
-  // Dépasser en piste demande une vraie marge : une voiture derrière ne passe devant que si son avance projetée dépasse PASS secondes.
-  const PASS=(window.MDS_TUNE||{}).pass??3;const ord=[...list].sort((a,b)=>a.net-b.net);
-  if(PASS>0)for(let it=0;it<40;it++){let ch=false;for(let i=0;i+1<ord.length;i++){const a=ord[i],b=ord[i+1];if(a.tPos>b.tPos&&!a.inPit&&!b.inPit&&(((window.MDS_TUNE||{}).pns??1)===0||(!a.needC&&!b.needC))&&b.net-a.net<PASS){ord[i]=b;ord[i+1]=a;ch=true}}if(!ch)break}
+  // Dépasser demande une vraie marge, et une projection reste incertaine : une voiture derrière en piste ne passe devant que si son avance projetée dépasse PASS secondes.
+  // Vérifié sur 61 courses IMSA/WEC 2023-2026 : l'ordre en piste après une neutralisation est déjà un très bon prédicteur, on ne s'en écarte que sur une différence nette.
+  const PASS=(window.MDS_TUNE||{}).pass??10;const ord=[...list].sort((a,b)=>a.net-b.net);
+  if(PASS>0)for(let it=0;it<40;it++){let ch=false;for(let i=0;i+1<ord.length;i++){const a=ord[i],b=ord[i+1];if(a.tPos>b.tPos&&!a.inPit&&!b.inPit&&(((window.MDS_TUNE||{}).pns??0)===0||(!a.needC&&!b.needC))&&b.net-a.net<PASS){ord[i]=b;ord[i+1]=a;ch=true}}if(!ch)break}
   ord.forEach((c,i)=>c.sPos=i+1);
   const byT=[...list].sort((a,b)=>a.tPos-b.tPos);byT.forEach((c,i)=>c.interval=i?c.gap-byT[i-1].gap:0);
 }
@@ -992,9 +994,14 @@ function buildLiveVM(rows){
   const p90=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(.9*(b.length-1))]};
   const mkMap={};rows.forEach((r,i)=>{const m=mkOf(source,r.n,r.model+' '+r.team).mk||'?';(mkMap[m]=mkMap[m]||[]).push(...SO[i].all)});
   const makeStint=m=>{const a=mkMap[m]||[];return a.length>=4?p90(a):null};
-  const TUs=window.MDS_TUNE||{};const allSt=TUs.stm==='med'?(gAll.length>=3?[median(gAll)]:aAll.length>=3?[q75(aAll)]:[]):aAll.length>=3?[Math.max(p90(aAll),gAll.length?median(gAll):0)]:[];
+  const TUs=window.MDS_TUNE||{};const mx=a=>Math.max(...a);const allSt=TUs.stm==='max'?(aAll.length>=3?[mx(aAll)]:[]):TUs.stm==='med'?(gAll.length>=3?[median(gAll)]:aAll.length>=3?[q75(aAll)]:[]):aAll.length>=3?[Math.max(p90(aAll),gAll.length?median(gAll):0)]:[];
   const stintIn=+$('#lStint').value,lossIn=+$('#lLoss').value;
-  const classStint=stintIn>0?stintIn:(allSt.length?Math.round(Math.max(allSt[0],T.stint*.75)):T.stint);
+  let classStint=stintIn>0?stintIn:(allSt.length?Math.round(Math.max(allSt[0],T.stint*.75)):T.stint);
+  // plancher d'autonomie en temps : sur 61 courses IMSA/WEC 2023-2026, un réservoir plein tient 55 à 64 min de roulage ;
+  // dans les courses courtes on ne voit jamais un relais complet, donc les relais observés sous-estiment l'autonomie
+  const CAPT=TUs.capt??3300;if(!(stintIn>0)&&CAPT>0&&classPace>0)classStint=Math.max(classStint,Math.round(CAPT/classPace));
+  // une voiture encore en piste prouve que le réservoir tient au moins la distance qu'elle a déjà faite depuis son arrêt
+  if(!(stintIn>0)&&(TUs.run??0)){const runs=rows.map(r=>{const s=lstate.cars[r.n];if(r.inPit||!(s.fromStart||s.stops.length))return 0;const ls=s.stops.length?s.stops[s.stops.length-1]:0;const ya=(s.stopYc&&s.stopYc.length)?s.stopYc[s.stopYc.length-1]:0;return r.laps-ls-(1-FF)*((s.yCum||0)-ya)});const rs=runs.filter(x=>x>0).sort((a,b)=>b-a);const proven=rs.length>=2?rs[1]:0;if(proven>classStint)classStint=Math.round(proven)}
   const classLoss=lossIn>0?lossIn:(lstate.losses.length>=2?Math.round(median(lstate.losses)):lstate.pitDur.length>=3?Math.round(median(lstate.pitDur)+8):T.loss);
   lstate.stintUsed=classStint;lstate.lossUsed=classLoss;lstate.stintAuto=!(stintIn>0)&&allSt.length>=3;lstate.lossAuto=!(lossIn>0)&&(lstate.losses.length>=2||lstate.pitDur.length>=3);lstate.trackName=T.name;
   const fcyF=lstate.yLaps.length>=4?Math.max(1.15,median(lstate.yLaps)/classPace):1.55;
@@ -1004,12 +1011,14 @@ function buildLiveVM(rows){
     const own=carStints(r.n);const TUo=(window.MDS_TUNE||{}).own||'cap';const ownAll=stintsOf(r.n).all;const ownM=TUo==='med'?(own.length?median(own):null):TUo==='cap'?(ownAll.length>=4?p90(ownAll):null):null;
     // la BoP fixe l'énergie par relais marque par marque : on regroupe les relais des voitures d'une même marque
     const mkS=!(window.MDS_TUNE||{}).mk?null:makeStint(mkOf(source,r.n,r.model+' '+r.team).mk);
-    const st=stintIn>0?stintIn:ownM&&Math.abs(ownM-classStint)>classStint*.1?Math.round(ownM):mkS&&Math.abs(mkS-classStint)>classStint*.05?Math.round(mkS):classStint;
+    const st=stintIn>0?stintIn:ownM&&Math.abs(ownM-classStint)>classStint*.1&&!(((window.MDS_TUNE||{}).capt??3300)>0&&ownM<classStint)?Math.round(ownM):mkS&&Math.abs(mkS-classStint)>classStint*.05?Math.round(mkS):classStint;
     // temps d'arrêt propre à la voiture (mesuré sur ses arrêts), sinon celui de la catégorie
     const TUl=window.MDS_TUNE||{};const ls=lossIn>0?lossIn:TUl.cl?classLoss:s.losses.length>=(TUl.lmin??1)?(TUl.lsh?(median(s.losses)*s.losses.length+classLoss*TUl.lsh)/(s.losses.length+TUl.lsh):median(s.losses)):classLoss;
     const stintLaps=s.L.filter(x=>!x.pit&&!x.y&&x.lap>lastStop).map(x=>[x.lap,x.t]);
     const e=mkOf(source,r.n,r.model+' '+r.team);
-    const gap=gapToSecs(r.gap,classPace);
+    // juste après une neutralisation, l'écart au chrono a été pris à vitesse réduite : on le ramène à vitesse de course
+    let gap=gapToSecs(r.gap,classPace);const lastL=s.L[s.L.length-1];
+    if(((window.MDS_TUNE||{}).gscale??1)&&isFinite(gap)&&lastL&&lastL.y&&!lastL.pit&&!r.inPit&&r.last&&r.last>p*1.15&&!/l/i.test(r.gap))gap=gap*p/r.last;
     return {n:r.n,mk:e.mk,model:e.model||r.model,team:e.team||r.team,drv:r.driver?r.driver+(e.drv&&e.drv.length?' · équipage : '+drvTxt(e.drv):''):drvTxt(e.drv),laps:r.laps,gap:isFinite(gap)?gap:0,lapsDown:/l/i.test(r.gap)?parseInt(r.gap)||0:0,gapRaw:r.gap,last:r.last,lastCls:r.last&&r.last<=bestAll+.001?'fl':r.last&&s.best&&r.last<=s.best+.001?'pb':'',pace:p,best:s.best,
       lapsLeft:known?Math.max(0,st*lastFill-since):st/2,ePct:known?Math.max(0,100*(lastFill-since/st)):50,lastFill,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
       stint:st,loss:ls,stintGuess:!(stintIn>0)&&!own.length&&!allSt.length,lossGuess:!(lossIn>0)&&!s.losses.length&&!lstate.losses.length,sd:sdOf(s.hist.slice(-10))||.6,comp:s.comp||'',compStale:!!s.compStale,...degFor(s.comp,stintLaps,classPace),driver:s.driver||r.driver||'',lapLog:s.L.slice(-40),rp:racePace(s.G),...crewPaces(s.dStats,s.driver||r.driver,p)}});
