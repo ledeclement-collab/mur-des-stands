@@ -43,7 +43,8 @@ for ser,cls in [('imsa','GTP'),('wec','HYPERCAR')]:
                     pin=1 if r.get('CROSSING_FINISH_LINE_IN_PIT') else 0
                     laps.append([round(e,2),round(t,3),names.index(dn),pin])
                     fl=(r.get('FLAG_AT_FL') or '').upper()
-                    if fl and fl!='GF' and fl!='FF': fcyl.append((e-t,e))
+                    # IMSA : toute neutralisation est une voiture de sécurité (regroupement) ; WEC : SF = voiture de sécurité, FCY = 80 km/h sans regroupement
+                    if fl and fl!='GF' and fl!='FF': fcyl.append((e-t,e,'sc' if (ser=='imsa' or fl in ('SF','SC','VSC')) else 'fcy'))
                     if pin:
                         nxt=L[i+1] if i+1<len(L) else None
                         pt=sec(nxt.get('PIT_TIME')) if nxt else None
@@ -52,10 +53,12 @@ for ser,cls in [('imsa','GTP'),('wec','HYPERCAR')]:
                 out.append({'n':n,'team':L[0].get('TEAM',''),'veh':L[0].get('MANUFACTURER',''),'drv':names,'laps':laps,'pits':pits})
             # neutralisations : périodes couvertes par au moins 3 voitures sous drapeau non vert
             fcyl.sort();fcy=[]
-            for a,b in fcyl:
-                if fcy and a<=fcy[-1][1]+5: fcy[-1][1]=max(fcy[-1][1],b)
-                else: fcy.append([a,b])
-            fcy=[[round(a,1),round(b,1)] for a,b in fcy if b-a>30]
+            for a,b,k in fcyl:
+                if fcy and a<=fcy[-1][1]+5:
+                    fcy[-1][1]=max(fcy[-1][1],b)
+                    if k=='sc': fcy[-1][2]='sc'   # une FCY qui se transforme en voiture de sécurité
+                else: fcy.append([a,b,k])
+            fcy=[[round(a,1),round(b,1),k] for a,b,k in fcy if b-a>30]
             win=max(out,key=lambda c:(len(c['laps']),-c['laps'][-1][0]))
             dur=win['laps'][-1][0]
             key='h-%s-%s-%s'%(ser,y,re.sub(r'^\d+-','',ev.name)[:24])

@@ -312,7 +312,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 16h20</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 18h05</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -466,8 +466,9 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     <h3>Les pilotes d'une même voiture</h3>
     <p>Chaque voiture a deux à quatre pilotes qui se relaient, et ils n'ont pas tous le même rythme : quelques dixièmes au tour suffisent pour perdre ou gagner une demi-minute sur un relais. Le chronométrage indique qui est au volant ; l'application attribue chaque tour à son pilote, calcule le rythme de chacun et projette la suite de la course avec le pilote actuel jusqu'à son arrêt, puis avec la moyenne de l'équipage.</p>
     <h3>3. Les neutralisations rebattent les cartes</h3>
-    <p><strong>FCY (Full Course Yellow)</strong> : tout le monde roule à 80 km/h ; s'arrêter à ce moment coûte beaucoup moins de temps, car les autres avancent lentement pendant que vous êtes aux stands. <strong>Voiture de sécurité</strong> : le peloton se regroupe et les écarts disparaissent. Au Mans, il y a trois voitures de sécurité et des <strong>Slow Zones</strong> locales.</p>
-    <p>En IMSA, une neutralisation standard ferme d'abord la voie des stands. Depuis 2026, la procédure « Short FCY » garde la voie des stands fermée pour une neutralisation dans les 30 premières minutes ou dans les 15 minutes qui suivent une relance ; un arrêt pendant la fermeture, au-delà du service d'urgence, coûte arrêt plus 60 s.</p>
+    <p><strong>FCY en WEC (Full Course Yellow)</strong> : tout le monde roule à 80 km/h, les écarts en distance restent les mêmes, et <strong>les stands sont fermés</strong> sauf passage d'urgence. <strong>Voiture de sécurité (et VSC) en WEC</strong> : stands ouverts, le peloton se regroupe et les écarts disparaissent. Au Mans, il y a trois voitures de sécurité et des <strong>Slow Zones</strong> locales. <strong>En IMSA</strong>, la FCY est une vraie voiture de sécurité : le peloton se regroupe, puis les stands rouvrent (prototypes d'abord).</p>
+    <p><strong>Ce que disent 61 courses 2023-2026</strong> (données de tours publiques) : en IMSA, une voiture de sécurité arrive en moyenne toutes les 70 minutes (0,84 par heure, 15 min chacune) et 48 % des arrêts se font dessous ; en WEC, 0,22 voiture de sécurité et 0,37 FCY par heure, et 9 % des arrêts seulement sous voiture de sécurité. Un arrêt sous voiture de sécurité coûte ≈ 33 s, contre ≈ 85 s au drapeau vert. Conséquence : un avantage de carburant ou d'arrêts ne compte que s'il survit jusqu'au prochain arrêt. Il a ≈ 47 % de chances d'y arriver en IMSA, ≈ 82 % en WEC. Le classement stratégique du Direct pondère les écarts d'arrêts par cette probabilité. Il ne la retire qu'en IMSA dans la dernière demi-heure, où les stands ne rouvrent plus sous neutralisation.</p>
+    <p>En IMSA, une neutralisation standard ferme d'abord la voie des stands. Depuis 2026, la procédure « Short FCY » garde la voie des stands fermée pour une neutralisation dans les 30 premières minutes, dans les 15 minutes qui suivent une relance, et dans les 30 dernières minutes de course ; un arrêt pendant la fermeture, au-delà du service d'urgence, coûte arrêt plus 60 s.</p>
   </div>
   <div class="prose">
     <h3>4. Undercut, overcut, fenêtre d'arrêt</h3>
@@ -806,7 +807,19 @@ function step(dt,silent){
   if(t>=R.h*3600&&running&&!silent){running=false;$('#play').textContent='Rejouer';addSim('Drapeau à damier')}
 }
 // Classement stratégique commun : écart + arrêts restants × perte − avantage de rythme
-function strategic(list,rem,loss,stint,refPace){const R0=Math.min(...list.map(c=>c.rp||Infinity));const kn=list.filter(c=>!c.unk);const tyreM=kn.length?kn.reduce((a,c)=>a+(+c.tyre||0),0)/kn.length:0;const degC=list.length?median(list.map(c=>c.degCar??c.deg??0)):0;
+// Neutralisations, mesurées sur 61 courses 2023-2026 (données tobi/imsa_data) :
+// IMSA 0,84 voiture de sécurité par heure, 48 % des arrêts faits dessous ; WEC 0,22 SC/h (+0,37 FCY/h sans arrêt), 9 % des arrêts sous SC.
+// Un arrêt sous voiture de sécurité coûte ≈ 33 s au lieu de ≈ 85 s au vert (×0,38).
+const NEUT={imsa:{lam:.84,p:.48},wec:{lam:.22,p:.09},RSC:.38,SCG:1.2};
+function strategic(list,rem,loss,stint,refPace,ctx){ctx=ctx||{};
+  const TU0=window.MDS_TUNE||{},N=NEUT[ctx.ser==='wec'?'wec':'imsa'];
+  // ordre dans la file derrière la voiture de sécurité (voitures dans le tour du leader)
+  list.filter(c=>!c.lapsDown).sort((a,b)=>a.tPos-b.tPos).forEach((c,i)=>c.bunchIdx=i);
+  // stands ouverts pendant cette neutralisation ? WEC : oui sous voiture de sécurité, non sous FCY.
+  // IMSA : neutralisation « courte » (stands fermés) dans les 30 premières et 30 dernières minutes, et moins de 15 min après une relance.
+  const pitsOpen=ctx.kind==='sc'&&(ctx.ser==='wec'||!(ctx.yRem<1800||ctx.yElapsed<1800||ctx.yAfterGreen<900));
+  // probabilité d'au moins une voiture de sécurité d'ici l'arrivée
+  const Pfut=1-Math.exp(-N.lam*rem/3600);const R0=Math.min(...list.map(c=>c.rp||Infinity));const kn=list.filter(c=>!c.unk);const tyreM=kn.length?kn.reduce((a,c)=>a+(+c.tyre||0),0)/kn.length:0;const degC=list.length?median(list.map(c=>c.degCar??c.deg??0)):0;
   list.forEach(c=>{
     const st=c.stint||stint,ls=c.loss??loss;
     const lapsRem=rem/c.pace,onBoard=Math.max(0,c.lapsLeft);
@@ -822,7 +835,21 @@ function strategic(list,rem,loss,stint,refPace){const R0=Math.min(...list.map(c=
     // fin de course : les arrêts sont entiers, et un petit manque de carburant (moins de 18 % d'un relais) se rattrape en économisant
     const SAVE=TU.save??.18,EG=TU.eg??1.5;const endGame=rem<st*EG*refPace;const svp=TU.svp;const sinceL=c.unk?0:Math.max(0,+c.tyre||0);const ORc=TU.oracle&&TU.oracle[c.n]!=null?TU.oracle[c.n]:null;const needC=ORc!=null?ORc:endGame?(svp!=null?Math.ceil(Math.max(0,(lapsRem-onBoard-svp*(sinceL+lapsRem))/st)-1e-9):Math.ceil(Math.max(0,c.need-SAVE))):c.need;c.needC=needC;
     c.remT=rem;
-    c.net=c.gap+needC*lsF+tyreChanges*TT+(c.rp&&isFinite(R0)?(TU.rpw??0)*(c.rp-R0)+(1-(TU.rpw??0))*((c.paceEff||c.pace)-refPace):(c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
+    // écart : effacé par la voiture de sécurité en cours, ou peut-être par une future
+    let gapE=c.gap;
+    if(!c.lapsDown&&c.bunchIdx!=null){if((TU.scb??0)&&ctx.kind==='sc')gapE=c.bunchIdx*NEUT.SCG;else if((TU.fut??0)&&!ctx.kind)gapE=c.gap*(1-Pfut*(TU.futg??1))+c.bunchIdx*NEUT.SCG*Pfut*(TU.futg??1)}
+    // arrêts : celui fait sous la voiture de sécurité en cours coûte ≈ ×0,38 ; les suivants ont une chance d'en profiter aussi
+    const lsFut=(TU.fut??0)&&!(ctx.ser!=='wec'&&rem<1800)?lsF*(1-N.p*(TU.futp??1)+N.p*(TU.futp??1)*NEUT.RSC):lsF;
+    let stopCost=needC*lsFut;
+    if((TU.scp??1)&&pitsOpen&&!c.pitThisY&&needC>0&&!c.unk&&(+c.tyre||0)>=(TU.scw??.3)*st){const first=Math.min(1,needC);stopCost=first*lsF*NEUT.RSC+(needC-first)*lsFut}
+    c.cheapNow=pitsOpen&&!c.pitThisY&&needC>0;
+    c.net=gapE+stopCost+tyreChanges*TT+(c.rp&&isFinite(R0)?(TU.rpw??0)*(c.rp-R0)+(1-(TU.rpw??0))*((c.paceEff||c.pace)-refPace):(c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
+    // une voiture de sécurité remet tout le monde sur le même cycle d'arrêts : un avantage stratégique ne compte que s'il survit jusqu'au prochain arrêt.
+    // Probabilité de ne pas avoir de voiture de sécurité pendant un relais : exp(−fréquence × durée d'un relais) ≈ 47 % en IMSA, 82 % en WEC.
+    // Même avec une voiture de sécurité, un arrêt coûte encore ≈ 38 % d'un arrêt au vert : l'écart ne descend jamais sous cette part.
+    // En IMSA, dans les 30 dernières minutes, les stands ne rouvrent plus sous neutralisation : les écarts d'arrêts restent entiers.
+    const KW=TU.nw??2;
+    if(KW>0&&!(ctx.kind==='sc'&&pitsOpen)){const lockIMSA=ctx.ser!=='wec'&&rem<1800&&(TU.nw30??1);const w0=Math.exp(-N.lam*KW*Math.min(rem,st*(c.pace||refPace))/3600),fl=TU.nwf??NEUT.RSC;const w=lockIMSA?1:fl+(1-fl)*w0;c.wNeut=w;c.net=gapE+(c.net-gapE)*w}
     c.unc=Math.round((c.sd||0)*Math.sqrt(Math.max(1,hz))+(c.unk?ls*.5:0)+(c.stintGuess?ls*.25:0)+(c.lossGuess?Math.min(c.need,3)*8:0));
   });
   const mn=Math.min(...list.map(c=>c.net));
@@ -841,8 +868,9 @@ function simVM(){
   [...list].sort((a,b)=>b.dist-a.dist).forEach((c,i)=>c.tPos=i+1);
   list.forEach(c=>applyTyres(c,c.src.stintsOnTyre,R.tyre));
   strategic(list,rem,R.tr+R.fuel*.9+R.tyre*.5,R.stint,R.lap);
-  const yellow=fcy;
-  return {cars:list,title:R.name+' · '+(R.s==='WEC'?'WEC Hypercar':'IMSA GTP'),clock:fmtT(t),remain:'restant '+fmtT(rem),flag:fcy?(R.s==='WEC'?'FCY':'Voiture de sécurité')+(pitsClosed()?' · stands fermés':''):(t>=R.h*3600?'Drapeau à damier':'Drapeau vert'),fk:yellow?'y':t>=R.h*3600?'c':'',yellow,log:simLog,hist:gapHistSim,tyreKnown:true,eLabel:'Énergie relais',loss:R.tr+R.fuel*.9+R.tyre*.5,fcyLoss:Math.round((R.tr+R.fuel*.9+R.tyre*.5)/1.55)};
+  const yellow=fcy;const sr=R.s==='WEC'?'wec':'imsa';
+  // la démo simule une voiture de sécurité (arrêts possibles quand les stands sont ouverts)
+  return {neut:{kind:fcy?'sc':'',ser:sr,pitsOpen:fcy&&!pitsClosed(),p10:1-Math.exp(-NEUT[sr].lam/6),pEnd:1-Math.exp(-NEUT[sr].lam*rem/3600),noStopEnd:sr==='imsa'&&rem<1800},cars:list,title:R.name+' · '+(R.s==='WEC'?'WEC Hypercar':'IMSA GTP'),clock:fmtT(t),remain:'restant '+fmtT(rem),flag:fcy?'Voiture de sécurité'+(pitsClosed()?' · stands fermés':''):(t>=R.h*3600?'Drapeau à damier':'Drapeau vert'),fk:yellow?'y':t>=R.h*3600?'c':'',yellow,log:simLog,hist:gapHistSim,tyreKnown:true,eLabel:'Énergie relais',loss:R.tr+R.fuel*.9+R.tyre*.5,fcyLoss:Math.round((R.tr+R.fuel*.9+R.tyre*.5)/1.55)};
 }
 
 // ================= Direct (flux officiels) =================
@@ -909,14 +937,20 @@ async function readWec(){
 }
 // « M » seul peut vouloir dire Michelin : on ne retient que des indications sans ambiguïté
 function compFromFeed(v){const x=String(v??'').trim();if(/soft|tendre/i.test(x)||/^S$/i.test(x))return 'S';if(/medium|médium/i.test(x))return 'M';if(/hard|dur/i.test(x)||/^H$/i.test(x))return 'H';if(/wet|rain|pluie|inter/i.test(x)||/^W$/i.test(x))return 'W';return ''}
+// Type de neutralisation. IMSA : la FCY est une voiture de sécurité (peloton regroupé, stands rouverts ensuite).
+// WEC : FCY = 80 km/h partout, écarts gardés, stands fermés sauf urgence ; voiture de sécurité ou VSC = regroupement, stands ouverts.
+function neutKind(f,ser){const s=String(f||'');if(flagKind(s)!=='y')return '';if(ser!=='wec')return 'sc';return /vsc|safety|\bsc\b/i.test(s)&&!/fcy|full.?course/i.test(s)?'sc':(/fcy|full.?course/i.test(s)?'fcy':'sc')}
 const flagKind=f=>{const s=f.toLowerCase();if(/chk|check|finish|^c$/.test(s))return 'c';if(/red|^r$/.test(s))return 'r';if(/fcy|yel|caution|sc|^y$|slow/.test(s))return 'y';return ''};
 const flagFr=f=>{const k=flagKind(f);return k==='c'?'Drapeau à damier':k==='r'?'Drapeau rouge':k==='y'?'Neutralisation ('+f+')':f?'Drapeau vert':'Drapeau inconnu'};
 function gapToSecs(g,pace){const s=String(g||'').trim();if(!s||s==='0'||s==='-')return 0;const m=s.match(/(\d+)\s*(l|lap|laps|tour|tours)\b/i);if(m)return +m[1]*(pace||100);const v=secs(s);return v==null?NaN:v}
 function ingest(d){
   if(d.key!==lstate.key){resetLive(d.key);addLive('Session détectée : '+d.session)}
   const now=vnow(),yellow=flagKind(d.flag)==='y';
-  lstate.session=d.session;lstate.flag=d.flag;lstate.rem=d.remaining||0;lstate.remAt=now;lstate.elapsed=d.elapsed||0;
-  if(lstate.wasY&&!yellow)lstate.yEnd=now;lstate.wasY=yellow;
+  lstate.session=d.session;lstate.flag=d.flag;lstate.rem=d.remaining||0;lstate.remAt=now;lstate.elapsed=d.elapsed||0;lstate.ser=d.ser||source;
+  if(lstate.wasY&&!yellow)lstate.yEnd=now;
+  if(yellow&&!lstate.wasY){lstate.yStart=now;lstate.yElapsed=lstate.elapsed;lstate.yRem=lstate.rem;lstate.yAfterGreen=lstate.yEnd?now-lstate.yEnd:1e9}
+  lstate.yKind=yellow?neutKind(d.flag,lstate.ser):'';
+  lstate.wasY=yellow;
   if(d.flag!==lstate.lastFlag){if(lstate.lastFlag)addLive('Drapeau : '+flagFr(d.flag));lstate.lastFlag=d.flag}
   for(const r of d.rows){
     let s=lstate.cars[r.n];
@@ -939,7 +973,7 @@ function ingest(d){
     }
     if(r.comp){if(r.comp!==s.comp&&s.comp)addLive('#'+r.n+' : pneus '+COMP[r.comp].n.toLowerCase()+'s');if(r.comp!==s.comp)s.compSince=s.stops.length;s.comp=r.comp;if(!r.inPit&&!s.inPitAt)s.compStale=false}
     if(r.inPit&&!s.inPitAt){const ls=s.stops.length?s.stops[s.stops.length-1]:0;const pts=s.L.filter(x=>!x.pit&&!x.y&&x.lap>ls).map(x=>[x.lap,x.t]);if(s.comp&&!s.compStale&&pts.length>=5)lstate.compDeg[s.comp].push(slopeOf(pts));if(s.comp)s.compStale=true;s.inPitAt=now;s.wasPit=true;addLive('#'+r.n+' entre aux stands (tour '+r.laps+')')}
-    if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;if(s.stops.length){(s.stopDur=s.stopDur||[])[s.stops.length-1]=dur}if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap);(s.stopYc=s.stopYc||[]).push(s.yCum||0)}}
+    if(!r.inPit&&s.inPitAt){const dur=now-s.inPitAt;(s.stopAt=s.stopAt||[]).push(s.inPitAt);if(s.stops.length){(s.stopDur=s.stopDur||[])[s.stops.length-1]=dur}if(dur>8&&dur<240)lstate.pitDur.push(dur);addLive('#'+r.n+' repart'+(dur>8&&dur<240?' après ≈ '+Math.round(dur)+' s dans la voie des stands':''));s.inPitAt=null;s.outNext=true;if(r.pits==null){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap);(s.stopYc=s.stopYc||[]).push(s.yCum||0)}}
     if(r.pits!=null&&r.pits>s.pits){for(let i=s.pits;i<r.pits;i++){s.stops.push(r.laps);(s.stopY=s.stopY||[]).push(yellow||s.yLap||(now-(lstate.yEnd||0)<90));(s.stopYc=s.stopYc||[]).push(s.yCum||0)}s.pits=r.pits}
     if(r.best)s.best=r.best;
     s.row=r;
@@ -1026,9 +1060,13 @@ function buildLiveVM(rows){
   list.forEach(c=>{const s=lstate.cars[c.n];applyTyres(c,s.stops.length-(s.compSince||0),TYRE_T[source]||22);if(c.tyreLimited){const since=c.unk?null:c.fuelStint-c.lapsLeft;if(since!=null){c.lapsLeft=Math.max(0,c.stint-since);c.ePct=Math.max(0,100*(1-since/c.stint))}}});
   // l'usure mesurée sur un seul relais d'une voiture est très bruitée (trafic, relance) : on prend la valeur médiane de la catégorie pour tout le monde
   if(((window.MDS_TUNE||{}).dcls??0)&&list.length>=3){const dm=median(list.map(c=>c.deg||0));list.forEach(c=>{c.degCar=c.deg;c.deg=dm})}
-  strategic(list,rem,classLoss,classStint,list[0]?list[0].pace:classPace);
+  const ctx={yAfterGreen:lstate.yAfterGreen??1e9,kind:lstate.yKind||'',ser:lstate.ser||source,yStart:lstate.yStart||0,now,rem,elapsed:lstate.elapsed||0,sinceRestart:lstate.yEnd?now-lstate.yEnd:1e9,yRem:lstate.yRem||rem,yElapsed:lstate.yElapsed||0};
+  list.forEach(c=>{const s=lstate.cars[c.n];const sa=s.stopAt||[];c.pitThisY=!!(ctx.kind&&sa.length&&sa[sa.length-1]>=ctx.yStart-5)||(!!ctx.kind&&!!s.inPitAt&&s.inPitAt>=ctx.yStart-5)});
+  strategic(list,rem,classLoss,classStint,list[0]?list[0].pace:classPace,ctx);
   list.forEach(c=>{c.x=.97-((c.gap%c.pace)/c.pace)*.94});
-  return {cars:list,stint:classStint,loss:classLoss,classPace,fcyLoss:Math.round(classLoss/fcyF)};
+  const Nn=NEUT[ctx.ser==='wec'?'wec':'imsa'],pOpen=ctx.kind==='sc'&&(ctx.ser==='wec'||!(ctx.yRem<1800||ctx.yElapsed<1800||ctx.yAfterGreen<900));
+  const neut={kind:ctx.kind,ser:ctx.ser,pitsOpen:pOpen,p10:1-Math.exp(-Nn.lam/6),pEnd:1-Math.exp(-Nn.lam*rem/3600),noStopEnd:ctx.ser!=='wec'&&rem<1800};
+  return {cars:list,stint:classStint,loss:classLoss,classPace,fcyLoss:Math.round(classLoss*NEUT.RSC),neut};
 }
 var RP={on:false,playing:false,key:store.get('mds-rp','sebring'),data:null,t:0,base:0,speed:store.get('mds-rp-sp',60),seeking:false};
 var vnow=()=>(RP&&RP.on)?RP.base+RP.t:Date.now()/1000;
@@ -1047,7 +1085,7 @@ function liveViewModel(){
   if(!liveVM) return {cars:[],title:FEEDS[source].name+' en direct',clock:'–',remain:'',flag:'En attente du flux',fk:'c',yellow:false,log:lstate.log,hist:[],tyreKnown:false,eLabel:'Relais (estimé)'};
   const vm=buildLiveVM(liveVM.cars.map(c=>lstate.cars[c.n].row).filter(Boolean).sort((a,b)=>a.pos-b.pos));
   const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
-  return {cars:vm.cars,title:lstate.session+' · '+FEEDS[source].name,clock:lstate.elapsed?fmtT(lstate.elapsed+(flagKind(lstate.flag)==='c'?0:now-lstate.remAt)):fmtT(rem),remain:lstate.elapsed?'restant '+fmtT(rem):'restant',flag:flagFr(lstate.flag),fk:flagKind(lstate.flag),yellow:flagKind(lstate.flag)==='y',log:lstate.log,hist:lstate.hist,tyreKnown:false,eLabel:'Relais (estimé)',loss:vm.loss,fcyLoss:vm.fcyLoss};
+  return {neut:vm.neut,cars:vm.cars,title:lstate.session+' · '+FEEDS[source].name,clock:lstate.elapsed?fmtT(lstate.elapsed+(flagKind(lstate.flag)==='c'?0:now-lstate.remAt)):fmtT(rem),remain:lstate.elapsed?'restant '+fmtT(rem):'restant',flag:flagFr(lstate.flag),fk:flagKind(lstate.flag),yellow:flagKind(lstate.flag)==='y',log:lstate.log,hist:lstate.hist,tyreKnown:false,eLabel:'Relais (estimé)',loss:vm.loss,fcyLoss:vm.fcyLoss};
 }
 
 // ================= Rendu =================
@@ -1064,7 +1102,7 @@ function renderTrack(vm){
   if(!cars.length){box.style.height='120px';s.setAttribute('viewBox','0 0 '+W+' 120');s.innerHTML='<text x="'+W/2+'" y="64" text-anchor="middle" style="fill:#cfd3d8">Aucune donnée pour l\'instant</text>';return}
   const ml=12,mr=12,cw=40,ch=26,rowH=58;
   let h='',y=0;
-  if(vm.yellow){h+='<rect x="0" y="0" width="'+W+'" height="26" fill="#ffd400"/><text x="'+W/2+'" y="18" text-anchor="middle" style="fill:#111;font-weight:700">Neutralisation : le peloton se regroupe</text>';y=26}
+  if(vm.yellow){h+='<rect x="0" y="0" width="'+W+'" height="26" fill="#ffd400"/><text x="'+W/2+'" y="18" text-anchor="middle" style="fill:#111;font-weight:700">'+(vm.neut&&vm.neut.kind==='fcy'?'FCY à 80 km/h : écarts gardés, stands fermés':'Voiture de sécurité : le peloton se regroupe'+(vm.neut&&!vm.neut.pitsOpen?', stands fermés':''))+'</text>';y=26}
   const chip=(c,x,yy,sub,dim)=>{const l=livOf(curSer(),c.n,c.mk);const fg=lum(l[0])>.6?'#111':'#fff';const sel=selN===c.n,fav=favs.has(c.n);
     return '<g data-n="'+esc(c.n)+'" style="cursor:pointer'+(dim?';opacity:.75':'')+'"><rect x="'+(x-cw/2)+'" y="'+(yy-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="6" fill="'+l[0]+'" stroke="'+(sel?'#fff':'rgba(0,0,0,.35)')+'" stroke-width="'+(sel?3:1)+'"/><rect x="'+(x-cw/2)+'" y="'+(yy+ch/2-4)+'" width="'+cw+'" height="4" fill="'+l[1]+'"/><text x="'+x+'" y="'+(yy+5)+'" text-anchor="middle" style="fill:'+fg+';font:700 15px Barlow,sans-serif">'+esc(c.n)+'</text>'+'<text x="'+x+'" y="'+(yy+ch/2+14)+'" text-anchor="middle" style="fill:'+(fav?'#ffd400':'#aab0b7')+';font-size:11px;font-weight:'+(fav?700:400)+'">'+(fav?'★ ':'')+sub+'</text></g>'};
   const fmtI=v=>v<10?v.toFixed(1).replace('.',','):Math.round(v)+'';
@@ -1145,12 +1183,18 @@ function stratRead(c,vm){
     else if(lapsRem<c.stint*2.3)out.push(['fuel','Encore '+(c.needC??Math.ceil(c.need))+' arrêt'+((c.needC??Math.ceil(c.need))>1?'s':'')+' d\'ici l\'arrivée. '+(c.need%1>.75?'Le dernier relais sera presque complet : peu de marge.':c.need%1>0&&c.need%1<.35?'Le dernier relais est court : ravitaillement partiel possible, donc un arrêt plus rapide.':'')]);
   }
   // 2. neutralisations
-  if(vm.yellow){
+  const NT=vm.neut||{};
+  if(vm.yellow&&NT.kind==='fcy'){
+    out.push(['fcy','FCY (80 km/h partout) : en WEC les stands sont fermés, sauf passage d\'urgence. Pas d\'arrêt bon marché, et les écarts en distance restent les mêmes. Chaque tour sous FCY consomme beaucoup moins d\'énergie : son relais s\'allonge d\'autant.']);
+  }else if(vm.yellow&&!NT.pitsOpen){
+    out.push(['fcy','Neutralisation courte : stands fermés'+(NT.noStopEnd?' (dernière demi-heure de course)':' (début de course ou moins de 15 min après une relance)')+'. Seul un passage d\'urgence est permis. Le peloton se regroupe : les écarts s\'effacent, mais pas les arrêts qu\'il reste à faire.']);
+  }else if(vm.yellow){
+    if(!c.unk&&c.tPos>1&&!c.lapsDown&&c.gap>15&&c.gap<(c.pace||100))out.push(['fcy','Derrière la voiture de sécurité, son retard sur la tête (≈ '+Math.round(c.gap)+' s au chrono) va presque disparaître : le peloton se regroupe à la relance.']);
     if(!c.unk&&rem>60&&c.need<=.001)out.push(['fcy','Neutralisation : elle a assez d\'énergie pour finir. Elle reste en piste et gagne des places sur celles qui doivent encore s\'arrêter.']);
     else if(!c.unk&&c.lapsLeft<c.stint*.65)out.push(['fcy','Neutralisation : s\'arrêter maintenant coûte ≈ '+fl+' s au lieu de ≈ '+loss+' s, avec '+Math.floor(c.lapsLeft)+' tours encore en réserve. C\'est le bon moment.','lbACU']);
     else if(!c.unk)out.push(['fcy','Neutralisation, mais elle s\'est arrêtée récemment (réservoir plein aux trois quarts ou plus). Option : rester en piste pour gagner des places quand les autres s\'arrêtent, ou ravitailler juste un peu pour ne plus devoir s\'arrêter plus tard.','fujiTOY']);
   }else if(!c.unk&&c.lapsLeft<=4&&c.lapsLeft>0){
-    out.push(['risk','Fenêtre d\'arrêt ouverte. Rester un ou deux tours de plus, c\'est parier sur une neutralisation (arrêt à ≈ '+fl+' s). Mais si elle s\'arrête et qu\'une neutralisation tombe juste après, elle perd ≈ '+Math.max(0,loss-fl)+' s sur celles qui ne sont pas encore passées.','spaTOY']);
+    out.push(['risk','Fenêtre d\'arrêt ouverte. Rester un ou deux tours de plus, c\'est parier sur une neutralisation (arrêt à ≈ '+fl+' s ; chance d\'une voiture de sécurité dans les 10 prochaines minutes ≈ '+Math.round(100*(NT.p10||.1))+' % en '+(NT.ser==='wec'?'WEC':'IMSA')+'). Mais si elle s\'arrête et qu\'une neutralisation tombe juste après, elle perd ≈ '+Math.max(0,loss-fl)+' s sur celles qui ne sont pas encore passées.','spaTOY']);
   }
   // 3. trafic : plus rapide que la voiture devant mais bloquée
   if(!vm.yellow&&ahead&&c.interval!=null&&c.interval<1.5){const d=(ahead.paceNow||ahead.pace)-(c.paceNow||c.pace);
@@ -1215,7 +1259,9 @@ function renderStrip(vm){
   if(lead)h+='<span class="it"><span class="note">En tête</span>'+sw(lead,null,40)+'</span>';
   if(sl&&lead&&sl.n!==lead.n)h+='<span class="it"><span class="note">Vrai leader</span>'+sw(sl,null,40)+'</span>';
   h+=mine.map(c=>'<span class="it">★ '+sw(c,null,40)+' P'+c.tPos+' → '+c.sPos+(c.inPit?' · stand':c.unk?'':' · arrêt '+(c.lapsLeft<=2?'imminent':'dans '+Math.max(0,Math.floor(c.lapsLeft)-2)+' t.'))+'</span>').join('');
-  if(vm.yellow&&vm.fcyLoss&&vm.loss)h+='<span class="hint">Neutralisation : s\'arrêter maintenant coûte ≈ '+vm.fcyLoss+' s au lieu de ≈ '+Math.round(vm.loss)+' s. Les voitures dont la fenêtre est proche ont intérêt à rentrer.</span>';
+  if(vm.yellow&&vm.neut&&vm.neut.kind==='fcy')h+='<span class="hint">FCY : stands fermés (sauf urgence), écarts gardés. Le classement stratégique ne change presque pas.</span>';
+  else if(vm.yellow&&vm.neut&&!vm.neut.pitsOpen)h+='<span class="hint">Neutralisation courte : stands fermés. Les écarts vont s\'effacer, pas les arrêts qu\'il reste à faire.</span>';
+  else if(vm.yellow&&vm.fcyLoss&&vm.loss)h+='<span class="hint">Voiture de sécurité, stands ouverts : s\'arrêter maintenant coûte ≈ '+vm.fcyLoss+' s au lieu de ≈ '+Math.round(vm.loss)+' s (mesuré sur 61 courses). Les voitures dont la fenêtre est proche ont intérêt à rentrer ; celles qui restent en piste gagnent des places pour l\'instant.</span>';
   $('#strip').innerHTML=h;
 }
 function renderPitWindows(vm){
@@ -2066,8 +2112,9 @@ function rpRead(){const D=RP.data,t=RP.t;
   const lead=st[0],lp=lead.last||100;
   const rows=st.map((s,i)=>{let gap='0';if(i&&s.k){const g=s.cross-lead.c.end[s.k-1];const down=Math.floor(g/lp);gap=lead.k-s.k>=1&&down>=1?down+' L':g.toFixed(3)}else if(i)gap='';
     return {n:s.c.n,cls:'GTP',pos:i+1,laps:s.k,gap,last:s.last,best:s.best||null,pits:s.pits,comp:'',inPit:s.inPit,driver:s.driver,model:s.c.veh,team:s.c.team}});
-  const done=t>=D.dur,fcy=D.fcy.some(f=>f[0]<=t&&t<f[1]);
-  return {rows,session:D.name+' 2026 · Course',flag:done?'Checkered':fcy?'FCY':'Green',remaining:Math.max(0,D.dur-t),elapsed:Math.min(t,D.dur),key:'replay-'+D.key};
+  const done=t>=D.dur,fz=D.fcy.find(f=>f[0]<=t&&t<f[1]);
+  // WEC : FCY (80 km/h) ou voiture de sécurité ; IMSA : la FCY est une voiture de sécurité
+  return {rows,ser:D.ser||'imsa',session:D.name+' 2026 · Course',flag:done?'Checkered':fz?((D.ser==='wec'&&fz[2]==='sc')?'SC':'FCY'):'Green',remaining:Math.max(0,D.dur-t),elapsed:Math.min(t,D.dur),key:'replay-'+D.key};
 }
 function rpSeek(t){const D=RP.data;if(!D)return;t=Math.max(30,Math.min(t,D.dur+120));
   resetLive('replay-'+D.key);liveVM=null;prevPos={};
