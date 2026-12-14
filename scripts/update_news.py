@@ -14,7 +14,6 @@ FEEDS = [("Sportscar365", "https://sportscar365.com/feed/"),
          # sites en français : leurs titres n'ont pas besoin d'être traduits
          ("Motorsport.com France", "https://fr.motorsport.com/rss/wec/news/"),
          ("Motorsport.com France", "https://fr.motorsport.com/rss/imsa/news/"),
-         ("Endurance-Info", "https://www.endurance-info.com/feed"),
          ("AutoHebdo", "https://www.autohebdo.fr/feed")]
 FRENCH = {"Motorsport.com France", "Endurance-Info", "AutoHebdo"}
 # info importante : constructeur qui arrive ou part, calendrier, règlement, titre, victoire
@@ -65,12 +64,14 @@ def main():
             news += items(src, url)
         except Exception as e:
             errors.append(f"{src}: {e.__class__.__name__}")
-    seen, merged = set(), []
+    seen, titles, merged = set(), set(), []
     for n in news + old.get("news", []):
         k = n["url"]
-        if k in seen:
+        t = re.sub(r"\W+", " ", n["title"].lower()).strip()
+        if k in seen or t in titles:
             continue
         seen.add(k)
+        titles.add(t)
         merged.append(n)
     merged.sort(key=lambda n: n["date"], reverse=True)
     merged = merged[:80]
