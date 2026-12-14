@@ -218,6 +218,16 @@ def iso(d):
     return "%s-%s-%s" % (m.group(3), m.group(2), m.group(1)) if m else ""
 
 
+def tsec(t):
+    t = str(t or "").strip()
+    if not re.match(r"^[\d:.]+$", t):
+        return None
+    x = 0.0
+    for part in t.split(":"):
+        x = x * 60 + float(part)
+    return x
+
+
 def imsa_race(h):
     links = re.findall(r"Results/[^'\"]*01_IMSA%20WeatherTech[^'\"]*_Race/[^'\"]*05_Results%20by%20Class_Race_(?:Official|Provisional|Unofficial)\.JSON", h)
     if not links:
@@ -241,9 +251,37 @@ def imsa_race(h):
     except Exception:
         pass
     fcy = None
+    yellow = []
     try:
         F = json.loads(get(IMSA + folder + "/25_FlagsAnalysisWithRCMessages_Race.JSON").decode("utf-8-sig"))
         fcy = sum(1 for f in F.get("flags", []) if f.get("rec_type") == "FCY")
+        for f in F.get("flags", []):
+            if f.get("rec_type") == "FCY" and tsec(f.get("time")) is not None and tsec(f.get("flag_time")):
+                a = tsec(f["time"])
+                yellow.append((a, a + tsec(f["flag_time"]) + 30))
+    except Exception:
+        pass
+    # rythme de course : moyenne des 40 % de tours les plus rapides de chaque voiture, sous drapeau vert, hors tours de stand
+    pace = {}
+    try:
+        T = json.loads(get(IMSA + folder + "/23_Time%20Cards_Race.JSON").decode("utf-8-sig"))
+        for part in T.get("participants", []):
+            if part.get("class") != "GTP":
+                continue
+            laps, prev_pit = [], False
+            for i, l in enumerate(part.get("laps", [])):
+                t, h = tsec(l.get("time")), tsec(l.get("hour"))
+                pit = bool(l.get("crossing_pit_finish_lane"))
+                ok = i > 0 and t and h is not None and not pit and not prev_pit and l.get("is_valid", True)
+                if ok and any(a - 5 <= h <= b + t for a, b in yellow):
+                    ok = False
+                if ok:
+                    laps.append(t)
+                prev_pit = pit
+            if len(laps) >= 10:
+                laps.sort()
+                k = laps[:max(5, int(len(laps) * .4))]
+                pace[part["number"]] = round(sum(k) / len(k), 3)
     except Exception:
         pass
     rows = []
@@ -254,14 +292,14 @@ def imsa_race(h):
         # [numéro, équipe, tours, temps total, écart, meilleur tour, arrêts, temps au stand, statut, pilotes, voiture]
         rows.append([e["number"], e.get("team", ""), int(e.get("laps") or 0), e.get("elapsed_time", ""), e.get("gap_first", ""),
                      e.get("fastest_lap_time", ""), pc[0], pc[1], st, dr, e.get("vehicle", "")])
-    return {"rows": rows, "fcy": fcy, "official": mark(best) == 2, "src": IMSA + best}
+    return {"rows": rows, "fcy": fcy, "pace": pace, "official": mark(best) == 2, "src": IMSA + best}
 
 
 def imsa_season(season, old):
     home = get(IMSA + "?season=" + season).decode("utf8", "replace")
     evs = sorted(set(e for e in re.findall(r'<option Value="(\d\d_[^"]+)"', home) if not re.match(r"\d\d_\d{4}$", e)))
     limit = (datetime.date.today() - datetime.timedelta(days=10)).isoformat()
-    known = {r["ev"]: r for r in old if (r.get("official") or (r.get("date") and r["date"] < limit)) and r.get("race") and (r["race"].get("official") or r.get("date", "9") < limit)}
+    known = {r["ev"]: r for r in old if (r.get("official") or (r.get("date") and r["date"] < limit)) and r.get("race") and "pace" in r["race"] and (r["race"].get("official") or r.get("date", "9") < limit)}
     out = []
     for ev in evs:
         if ev.split("_", 1)[1] in known:
