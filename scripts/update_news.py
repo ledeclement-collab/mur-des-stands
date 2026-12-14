@@ -10,8 +10,16 @@ FEEDS = [("Sportscar365", "https://sportscar365.com/feed/"),
          ("DailySportscar", "https://www.dailysportscar.com/feed/"),
          ("RACER", "https://racer.com/feed/"),
          ("Motorsport.com", "https://www.motorsport.com/rss/wec/news/"),
-         ("Motorsport.com", "https://www.motorsport.com/rss/imsa/news/")]
-KEEP = re.compile(r"\b(WEC|IMSA|WeatherTech|Le Mans|Hypercar|GTP|LMDh|Daytona|Sebring|Petit Le Mans)\b", re.I)
+         ("Motorsport.com", "https://www.motorsport.com/rss/imsa/news/"),
+         # sites en français : leurs titres n'ont pas besoin d'être traduits
+         ("Motorsport.com France", "https://fr.motorsport.com/rss/wec/news/"),
+         ("Motorsport.com France", "https://fr.motorsport.com/rss/imsa/news/"),
+         ("Endurance-Info", "https://www.endurance-info.com/feed"),
+         ("AutoHebdo", "https://www.autohebdo.fr/feed")]
+FRENCH = {"Motorsport.com France", "Endurance-Info", "AutoHebdo"}
+# info importante : constructeur qui arrive ou part, calendrier, règlement, titre, victoire
+IMPORTANT = re.compile(r"\b(quitte|se retire|retrait|withdraw|withdrawal|exit|leaves?|arrive|arrivée|entre en|returns? to|comeback|calendrier|calendar|schedule revealed|règlement|regulations?|BoP|champions?|championnat remporté|titre|title|crowned|vainqueur|victoire|gagne|remporte|wins?|won)\b", re.I)
+KEEP = re.compile(r"\b(WEC|IMSA|WeatherTech|Le Mans|Hypercar|GTP|LMDh|LMH|Daytona|Sebring|Petit Le Mans|Endurance)\b", re.I)
 OTHER = re.compile(r"Super Trofeo|GT Open|NASCAR|IndyCar|NHRA|Formula 1|\bF1\b", re.I)
 CORE = re.compile(r"\b(WEC|IMSA|Hypercar|GTP)\b", re.I)
 IMSA = re.compile(r"\b(IMSA|WeatherTech|Daytona|Sebring|GTP|Petit Le Mans)\b", re.I)
@@ -41,7 +49,12 @@ def items(src, url):
             date = datetime.date.today().isoformat()
         i, w = bool(IMSA.search(both)), bool(WEC.search(both))
         series = "WEC · IMSA" if i and w else ("IMSA" if i else "WEC")
-        out.append({"date": date, "series": series, "title": title, "source": src, "url": link})
+        n = {"date": date, "series": series, "title": title, "source": src, "url": link}
+        if src in FRENCH:
+            n["lang"] = "fr"
+        if IMPORTANT.search(title) and CORE.search(both + " " + title) and not re.search(r"\b(GT3|GTD|LMGT3|LMP2|LMP3|Porsche Cup|Ferrari Challenge)\b", title):
+            n["important"] = True
+        out.append(n)
     return out
 
 def main():

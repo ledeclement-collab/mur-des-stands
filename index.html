@@ -311,7 +311,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 13/12/2026 21h13</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 10h48</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -1560,17 +1560,11 @@ async function refreshInfos(manual){
     if(lw.length>=5){D.lineups.wec=lw;done.push('équipages WEC')}if(li.length>=4){D.lineups.imsa=li;done.push('équipages IMSA')}
     const sw_=standingsFrom('wec',w),si_=standingsFrom('imsa',i);if(sw_){CH.live.wec=sw_;done.push('classement WEC')}if(si_){CH.live.imsa=si_;done.push('classement IMSA')}
   }catch(e){errs++}
-  if(!canDesk()&&STANDALONE){ // iPhone : actualités relues toutes les heures par le robot du site (live.json)
-    try{const L=await fetch('live.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);
-      if(L&&Array.isArray(L.news)){const fr=L.fr||{};const seenU=new Set(D.news.map(n=>n.url));
-        const add=L.news.filter(n=>/^https:\/\//.test(n.url)&&!seenU.has(n.url)).map(n=>({...n,title:fr[n.url]||n.title,en:!fr[n.url],important:false}));
+  if(canDesk()||STANDALONE){ // actualités relues toutes les heures par le robot du site (live.json), y compris des sites en français
+    try{const L=canDesk()?JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/live.json?t='+Date.now(),UA_APP)):await fetch('live.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);
+      if(L&&Array.isArray(L.news)){const fr=L.fr||{};const seenU=new Set(D.news.map(n=>n.url)),seenT=new Set(D.news.map(n=>String(n.title).toLowerCase()));
+        const add=L.news.filter(n=>/^https:\/\//.test(n.url)&&!seenU.has(n.url)&&!seenT.has(String(n.title).toLowerCase())).map(n=>({...n,title:fr[n.url]||n.title,en:n.lang==='fr'?false:!fr[n.url],important:!!n.important}));
         D.news=D.news.concat(add);if(add.length)done.push(add.length+' articles des sites spécialisés')}}catch(e){errs++}
-  }
-  if(canDesk()){
-    const got=await Promise.all(FEEDS_NEWS.map(([src,u])=>fetchText(u,UA_APP).then(x=>parseFeed(x,src)).catch(()=>{errs++;return []})));
-    const fresh=got.flat();const seenU=new Set(D.news.map(n=>n.url)),seenT=new Set(D.news.map(n=>n.title.toLowerCase()));
-    const add=fresh.filter(n=>!seenU.has(n.url)&&!seenT.has(n.title.toLowerCase())&&(seenU.add(n.url),true));
-    D.news=D.news.concat(add);if(add.length)done.push(add.length+' articles des sites spécialisés');
   }
   INF.data=D;renderInfos(D);
   const h=new Date();
