@@ -2,10 +2,31 @@
  "news": [
   {
    "date": "2026-12-14",
+   "series": "WEC",
+   "title": "Eng Joins Aston Martin as Factory Driver for 2027",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/sro/world-challenge-europe/eng-joins-aston-martin-as-factory-driver-for-2027/"
+  },
+  {
+   "date": "2026-12-14",
    "series": "IMSA",
    "title": "Watch Sights & Sounds from IMSA-Sanctioned Daytona Test",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/videos/watch-the-sights-sounds-from-imsa-sanctioned-daytona-test/"
+  },
+  {
+   "date": "2026-12-13",
+   "series": "IMSA",
+   "title": "WATCH: Corvette Z06 GT3.R EVO Tech Tour",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/13/watch-z06-gt3-r-evo-tech-tour.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-z06-gt3-r-evo-tech-tour"
+  },
+  {
+   "date": "2026-12-13",
+   "series": "IMSA",
+   "title": "Campbell Aiming To “Do The Best Job Possible” In First Mustang GT3 Outing",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/13/campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing.html?utm_source=rss&utm_medium=rss&utm_campaign=campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing"
   },
   {
    "date": "2026-12-13",
@@ -23,24 +44,34 @@
   },
   {
    "date": "2026-12-13",
-   "series": "IMSA",
-   "title": "WATCH: Corvette Z06 GT3.R EVO Tech Tour",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/13/watch-z06-gt3-r-evo-tech-tour.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-z06-gt3-r-evo-tech-tour"
-  },
-  {
-   "date": "2026-12-13",
-   "series": "IMSA",
-   "title": "Campbell Aiming To “Do The Best Job Possible” In First Mustang GT3 Outing",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/13/campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing.html?utm_source=rss&utm_medium=rss&utm_campaign=campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing"
+   "series": "WEC",
+   "title": "Logan Sargeant est \"beaucoup plus à l'aise en Hypercar\" qu'en GT3\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/logan-sargeant-plus-aise-hypercar-vs-gt3-ford-2027/10882140/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
    "date": "2026-12-12",
    "series": "WEC",
    "title": "WEC Champions Crowned at FIA Awards in Shanghai",
    "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/wec-champions-crowned-at-fia-awards-in-shanghai/"
+   "url": "https://sportscar365.com/lemans/wec/wec-champions-crowned-at-fia-awards-in-shanghai/",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "series": "WEC",
+   "title": "World Champions Crowned At FIA Gala",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/12/world-champions-crowned-at-fia-gala.html?utm_source=rss&utm_medium=rss&utm_campaign=world-champions-crowned-at-fia-gala",
+   "important": true
+  },
+  {
+   "date": "2026-12-12",
+   "series": "IMSA",
+   "title": "Daytona Sanctioned Test, Friday Notebook",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
   },
   {
    "date": "2026-12-12",
@@ -59,16 +90,10 @@
   {
    "date": "2026-12-12",
    "series": "WEC",
-   "title": "World Champions Crowned At FIA Gala",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/12/world-champions-crowned-at-fia-gala.html?utm_source=rss&utm_medium=rss&utm_campaign=world-champions-crowned-at-fia-gala"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "IMSA",
-   "title": "Daytona Sanctioned Test, Friday Notebook",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
+   "title": "Genesis poursuit son projet GT3 mais cultive le mystère",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/genesis-poursuit-projet-gt3-mystere/10881944/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
    "date": "2026-12-11",
@@ -108,34 +133,6 @@
   {
    "date": "2026-12-11",
    "series": "IMSA",
-   "title": "Harper: Daytona Test “Biggest Learning Curve” in GTP Debut",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/harper-daytona-test-biggest-learning-curve-in-gtp-debut/"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "What should Bryan Herta do next?",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/what-should-bryan-herta-do-next-"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW, Porsche Penske top final IMSA test sessions at Daytona",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/bmw-porsche-penske-top-final-imsa-test-sessions-at-daytona"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "WEC",
-   "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
    "title": "Porsche Penske Bookends IMSA Sanctioned Test With 1-2 In  Final Session",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/11/porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session.html?utm_source=rss&utm_medium=rss&utm_campaign=porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session"
@@ -167,6 +164,34 @@
    "title": "Daytona Sanctioned Test, Thursday Notebook",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/11/daytona-sanctioned-test-thursday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-thursday-notebook"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "What should Bryan Herta do next?",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/11/what-should-bryan-herta-do-next-"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "BMW, Porsche Penske top final IMSA test sessions at Daytona",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/11/bmw-porsche-penske-top-final-imsa-test-sessions-at-daytona"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "WEC",
+   "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Harper: Daytona Test “Biggest Learning Curve” in GTP Debut",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/harper-daytona-test-biggest-learning-curve-in-gtp-debut/"
   },
   {
    "date": "2026-12-11",
@@ -251,6 +276,38 @@
    "title": "Full 2027 Rolex 24 at Daytona entry list",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/full-2027-rolex-24-at-daytona-entry-list/10881916/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-10",
+   "series": "WEC · IMSA",
+   "title": "La FIA valide le cadre Hypercar 2030 mais des questions demeurent",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/fia-valide-cadre-hypercar-2030-questions-demeurent/10882016/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-10",
+   "series": "WEC",
+   "title": "Mercedes reste en quête d'une victoire en WEC après deux saisons en LMGT3",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/mercedes-reste-quete-premiere-victoire-wec-lmgt3/10881704/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-10",
+   "series": "WEC · IMSA",
+   "title": "La FIA valide le cadre Hypercar 2030 mais des questions demeurent",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/fia-valide-cadre-hypercar-2030-questions-demeurent/10882016/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-10",
+   "series": "IMSA",
+   "title": "Romain Grosjean : \"Il est temps de laisser le baquet à quelqu'un d'autre\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/indycar/news/romain-grosjean-interview-exclusive-temps-laisser-baquet-2027/10881913/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
    "date": "2026-12-10",
@@ -342,6 +399,14 @@
    "title": "Max Verstappen unveils Rolex 24 at Daytona livery",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/max-verstappen-unveils-daytona-24-hours-livery/10881827/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-09",
+   "series": "IMSA",
+   "title": "Max Verstappen dévoile sa livrée pour les 24 Heures de Daytona",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/imsa/news/max-verstappen-devoile-livree-24h-daytona-2027/10881835/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
    "date": "2026-12-09",
@@ -491,79 +556,26 @@
    "url": "https://www.motorsport.com/imsa/news/jdc-miller-motorsports-confirms-sebastien-bourdais-pietro-fittipaldi-for-2027-imsa-gtp-campaign/10881602/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
-   "date": "2026-12-07",
-   "series": "WEC · IMSA",
-   "title": "BMW and Porsche issue clear commitment to motorsport after Stellantis exit",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/bmw-and-porsche-issue-clear-commitment-to-motorsport-after-stellantis-exit/10881185/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "series": "WEC",
-   "title": "Victor Martins lands Aston Martin Hypercar seat after Alpine’s WEC exit",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/victor-martins-lands-aston-martin-hypercar-seat-after-alpines-wec-exit/10881202/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+   "title": "Le WEC annonce sa liste des engagés 2027 avec Ford et McLaren en Hypercar",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/wec-liste-engages-saison-2027/10881466/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "RLL Team McLaren sets three-driver lineup for Daytona IMSA test",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/rll-team-mclaren-sets-three-driver-lineup-for-daytona-imsa-test/10881382/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "Manthey announces two-car Porsche 911 GT3 R lineup for 2027 IMSA Michelin Endurance Cup",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/manthey-announces-two-car-porsche-911-gt3-r-lineup-for-2027-imsa-michelin-endurance-cup/10881362/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "Hanley Motorsports adds Scott McLaughlin to Rolex 24 roster, Parker Thompson for IMSA endurance rounds",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/hanley-motorsports-adds-scott-mclaughlin-to-rolex-24-roster-parker-thompson-for-imsa-endurance-roun/10881344/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "Familiar faces anchor Gradient Racing’s 2027 IMSA Endurance Cup effort",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/familiar-faces-anchor-gradient-racings-2027-imsa-endurance-cup-effort/10881350/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "Wright Motorsports completes lineups for two-car Rolex 24 and Endurance Cup effort",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/wright-motorsports-completes-lineups-for-two-car-rolex-24-and-endurance-cup-effort/10881347/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "series": "WEC · IMSA",
-   "title": "BMW and Porsche issue clear commitment to motorsport after Stellantis exit",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/bmw-and-porsche-issue-clear-commitment-to-motorsport-after-stellantis-exit/10881185/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-07",
-   "series": "IMSA",
-   "title": "Wayne Taylor Racing confirms 2027 IMSA GTD lineup with new Lamborghini Temerario GT3",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/wayne-taylor-racing-confirms-2027-imsa-gtd-lineup-with-new-lamborghini-temerario-gt3/10881301/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-05",
-   "series": "IMSA",
-   "title": "Porsche Penske Motorsport targets IMSA GTP title return with revised 2027 lineup",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/porsche-penske-motorsport-targets-imsa-gtp-title-return-with-revised-2027-lineup/10880844/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+   "title": "BMW et Porsche réaffirment leur engagement en sport auto après le retrait de Stellantis",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/bmw-porsche-reaffirment-engagement-sport-automobile/10881199/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr",
+   "important": true
   }
  ],
  "fr": {},
  "errors": [
-  "DailySportscar: HTTPError"
+  "Endurance-Info: HTTPError"
  ],
- "updated": "2026-12-14T08:31+00:00"
+ "updated": "2026-12-14T09:48+00:00"
 }
