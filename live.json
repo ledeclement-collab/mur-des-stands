@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Watch Sights & Sounds from IMSA-Sanctioned Daytona Test",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/videos/watch-the-sights-sounds-from-imsa-sanctioned-daytona-test/"
+  },
+  {
    "date": "2026-12-13",
    "series": "IMSA",
    "title": "WATCH: Corvette Z06 GT3.R EVO Tech Tour",
@@ -552,16 +559,9 @@
    "title": "Porsche Penske Motorsport targets IMSA GTP title return with revised 2027 lineup",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/porsche-penske-motorsport-targets-imsa-gtp-title-return-with-revised-2027-lineup/10880844/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-04",
-   "series": "WEC · IMSA",
-   "title": "BMW finalizes 2027 prototype lineups with Dan Harper joining IMSA GTP squad",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/bmw-finalizes-2027-prototype-lineups-with-dan-harper-joining-imsa-gtp-squad/10880529/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-13T21:08+00:00"
+ "updated": "2026-12-14T05:59+00:00"
 }
