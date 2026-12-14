@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Flying Lizard Enters BMW for Daytona Season Opener",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/flying-lizard-enters-daytona-season-opener-with-bmw/"
+  },
+  {
+   "date": "2026-12-14",
    "series": "WEC",
    "title": "IDEC Sport Recruits Lomko, Pradel, Quintarelli",
    "source": "Sportscar365",
@@ -31,23 +38,17 @@
   {
    "date": "2026-12-14",
    "series": "WEC",
-   "title": "Eng Joins Aston Martin as Factory Driver for 2027",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/sro/world-challenge-europe/eng-joins-aston-martin-as-factory-driver-for-2027/"
+   "title": "IDEC Sport Finalises 2027 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
    "series": "IMSA",
-   "title": "Watch Sights & Sounds from IMSA-Sanctioned Daytona Test",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/videos/watch-the-sights-sounds-from-imsa-sanctioned-daytona-test/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "IDEC Sport Finalises 2027 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
+   "title": "Risk, recovery, and a new Corvette: Ollie Millroy’s comeback takes shape with IMSA test at Daytona",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/risk-recovery-and-a-new-corvette-ollie-millroys-comeback-takes-shape-with-imsa-test-at-daytona/10882848/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www",
+   "important": true
   },
   {
    "date": "2026-12-14",
@@ -64,6 +65,20 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/porsche-devoile-ses-32-pilotes-sous-contrat-pour-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "WEC",
+   "title": "Eng Joins Aston Martin as Factory Driver for 2027",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/sro/world-challenge-europe/eng-joins-aston-martin-as-factory-driver-for-2027/"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Watch Sights & Sounds from IMSA-Sanctioned Daytona Test",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/videos/watch-the-sights-sounds-from-imsa-sanctioned-daytona-test/"
   },
   {
    "date": "2026-12-13",
@@ -148,17 +163,17 @@
   },
   {
    "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW M Team WRT Opens Second Test Day With Top Time",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/11/bmw-m-team-wrt-opens-second-test-day-with-top-time.html?utm_source=rss&utm_medium=rss&utm_campaign=bmw-m-team-wrt-opens-second-test-day-with-top-time"
-  },
-  {
-   "date": "2026-12-11",
    "series": "WEC",
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "BMW M Team WRT Opens Second Test Day With Top Time",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/11/bmw-m-team-wrt-opens-second-test-day-with-top-time.html?utm_source=rss&utm_medium=rss&utm_campaign=bmw-m-team-wrt-opens-second-test-day-with-top-time"
   },
   {
    "date": "2026-12-11",
@@ -555,23 +570,9 @@
    "title": "Corvette Z06 GT3.R EVO Set For First Run At Daytona",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/09/corvette-z06-gt3-r-evo-set-for-first-run-at-daytona.html?utm_source=rss&utm_medium=rss&utm_campaign=corvette-z06-gt3-r-evo-set-for-first-run-at-daytona"
-  },
-  {
-   "date": "2026-12-08",
-   "series": "WEC · IMSA",
-   "title": "Chevrolet reveals Corvette Z06 GT3.R EVO with targeted updates for 2027",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/chevrolet-reveals-corvette-z06-gt3r-evo-with-targeted-updates-for-2027/10881611/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-08",
-   "series": "WEC",
-   "title": "WEC announces 35-car entry list as Ford and McLaren join Hypercar",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/wec-announces-35-car-entry-list-as-ford-and-mclaren-join-hypercar/10881464/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-14T20:31+00:00"
+ "updated": "2026-12-14T22:18+00:00"
 }
