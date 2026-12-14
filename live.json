@@ -37,13 +37,6 @@
   },
   {
    "date": "2026-12-13",
-   "series": "WEC · IMSA",
-   "title": "What’s new in the Aston Martin Valkyrie evo update for 2027?",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/whats-new-in-the-aston-martin-valkyrie-evo-update-for-2027/10882270/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-13",
    "series": "WEC",
    "title": "Logan Sargeant est \"beaucoup plus à l'aise en Hypercar\" qu'en GT3\"",
    "source": "Motorsport.com France",
@@ -174,17 +167,17 @@
   },
   {
    "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW, Porsche Penske top final IMSA test sessions at Daytona",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/bmw-porsche-penske-top-final-imsa-test-sessions-at-daytona"
-  },
-  {
-   "date": "2026-12-11",
    "series": "WEC",
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "BMW, Porsche Penske top final IMSA test sessions at Daytona",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/11/bmw-porsche-penske-top-final-imsa-test-sessions-at-daytona"
   },
   {
    "date": "2026-12-11",
@@ -265,13 +258,6 @@
   },
   {
    "date": "2026-12-10",
-   "series": "WEC · IMSA",
-   "title": "FIA locks in 2030 WEC Hypercar framework, but major questions remain",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/wec-imsa-hypercar-2030-regulations-wmsc-questions/10882000/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-10",
    "series": "IMSA",
    "title": "Full 2027 Rolex 24 at Daytona entry list",
    "source": "Motorsport.com",
@@ -291,14 +277,6 @@
    "title": "Mercedes reste en quête d'une victoire en WEC après deux saisons en LMGT3",
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/mercedes-reste-quete-premiere-victoire-wec-lmgt3/10881704/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-10",
-   "series": "WEC · IMSA",
-   "title": "La FIA valide le cadre Hypercar 2030 mais des questions demeurent",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/fia-valide-cadre-hypercar-2030-questions-demeurent/10882016/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
    "lang": "fr"
   },
   {
@@ -543,13 +521,6 @@
   },
   {
    "date": "2026-12-08",
-   "series": "WEC · IMSA",
-   "title": "Chevrolet reveals Corvette Z06 GT3.R EVO with targeted updates for 2027",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/chevrolet-reveals-corvette-z06-gt3r-evo-with-targeted-updates-for-2027/10881611/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-08",
    "series": "IMSA",
    "title": "JDC-Miller MotorSports confirms Sebastien Bourdais, Pietro Fittipaldi for 2027 IMSA GTP campaign",
    "source": "Motorsport.com",
@@ -571,11 +542,40 @@
    "url": "https://fr.motorsport.com/wec/news/bmw-porsche-reaffirment-engagement-sport-automobile/10881199/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr",
    "important": true
+  },
+  {
+   "date": "2026-12-08",
+   "series": "IMSA",
+   "title": "Sébastien Bourdais a trouvé un volant Porsche en IMSA pour 2027",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/imsa/news/sebastien-bourdais-volant-porsche-imsa-2027/10881610/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-07",
+   "series": "WEC · IMSA",
+   "title": "BMW and Porsche issue clear commitment to motorsport after Stellantis exit",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/bmw-and-porsche-issue-clear-commitment-to-motorsport-after-stellantis-exit/10881185/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-07",
+   "series": "WEC",
+   "title": "Victor Martins lands Aston Martin Hypercar seat after Alpine’s WEC exit",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/victor-martins-lands-aston-martin-hypercar-seat-after-alpines-wec-exit/10881202/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-07",
+   "series": "IMSA",
+   "title": "RLL Team McLaren sets three-driver lineup for Daytona IMSA test",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/rll-team-mclaren-sets-three-driver-lineup-for-daytona-imsa-test/10881382/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
- "errors": [
-  "Endurance-Info: HTTPError"
- ],
- "updated": "2026-12-14T09:48+00:00"
+ "errors": [],
+ "updated": "2026-12-14T11:00+00:00"
 }
