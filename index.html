@@ -70,7 +70,7 @@ button:disabled{opacity:.45;cursor:default}
 .livebox p{margin:4px 0}
 .status{font-size:15px}.status b{font-variant-numeric:tabular-nums}
 .ok{color:var(--grn);font-weight:600}.err{color:var(--red);font-weight:600}
-.track{position:relative;height:220px;border-radius:12px;background:var(--asph);overflow:hidden}
+.track{position:relative;height:220px;transition:height .2s;border-radius:12px;background:var(--asph);overflow:hidden}
 .track svg{position:absolute;inset:0;width:100%;height:100%}
 .note{font-size:14px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:18px;align-items:start}
@@ -311,7 +311,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 13h42</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 14/12/2026 13h45</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -352,7 +352,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     </div>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="track" id="track"><svg id="trackSvg" role="img" aria-label="Piste déroulée : position de chaque voiture dans le tour, voie des stands en bas"></svg></div>
+  <div class="track" id="track"><svg id="trackSvg" role="img" aria-label="Règle des écarts : chaque voiture placée selon son retard sur le leader ; voitures au stand et à un tour ou plus en bas"></svg></div>
   <p class="note" id="srcNote"></p>
 
   <div class="grid">
@@ -1020,25 +1020,35 @@ const curSer=()=>source==='demo'?(R&&R.s==='WEC'?'wec':'imsa'):source;
 const badge=(l,n)=>'<span class="num" style="background:'+l[0]+';color:'+(lum(l[0])>.6?'#111':'#fff')+';box-shadow:inset 0 -3px 0 '+l[1]+'">'+esc(n)+'</span>';
 const pl=(name,ctx)=>{const n=String(name||'');if(!n||/annoncer|^tba$/i.test(n))return esc(n);const clean=n.replace(/\s*\(.*\)$/,'');return '<button type="button" class="dname" data-pilot="'+esc(clean)+'"'+(ctx?' data-ctx="'+esc(ctx)+'"':'')+'>'+esc(n)+'</button>'};
 const sw=(c,ser,w)=>{const S=ser||curSer();const l=livOf(S,c.n,c.mk);return '<span class="carcell" data-sheet="'+S+':'+esc(String(c.n).split('/')[0])+'" title="Fiche de la voiture">'+carSide(l,w||58)+badge(l,c.n)+'</span>'};
+// Le train de la course : les voitures dans l'ordre, de gauche à droite et ligne après ligne, comme on lirait une phrase.
+// L'espace entre deux pastilles grandit avec l'écart (valeur écrite au-dessus) ; moins d'une seconde = bagarre, en rouge.
 function renderTrack(vm){
-  const s=$('#trackSvg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  const band=H*.5,y0=H*.1,pitY=H*.82,pad=24,L=W-pad*2;
-  let h='<rect x="'+pad+'" y="'+y0+'" width="'+L+'" height="'+band+'" rx="6" fill="'+(vm.yellow?'#ffd400':'#3a3f46')+'"/>';
-  for(let i=0;i*14<L;i++){const w=Math.min(14,L-i*14);h+='<rect x="'+(pad+i*14)+'" y="'+(y0-5)+'" width="'+w+'" height="5" fill="'+(i%2?'#fff':'#d6001c')+'"/><rect x="'+(pad+i*14)+'" y="'+(y0+band)+'" width="'+w+'" height="5" fill="'+(i%2?'#d6001c':'#fff')+'"/>'}
-  const nPit=vm.cars.filter(c=>c.inPit).length,PL=Math.min(L*.7,Math.max(L*.16,nPit*48+10));
-  h+='<rect x="'+pad+'" y="'+(pitY-12)+'" width="'+PL+'" height="24" rx="4" fill="#5a6069"/>';
-  if(source==='demo')for(let i=0;i<8;i++)h+='<rect x="'+(pad-6)+'" y="'+(y0+i*band/8)+'" width="6" height="'+band/8+'" fill="'+(i%2?'#fff':'#111')+'"/>';
-  h+='<text x="'+(pad+PL+8)+'" y="'+(pitY+5)+'" style="fill:#cfd3d8;stroke:none">Voie des stands</text>';
-  h+='<text x="'+(W-pad)+'" y="'+(y0-10)+'" text-anchor="end" style="fill:#cfd3d8;stroke:none">'+(source==='demo'?'Un tour, ligne d\'arrivée à gauche':'Écart au leader sur un tour, leader à droite')+'</text>';
-  let k=0;
-  [...vm.cars].sort((a,b)=>a.tPos-b.tPos).forEach((c,i)=>{let x,y;
-    if(c.inPit){x=pad+26+k*48;y=pitY;k++}else{x=pad+Math.max(0,Math.min(1,c.x))*L;y=y0+band*(.22+.56*((i%3)/2))}
-    const r=12;
-    h+=carTop(livOf(curSer(),c.n,c.mk),x,y,selN===c.n);
-    if(!c.inPit)h+='<text x="'+x+'" y="'+(y-r-3)+'" text-anchor="middle" style="fill:'+(vm.yellow?'#111':'#fff')+';font-weight:600;stroke:none">'+esc(c.n)+'</text>';
+  const s=$('#trackSvg'),box=$('#track');const W=s.clientWidth||box.clientWidth;if(!W)return;
+  const cars=[...vm.cars].sort((a,b)=>a.tPos-b.tPos);
+  if(!cars.length){box.style.height='120px';s.setAttribute('viewBox','0 0 '+W+' 120');s.innerHTML='<text x="'+W/2+'" y="64" text-anchor="middle" style="fill:#cfd3d8">Aucune donnée pour l\'instant</text>';return}
+  const ml=12,mr=12,cw=40,ch=26,rowH=58;
+  let h='',y=0;
+  if(vm.yellow){h+='<rect x="0" y="0" width="'+W+'" height="26" fill="#ffd400"/><text x="'+W/2+'" y="18" text-anchor="middle" style="fill:#111;font-weight:700">Neutralisation : le peloton se regroupe</text>';y=26}
+  const chip=(c,x,yy,sub,dim)=>{const l=livOf(curSer(),c.n,c.mk);const fg=lum(l[0])>.6?'#111':'#fff';const sel=selN===c.n,fav=favs.has(c.n);
+    return '<g data-n="'+esc(c.n)+'" style="cursor:pointer'+(dim?';opacity:.75':'')+'"><rect x="'+(x-cw/2)+'" y="'+(yy-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="6" fill="'+l[0]+'" stroke="'+(sel?'#fff':'rgba(0,0,0,.35)')+'" stroke-width="'+(sel?3:1)+'"/><rect x="'+(x-cw/2)+'" y="'+(yy+ch/2-4)+'" width="'+cw+'" height="4" fill="'+l[1]+'"/><text x="'+x+'" y="'+(yy+5)+'" text-anchor="middle" style="fill:'+fg+';font:700 15px Barlow,sans-serif">'+esc(c.n)+'</text>'+'<text x="'+x+'" y="'+(yy+ch/2+14)+'" text-anchor="middle" style="fill:'+(fav?'#ffd400':'#aab0b7')+';font-size:11px;font-weight:'+(fav?700:400)+'">'+(fav?'★ ':'')+sub+'</text></g>'};
+  const fmtI=v=>v<10?v.toFixed(1).replace('.',','):Math.round(v)+'';
+  const lap=cars[0].pace||100;
+  const run=cars.filter(c=>!c.inPit),pit=cars.filter(c=>c.inPit);
+  // ligne des voitures en piste
+  y+=34;let cx=ml+cw/2;
+  h+='<text x="'+ml+'" y="'+(y-22)+'" style="fill:#aab0b7;font-size:12px;font-weight:700">EN PISTE, DANS L\'ORDRE</text>';
+  run.forEach((c,i)=>{
+    if(i){const iv=Math.max(0,c.interval||0),down=(c.lapsDown||0)>(run[i-1].lapsDown||0),bat=!down&&iv<1;
+      const gw=down?26:Math.round(10+Math.min(70,9*Math.sqrt(iv)));const lab=down?'1 t.':fmtI(iv);
+      if(cx+cw/2+gw+cw>W-mr){ // ligne suivante : l'écart s'écrit au-dessus de la pastille
+        y+=rowH;cx=ml+cw/2;h+='<text x="'+cx+'" y="'+(y-ch/2-4)+'" text-anchor="middle" style="fill:'+(bat?'#ff6b78':'#cfd3d8')+';font-size:11px;font-weight:'+(bat?700:400)+'">'+lab+' ↵</text>'}
+      else{const x1=cx+cw/2,x2=x1+gw;h+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y+'" y2="'+y+'" stroke="'+(bat?'var(--red)':'#6b7179')+'" stroke-width="'+(bat?4:2)+'"'+(down?' stroke-dasharray="3 3"':'')+'/><text x="'+((x1+x2)/2)+'" y="'+(y-8)+'" text-anchor="middle" style="fill:'+(bat?'#ff6b78':'#cfd3d8')+';font-size:11px;font-weight:'+(bat?700:400)+'">'+lab+'</text>';cx=x2+cw/2}}
+    h+=chip(c,cx,y,i?'P'+c.tPos:'Leader');
   });
-  if(!vm.cars.length)h+='<text x="'+W/2+'" y="'+(y0+band/2+5)+'" text-anchor="middle" style="fill:#cfd3d8;stroke:none">Aucune donnée pour l\'instant</text>';
-  s.innerHTML=h;
+  y+=rowH-8;
+  if(pit.length){h+='<text x="'+ml+'" y="'+(y-4)+'" style="fill:#aab0b7;font-size:12px;font-weight:700">AU STAND</text>';y+=24;let px=ml+cw/2;pit.forEach(c=>{if(px+cw/2>W-mr){px=ml+cw/2;y+=rowH-10}h+=chip(c,px,y,c.pitRemain?'≈ '+Math.round(c.pitRemain)+' s':'P'+c.tPos,true);px+=cw+12});y+=rowH-14}
+  h+='<text x="'+(W-mr)+'" y="'+(y-2)+'" text-anchor="end" style="fill:#7d838b;font-size:11px">Chiffre = écart en secondes avec la voiture devant · rouge = moins d\'une seconde</text>';
+  const H=Math.max(110,y+8);box.style.height=H+'px';s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=h;
 }
 let favs=new Set(store.get('mds-fav',[])||[]);let view=store.get('mds-view',innerWidth<700?'simple':'full');
 const fmtU=c=>c.unc>=1?' <span class="unc">±'+c.unc+'</span>':'';
@@ -1197,6 +1207,7 @@ $('#play').addEventListener('click',()=>{if(t>=R.h*3600){setup(R.id);running=tru
 document.querySelectorAll('[data-sp]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.sp===speed);b.addEventListener('click',()=>{speed=+b.dataset.sp;store.set('mds-speed',speed);document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
 $('#fcyBtn').addEventListener('click',()=>{if(fcy)fcyEnd=t;else startFcy(false);render()});
 $('#tb').addEventListener('pointerdown',()=>{holdUntil=performance.now()+700});
+$('#trackSvg').addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(!g)return;selN=g.dataset.n;holdUntil=0;render();const tr=document.querySelector('#tb tr[data-n="'+CSS.escape(selN)+'"]');if(tr&&innerWidth<900)tr.scrollIntoView({block:'center',behavior:'smooth'})});
 $('#tb').addEventListener('click',e=>{holdUntil=0;const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;favs.has(n)?favs.delete(n):favs.add(n);store.set('mds-fav',[...favs]);render();return}
   const tr=e.target.closest('tr[data-n]');if(tr){selN=(innerWidth<900&&selN===tr.dataset.n)?null:tr.dataset.n;render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-comp]');if(!b)return;e.stopPropagation();const [n,k]=b.dataset.comp.split(':');const s=lstate.cars[n];if(s){if(s.comp!==k)s.compSince=s.stops.length;s.comp=k;s.compStale=false;addLive('#'+n+' : pneus '+COMP[k].n.toLowerCase()+'s (saisis à la main)')}holdUntil=0;render()},true);
