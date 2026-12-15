@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-15",
+   "series": "IMSA",
+   "title": "Gurney Among Latest Batch of Sebring “Class of 75” Inductees",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/gurney-among-latest-batch-of-sebring-class-of-75/"
+  },
+  {
+   "date": "2026-12-15",
    "series": "WEC",
    "title": "INSIGHT: Why Genesis Felt ‘Satisfied’ & ‘Frustrated’ in Year 1",
    "source": "Sportscar365",
@@ -13,6 +20,20 @@
    "title": "Viessmann Acquires Minority Stake in United Autosports",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/elms/viessmann-acquires-minority-stake-in-united-autosports/"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC · IMSA",
+   "title": "Viessmann Sports Group Named Strategic Shareholder Of United Autosports",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/15/viessmann-sports-group-named-strategic-shareholder-of-united-autosports.html?utm_source=rss&utm_medium=rss&utm_campaign=viessmann-sports-group-named-strategic-shareholder-of-united-autosports"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC",
+   "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
   },
   {
    "date": "2026-12-15",
@@ -46,13 +67,6 @@
    "lang": "fr"
   },
   {
-   "date": "2026-12-15",
-   "series": "WEC",
-   "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
-  },
-  {
    "date": "2026-12-14",
    "series": "IMSA",
    "title": "Flying Lizard Enters BMW for Daytona Season Opener",
@@ -62,9 +76,9 @@
   {
    "date": "2026-12-14",
    "series": "WEC",
-   "title": "IDEC Sport Recruits Lomko, Pradel, Quintarelli",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/idec-sport-recruits-lomko-pradel-quintarelli/"
+   "title": "IDEC Sport Finalises 2027 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
@@ -92,17 +106,17 @@
   },
   {
    "date": "2026-12-14",
+   "series": "WEC",
+   "title": "IDEC Sport Recruits Lomko, Pradel, Quintarelli",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/idec-sport-recruits-lomko-pradel-quintarelli/"
+  },
+  {
+   "date": "2026-12-14",
    "series": "IMSA",
    "title": "Baker, Stallion Join Forces for Two-Car TCR Effort in 2027",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/baker-stallion-join-forces-for-two-car-tcr-effort-in-2027/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "IDEC Sport Finalises 2027 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
@@ -559,25 +573,9 @@
    "title": "Capacity 61-Car Rolex 24 Entry List Released",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/61-car-rolex-24-entry-list-released-2/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Harper On Mission To “Pay Back & Deliver” After GTP Promotion",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/harper-on-mission-to-pay-back-deliver-after-gtp-promotion.html?utm_source=rss&utm_medium=rss&utm_campaign=harper-on-mission-to-pay-back-deliver-after-gtp-promotion"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "61-car provisional entry for 65th Rolex 24 At Daytona",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/09/61-car-provisional-entry-for-65th-rolex-24-at-daytona"
   }
  ],
  "fr": {},
- "errors": [
-  "DailySportscar: HTTPError"
- ],
- "updated": "2026-12-15T14:57+00:00"
+ "errors": [],
+ "updated": "2026-12-15T16:46+00:00"
 }
