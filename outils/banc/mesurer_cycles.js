@@ -38,6 +38,7 @@ for(const k of KEYS){try{
       const exact=(()=>{const st=D.cars.map(c=>{const k=rpCount(c.end,t);return {n:c.n,k,cr:k?c.end[k-1]:0}}).filter(x=>x.k);st.sort((a,b)=>b.k-a.k||a.cr-b.cr);const L0=D.cars.find(c=>c.n===st[0].n);return Object.fromEntries(st.map(x=>[x.n,x.cr-L0.end[x.k-1]]))})();
       extra.eX=err(byNet(c=>(exact[c.n]??c.gap)+(hind.has(c.n)?L:0)));extra.eXC=err(byNet(c=>(exact[c.n]??c.gap)+(c.cycExtra?L:0)+(c.inPit?c.pitRemain||0:0)));
       extra.lapped=vm.cars.filter(c=>c.lapsDown).length;
+      extra.grp=vm.cars.map(c=>{const cd=D.cars.find(x=>x.n===c.n);const lastOut=cd?Math.max(0,...cd.pits.filter(q=>q[1]<=t).map(q=>q[1])):0;return [c.n,+(+c.tyre||0).toFixed(1),+(c.lapsLeft||0).toFixed(1),c.stint,c.inPit?1:0,c.unk?1:0,c.cycExtra||0,hind.has(c.n)?1:0,Math.round(t-lastOut),c.pace]});extra.ser=D.ser||'imsa';
       out.push({...extra,det:true?[...vm.cars].sort((a,b)=>a.sPos-b.sPos).map(c=>c.n+' P'+c.tPos+' gap'+Math.round(c.gap)+' left'+Math.round(c.lapsLeft)+' st'+c.stint+' need'+(c.need||0).toFixed(2)+' needC'+(c.needC??0).toFixed?.(2)+' net'+Math.round(c.net)+(c.inPit?' STAND':'')).join(' | '):undefined,fin:true?ok.join(' '):undefined,t:Math.round(t),h:Math.round(tEnd-t),y:false,et:err(P),es:err(S),xt:ex(P),xs:ex(S),n:ok.length,ninc:Object.keys(inc).length})}
     return out});
   for(const r of res)console.log(JSON.stringify({k,...r}));
