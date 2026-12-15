@@ -52,10 +52,25 @@
   },
   {
    "date": "2026-12-15",
+   "series": "IMSA",
+   "title": "Harper admits edging out longtime teammate Hesse for GTP seat felt \"a bit strange\"",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/harper-admits-edging-out-longtime-teammate-hesse-for-gtp-seat-felt-a-bit-strange/10883025/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-15",
    "series": "WEC · IMSA",
    "title": "Ce qui change sur l'Aston Martin Valkyrie Evo pour 2027",
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/changements-evolutions-aston-martin-valkyrie-hypercar-2027/10882319/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC",
+   "title": "Le Mans Classic fêtera ses 25 ans en 2027, puis reviendra à un format tous les deux ans",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/classic/le-mans-classic-fetera-ses-25-ans-en-2027-puis-reviendra-a-un-format-tous-les-deux-ans.html",
    "lang": "fr"
   },
   {
@@ -65,13 +80,6 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/leffet-verstappen-daytona-rajoute-des-billets-pour-les-24-heures.html",
    "lang": "fr"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Flying Lizard Enters BMW for Daytona Season Opener",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/impc/flying-lizard-enters-daytona-season-opener-with-bmw/"
   },
   {
    "date": "2026-12-14",
@@ -87,6 +95,13 @@
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/risk-recovery-and-a-new-corvette-ollie-millroys-comeback-takes-shape-with-imsa-test-at-daytona/10882848/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www",
    "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Flying Lizard Enters BMW for Daytona Season Opener",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/flying-lizard-enters-daytona-season-opener-with-bmw/"
   },
   {
    "date": "2026-12-14",
@@ -559,23 +574,9 @@
    "title": "Daytona Wednesday Notebook",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/daytona-wednesday-notebook-19/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Verstappen Racing Livery Revealed At Daytona",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/verstappen-racing-livery-revealed-at-daytona.html?utm_source=rss&utm_medium=rss&utm_campaign=verstappen-racing-livery-revealed-at-daytona"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Capacity 61-Car Rolex 24 Entry List Released",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/61-car-rolex-24-entry-list-released-2/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-15T16:46+00:00"
+ "updated": "2026-12-15T18:28+00:00"
 }
