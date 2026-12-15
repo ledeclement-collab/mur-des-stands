@@ -152,6 +152,8 @@ svg.chart text{font:19px "Nunito Sans",sans-serif;fill:var(--mut)}
 .rc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .rc:last-child{border-bottom:0}
 .rc .n{font:600 16px Outfit,sans-serif}.rc .v{font-size:14px;color:var(--mut);grid-column:1}.rc .bar{grid-column:1/-1}
+.rc .sante{grid-column:1/-1;font-size:14px;line-height:1.45;margin-top:4px;padding-left:10px;border-left:3px solid var(--line)}
+.rc .sante.mid{border-color:#e8a400}.rc .sante.ko{border-color:var(--ko)}.rc .sante.ok{border-color:var(--ok);color:var(--mut)}
 .tag{font:700 13px/1 Outfit,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;background:var(--track)}
 .tag.ok{background:light-dark(#d9f3e7,#143a2b);color:var(--ok)}.tag.mid{background:light-dark(#fff0cc,#3a3012);color:light-dark(#8a5a00,#ffc04d)}.tag.ko{background:light-dark(#fde0e6,#3d1620);color:var(--ko)}
 .analyse ul{margin:.3em 0 .8em;padding-left:1.2em}.analyse h4{font:700 15px Outfit,sans-serif;margin:.6em 0 0}
@@ -482,6 +484,17 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <p>Un verre standard contient 10 g d'alcool pur (7 kcal par gramme, des calories sans aucun nutriment). Repères de Santé publique France et de l'Institut national du cancer (2017) : au maximum 10 verres standard par semaine, au maximum 2 par jour, et des jours sans alcool dans la semaine. L'alcool pur se calcule ainsi : volume (ml) × degré / 100 × 0,79.</p>
     <h3>5. Pourquoi se peser pendant les fêtes</h3>
     <p>La prise de poids des fêtes est faible mais ne repart pas : +0,37 kg en moyenne chez Yanovski et al. (2000), toujours là au printemps. Helander et al. (2016) trouvent un poids environ 0,5 % plus élevé dix jours après Noël dans trois pays. Dans l'essai randomisé <i>Winter Weight Watch</i> (Mason et al., BMJ 2018), se peser régulièrement avec des repères simples et l'équivalent en activité des aliments de fête a suffi à éviter la prise de poids.</p>
+    <h3>5 bis. Les effets sur la santé, au-delà du poids</h3>
+    <p>Dans le bilan, chaque élément est accompagné de son effet sur la santé. Les principaux repères :</p>
+    <ul>
+      <li><b>Fibres</b> : 25 à 29 g par jour sont associés à 15 à 30 % de mortalité, de maladies cardiovasculaires, de diabète de type 2 et de cancer colorectal en moins (méta-analyse de Reynolds et al., Lancet 2019).</li>
+      <li><b>Graisses saturées</b> : les réduire fait baisser le LDL-cholestérol et d'environ 17 % les accidents cardiovasculaires (revue Cochrane, Hooper et al. 2020).</li>
+      <li><b>Sel</b> : réduire de 4 à 5 g par jour fait baisser la tension artérielle, surtout chez les personnes hypertendues (méta-analyse de He et al., BMJ 2013).</li>
+      <li><b>Sucres</b> : l'OMS (2015) fixe le plafond des sucres ajoutés à 10 % des calories pour limiter les caries et la prise de poids, et recommande 5 % si possible.</li>
+      <li><b>Alcool</b> : pas de niveau sans risque pour la santé globale (GBD 2016, Lancet 2018) ; classé cancérigène par le CIRC. Après l'effort, l'alcool réduit la synthèse des protéines musculaires de 24 à 37 % (Parr et al. 2014).</li>
+      <li><b>Protéines</b> : un apport suffisant limite la perte de muscle en déficit et avec l'âge (ISSN, Jäger et al. 2017).</li>
+    </ul>
+    <p>Ces effets se jouent sur des mois et des années, pas sur une semaine de fêtes : le bilan sert à repérer les habitudes qui s'installent.</p>
     <h3>6. Les estimations de Claude</h3>
     <p>Claude décompose le repas, juge les portions (assiette, couverts, main) et applique les valeurs de la table Ciqual de l'Anses. Juger une portion sur photo garde une marge d'erreur réelle sur un repas isolé ; sur la semaine, les écarts se compensent en partie. Corriger les grammes quand tu les connais est ce qui améliore le plus la précision.</p>
   </div>
@@ -506,6 +519,11 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li>Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. <i>Int J Sport Nutr Exerc Metab</i> 2011;21(2):97-104. <a href="https://doi.org/10.1123/ijsnem.21.2.97" target="_blank" rel="noopener">doi:10.1123/ijsnem.21.2.97</a></li>
       <li>Iraki J, Fitschen P, Espinar S, Helms E. Nutrition recommendations for bodybuilders in the off-season: a narrative review. <i>Sports</i> 2019;7(7):154. <a href="https://pubmed.ncbi.nlm.nih.gov/31247944/" target="_blank" rel="noopener">PubMed 31247944</a></li>
       <li>Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement: nutrition and athletic performance. <i>Med Sci Sports Exerc</i> 2016;48(3):543-568. <a href="https://doi.org/10.1249/MSS.0000000000000852" target="_blank" rel="noopener">doi:10.1249/MSS.0000000000000852</a></li>
+      <li>Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <i>Lancet</i> 2019;393(10170):434-445. <a href="https://doi.org/10.1016/S0140-6736(18)31809-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31809-9</a></li>
+      <li>Hooper L, Martin N, Jimoh OF, et al. Reduction in saturated fat intake for cardiovascular disease. <i>Cochrane Database Syst Rev</i> 2020;5:CD011737. <a href="https://doi.org/10.1002/14651858.CD011737.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD011737.pub3</a></li>
+      <li>He FJ, Li J, MacGregor GA. Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials. <i>BMJ</i> 2013;346:f1325. <a href="https://doi.org/10.1136/bmj.f1325" target="_blank" rel="noopener">doi:10.1136/bmj.f1325</a></li>
+      <li>GBD 2016 Alcohol Collaborators. Alcohol use and burden for 195 countries and territories, 1990-2016. <i>Lancet</i> 2018;392(10152):1015-1035. <a href="https://doi.org/10.1016/S0140-6736(18)31310-2" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31310-2</a></li>
+      <li>Parr EB, Camera DM, Areta JL, et al. Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training. <i>PLoS One</i> 2014;9(2):e88384. <a href="https://doi.org/10.1371/journal.pone.0088384" target="_blank" rel="noopener">doi:10.1371/journal.pone.0088384</a></li>
       <li>Santé publique France, Institut national du cancer. Avis d'experts relatif à l'évolution du discours public en matière de consommation d'alcool en France, 2017. <a href="https://www.santepubliquefrance.fr" target="_blank" rel="noopener">santepubliquefrance.fr</a></li>
       <li>Mason F, et al. Effectiveness of a brief behavioural intervention to prevent weight gain over the Christmas holiday period: randomised controlled trial. <i>BMJ</i> 2018;363:k4867. <a href="https://www.bmj.com/content/363/bmj.k4867" target="_blank" rel="noopener">bmj.com</a></li>
       <li>Anses. Table de composition nutritionnelle des aliments Ciqual. <a href="https://ciqual.anses.fr" target="_blank" rel="noopener">ciqual.anses.fr</a></li>
@@ -1356,6 +1374,36 @@ function renderFinJour(o,t){const w=$('finJour');
   if(!L.length){w.hidden=true;return}
   w.hidden=false;$('finJourL').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('')}
 
+/* ---------- Effets sur la santé (au-delà du poids) ---------- */
+const SANTE={
+  kcal:{bas:"Un déficit trop fort fatigue, fait perdre du muscle, baisse les performances et l'humeur, et pousse aux fringales ; il ralentit aussi un peu la dépense.",
+    haut:"Un surplus qui dure se stocke surtout en graisse, notamment autour du ventre, celle qui augmente le plus les risques de diabète de type 2, d'hypertension et de maladies cardiovasculaires. Les gros repas du soir perturbent aussi le sommeil et favorisent le reflux.",
+    ok:"Des apports proches de tes besoins gardent un poids stable, une énergie régulière et une bonne récupération."},
+  p:{bas:"Trop peu de protéines : perte de muscle (surtout en déficit et avec l'âge), récupération plus lente après le sport, faim plus présente entre les repas.",
+    ok:"Assez de protéines protège ton muscle, aide la récupération et rassasie : c'est le nutriment le plus utile pour ne pas craquer."},
+  fib:{bas:"Peu de fibres : transit ralenti, faim qui revient vite, glycémie moins stable. Sur le long terme, un apport bas est lié à plus de cancers colorectaux, de maladies cardiovasculaires et de diabète de type 2.",
+    ok:"25 à 30 g de fibres par jour sont associés à 15 à 30 % de mortalité et de maladies cardiovasculaires en moins, à un meilleur transit et à une meilleure satiété."},
+  eau:{bas:"Manquer d'eau donne fatigue, maux de tête, baisse de concentration et constipation ; c'est pire avec l'alcool, qui fait uriner. Sur la durée, ça favorise les calculs rénaux.",
+    ok:"Bien hydraté : meilleure concentration, meilleures performances, moins de maux de tête, surtout les lendemains de fête."},
+  g:{bas:"Peu de glucides : moins d'énergie à l'entraînement et récupération plus lente, surtout en endurance.",
+    haut:"Beaucoup de glucides, surtout raffinés (pain blanc, desserts, boissons sucrées) : pics de glycémie, fringales et stockage plus facile quand les calories dépassent.",
+    ok:"Des glucides à la mesure de ton activité alimentent tes muscles et ton cerveau sans excès."},
+  l:{bas:"Trop peu de lipides (moins de 20 % des calories) gêne l'absorption des vitamines A, D, E et K et la production d'hormones, dont la testostérone.",
+    haut:"Beaucoup de lipides fait vite monter les calories (9 kcal par gramme) : c'est la première cause de surplus pendant les repas de fête (fromage, charcuterie, sauces, beurre).",
+    ok:"Des lipides en quantité correcte, surtout s'ils viennent d'huiles, de noix et de poissons gras, protègent le cœur et le cerveau."},
+  ags:{haut:"Trop de graisses saturées (fromage, charcuterie, beurre, crème, viennoiseries) fait monter le LDL-cholestérol, le « mauvais », qui augmente le risque d'infarctus et d'AVC. Les réduire diminue d'environ 17 % les accidents cardiovasculaires.",
+    ok:"Sous 10 % des calories, les graisses saturées ne pèsent pas sur ton cholestérol."},
+  suc:{haut:"Trop de sucres : caries, triglycérides plus élevés, foie gras (stéatose), plus de risque de diabète de type 2, et des fringales qui entretiennent le surplus.",
+    ok:"Des sucres sous le plafond limitent les caries, les fringales et la charge pour ton foie."},
+  sel:{haut:"Trop de sel fait monter la tension artérielle, principal facteur de risque d'AVC et de maladies cardiaques. Il fait aussi retenir de l'eau : +0,5 à 1 kg sur la balance le lendemain d'un repas salé, qui repart en 2 ou 3 jours.",
+    ok:"Moins de 5 g de sel par jour protège ta tension et tes vaisseaux."},
+  alc:{haut:"L'alcool est cancérigène dès le premier verre (bouche, gorge, œsophage, foie, côlon, sein). Il fait aussi monter la tension, abîme le foie, dégrade le sommeil, freine la construction musculaire de 25 à 35 % après l'effort, et apporte des calories vides qui désinhibent l'appétit.",
+    ok:"Sous les repères (10 verres par semaine, 2 par jour, des jours sans), le risque est réduit, mais pas nul : moins, c'est toujours mieux."}};
+function texteSante(f,cls,ratio,type){const S_=SANTE[f];if(!S_)return '';
+  if(cls==='ok')return S_.ok||'';
+  if(type==='min')return S_.bas||'';
+  if(type==='max')return S_.haut||'';
+  return (ratio>1?S_.haut:S_.bas)||''}
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
 const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['eau','Eau des boissons','eau','min','L'],['g','Glucides','glu','cible','g'],
@@ -1398,9 +1446,11 @@ function renderRecap(){
     <div><span>Sport</span><b class="num">${r.seances} séance${r.seances>1?'s':''}${r.minutes?` · ${fmt1(r.minutes/60)} h`:''}</b></div>
     ${r.pas!=null?`<div><span>Pas en moyenne</span><b class="num">${fmt(r.pas)}</b></div>`:''}
     <div><span>Alcool sur 7 jours</span><b class="num" style="color:var(--${r.alcTot>100?'ko':'ok'})">${fmt1(r.alcTot/10)} <small style="font-size:14px">verres / 10</small></b></div>`;
-  $('recapNut').innerHTML=NUTS.map(([f,n,,type,u])=>{const v=r.moy[f]||0,c=r.cib[f]||1,ratio=v/c,[cls,lab]=statut(type,ratio);
+  const rk=r.kcal/r.obj,[kc,kl]=rk<0.85?['mid','Bas']:rk>1.08?(rk>1.2?['ko','Excès']:['mid','Au-dessus']):['ok','Correct'],tk=texteSante('kcal',kc,rk,'cible');
+  $('recapNut').innerHTML=`<div class="rc"><span class="n">Calories</span><span class="tag ${kc}">${kl}</span><span class="v">${fmt(r.kcal)} kcal par jour, objectif ${fmt(r.obj)} kcal</span><div class="bar"><i class="${kc==='ok'?'':kc==='mid'?'low':'over'}" style="width:${Math.min(100,rk*100)}%"></i></div><span class="sante ${kc}">${esc(tk)}</span></div>`+NUTS.map(([f,n,,type,u])=>{const v=r.moy[f]||0,c=r.cib[f]||1,ratio=v/c,[cls,lab]=statut(type,ratio);
     const vv=u==='L'?fmt1(v/1000):u==='verres'?fmt1(v/10):f==='sel'?fmt1(v):fmt(v),cc=u==='L'?fmt1(c/1000):u==='verres'?fmt1(c/10):fmt(c);
-    return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${vv} ${u} par jour, ${type==='max'?'plafond':type==='min'?'besoin':'cible'} ${cc} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div></div>`}).join('');
+    const st_=texteSante(f,cls,ratio,type);
+    return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${vv} ${u} par jour, ${type==='max'?'plafond':type==='min'?'besoin':'cible'} ${cc} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div>${st_?`<span class="sante ${cls}">${esc(st_)}</span>`:''}</div>`}).join('');
   renderConseils(r);renderAnalyse()}
 function renderAnalyse(){const a=S.recaps[recapEnd],w=$('analyse');
   if(!a){w.innerHTML='';$('btnAnalyse').textContent='Analyse de Claude';return}
@@ -1428,7 +1478,7 @@ Aliments notés : ${ali}
 Réponds en français, en tutoyant, de façon concrète et sans moraliser :
 - « resume » : 2 phrases sur la semaine.
 - « points_forts » : 1 à 3 points.
-- « a_surveiller » : les carences et excès probables, chiffres à l'appui. Ajoute les micronutriments qui risquent de manquer d'après les aliments notés (par exemple vitamine D, calcium, fer, oméga-3, potassium, magnésium), en disant que c'est une déduction d'après les aliments et non une mesure. 2 à 5 points.
+- « a_surveiller » : les carences et excès probables, chiffres à l'appui, chacun avec sa conséquence concrète pour la santé (pas seulement pour le poids). Ajoute les micronutriments qui risquent de manquer d'après les aliments notés (par exemple vitamine D, calcium, fer, oméga-3, potassium, magnésium), en disant que c'est une déduction d'après les aliments et non une mesure. 2 à 5 points.
 - « conseils » : 3 actions simples et précises pour la semaine prochaine, adaptées aux repas de fête (aliments ou quantités à privilégier).
 - « remplacements » : 3 à 5 échanges tirés des aliments réellement notés cette semaine : « au_lieu_de » (un aliment noté, avec sa quantité), « plutot » (l'équivalent proposé, avec sa quantité), « gain » (ce que ça change, chiffré : kcal, sel, fibres, protéines…).
 - « journee_type » : une journée de menus pour rééquilibrer (petit-déjeuner, déjeuner, collation, dîner), qui corrige les manques et excès repérés, tient dans l'objectif de ${fmt(r.obj)} kcal et reste réaliste en période de fêtes ; quantités en grammes et kcal approximatives par repas.
