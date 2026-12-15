@@ -1,6 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "series": "WEC · IMSA",
+   "title": "Viessmann Acquires Minority Stake in United Autosports",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/viessmann-acquires-minority-stake-in-united-autosports/"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC · IMSA",
+   "title": "Ce qui change sur l'Aston Martin Valkyrie Evo pour 2027",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/changements-evolutions-aston-martin-valkyrie-hypercar-2027/10882319/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-14",
    "series": "IMSA",
    "title": "Flying Lizard Enters BMW for Daytona Season Opener",
@@ -20,20 +35,6 @@
    "title": "Baker, Stallion Join Forces for Two-Car TCR Effort in 2027",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/baker-stallion-join-forces-for-two-car-tcr-effort-in-2027/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Doonan: IMSA Still “Closely Involved” in 2030 Regs Process",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/doonan-imsa-still-closely-involved-in-2030-regs-process/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Triarsi Commits to Endurance Cup; Factory Lineup in GTD Pro",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/triarsi-commits-to-full-endurance-cup-with-ferrari/"
   },
   {
    "date": "2026-12-14",
@@ -65,6 +66,20 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/porsche-devoile-ses-32-pilotes-sous-contrat-pour-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Doonan: IMSA Still “Closely Involved” in 2030 Regs Process",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/doonan-imsa-still-closely-involved-in-2030-regs-process/"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Triarsi Commits to Endurance Cup; Factory Lineup in GTD Pro",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/triarsi-commits-to-full-endurance-cup-with-ferrari/"
   },
   {
    "date": "2026-12-14",
@@ -556,23 +571,9 @@
    "title": "Bourdais Relishing “Unseen Option” at JDC-Miller",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/bourdais-relishing-unseen-option-at-jdc-miller/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Inception Already “Reasonably Comfortable” With Corvette",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/leinders-inception-already-reasonably-comfortable-with-corvette/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Corvette Z06 GT3.R EVO Set For First Run At Daytona",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/corvette-z06-gt3-r-evo-set-for-first-run-at-daytona.html?utm_source=rss&utm_medium=rss&utm_campaign=corvette-z06-gt3-r-evo-set-for-first-run-at-daytona"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-14T22:18+00:00"
+ "updated": "2026-12-15T09:10+00:00"
 }
