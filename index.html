@@ -312,7 +312,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 09h29</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 09h58</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -468,7 +468,8 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     <h3>3. Les neutralisations rebattent les cartes</h3>
     <p><strong>FCY en WEC (Full Course Yellow)</strong> : tout le monde roule à 80 km/h, les écarts en distance restent les mêmes, et <strong>les stands sont fermés</strong> sauf passage d'urgence. <strong>Voiture de sécurité (et VSC) en WEC</strong> : stands ouverts, le peloton se regroupe et les écarts disparaissent. Au Mans, il y a trois voitures de sécurité et des <strong>Slow Zones</strong> locales. <strong>En IMSA</strong>, la FCY est une vraie voiture de sécurité : le peloton se regroupe, puis les stands rouvrent (prototypes d'abord).</p>
     <p><strong>Ce que disent 61 courses 2023-2026</strong> (données de tours publiques) : en IMSA, une voiture de sécurité arrive en moyenne toutes les 70 minutes (0,84 par heure, 15 min chacune) et 48 % des arrêts se font dessous ; en WEC, 0,22 voiture de sécurité et 0,37 FCY par heure, et 9 % des arrêts seulement sous voiture de sécurité. Un arrêt sous voiture de sécurité coûte ≈ 33 s, contre ≈ 85 s au drapeau vert. Conséquence : un avantage de carburant ou d'arrêts ne compte que s'il survit jusqu'au prochain arrêt. Il a ≈ 47 % de chances d'y arriver en IMSA, ≈ 82 % en WEC. Le classement stratégique du Direct pondère les écarts d'arrêts par cette probabilité. Il ne la retire qu'en IMSA dans la dernière demi-heure, où les stands ne rouvrent plus sous neutralisation.</p>
-    <p><strong>Le classement stratégique est-il fiable ?</strong> On le juge au <em>dernier drapeau vert</em>, la relance après la dernière neutralisation, en comparant son ordre à l'arrivée. On ne compte pas ce que personne ne peut prévoir : les abandons, et les voitures qui ont un incident après la relance (tour perdu de plus de 6 s sur le reste du plateau, ou arrêt de réparation), soit 18 voitures sur 572. Sur 66 courses 2023-2026, il se trompe alors en moyenne de 1,09 place (243 voitures sur 554 à leur place exacte). Le simple ordre en piste au même moment se trompe de 1,05 place. En IMSA, il fait un peu mieux que la piste (0,96 contre 1,01). En WEC, il fait moins bien (1,30 contre 1,12). Quand il reste moins de 20 minutes, les deux se valent (0,46). Au-delà d'une heure, plus personne ne prévoit bien : pénalités, réparations et voitures de sécurité décident.</p>
+    <p><strong>Le classement stratégique est-il fiable ?</strong> On le juge au <em>dernier drapeau vert</em>, la relance après la dernière neutralisation, en comparant son ordre à l'arrivée. On ne compte pas ce que personne ne peut prévoir : les abandons, et les voitures qui ont un incident après la relance (tour perdu de plus de 6 s sur le reste du plateau, ou arrêt de réparation), soit 18 voitures sur 572. Sur 66 courses 2023-2026, il se trompe alors en moyenne de 1,08 place, contre 1,05 pour le simple ordre en piste au même moment. En IMSA, il fait un peu mieux que la piste (0,94 contre 1,01). En WEC, il fait moins bien (1,30 contre 1,12). Quand il reste moins de 20 minutes, les deux se valent (0,46).</p>
+    <p><strong>Son vrai rôle : le milieu d'un cycle d'arrêts.</strong> Quand la moitié des voitures s'est arrêtée et l'autre pas encore, l'ordre en piste trompe. On compare alors chaque classement à l'ordre en piste une fois que tout le monde s'est arrêté. Sur 197 cycles de ces 66 courses, l'ordre en piste se trompe de 2,00 places et le classement stratégique de 1,90 (IMSA 1,74 contre 1,78 ; WEC 2,03 contre 2,18). Pour y arriver, il sépare les voitures déjà passées aux stands de celles qui ont encore leur arrêt du cycle à faire, et reconstruit le vrai retard des voitures attardées, que le chronométrage n'affiche qu'en tours. Au-delà d'une heure, plus personne ne prévoit bien : pénalités, réparations et voitures de sécurité décident.</p>
     <p>En IMSA, une neutralisation standard ferme d'abord la voie des stands. Depuis 2026, la procédure « Short FCY » garde la voie des stands fermée pour une neutralisation dans les 30 premières minutes, dans les 15 minutes qui suivent une relance, et dans les 30 dernières minutes de course ; un arrêt pendant la fermeture, au-delà du service d'urgence, coûte arrêt plus 60 s.</p>
   </div>
   <div class="prose">
@@ -820,7 +821,11 @@ function strategic(list,rem,loss,stint,refPace,ctx){ctx=ctx||{};
   // IMSA : neutralisation « courte » (stands fermés) dans les 30 premières et 30 dernières minutes, et moins de 15 min après une relance.
   const pitsOpen=ctx.kind==='sc'&&(ctx.ser==='wec'||!(ctx.yRem<1800||ctx.yElapsed<1800||ctx.yAfterGreen<900));
   // probabilité d'au moins une voiture de sécurité d'ici l'arrivée
-  const Pfut=1-Math.exp(-N.lam*rem/3600);const R0=Math.min(...list.map(c=>c.rp||Infinity));const kn=list.filter(c=>!c.unk);const tyreM=kn.length?kn.reduce((a,c)=>a+(+c.tyre||0),0)/kn.length:0;const degC=list.length?median(list.map(c=>c.degCar??c.deg??0)):0;
+  const Pfut=1-Math.exp(-N.lam*rem/3600);
+  // Cycle d'arrêts : à mi-cycle, les voitures qui se sont arrêtées récemment ont fait leur arrêt, les autres en ont un entier de plus à faire.
+  // On sépare les deux groupes au plus grand trou dans le nombre de tours depuis le dernier arrêt (au moins 30 % d'un relais).
+  const CYC=TU0.cyc??1;let cycThr=null;
+  if(CYC){const sv=list.filter(c=>!c.unk&&!c.inPit).map(c=>+c.tyre||0).sort((a,b)=>a-b);let best=0;for(let i=1;i<sv.length;i++){const g=sv[i]-sv[i-1];if(g>best){best=g;cycThr=(sv[i]+sv[i-1])/2}}if(best<(TU0.cycg??.15)*stint)cycThr=null}const R0=Math.min(...list.map(c=>c.rp||Infinity));const kn=list.filter(c=>!c.unk);const tyreM=kn.length?kn.reduce((a,c)=>a+(+c.tyre||0),0)/kn.length:0;const degC=list.length?median(list.map(c=>c.degCar??c.deg??0)):0;
   list.forEach(c=>{
     const st=c.stint||stint,ls=c.loss??loss;
     const lapsRem=rem/c.pace,onBoard=Math.max(0,c.lapsLeft);
@@ -845,7 +850,9 @@ function strategic(list,rem,loss,stint,refPace,ctx){ctx=ctx||{};
     let stopCost=needC*lsFut;
     if((TU.scp??1)&&pitsOpen&&!c.pitThisY&&needC>0&&!c.unk&&(+c.tyre||0)>=(TU.scw??.3)*st){const first=Math.min(1,needC);stopCost=first*lsF*NEUT.RSC+(needC-first)*lsFut}
     c.cheapNow=pitsOpen&&!c.pitThisY&&needC>0;
-    c.net=gapE+stopCost+tyreChanges*TT+(c.rp&&isFinite(R0)?(TU.rpw??0)*(c.rp-R0)+(1-(TU.rpw??0))*((c.paceEff||c.pace)-refPace):(c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
+    let tyreTerm=tyreChanges*TT;
+    if(CYC&&!endGame){c.cycExtra=(cycThr!=null&&!c.unk&&!c.inPit&&(+c.tyre||0)>cycThr)?1:0;stopCost=c.cycExtra*ls*(c.cheapNow?NEUT.RSC:1);tyreTerm=0}
+    c.net=gapE+stopCost+tyreTerm+(c.rp&&isFinite(R0)?(TU.rpw??0)*(c.rp-R0)+(1-(TU.rpw??0))*((c.paceEff||c.pace)-refPace):(c.paceEff||c.pace)-refPace)*hz*(TU.pace??1)+degCost*(TU.deg??1)+(c.inPit?c.pitRemain||0:0);
     // une voiture de sécurité remet tout le monde sur le même cycle d'arrêts : un avantage stratégique ne compte que s'il survit jusqu'au prochain arrêt.
     // Probabilité de ne pas avoir de voiture de sécurité pendant un relais : exp(−fréquence × durée d'un relais) ≈ 47 % en IMSA, 82 % en WEC.
     // Même avec une voiture de sécurité, un arrêt coûte encore ≈ 38 % d'un arrêt au vert : l'écart ne descend jamais sous cette part.
@@ -882,7 +889,7 @@ function trackNow(){const k=$('#lTrack')?.value||'auto';if(k!=='auto')return TRA
 function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)return {name:null,loss:F.loss,stint:F.stint};return {name:t[1],loss:t[4],stint:Math.round((source==='wec'?3000:2850)/t[3])}}
 let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
 const lstate={key:'',cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',okAt:0,err:'',errN:0,remAt:0,rem:0,elapsed:0,session:'',flag:'',top3:''};
-function resetLive(key){Object.assign(lstate,{wf:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
+function resetLive(key){Object.assign(lstate,{wf:{},lc:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
 function addLive(m){const d=new Date();lstate.log.unshift([(RP&&RP.on)?fmtT(RP.t):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
 async function fetchText(url,ua){
   if(!/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/?=&%\-]*$/.test(url)) throw new Error('adresse refusée');
@@ -961,6 +968,7 @@ function ingest(d){
     if(r.driver&&r.driver!==s.driver){if(s.driver&&s.stops.length&&(r.inPit||r.laps-s.stops[s.stops.length-1]<=2))(s.stopDrv=s.stopDrv||[])[s.stops.length-1]=true;if(s.driver)addLive('#'+r.n+' : '+r.driver+' prend le volant');s.driver=r.driver;const ns=(s.dStats[r.driver]=s.dStats[r.driver]||{laps:[],secs:0,stints:0});ns.stints++}
     if(s.driver&&s.dStats[s.driver]){s.dStats[s.driver].secs+=Math.max(0,Math.min(30,now-(s.seenAt||now)))}else if(s.driver){s.dStats[s.driver]={laps:[],secs:0}}s.seenAt=now;
     if(r.laps>s.laps){
+      s.cx=now;const LC=(lstate.lc=lstate.lc||{});if(LC[r.laps]==null)LC[r.laps]=now;
       const kind=(s.wasPit||r.inPit)?'in':s.outNext?'out':'';
       if(r.last)s.L.push({lap:r.laps,t:r.last,pit:kind,y:s.yLap,d:s.driver||r.driver||''});
       if(s.yLap)s.yCum=(s.yCum||0)+(r.laps-s.laps);
@@ -1058,6 +1066,8 @@ function buildLiveVM(rows){
     const e=mkOf(source,r.n,r.model+' '+r.team);
     // juste après une neutralisation, l'écart au chrono a été pris à vitesse réduite : on le ramène à vitesse de course
     let gap=gapToSecs(r.gap,classPace);const lastL=s.L[s.L.length-1];
+    // voiture attardée : le flux ne donne que « 1 tour » ; on reconstruit le vrai retard avec les heures de passage sur la ligne
+    if(((window.MDS_TUNE||{}).lgap??1)&&/l/i.test(String(r.gap))&&s.cx&&lstate.lc&&lstate.lc[r.laps]!=null&&s.cx-lstate.lc[r.laps]>0)gap=s.cx-lstate.lc[r.laps];
     if(((window.MDS_TUNE||{}).gscale??1)&&isFinite(gap)&&lastL&&lastL.y&&!lastL.pit&&!r.inPit&&r.last&&r.last>p*1.15&&!/l/i.test(r.gap))gap=gap*p/r.last;
     return {n:r.n,mk:e.mk,model:e.model||r.model,team:e.team||r.team,drv:r.driver?r.driver+(e.drv&&e.drv.length?' · équipage : '+drvTxt(e.drv):''):drvTxt(e.drv),laps:r.laps,gap:isFinite(gap)?gap:0,lapsDown:/l/i.test(r.gap)?parseInt(r.gap)||0:0,gapRaw:r.gap,last:r.last,lastCls:r.last&&r.last<=bestAll+.001?'fl':r.last&&s.best&&r.last<=s.best+.001?'pb':'',pace:p,best:s.best,
       lapsLeft:known?Math.max(0,st*lastFill-since):st/2,ePct:known?Math.max(0,100*(lastFill-since/st)):50,lastFill,eEst:true,unk:!known,tyre:known?since:'?',stops:s.pits||s.stops.length,inPit:r.inPit,pitRemain:r.inPit&&s.inPitAt?Math.max(0,ls-(now-s.inPitAt)):0,tPos:r.pos,x:0,
@@ -2139,7 +2149,7 @@ function rpStop(){RP.on=false;RP.playing=false;RP.data=null}
 // Incidents après un instant t0 (imprévisibles : la note du classement stratégique ne doit pas en dépendre).
 // Tour perdu : plus lent que le plateau dans la même minute de plus de 6 s et 8 %, au-delà de l'écart habituel de la voiture (une slow zone ou le trafic touchent tout le monde).
 // Réparation : arrêt au moins 1,6 fois plus long que l'arrêt médian de la course. Les abandons, eux, sont déjà hors du classement final.
-function incidentsAfter(D,t0){
+function incidentsAfter(D,t0,t1){t1=t1??Infinity;
   const inY=t=>D.fcy.some(f=>t>=f[0]-30&&t<=f[1]+150);
   const G=[];for(const c of D.cars){const L=c.laps;for(let i=1;i<L.length;i++){const l=L[i];if(l[3]||L[i-1][3]||inY(l[0])||inY(l[0]-l[1]))continue;G.push([l[0],l[1],c.n,i])}}
   G.sort((a,b)=>a[0]-b[0]);const T=G.map(g=>g[0]);
@@ -2150,9 +2160,9 @@ function incidentsAfter(D,t0){
   for(const c of D.cars){const why=[];const mine=G.filter(g=>g[2]===c.n);
     const pre=mine.filter(g=>g[0]<=t0).slice(-40).map(g=>{const f=fieldMed(g[0],c.n);return f?g[1]-f:null}).filter(x=>x!=null);
     const base=pre.length>=5?median(pre):0;let worst=0;
-    for(const g of mine){if(g[0]<=t0)continue;const f=fieldMed(g[0],c.n);if(!f)continue;const d=g[1]-f-base;if(d>6&&d>.08*f&&d>worst)worst=d}
+    for(const g of mine){if(g[0]<=t0||g[0]>t1)continue;const f=fieldMed(g[0],c.n);if(!f)continue;const d=g[1]-f-base;if(d>6&&d>.08*f&&d>worst)worst=d}
     if(worst)why.push('tour perdu de '+Math.round(worst)+' s');
-    const ls=c.pits.find(p=>p[0]>t0&&p[1]-p[0]>Math.max(med*1.6,med+40));if(ls)why.push('arrêt de '+Math.round(ls[1]-ls[0])+' s');
+    const ls=c.pits.find(p=>p[0]>t0&&p[0]<t1&&p[1]-p[0]>Math.max(med*1.6,med+40));if(ls)why.push('arrêt de '+Math.round(ls[1]-ls[0])+' s');
     if(why.length)out[c.n]=why.join(', ')}
   return out}
 function rpCheck(){const D=RP.data;if(!D||!liveVM)return;
@@ -2186,7 +2196,7 @@ function rpBox(){
   document.querySelectorAll('#rpSp [data-rsp]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rsp===RP.speed)));
   if(D&&!RP.seeking){$('#rpSeek').value=Math.round(1000*Math.min(1,RP.t/D.dur));$('#rpPos').textContent=fmtT(Math.min(RP.t,D.dur))+' / '+fmtT(D.dur)}
   if(!D){if(!lstate.err)msg.innerHTML='Chargement du rejeu…';return}
-  if(RP.verdict){const v=RP.verdict;msg.innerHTML='<b>Bilan du classement stratégique</b> : au dernier drapeau vert ('+fmtT(v.t)+', relance après la dernière neutralisation), il avait <b>'+v.S.good+' voitures sur '+v.n+'</b> à leur place finale, écart moyen '+v.S.err.toFixed(1).replace('.',',')+' place. L\'ordre en piste au même moment : '+v.P.good+' sur '+v.n+', écart '+v.P.err.toFixed(1).replace('.',',')+'.'+(Object.keys(v.inc||{}).length?' Voitures non comptées (incident imprévisible après la relance) : '+Object.entries(v.inc).map(([n,w])=>'#'+n+' ('+w+')').join(', ')+'.':'')+' Les abandons ne comptent pas non plus. Référence sur 66 courses 2023-2026, mesurée de la même façon : 1,09 place d\'écart pour le classement stratégique, 1,05 pour l\'ordre en piste.';return}
+  if(RP.verdict){const v=RP.verdict;msg.innerHTML='<b>Bilan du classement stratégique</b> : au dernier drapeau vert ('+fmtT(v.t)+', relance après la dernière neutralisation), il avait <b>'+v.S.good+' voitures sur '+v.n+'</b> à leur place finale, écart moyen '+v.S.err.toFixed(1).replace('.',',')+' place. L\'ordre en piste au même moment : '+v.P.good+' sur '+v.n+', écart '+v.P.err.toFixed(1).replace('.',',')+'.'+(Object.keys(v.inc||{}).length?' Voitures non comptées (incident imprévisible après la relance) : '+Object.entries(v.inc).map(([n,w])=>'#'+n+' ('+w+')').join(', ')+'.':'')+' Les abandons ne comptent pas non plus. Référence sur 66 courses 2023-2026, mesurée de la même façon : 1,08 place d\'écart pour le classement stratégique, 1,05 pour l\'ordre en piste.';return}
   msg.innerHTML='<b>Rejeu</b> de la vraie course, avec les données officielles du chronométrage IMSA tour par tour. Le classement stratégique calcule comme en direct, sans connaître la suite. Vitesse <b>×'+RP.speed+'</b> : une heure de course en '+(3600/RP.speed<60?Math.round(3600/RP.speed)+' s':fmtDur(3600/RP.speed))+'.';
 }
 
