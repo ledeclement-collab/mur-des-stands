@@ -418,6 +418,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <div style="display:flex;gap:4px"><button class="sm" id="rPrev" aria-label="Semaine précédente">‹</button><button class="sm" id="rNext" aria-label="Semaine suivante">›</button></div></div>
     <div class="big" id="recapChiffres"></div>
     <div id="recapNut" style="margin-top:8px"></div>
+    <div id="recapMicro"></div>
     <div id="recapConseils"></div>
     <p class="hint">Moyennes sur les jours où tu as noté au moins un repas. Une semaine en partie notée sous-estime ce que tu manges.</p>
     <div class="btns"><button class="dark" id="btnAnalyse">Analyse de Claude</button></div>
@@ -432,6 +433,12 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <p class="hint">Le matin au réveil, avant de manger : c'est la pesée la plus comparable d'un jour à l'autre.</p>
   </div>
   <div class="card"><div class="big" id="poidsStats"></div></div>
+  <div class="card" id="trendCard">
+    <h3>Tendances sur 8 semaines</h3>
+    <div class="seg" id="trendSel"></div>
+    <div id="trendChart" style="margin-top:8px"></div>
+    <p class="hint" id="trendHint"></p>
+  </div>
   <div class="card" id="calibCard">
     <h3>Ta dépense réelle</h3>
     <div id="calibInfo"></div>
@@ -470,6 +477,8 @@ nav.tabs a.plus[aria-current=page]{background:none}
     </ul>
     <h3>3 bis. Les objectifs</h3>
     <div id="sciButs"></div>
+    <h3>3 ter. Vitamines et minéraux</h3>
+    <p>Claude estime pour chaque repas le fer, le calcium, la vitamine D, les oméga-3 EPA et DHA, le magnésium et le potassium, d'après la table Ciqual. Le bilan les compare aux références de l'Anses (2021) et de l'EFSA : fer 11 mg (homme) ou 16 mg (femme), calcium 950 mg (1 000 mg avant 25 ans), vitamine D 15 µg, EPA + DHA 500 mg, magnésium 420 mg (homme) ou 360 mg (femme), potassium 3 500 mg. Seuls les repas estimés par Claude contiennent ces valeurs : le bilan les extrapole à toute la journée et indique la part des calories couverte. En hiver, la vitamine D vient surtout du soleil et peu de l'alimentation : en parler à ton médecin si elle est basse.</p>
     <h3>4. Des calories au poids</h3>
     <p>La courbe « poids attendu » compte environ 7 700 kcal par kg. C'est une approximation : Hall et al. (2011) montrent que le corps s'adapte et que la variation ralentit. Sur quelques semaines, elle suffit pour vérifier que l'estimation et la balance racontent la même histoire. Si elles divergent plus de deux semaines, ta dépense réelle diffère de l'estimation : ajuste l'objectif.</p>
     <h3>4 bis. La dépense ajustée sur ton poids</h3>
@@ -513,6 +522,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li>Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. <i>Int J Sport Nutr Exerc Metab</i> 2011;21(2):97-104. <a href="https://doi.org/10.1123/ijsnem.21.2.97" target="_blank" rel="noopener">doi:10.1123/ijsnem.21.2.97</a></li>
       <li>Iraki J, Fitschen P, Espinar S, Helms E. Nutrition recommendations for bodybuilders in the off-season: a narrative review. <i>Sports</i> 2019;7(7):154. <a href="https://pubmed.ncbi.nlm.nih.gov/31247944/" target="_blank" rel="noopener">PubMed 31247944</a></li>
       <li>Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement: nutrition and athletic performance. <i>Med Sci Sports Exerc</i> 2016;48(3):543-568. <a href="https://doi.org/10.1249/MSS.0000000000000852" target="_blank" rel="noopener">doi:10.1249/MSS.0000000000000852</a></li>
+      <li>Anses. Les références nutritionnelles en vitamines et minéraux. Avis et rapport, 2021. <a href="https://www.anses.fr" target="_blank" rel="noopener">anses.fr</a></li>
       <li>Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <i>Lancet</i> 2019;393(10170):434-445. <a href="https://doi.org/10.1016/S0140-6736(18)31809-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31809-9</a></li>
       <li>Hooper L, Martin N, Jimoh OF, et al. Reduction in saturated fat intake for cardiovascular disease. <i>Cochrane Database Syst Rev</i> 2020;5:CD011737. <a href="https://doi.org/10.1002/14651858.CD011737.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD011737.pub3</a></li>
       <li>He FJ, Li J, MacGregor GA. Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials. <i>BMJ</i> 2013;346:f1325. <a href="https://doi.org/10.1136/bmj.f1325" target="_blank" rel="noopener">doi:10.1136/bmj.f1325</a></li>
@@ -882,12 +892,16 @@ function errMsg(e){const m=(e&&(e.message||e.code))||String(e);
   if(e&&e.code==='not_granted')return "L'accès à Claude n'a pas été autorisé pour cette page.";
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Pas de connexion : réessaie avec du réseau.";
   return m}
+const MICRO=[['fe','Fer','fer_mg','mg',p=>p.sexe==='H'?11:16],['ca','Calcium','calcium_mg','mg',p=>p.age<25?1000:950],
+  ['vd','Vitamine D','vitamine_d_ug','µg',()=>15],['o3','Oméga-3 (EPA + DHA)','omega3_epa_dha_mg','mg',()=>500],
+  ['mg','Magnésium','magnesium_mg','mg',p=>p.sexe==='H'?420:360],['k','Potassium','potassium_mg','mg',()=>3500]];
 const SCH_REPAS={type:'object',additionalProperties:false,required:['aliments','confiance','commentaire'],properties:{
   aliments:{type:'array',items:{type:'object',additionalProperties:false,
     required:['nom','portion','grammes','kcal','proteines_g','glucides_g','sucres_g','lipides_g','ags_g','fibres_g','sel_g','alcool_g'],
     properties:{nom:{type:'string'},portion:{type:'string'},grammes:{type:'number'},kcal:{type:'number'},proteines_g:{type:'number'},glucides_g:{type:'number'},
       sucres_g:{type:'number'},lipides_g:{type:'number'},ags_g:{type:'number'},fibres_g:{type:'number'},sel_g:{type:'number'},alcool_g:{type:'number'}}}},
   confiance:{type:'string',enum:['faible','moyenne','bonne']},commentaire:{type:'string'}}};
+for(const m of MICRO){SCH_REPAS.properties.aliments.items.properties[m[2]]={type:'number'};SCH_REPAS.properties.aliments.items.required.push(m[2])}
 const SCH_SPORT={type:'object',additionalProperties:false,required:['seances','pas','commentaire'],properties:{seances:{type:'array',items:{type:'object',additionalProperties:false,
   required:['nom','met','minutes'],properties:{nom:{type:'string'},met:{type:'number'},minutes:{type:'number'}}}},pas:{type:['number','null']},commentaire:{type:'string'}}};
 const promptRepas=(desc,n)=>`Tu es diététicien. Estime au plus juste la composition nutritionnelle de ce qu'une personne en France a mangé ou bu${n?` (${n} photo${n>1?'s':''} jointe${n>1?'s':''})`:''}.
@@ -898,6 +912,7 @@ Méthode :
 - Estime la masse en grammes (ml pour les boissons, densité 1). Sur une photo, juge la taille avec l'assiette (environ 26 cm), les couverts ou la main. Sans indication, prends une portion française standard.
 - Prends les valeurs pour 100 g de la table Ciqual de l'Anses (sinon USDA ou l'étiquette usuelle du produit), puis applique la masse. Pour l'alcool, compte 7 kcal par gramme d'alcool dans kcal.
 - ags_g = acides gras saturés, sucres_g = sucres totaux, sel_g = sel (sodium × 2,5), alcool_g = grammes d'alcool pur (volume en ml × degré / 100 × 0,79), 0 sans alcool.
+- Micronutriments pour la quantité, d'après Ciqual : fer_mg, calcium_mg, vitamine_d_ug (en µg), omega3_epa_dha_mg (EPA + DHA en mg, surtout dans les poissons gras), magnesium_mg, potassium_mg.
 - « portion » : description courte en français (ex. « 2 tranches fines », « 1 coupe 12 cl »).
 - « commentaire » : une ou deux phrases en français sur ce qui est le plus incertain et ce qu'il faudrait préciser.
 - « confiance » : bonne si les quantités sont claires, faible si la portion est très incertaine.`;
@@ -928,7 +943,7 @@ async function analyser(){
     msg.textContent='';renderDraft()}
   catch(e){msg.className='err';msg.textContent=errMsg(e)}
   finally{$('btnIA').disabled=false}}
-const F=[['kcal','kcal'],['proteines_g','p'],['glucides_g','g'],['lipides_g','l'],['fibres_g','fib'],['sucres_g','suc'],['ags_g','ags'],['sel_g','sel'],['alcool_g','alc']];
+const F=[...MICRO.map(m=>[m[2],m[0]]),['kcal','kcal'],['proteines_g','p'],['glucides_g','g'],['lipides_g','l'],['fibres_g','fib'],['sucres_g','suc'],['ags_g','ags'],['sel_g','sel'],['alcool_g','alc']];
 function scaled(a){const k=a.g0>0?a.grammes/a.g0:1,o={};for(const[s,d]of F)o[d]=(+a[s]||0)*k;return o}
 function renderDraft(){
   $('resultCard').hidden=false;$('resComment').textContent=`Confiance ${draft.confiance}. ${draft.commentaire}`;
@@ -943,7 +958,7 @@ function renderDraft(){
   $('resultCard').scrollIntoView({behavior:'smooth',block:'start'})}
 function enregistrerDraft(){
   const j=jour();
-  for(const a of draft.items){if(!(a.grammes>0))continue;j.repas.push({id:uid(),moment,nom:`${a.nom} (${r0(a.grammes)} g)`,base:a.nom,qte:r0(a.grammes),...scaled(a),src:'claude'})}
+  for(const a of draft.items){if(!(a.grammes>0))continue;j.repas.push({id:uid(),moment,nom:`${a.nom} (${r0(a.grammes)} g)`,base:a.nom,qte:r0(a.grammes),...scaled(a),src:'claude',micro:1})}
   save(cur);draft=null;photos=[];renderPhotos();$('desc').value='';$('resultCard').hidden=true;
   toast('Ajouté au carnet');go('jour')}
 function renderRecents(){
@@ -957,7 +972,7 @@ function renderRecents(){
 
 /* ---------- Poids ---------- */
 function renderPoids(){
-  renderRecap();renderCalib();
+  renderRecap();renderTrend();renderCalib();
   const j=jour();$('inPoids').value=j.poids??'';$('lblPoids').textContent=`Pesée de ${labelDate(cur)} (kg)`;
   const pts=Object.keys(S.jours).filter(k=>S.jours[k].poids).sort().map(k=>({k,w:+S.jours[k].poids}));
   const st=$('poidsStats');
@@ -1175,6 +1190,7 @@ $('edOk').onclick=()=>{const {k,r}=ed,nom=$('edNom').value.trim()||ed.base,q=num
   if(nk>today()){toast('Pas de jour dans le futur');return}
   const n={...r,moment:ed.mom,base:nom};
   for(const f of EDF){const v=num($('ed_'+f).value);n[f]=v==null?0:v}
+  {const fq=ed.qte?(q>0?q/ed.qte:1):(q>0?q:1);for(const m of MICRO)if(r[m[0]]!=null)n[m[0]]=(+ed.orig[m[0]]||0)*fq}
   if(ed.qte&&q>0){n.qte=q;n.nom=`${nom} (${fmt(q)} ${r.src==='boisson'?'ml':'g'})`}else n.nom=nom+(!ed.qte&&q&&q!==1?` ×${fmt1(q)}`:'');
   const j=jour(k),i=j.repas.indexOf(r);
   if(nk===k){if(i>=0)j.repas[i]=n}else{if(i>=0)j.repas.splice(i,1);jour(nk).repas.push(n);save(nk)}
@@ -1190,8 +1206,8 @@ function renderBoissons(){$('boissons').innerHTML=BOISSONS.map(([n,ml,deg],i)=>`
 
 /* ---------- Mes plats ---------- */
 let platDraft=null,platSel=null,platEditId=null;
-const TOTF=['kcal','p','g','l','fib','suc','ags','sel','alc'];
-const PF={kcal:'kcal',p:'proteines_g',g:'glucides_g',l:'lipides_g',fib:'fibres_g',suc:'sucres_g',ags:'ags_g',sel:'sel_g',alc:'alcool_g'};
+const TOTF=['kcal','p','g','l','fib','suc','ags','sel','alc',...MICRO.map(m=>m[0])];
+const PF={...Object.fromEntries(MICRO.map(m=>[m[0],m[2]])),kcal:'kcal',p:'proteines_g',g:'glucides_g',l:'lipides_g',fib:'fibres_g',suc:'sucres_g',ags:'ags_g',sel:'sel_g',alc:'alcool_g'};
 function renderPlats(){const w=$('plats');w.innerHTML='';
   if(!S.plats.length){w.innerHTML='<span class="empty">Tes plats apparaîtront ici : ensuite, tu n\'auras plus qu\'à indiquer ta part.</span>';return}
   for(const pl of S.plats){const b=document.createElement('button');b.textContent=`${pl.nom} · ${fmt(pl.tot.kcal/pl.parts)} kcal/part`;
@@ -1206,7 +1222,7 @@ $('platQ').oninput=prevPlat;
 $('btnPlatFermer').onclick=()=>{platSel=null;$('platUse').hidden=true};
 function ajouterPart(pl,q,unite){const tot=pl.tot,base=unite==='g'?(pl.poids||pl.cru):pl.parts,f=q/base,e={};
   for(const x of TOTF)e[x]=(tot[x]||0)*f;
-  jour().repas.push({id:uid(),moment,nom:unite==='g'?`${pl.nom} (${fmt(q)} g)`:`${pl.nom} (${fmt1(q)} part${q>1?'s':''})`,base:pl.nom,qte:unite==='g'?q:null,...e,src:'plat'});
+  jour().repas.push({id:uid(),moment,nom:unite==='g'?`${pl.nom} (${fmt(q)} g)`:`${pl.nom} (${fmt1(q)} part${q>1?'s':''})`,base:pl.nom,qte:unite==='g'?q:null,...e,src:'plat',micro:pl.micro?1:0});
   save(cur);toast(`Ajouté : ${fmt(e.kcal)} kcal`);go('jour')}
 $('btnPlatAdd').onclick=()=>{const pl=platSel,q=num($('platQ').value);if(!(q>0)){toast('Indique la quantité');return}
   ajouterPart(pl,q,pl.poids?'g':'parts');platSel=null;$('platUse').hidden=true};
@@ -1240,6 +1256,7 @@ $('btnPlatCalc').onclick=async()=>{const nom=$('pnNom').value.trim(),L=lignesPla
 ${inconnus.map((l,i)=>`${i+1}. ${l.nom} : ${l.g} g`).join('\n')}
 - Valeurs de la table Ciqual de l'Anses (ingrédient cru ou tel qu'acheté), appliquées à la masse. « grammes » = la masse indiquée. ml = g pour les liquides.
 - ags_g = acides gras saturés, sucres_g = sucres totaux, sel_g = sel, alcool_g = grammes d'alcool pur pour un vin ou un alcool (compte qu'environ 70 % s'évapore à la cuisson longue), sinon 0.
+- Micronutriments pour la quantité, d'après Ciqual : fer_mg, calcium_mg, vitamine_d_ug (en µg), omega3_epa_dha_mg (EPA + DHA en mg, surtout dans les poissons gras), magnesium_mg, potassium_mg.
 - « portion » : rappel court de la quantité. « commentaire » : une phrase sur l'ingrédient le plus incertain (variété, matière grasse…).
 Plat : « ${nom} ».`,SCH_REPAS);
       const A=r.aliments||[];if(A.length<inconnus.length)throw new Error("Claude n'a pas reconnu tous les ingrédients : précise leurs noms.");
@@ -1271,7 +1288,7 @@ function prevPart(){if(!platDraft)return;const t=totPlat(),q=num($('partQ').valu
 ['partQ','partU'].forEach(i=>$(i).addEventListener('input',prevPart));
 ['pnParts','pnPoids'].forEach(i=>$(i).addEventListener('input',()=>{if(platDraft)renderPlatDraft()}));
 function construirePlat(){const parts=num($('pnParts').value),poids=num($('pnPoids').value);
-  return {id:platEditId||uid(),nom:platDraft.nom,parts:parts>0?parts:1,poids:poids>0?poids:null,cru:cruPlat(),tot:totPlat(),ingredients:platDraft.items.map(a=>({nom:a.nom,grammes:r0(a.grammes)}))}}
+  return {id:platEditId||uid(),nom:platDraft.nom,parts:parts>0?parts:1,poids:poids>0?poids:null,cru:cruPlat(),tot:totPlat(),micro:platDraft.items.some(a=>a.fer_mg!=null)?1:0,ingredients:platDraft.items.map(a=>({nom:a.nom,grammes:r0(a.grammes)}))}}
 function garderPlat(pl){S.plats=[pl,...S.plats.filter(x=>x.id!==pl.id&&x.nom!==pl.nom)].slice(0,40);save('plats')}
 function viderBuilder(){platDraft=null;platEditId=null;$('pnNom').value='';$('pnPoids').value='';$('pnParts').value=4;$('partQ').value='';
   $('pnRows').innerHTML='';$('platRes').hidden=true;$('platMsg').textContent='';$('pbTitre').textContent='Créer mon plat'}
@@ -1318,10 +1335,11 @@ function conseilsSemaine(r){
   const bal=r.kcal-r.dep,ecart=r.kcal-r.obj,bt=but(p);
   if(ecart>100){const k1000=foulee(p)*0.5*poidsDuJour(r.end),pas=ecart>250?4000:2000,kPas=pas/1000*k1000;
     const RETIRER=[['une part de dessert ou de bûche',300],['60 g de fromage',230],['2 verres de vin ou de champagne',180],['2 tranches de pain',150],['une poignée de chips ou de biscuits apéritif',150],['la sauce ou le beurre ajouté',100]];
-    let reste=Math.max(0,ecart-kPas);const choix=[];for(const x of RETIRER){if(reste<=0)break;choix.push(x);reste-=x[1]}
+    let reste=ecart;const choix=[];for(const x of RETIRER){if(reste<=0)break;choix.push(x);reste-=x[1]}
     out.push({t:`Calories : +${fmt(ecart)} kcal par jour au-dessus de l'objectif`,cls:ecart>300?'ko':'mid',l:[`Ton objectif « ${bt.court} » est de ${fmt(r.obj)} kcal par jour, tu en as mangé ${fmt(r.kcal)} en moyenne.`,
-      `Marche : ${fmt(pas)} pas de plus par jour (≈ ${fmt(kPas)} kcal).`,
-      ...(choix.length?[`Assiette : ${choix.map(x=>`${x[0]} (≈ ${x[1]} kcal)`).join(', ')} en moins par jour.`]:[]),
+      `Pour dépenser ces ${fmt(ecart)} kcal par jour, au choix : ${equivActivites(ecart,r.end)}.`,
+      ...(choix.length?[`Ou dans l'assiette, par jour : ${choix.map(x=>`${x[0]} (≈ ${x[1]} kcal)`).join(', ')} en moins.`]:[]),
+      `Ou moitié-moitié : ${fmt(ecart/2)} kcal de moins dans l'assiette et ${equivActivites(ecart/2,r.end,1)}.`,
       ...(bal*7>3000?[`Les ≈ ${fmt1(bal*7/7700)} kg pris cette semaine se reperdent en douceur : 250 kcal de moins par jour pendant ${Math.ceil(bal*7/250/7)} semaine${bal*7/250/7>1?'s':''}, sans te priver d'un coup.`]:[])]})}
   else if(ecart<-250&&(bt.pct>0||bt.gluKg||bal<-700)){const aj=-ecart;
     out.push({t:`Calories : ${fmt(aj)} kcal par jour sous l'objectif`,cls:aj>500?'ko':'mid',l:[`Ton objectif « ${bt.court} » est de ${fmt(r.obj)} kcal par jour, tu en as mangé ${fmt(r.kcal)} en moyenne.`,
@@ -1356,8 +1374,7 @@ function renderFinJour(o,t){const w=$('finJour');
   const reste=o.kcal-t.kcal,mp=o.prot-t.p,mf=o.fib-t.fib,L=[];
   if(reste<-100){const k1000=foulee(prof())*0.5*o.dep.poids;
     L.push(`Tu as dépassé ton objectif de ${fmt(-reste)} kcal. Pour la suite : légumes, bouillon, tisane.`);
-    const pas=Math.round(-reste/k1000*1000/500)*500,min=Math.round(pas/100/5)*5;
-    L.push(min<=60?`Une marche de ${min} min (environ ${fmt(pas)} pas) compenserait cet écart.`:`Une marche d'une heure (environ 6 000 pas) en compenserait ${fmt(6*k1000)} kcal ; le reste se rattrape sur les prochains jours.`)}
+    L.push(`Pour compenser ces ${fmt(-reste)} kcal, au choix : ${equivActivites(-reste,cur)}. Ou rattrape-le sur les 2 ou 3 prochains jours.`)}
   else{
     if(mp>15){const c=combler(IDEES.p,mp,Math.max(0,reste));if(c.choix.length)L.push(`Protéines : il te manque ${fmt(mp)} g. Idée : ${c.choix.map(x=>x[0]).join(' + ')} (+${fmt(c.apport)} g, ${fmt(c.kc)} kcal).`)}
     if(mf>8){const c=combler(IDEES.fib,mf,Math.max(0,reste-150));if(c.choix.length)L.push(`Fibres : il te manque ${fmt(mf)} g. Idée : ${c.choix.map(x=>x[0]).join(' + ')} (+${fmt(c.apport)} g).`)}
@@ -1395,6 +1412,66 @@ function texteSante(f,cls,ratio,type){const S_=SANTE[f];if(!S_)return '';
   if(type==='min')return S_.bas||'';
   if(type==='max')return S_.haut||'';
   return (ratio>1?S_.haut:S_.bas)||''}
+/* ---------- Équivalents en activité ---------- */
+const ACTIVITES=[['de marche (5 km/h)',3.5,1],['de vélo modéré (20 km/h)',6.8],["d'elliptique modéré",5],['de course (10 km/h)',9.8]];
+const duree=m=>{m=Math.max(5,Math.round(m/5)*5);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`};
+function equivActivites(kcal,k,court){const d=depenseBrute(k)||{mb:1700,poids:70};
+  const L=ACTIVITES.map(([n,met,marche])=>{const kpm=(met*1.05*d.poids-d.mb/24)/60,m=kcal/kpm;return `${duree(m)} ${n}${marche?` (≈ ${fmt(Math.round(m*105/500)*500)} pas)`:''}`});
+  return court?L[0]+' ou '+L[2]:L.slice(0,-1).join(', ')+' ou '+L[L.length-1]}
+
+/* ---------- Vitamines et minéraux ---------- */
+const IDEES_MICRO={
+  fe:[['150 g de lentilles cuites',5,170],['150 g de moules',6,130],['120 g de bœuf maigre',3,160],['30 g de graines de courge',2.5,170],['200 g d\'épinards cuits',4,50]],
+  ca:[['1 yaourt nature',170,60],['30 g de comté',300,120],['250 ml de lait demi-écrémé',300,115],['100 g de fromage blanc',120,80]],
+  vd:[['100 g de saumon',10,200],['100 g de sardines en boîte',8,190],['100 g de maquereau',8,230],['2 œufs',2,150]],
+  o3:[['100 g de sardines en boîte',1200,190],['100 g de maquereau',1500,230],['100 g de saumon',1500,200],['100 g de truite',800,150]],
+  mg:[['40 g de flocons d\'avoine',55,150],['30 g d\'amandes',80,180],['20 g de chocolat noir 70 %',45,110],['150 g de lentilles cuites',50,170],['1 banane',35,100]],
+  k:[['200 g de pommes de terre',800,160],['1 avocat',700,240],['150 g de lentilles cuites',550,170],['1 banane',400,100],['200 g de tomates',500,40]]};
+const SANTE_MICRO={
+  fe:{bas:"Un manque de fer fatigue, essouffle à l'effort, rend pâle et diminue l'immunité ; il s'installe lentement jusqu'à l'anémie.",ok:"Assez de fer pour transporter l'oxygène vers tes muscles."},
+  ca:{bas:"Un manque de calcium fragilise les os à long terme (ostéoporose) et peut jouer sur les crampes.",ok:"Assez de calcium pour tes os et tes muscles."},
+  vd:{bas:"La vitamine D est basse chez beaucoup de Français en hiver : fatigue, os moins solides, muscles moins forts, immunité moins efficace. L'alimentation en apporte peu ; demande à ton médecin si une supplémentation est utile.",ok:"Bon apport de vitamine D par l'alimentation, rare en hiver."},
+  o3:{bas:"Peu d'oméga-3 EPA et DHA (poissons gras) : moins de protection du cœur et du cerveau ; ils aident aussi à limiter l'inflammation.",ok:"Assez d'oméga-3 pour protéger ton cœur et ton cerveau."},
+  mg:{bas:"Un manque de magnésium favorise fatigue, crampes, sommeil de moins bonne qualité et nervosité ; l'alcool et le sport en font perdre.",ok:"Assez de magnésium pour tes muscles, tes nerfs et ton sommeil."},
+  k:{bas:"Peu de potassium (fruits, légumes, légumineuses) : la tension monte plus facilement, surtout avec beaucoup de sel.",ok:"Assez de potassium : il aide à compenser le sel et à garder une tension normale."}};
+function renderMicro(r){const w=$('recapMicro');
+  if(!r.n||!prof()){w.innerHTML='';return}
+  if(r.microCov<0.4){w.innerHTML=`<h3 style="margin-top:16px">Vitamines et minéraux</h3><p class="small mut">Pas assez de repas estimés par Claude cette semaine (${Math.round(r.microCov*100)} % des calories) pour les chiffrer. Les repas ajoutés depuis l'étiquette, les boissons et les anciens repas n'ont pas ces valeurs.</p>`;return}
+  w.innerHTML=`<h3 style="margin-top:16px">Vitamines et minéraux</h3><p class="hint" style="margin-top:0">Estimés sur ${Math.round(r.microCov*100)} % de tes calories (repas analysés par Claude), extrapolés au reste.</p>`+MICRO.map(([f,n,,u])=>{
+    const v=r.micro[f]||0,c=r.microCib[f],ratio=v/c,[cls,lab]=statut('min',ratio),t=SANTE_MICRO[f][cls==='ok'?'ok':'bas'];
+    let idee='';if(cls!=='ok'){const cb=combler(IDEES_MICRO[f],c-v);if(cb.choix.length)idee=` Idée : ${cb.choix.map(x=>x[0]).join(' + ')} (+${fmt(cb.apport)} ${u}).`}
+    return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${fmt(v)} ${u} par jour, besoin ${fmt(c)} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div><span class="sante ${cls}">${esc(t+idee)}</span></div>`}).join('')}
+
+/* ---------- Tendances sur 8 semaines ---------- */
+let trendKey='p';
+const TRENDS=[['kcal','Calories','kcal'],['p','Protéines','g'],['fib','Fibres','g'],['ags','Saturés','g'],['suc','Sucres','g'],['sel','Sel','g'],['alc','Alcool','verres'],
+  ...MICRO.map(m=>[m[0],m[1].replace(' (EPA + DHA)',''),m[3],1])];
+function renderTrend(){
+  $('trendSel').innerHTML=TRENDS.map(([k,n])=>`<button aria-pressed="${k===trendKey}" data-k="${k}">${n}</button>`).join('');
+  $('trendSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{trendKey=b.dataset.k;renderTrend()});
+  if(!prof()){$('trendChart').innerHTML='<p class="empty">Remplis ton profil.</p>';$('trendHint').textContent='';return}
+  const [key,nom,u,isMicro]=TRENDS.find(t=>t[0]===trendKey),W=[];
+  for(let i=7;i>=0;i--){const end=shift(today(),-7*i),r=recap(end);if(!r.n){W.push({end,v:null});continue}
+    let v,c,type;
+    if(key==='kcal'){v=r.kcal;c=r.obj;type='cible'}
+    else if(isMicro){v=r.microCov>=0.4?r.micro[key]:null;c=r.microCib[key];type='min'}
+    else{const n=NUTS.find(x=>x[0]===key);v=r.moy[key]||0;c=r.cib[key];type=n[3]}
+    if(u==='verres'){v=v/10;c=c/10}
+    W.push({end,v,c,type})}
+  const ok=W.filter(w=>w.v!=null);
+  if(ok.length<1){$('trendChart').innerHTML='<p class="empty">Pas encore de semaine notée.</p>';$('trendHint').textContent='';return}
+  const Wd=640,H=260,P={l:62,r:10,t:16,b:34},n=W.length,bw=(Wd-P.l-P.r)/n;
+  const mx=Math.max(...ok.map(w=>Math.max(w.v,w.c)))*1.15||1,y=v=>P.t+(1-v/mx)*(H-P.t-P.b);
+  let g='';for(const f of [0,0.5,1]){const v=mx*f/1.15;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l-8}" y="${y(v)+6}" text-anchor="end">${u==='verres'?fmt1(v):fmt(v)}</text>`}
+  W.forEach((w,i)=>{const cx=P.l+i*bw;
+    if(w.v!=null){const [cls]=statut(w.type,w.v/w.c),col=cls==='ok'?'var(--ok)':cls==='mid'?'#e8a400':'var(--ko)';
+      g+=`<rect x="${cx+6}" y="${y(w.v)}" width="${bw-12}" height="${Math.max(2,y(0)-y(w.v))}" rx="5" fill="${col}"><title>Semaine au ${dshort(w.end)} : ${u==='verres'?fmt1(w.v):fmt(w.v)} ${u}</title></rect>`;
+      g+=`<line x1="${cx+2}" x2="${cx+bw-2}" y1="${y(w.c)}" y2="${y(w.c)}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+    if(i%2===1||i===n-1)g+=`<text x="${cx+bw/2}" y="${H-6}" text-anchor="${i===n-1?'end':'middle'}">${dshort(w.end)}</text>`});
+  $('trendChart').innerHTML=`<svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(nom)} par semaine">${g}</svg>`;
+  const first=ok[0],last=ok[ok.length-1],d=last.v-first.v;
+  $('trendHint').textContent=`Moyenne par jour, semaine par semaine (date de fin de semaine). Trait pointillé : ${key==='kcal'?'ton objectif':W.find(w=>w.v!=null).type==='max'?'le plafond':'le besoin'}.${ok.length>1?` Depuis ${ok.length} semaines : ${d>=0?'+':'−'}${u==='verres'?fmt1(Math.abs(d)):fmt(Math.abs(d))} ${u}.`:''}${isMicro?' Seules les semaines assez estimées par Claude sont affichées.':''}`}
+
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
 const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['g','Glucides','glu','cible','g'],
@@ -1412,6 +1489,9 @@ function recap(end){
   for(const k of days){const j=peek(k);if(!j)continue;r.seances+=(j.sports||[]).length;r.minutes+=(j.sports||[]).reduce((a,s)=>a+(+s.min||0),0);if(j.pas!=null){pasN++;pasS+=+j.pas}}
   if(pasN)r.pas=pasS/pasN;
   r.alcTot=days.reduce((a,k)=>a+totaux(k).alc,0);
+  {let kT=0,kC=0;const sm={};for(const k of logged)for(const x of peek(k).repas){kT+=+x.kcal||0;if(x.micro){kC+=+x.kcal||0;for(const m of MICRO)sm[m[0]]=(sm[m[0]]||0)+(+x[m[0]]||0)}}
+   r.microCov=kT?kC/kT:0;r.micro={};r.microCib={};
+   for(const m of MICRO){r.microCib[m[0]]=m[4](prof());r.micro[m[0]]=kC>0?sm[m[0]]/r.n/r.microCov:null}}
   const pts=Object.keys(S.jours).filter(k=>S.jours[k].poids).sort().map(k=>({k,w:+S.jours[k].poids}));
   const ma=k=>{const a=pts.filter(p=>p.k<=k&&p.k>shift(k,-7));return a.length?a.reduce((s,p)=>s+p.w,0)/a.length:null};
   r.poidsFin=ma(end);r.poidsDebut=ma(shift(end,-7));
@@ -1426,7 +1506,7 @@ function renderRecap(){
   $('recapTitre').textContent=recapEnd===today()?'Tes 7 derniers jours':`Semaine du ${dshort(r.days[0])} au ${dshort(recapEnd)}`;
   $('rNext').disabled=recapEnd>=today();
   if(!prof()){$('recapChiffres').innerHTML='<p class="empty">Remplis ton profil pour voir ton bilan.</p>';$('recapNut').innerHTML='';$('btnAnalyse').hidden=true;return}
-  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('recapConseils').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
+  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('recapConseils').innerHTML='';$('recapMicro').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
   $('btnAnalyse').hidden=false;
   const bal=r.kcal-r.dep,dp=r.poidsFin!=null&&r.poidsDebut!=null?r.poidsFin-r.poidsDebut:null;
   $('recapChiffres').innerHTML=`<div><span>Jours notés</span><b class="num">${r.n} / 7</b></div>
@@ -1442,7 +1522,7 @@ function renderRecap(){
     const vv=u==='L'?fmt1(v/1000):u==='verres'?fmt1(v/10):f==='sel'?fmt1(v):fmt(v),cc=u==='L'?fmt1(c/1000):u==='verres'?fmt1(c/10):fmt(c);
     const st_=texteSante(f,cls,ratio,type);
     return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${vv} ${u} par jour, ${type==='max'?'plafond':type==='min'?'besoin':'cible'} ${cc} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div>${st_?`<span class="sante ${cls}">${esc(st_)}</span>`:''}</div>`}).join('');
-  renderConseils(r);renderAnalyse()}
+  renderMicro(r);renderConseils(r);renderAnalyse()}
 function renderAnalyse(){const a=S.recaps[recapEnd],w=$('analyse');
   if(!a){w.innerHTML='';$('btnAnalyse').textContent='Analyse de Claude';return}
   $('btnAnalyse').textContent='Refaire l\'analyse';
@@ -1464,12 +1544,12 @@ Jours notés : ${r.n} sur 7. Moyennes des jours notés :
 ${lignes}
 Sport : ${r.seances} séance(s), ${fmt(r.minutes)} min au total. Pas moyens : ${r.pas!=null?fmt(r.pas):'non saisis'}.
 Évolution de la tendance du poids sur la semaine : ${r.poidsFin!=null&&r.poidsDebut!=null?fmt1(r.poidsFin-r.poidsDebut)+' kg':'inconnue'}.
-Aliments notés : ${ali}
+${r.microCov>=0.4?`Vitamines et minéraux estimés (moyenne par jour, sur ${Math.round(r.microCov*100)} % des calories, extrapolés) :\n${MICRO.map(m=>`- ${m[1]} : ${fmt(r.micro[m[0]])} ${m[3]} pour un besoin de ${fmt(r.microCib[m[0]])} ${m[3]}`).join('\n')}\n`:''}Aliments notés : ${ali}
 
 Réponds en français, en tutoyant, de façon concrète et sans moraliser :
 - « resume » : 2 phrases sur la semaine.
 - « points_forts » : 1 à 3 points.
-- « a_surveiller » : les carences et excès probables, chiffres à l'appui, chacun avec sa conséquence concrète pour la santé (pas seulement pour le poids). Ajoute les micronutriments qui risquent de manquer d'après les aliments notés (par exemple vitamine D, calcium, fer, oméga-3, potassium, magnésium), en disant que c'est une déduction d'après les aliments et non une mesure. 2 à 5 points.
+- « a_surveiller » : les carences et excès probables, chiffres à l'appui, chacun avec sa conséquence concrète pour la santé (pas seulement pour le poids). Commente aussi les vitamines et minéraux : ceux estimés ci-dessus s'ils sont donnés, sinon ceux qui risquent de manquer d'après les aliments notés, en précisant que ce sont des estimations. 2 à 5 points.
 - « conseils » : 3 actions simples et précises pour la semaine prochaine, adaptées aux repas de fête (aliments ou quantités à privilégier).
 - « remplacements » : 3 à 5 échanges tirés des aliments réellement notés cette semaine : « au_lieu_de » (un aliment noté, avec sa quantité), « plutot » (l'équivalent proposé, avec sa quantité), « gain » (ce que ça change, chiffré : kcal, sel, fibres, protéines…).
 - « journee_type » : une journée de menus pour rééquilibrer (petit-déjeuner, déjeuner, collation, dîner), qui corrige les manques et excès repérés, tient dans l'objectif de ${fmt(r.obj)} kcal et reste réaliste en période de fêtes ; quantités en grammes et kcal approximatives par repas.
