@@ -469,6 +469,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <div class="head"><h3 id="recapTitre">Ta semaine</h3>
       <div style="display:flex;gap:4px"><button class="sm" id="rPrev" aria-label="Semaine précédente">‹</button><button class="sm" id="rNext" aria-label="Semaine suivante">›</button></div></div>
     <div class="big" id="recapChiffres"></div>
+    <div id="recapCroise"></div>
     <div id="recapNut" style="margin-top:8px"></div>
     <div id="recapMicro"></div>
     <div id="recapConseils"></div>
@@ -697,8 +698,8 @@ nav.tabs a.plus[aria-current=page]{background:none}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r0=x=>Math.round(x||0), r1=x=>Math.round((x||0)*10)/10;
-const fmt=x=>r0(x).toLocaleString('fr-FR');
-const fmt1=x=>r1(x).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const fmt=x=>r0(x).toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0');
+const fmt1=x=>r1(x).toLocaleString('fr-FR',{maximumFractionDigits:1}).replace(/\u202f/g,'\u00a0');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const num=v=>{const n=parseFloat(String(v??'').replace(/[\s  ]/g,'').replace(',','.'));return isFinite(n)?n:null};
 let toastFn=null;
@@ -1666,6 +1667,57 @@ function renderProgression(){const L=tousExos(),sel=$('spExoSel');
    <p class="small">Charge maximale estimée sur 1 répétition (formule d'Epley) : <b>${fmt(B[B.length-1].v)} kg</b>${B.length>1?`, ${d>=0?'+':'−'}${fmt1(Math.abs(d))} % depuis le ${dshort(B[0].k)}`:''}.</p>
    <p class="hint">Dernières séances : ${pts.slice(-3).reverse().map(p_=>`${dshort(p_.k)} ${p_.e.series||'?'} × ${p_.e.reps} à ${fmt1(p_.e.kg)} kg`).join(' · ')}</p>`}
 
+/* ---------- Lecture croisée ---------- */
+function joursDetail(r){return r.days.map(k=>{const j=peek(k)||{repas:[],sports:[]},t=totaux(k),o=prof()?objectifs(k):null;
+  return {k,note:(j.repas||[]).length>0,kcal:t.kcal,p:t.p,g:t.g,alc:t.alc,sel:t.sel,obj:o?o.kcal:0,dep:o?o.dep.total:0,
+    sport:(j.sports||[]).length>0,muscu:(j.sports||[]).some(isMuscu),kSport:(j.sports||[]).reduce((a,s)=>a+kcalSeance(s,k),0),
+    pas:j.pas,poids:j.poids}})}
+function croiser(r){
+  const p=prof(),b=but(p),D=joursDetail(r),N=D.filter(x=>x.note),out=[],w=poidsDuJour(r.end);
+  const moy=(L,f)=>L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null;
+  const bal=r.kcal-r.dep,pkg=(r.moy.p||0)/w,ok=(r.moy.p||0)>=0.95*(r.cib.p||1);
+  // 1. objectif et conditions réunies
+  if(b.sport){const mu=r.sport.muscuJours>=b.sport,kc=b.pct>0?bal>0:b.pct<0?bal<0:Math.abs(r.kcal-r.obj)<250;
+    const manque=[!mu&&`${r.sport.muscuJours} jour${r.sport.muscuJours>1?'s':''} de musculation sur ${b.sport}`,!ok&&`protéines à ${fmt1(pkg)} g/kg sur ${fmt1(b.prot[p.sport?1:0])}`,!kc&&(b.pct>0?'pas de surplus calorique':b.pct<0?'pas de déficit':'calories loin de l\'objectif')].filter(Boolean);
+    out.push(manque.length?{cls:manque.length>1?'ko':'mid',t:`Objectif « ${b.court} » : ${manque.length} condition${manque.length>1?'s':''} sur 3 manque${manque.length>1?'nt':''}`,x:`Il faut à la fois l'entraînement, les protéines et le bon niveau de calories. Ici : ${manque.join(', ')}. Sans les trois, ${b.pct>0?'le surplus part surtout en gras':'le corps perd du muscle en même temps que du gras'}.`}
+      :{cls:'ok',t:`Objectif « ${b.court} » : les 3 conditions sont réunies`,x:`Musculation (${r.sport.muscuJours} jours), protéines (${fmt1(pkg)} g/kg) et calories (${bal>=0?'+':''}${fmt(bal)} kcal/j) vont dans le même sens.`})}
+  else if(!ok&&(r.sport.n>=3||bal<-300))out.push({cls:'mid',t:'Protéines trop justes pour ton activité',x:`${fmt1(pkg)} g/kg par jour avec ${r.sport.n} séance${r.sport.n>1?'s':''}${bal<-300?' et un déficit':''} : la récupération et le muscle en pâtissent. Vise ${fmt(r.cib.p)} g.`});
+  // 2. alcool et repas
+  const avecA=N.filter(x=>x.alc>=10),sansA=N.filter(x=>x.alc<10);
+  if(avecA.length&&sansA.length){const dA=moy(avecA,x=>x.kcal)-moy(sansA,x=>x.kcal);
+    if(dA>300)out.push({cls:dA>800?'ko':'mid',t:`Les jours avec alcool : +${fmt(dA)} kcal`,x:`Sur ${avecA.length} jour${avecA.length>1?'s':''} avec alcool, tu manges en moyenne ${fmt(dA)} kcal de plus que les autres jours, alcool compris. L'alcool apporte ses propres calories et ouvre l'appétit : c'est souvent là que se fait l'excédent de la semaine.`})}
+  // 3. alcool et récupération
+  const aPres=D.filter(x=>x.muscu&&x.alc>=20).length;
+  if(aPres)out.push({cls:'mid',t:`Alcool les jours de musculation : ${aPres} fois`,x:`2 verres ou plus le jour d'une séance freinent la construction musculaire de 25 à 35 % (Parr et al. 2014) et dégradent le sommeil. Garde l'alcool pour les jours sans séance.`});
+  // 4. entraînement et apports
+  const tr=N.filter(x=>x.sport),re=N.filter(x=>!x.sport);
+  if(tr.length&&re.length){const dT=moy(tr,x=>x.kcal)-moy(re,x=>x.kcal),dS=moy(tr,x=>x.kSport);
+    if(dT<-200&&dS>300)out.push({cls:'mid',t:'Tu manges moins les jours d\'entraînement',x:`${fmt(-dT)} kcal de moins les jours de séance alors qu'elles te coûtent ${fmt(dS)} kcal : la récupération en souffre. Décale une partie des calories (féculents, protéines) vers ces jours-là.`});
+    else if(dT>150&&dS>200)out.push({cls:'ok',t:'Tes apports suivent ton entraînement',x:`Tu manges ${fmt(dT)} kcal de plus les jours de séance (qui coûtent ${fmt(dS)} kcal) : bonne répartition pour récupérer.`})}
+  // 5. week-end
+  const we=N.filter(x=>[0,6].includes(dt(x.k).getDay())),sem=N.filter(x=>![0,6].includes(dt(x.k).getDay()));
+  if(we.length&&sem.length){const dW=moy(we,x=>x.kcal)-moy(sem,x=>x.kcal);if(dW>500)out.push({cls:'mid',t:`Week-end : +${fmt(dW)} kcal par jour`,x:`Le week-end efface environ ${fmt(dW*we.length)} kcal de l'effort de la semaine. Garde un repas plaisir plutôt que deux jours entiers.`})}
+  // 6. poids attendu et poids réel
+  if(r.poidsFin!=null&&r.poidsDebut!=null&&r.n>=4){const att=bal*7/7700,reel=r.poidsFin-r.poidsDebut,ec=reel-att;
+    if(Math.abs(ec)>=0.4)out.push({cls:'mid',t:`Balance et calories ne racontent pas la même histoire (${ec>0?'+':'−'}${fmt1(Math.abs(ec))} kg)`,x:ec>0?`Ton poids a ${reel>=0?'pris':'perdu'} ${fmt1(Math.abs(reel))} kg alors que tes calories prévoyaient ${att>=0?'+':'−'}${fmt1(Math.abs(att))} kg.${(r.moy.sel||0)>(r.cib.sel||5)||r.alcTot>70?' Avec le sel et l\'alcool de la semaine, c\'est sans doute de l\'eau retenue, qui repartira en 2 ou 3 jours.':' Des repas oubliés ou sous-estimés sont l\'explication la plus fréquente.'}`:`Ton poids a moins bougé que prévu par tes calories (${att>=0?'+':'−'}${fmt1(Math.abs(att))} kg attendus). Ta dépense est peut-être plus élevée qu'estimé : l'ajustement automatique la corrigera.`})}
+  // 7. déficit, charge et protéines : risque de surmenage
+  const ch=[0,1,2,3,4].map(i=>statsSemaine(shift(r.end,-7*i)).charge),m4=(ch[1]+ch[2]+ch[3]+ch[4])/4,ratio=m4?ch[0]/m4:1;
+  if(bal<-400&&ratio>1.3)out.push({cls:'ko',t:'Gros déficit et charge d\'entraînement en hausse',x:`Déficit de ${fmt(-bal)} kcal/j pendant que ta charge monte (×${fmt1(ratio)}) : risque de fatigue, de blessure et de perte musculaire. Réduis le déficit ou la charge cette semaine.`});
+  if(b.gluKg&&(r.moy.g||0)/w<b.gluKg&&r.sport.n>=3)out.push({cls:'mid',t:'Endurance : pas assez de glucides',x:`${fmt1((r.moy.g||0)/w)} g/kg de glucides pour ${b.gluKg} g/kg conseillés avec ${r.sport.n} séances : moins de réserves dans les muscles, des séances plus dures et une récupération plus lente.`});
+  // 8. sédentarité
+  if(r.pas!=null&&r.pas<5000&&r.sport.oms<150)out.push({cls:'mid',t:'Peu de pas et peu d\'activité',x:`${fmt(r.pas)} pas par jour et ${fmt(r.sport.oms)} min d'activité modérée : le cumul des deux est le profil le plus lié aux maladies cardiovasculaires. +3 000 pas par jour (30 min de marche) changent déjà beaucoup.`});
+  // 9. combinaisons de nutriments
+  const hi=f=>(r.moy[f]||0)>(r.cib[f]||1),lo=f=>(r.moy[f]||0)<0.8*(r.cib[f]||1),mlo=f=>r.microCov>=0.4&&(r.micro[f]||0)<0.8*r.microCib[f];
+  if(hi('sel')&&(mlo('k')||lo('fib')))out.push({cls:'ko',t:'Sel élevé avec peu de fruits et légumes',x:`Beaucoup de sel et ${mlo('k')?'peu de potassium':'peu de fibres'} : c'est la combinaison qui fait le plus monter la tension. Plus de légumes, de fruits et de légumineuses compense en partie.`});
+  if(hi('suc')&&lo('fib'))out.push({cls:'mid',t:'Beaucoup de sucres, peu de fibres',x:'Sans fibres pour la ralentir, la glycémie monte vite puis chute : fringales et stockage. Associe les desserts à un repas riche en légumes ou en céréales complètes.'});
+  if(hi('ags')&&(lo('fib')||mlo('o3')))out.push({cls:'mid',t:'Profil gras peu protecteur pour le cœur',x:`Graisses saturées élevées avec ${lo('fib')?'peu de fibres':''}${lo('fib')&&mlo('o3')?' et ':''}${mlo('o3')?'peu d\'oméga-3':''} : c'est le profil qui fait le plus monter le mauvais cholestérol. Remplace une portion de fromage ou de charcuterie par du poisson gras.`});
+  // tri : priorités d'abord
+  const ord={ko:0,mid:1,ok:2};return out.sort((a,b)=>ord[a.cls]-ord[b.cls]).slice(0,8)}
+function renderCroise(r){const w=$('recapCroise');if(!r.n||!prof()){w.innerHTML='';return}
+  const L=croiser(r);
+  w.innerHTML=`<h3 style="margin-top:16px">Lecture croisée</h3><p class="hint" style="margin-top:0">Ce que donnent ensemble ton alimentation, ton entraînement, l'alcool, tes pas, ton poids et ton objectif.</p>`+
+    (L.length?L.map(c=>`<div class="tip"><div class="head" style="margin:0;align-items:flex-start"><b>${esc(c.t)}</b><span class="tag ${c.cls}">${c.cls==='ko'?'priorité':c.cls==='mid'?'à ajuster':'bon point'}</span></div><p class="small" style="margin:6px 0 0">${esc(c.x)}</p></div>`).join('')
+      :'<p class="small">Rien de particulier : tes habitudes de la semaine sont cohérentes entre elles.</p>')}
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
 const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['g','Glucides','glu','cible','g'],
@@ -1701,7 +1753,7 @@ function renderRecap(){
   $('recapTitre').textContent=recapEnd===today()?'Tes 7 derniers jours':`Semaine du ${dshort(r.days[0])} au ${dshort(recapEnd)}`;
   $('rNext').disabled=recapEnd>=today();
   if(!prof()){$('recapChiffres').innerHTML='<p class="empty">Remplis ton profil pour voir ton bilan.</p>';$('recapNut').innerHTML='';$('btnAnalyse').hidden=true;return}
-  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('recapConseils').innerHTML='';$('recapMicro').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
+  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('recapConseils').innerHTML='';$('recapMicro').innerHTML='';$('recapCroise').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
   $('btnAnalyse').hidden=false;
   const bal=r.kcal-r.dep,dp=r.poidsFin!=null&&r.poidsDebut!=null?r.poidsFin-r.poidsDebut:null;
   $('recapChiffres').innerHTML=`<div><span>Jours notés</span><b class="num">${r.n} / 7</b></div>
@@ -1718,13 +1770,14 @@ function renderRecap(){
     const vv=u==='L'?fmt1(v/1000):u==='verres'?fmt1(v/10):f==='sel'?fmt1(v):fmt(v),cc=u==='L'?fmt1(c/1000):u==='verres'?fmt1(c/10):fmt(c);
     const st_=texteSante(f,cls,ratio,type);
     return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${vv} ${u} par jour, ${type==='max'?'plafond':type==='min'?'besoin':'cible'} ${cc} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div>${st_?`<span class="sante ${cls}">${esc(st_)}</span>`:''}</div>`}).join('');
-  renderMicro(r);renderConseils(r);renderAnalyse()}
+  renderCroise(r);renderMicro(r);renderConseils(r);renderAnalyse()}
 function renderAnalyse(){const a=S.recaps[recapEnd],w=$('analyse');
   if(!a){w.innerHTML='';$('btnAnalyse').textContent='Analyse de Claude';return}
   $('btnAnalyse').textContent='Refaire l\'analyse';
   const L=(t,xs)=>xs&&xs.length?`<h4>${t}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  w.innerHTML=`<p>${esc(a.resume)}</p>${L('Ce qui va bien',a.points_forts)}${L('À surveiller',a.a_surveiller)}${L('Pour la semaine prochaine',a.conseils)}${a.remplacements&&a.remplacements.length?`<h4>Remplacements</h4><div style="overflow-x:auto"><table class="items"><tr><th>Au lieu de</th><th style="text-align:left">Plutôt</th><th style="text-align:left">Ce que ça change</th></tr>${a.remplacements.map(x=>`<tr><td>${esc(x.au_lieu_de)}</td><td style="text-align:left">${esc(x.plutot)}</td><td style="text-align:left" class="small">${esc(x.gain)}</td></tr>`).join('')}</table></div>`:''}${a.journee_type&&a.journee_type.length?`<h4>Une journée type pour rééquilibrer</h4><ul>${a.journee_type.map(x=>`<li><b>${esc(x.moment)}</b> : ${esc(x.menu)}</li>`).join('')}</ul>`:''}<p class="hint">Analyse du ${esc(a.date||'')}. Repères généraux, pas un avis médical.</p>`}
-const SCH_ANALYSE={type:'object',additionalProperties:false,required:['resume','points_forts','a_surveiller','conseils','remplacements','journee_type'],properties:{
+  w.innerHTML=`<p>${esc(a.resume)}</p>${a.priorites&&a.priorites.length?`<h4>Tes priorités</h4><ol style="margin:.3em 0 .8em;padding-left:1.3em">${a.priorites.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${L('Ce que Claude relie',a.croisements)}${L('Ce qui va bien',a.points_forts)}${L('À surveiller',a.a_surveiller)}${L('Pour la semaine prochaine',a.conseils)}${a.remplacements&&a.remplacements.length?`<h4>Remplacements</h4><div style="overflow-x:auto"><table class="items"><tr><th>Au lieu de</th><th style="text-align:left">Plutôt</th><th style="text-align:left">Ce que ça change</th></tr>${a.remplacements.map(x=>`<tr><td>${esc(x.au_lieu_de)}</td><td style="text-align:left">${esc(x.plutot)}</td><td style="text-align:left" class="small">${esc(x.gain)}</td></tr>`).join('')}</table></div>`:''}${a.journee_type&&a.journee_type.length?`<h4>Une journée type pour rééquilibrer</h4><ul>${a.journee_type.map(x=>`<li><b>${esc(x.moment)}</b> : ${esc(x.menu)}</li>`).join('')}</ul>`:''}<p class="hint">Analyse du ${esc(a.date||'')}. Repères généraux, pas un avis médical.</p>`}
+const SCH_ANALYSE={type:'object',additionalProperties:false,required:['resume','priorites','croisements','points_forts','a_surveiller','conseils','remplacements','journee_type'],properties:{
+  priorites:{type:'array',items:{type:'string'}},croisements:{type:'array',items:{type:'string'}},
   resume:{type:'string'},points_forts:{type:'array',items:{type:'string'}},a_surveiller:{type:'array',items:{type:'string'}},conseils:{type:'array',items:{type:'string'}},
   remplacements:{type:'array',items:{type:'object',additionalProperties:false,required:['au_lieu_de','plutot','gain'],properties:{au_lieu_de:{type:'string'},plutot:{type:'string'},gain:{type:'string'}}}},
   journee_type:{type:'array',items:{type:'object',additionalProperties:false,required:['moment','menu'],properties:{moment:{type:'string'},menu:{type:'string'}}}}}};
@@ -1740,10 +1793,14 @@ Jours notés : ${r.n} sur 7. Moyennes des jours notés :
 ${lignes}
 Entraînement : ${r.seances} séance(s), ${fmt(r.minutes)} min, ${fmt(r.sport.kcal)} kcal dépensées en séance, ${r.sport.muscuJours} jour(s) de musculation, ${fmt(r.sport.oms)} min équivalent modéré (OMS : 150 à 300), types : ${Object.entries(r.sport.types).map(([t,m])=>t+' '+fmt(m)+' min').join(', ')||'aucun'}. Pas moyens : ${r.pas!=null?fmt(r.pas):'non saisis'}.
 Évolution de la tendance du poids sur la semaine : ${r.poidsFin!=null&&r.poidsDebut!=null?fmt1(r.poidsFin-r.poidsDebut)+' kg':'inconnue'}.
-${r.microCov>=0.4?`Vitamines et minéraux estimés (moyenne par jour, sur ${Math.round(r.microCov*100)} % des calories, extrapolés) :\n${MICRO.map(m=>`- ${m[1]} : ${fmt(r.micro[m[0]])} ${m[3]} pour un besoin de ${fmt(r.microCib[m[0]])} ${m[3]}`).join('\n')}\n`:''}Aliments notés : ${ali}
+${r.microCov>=0.4?`Vitamines et minéraux estimés (moyenne par jour, sur ${Math.round(r.microCov*100)} % des calories, extrapolés) :\n${MICRO.map(m=>`- ${m[1]} : ${fmt(r.micro[m[0]])} ${m[3]} pour un besoin de ${fmt(r.microCib[m[0]])} ${m[3]}`).join('\n')}\n`:''}Détail jour par jour :
+${joursDetail(r).map(x=>`- ${dt(x.k).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})} : ${x.note?`${fmt(x.kcal)} kcal (objectif ${fmt(x.obj)}), ${fmt(x.p)} g de protéines, ${fmt1(x.alc/10)} verre(s)`:'repas non notés'}${x.sport?`, séance${x.muscu?' de musculation':''} (${fmt(x.kSport)} kcal)`:', pas de séance'}${x.pas!=null?`, ${fmt(x.pas)} pas`:''}${x.poids?`, pesée ${fmt1(x.poids)} kg`:''}`).join('\n')}
+Aliments notés : ${ali}
 
 Réponds en français, en tutoyant, de façon concrète et sans moraliser :
-- « resume » : 2 phrases sur la semaine.
+- « resume » : 2 phrases sur la semaine, qui relient alimentation, entraînement et poids.
+- « priorites » : les 3 changements qui auraient le plus d'effet la semaine prochaine, classés, en tenant compte de tout (objectif, entraînement, alimentation, alcool, poids).
+- « croisements » : 3 à 5 liens que tu observes entre les données (par exemple jours avec alcool et calories, jours d'entraînement et protéines, sel et poids, week-end et semaine, rythme du poids et objectif), chiffrés avec le détail jour par jour.
 - « points_forts » : 1 à 3 points.
 - « a_surveiller » : les carences et excès probables, chiffres à l'appui, chacun avec sa conséquence concrète pour la santé (pas seulement pour le poids). Commente aussi les vitamines et minéraux : ceux estimés ci-dessus s'ils sont donnés, sinon ceux qui risquent de manquer d'après les aliments notés, en précisant que ce sont des estimations. 2 à 5 points.
 - « conseils » : 3 actions simples et précises pour la semaine prochaine, adaptées aux repas de fête (aliments ou quantités à privilégier).
