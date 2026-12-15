@@ -29,7 +29,10 @@ for(const k of KEYS){
       if(window.__ORACLE){window.MDS_TUNE.oracle=Object.fromEntries(D.cars.map(cd=>[cd.n,cd.pits.filter(q=>q[0]>t0+5&&q[0]<D.dur).length]))}
       const vm=liveViewModel();const S=[...vm.cars].sort((a,b)=>a.sPos-b.sPos).map(c=>c.n),Tk=[...vm.cars].sort((a,b)=>a.tPos-b.tPos).map(c=>c.n);
       const pr=vm.cars.filter(c=>ok.has(c.n)).map(c=>{const cd=D.cars.find(x=>x.n===c.n);const real=cd.pits.filter(q=>q[0]>t0+5&&q[0]<D.dur).length;return [c.n,c.needC??c.owe,real,Math.round((c.need||0)*100)/100]});
-      res.push({cheap:vm.cars.filter(c=>c.cheapNow).length,pitY:vm.cars.filter(c=>c.pitThisY).length,flag:rpRead().flag,off:String(off)+(MODE==='during'?'@'+Math.round(t0):''),rest:Math.round(D.dur-t0),et:err(Tk),es:err(S),xt:exact(Tk),xs:exact(S),n:f2.length,pr})}
+      const inc=incidentsAfter(D,t0);const okC=new Set([...ok].filter(n=>!inc[n]));const fC=f2.filter(n=>okC.has(n));
+      const errC=a=>{a=a.filter(n=>okC.has(n));return a.length?a.reduce((x,n,i)=>x+Math.abs(fC.indexOf(n)-i),0)/a.length:0};const exC=a=>{a=a.filter(n=>okC.has(n));return a.filter((n,i)=>fC[i]===n).length};
+      const clean={et2:errC(Tk),es2:errC(S),xt2:exC(Tk),xs2:exC(S),n2:fC.length,inc:Object.entries(inc).filter(([n])=>ok.has(n)).map(([n,w])=>n+': '+w)};
+      res.push({...clean,cheap:vm.cars.filter(c=>c.cheapNow).length,pitY:vm.cars.filter(c=>c.pitThisY).length,flag:rpRead().flag,off:String(off)+(MODE==='during'?'@'+Math.round(t0):''),rest:Math.round(D.dur-t0),et:err(Tk),es:err(S),xt:exact(Tk),xs:exact(S),n:f2.length,pr})}
     return {res}},OFFS);
   if(r.skip){console.log(JSON.stringify({k,skip:r.skip}));continue}
   for(const x of r.res)console.log(JSON.stringify({k,...x}));
