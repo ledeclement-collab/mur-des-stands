@@ -31,6 +31,14 @@
    "lang": "fr"
   },
   {
+   "date": "2026-12-15",
+   "series": "IMSA",
+   "title": "L’effet Verstappen ? Daytona rajoute des billets pour les 24 Heures",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/leffet-verstappen-daytona-rajoute-des-billets-pour-les-24-heures.html",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-14",
    "series": "IMSA",
    "title": "Flying Lizard Enters BMW for Daytona Season Opener",
@@ -150,13 +158,6 @@
   {
    "date": "2026-12-12",
    "series": "IMSA",
-   "title": "Daytona Sanctioned Test, Friday Notebook",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "IMSA",
    "title": "Updated Valkyrie notches up first laps at IMSA Daytona test",
    "source": "RACER",
    "url": "https://racer.com/2026/12/12/updated-valkyrie-notches-up-first-laps-at-imsa-daytona-test"
@@ -175,6 +176,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/genesis-poursuit-projet-gt3-mystere/10881944/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-12",
+   "series": "IMSA",
+   "title": "Daytona Sanctioned Test, Friday Notebook",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
   },
   {
    "date": "2026-12-12",
@@ -565,16 +573,9 @@
    "title": "Check Out First Photos as Teams Unload for IMSA Sanctioned Test",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/photography/check-out-first-photos-as-teams-unload-for-daytona-test/"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "GR GT3 Appears At IMSA Sanctioned Test",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/gr-gt3-appears-at-imsa-sanctioned-test.html?utm_source=rss&utm_medium=rss&utm_campaign=gr-gt3-appears-at-imsa-sanctioned-test"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-15T10:54+00:00"
+ "updated": "2026-12-15T12:40+00:00"
 }
