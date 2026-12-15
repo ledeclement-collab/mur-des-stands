@@ -326,7 +326,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 13h31</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 13h33</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -2492,13 +2492,23 @@ async function liveCatchUp(ser){
 async function autoLive(){
   if(!RELAY_BASE||(RP&&RP.on))return;
   let st;try{st=await getJson(RELAY_BASE+'/live/status')}catch(e){return}
-  const ser=['wec','imsa'].find(s=>st&&st[s]&&st[s].live);if(!ser)return;
+  // une course passe avant des qualifs ; WEC avant IMSA si les deux roulent
+  const L=['wec','imsa'].filter(s=>st&&st[s]&&st[s].live);const ser=L.find(s=>(st[s].kind||'race')==='race')||L[0];if(!ser)return;
+  const isQ=(st[ser].kind||'race')!=='race';
   if(!(source===ser&&live)){stopLive();source=ser;store.set('mds-src',ser);selN=null;prevPos={};liveVM=null;resetLive('');LV.key='';LV.t=0;$('#lUrl').value=store.get('mds-url-'+ser,'');renderLiveBox()}
   if(await liveCatchUp(ser))render();
   if(!live)startLive();
-  if(!autoLive.told){autoLive.told=true;addLive('Direct lancé automatiquement : '+(st[ser].session||'course en cours'))}
+  if(!autoLive.told){autoLive.told=true;addLive('Direct lancé automatiquement : '+(st[ser].session||'séance en cours'));
+    // à l'ouverture de l'app, on montre directement la bonne page : le direct de la course, ou le tableau des qualifs
+    if(!location.hash||location.hash==='#live'||location.hash==='#'){const want=isQ?'#qualifs':'#live';if(location.hash!==want)location.hash=want}}
 }
 setTimeout(autoLive,1200);
+// Heures de départ connues (programme officiel WEC) : on se met en route à l'heure, sans attendre la vérification suivante
+function armSchedule(){try{const W=(QD.data.schedule&&QD.data.schedule.wec)||{};const now=Date.now();
+  for(const w of Object.values(W))for(const s of w.sessions||[]){if(!/qualif|hyperpole|race|course/i.test(s[0]))continue;const t=Date.parse(s[1]);
+    for(const d of [30e3,90e3,180e3]){const dt=t+d-now;if(dt>0&&dt<36e5)setTimeout(()=>{if(!live)autoLive()},dt)}}}catch(e){}
+  setTimeout(armSchedule,36e5)}
+armSchedule();
 setInterval(()=>{if(!live&&document.visibilityState==='visible')autoLive()},120000);
 let lastRef=Date.now();document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;
   if(live&&!(RP&&RP.on)){clearTimeout(pollTimer);await liveCatchUp(source);poll()}else autoLive();if((STANDALONE||canDesk())&&Date.now()-lastRef>10*60*1000){lastRef=Date.now();refreshInfos()}});

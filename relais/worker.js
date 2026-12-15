@@ -2,7 +2,7 @@
 // 1. /wec : transmet le chronométrage WEC, lisible seulement depuis fiawec.com.
 // 2. Notifications : toutes les 2 minutes, il regarde le chronométrage WEC et IMSA, le programme
 //    des séances et les infos importantes, puis envoie les alertes aux téléphones abonnés.
-// 3. Enregistreur : pendant chaque course WEC ou IMSA, il note toutes les 15 s ce qui change pour chaque Hypercar/GTP
+// 3. Enregistreur : pendant chaque course et chaque séance de qualifications WEC ou IMSA, il note toutes les 15 s ce qui change pour chaque Hypercar/GTP
 //    (stockage SQLite d'un Durable Object « Rec », relié sous le nom REC). L'app télécharge cet historique quand on l'ouvre en pleine course (/live/status, /live/hist).
 // Il a besoin d'un espace KV relié sous le nom MDS, du Durable Object REC (classe Rec) et d'un déclencheur « * * * * * ».
 const SOURCE = "https://storage.googleapis.com/ecm-prod/live/WEC/data.json";
@@ -357,7 +357,8 @@ async function record(env) {
       if (k) await sleep(15000);
       let f; try { f = await read(); } catch (e) { return; }
       if (!f || !f.key || f.key === "|" || !f.rows.length) return;
-      if (qKind(f.sname || f.session) !== "race") return;
+      const kind = qKind(f.sname || f.session); if (kind === "fp") return;   // courses, qualifs et Hyperpole ; pas les essais libres
+      f.kind = kind;
       await rec(env).fetch("https://rec/keep?ser=" + ser, { method: "POST", body: JSON.stringify(f) });
     }
   };
@@ -380,7 +381,7 @@ export class Rec {
       for (const r of this.sql.exec("SELECT ser, key, t, d FROM last").toArray()) {
         let d = {}; try { d = JSON.parse(r.d); } catch (e) {}
         const age = Math.round((Date.now() - r.t) / 1000);
-        out[r.ser] = { key: r.key, session: d.session, flag: d.flag, remaining: d.remaining, age, live: age < 180 && flagKind(d.flag) !== "c" };
+        out[r.ser] = { key: r.key, session: d.session, kind: d.kind || "race", flag: d.flag, remaining: d.remaining, age, live: age < 180 && flagKind(d.flag) !== "c" };
       }
       return J(out);
     }
@@ -396,7 +397,7 @@ export class Rec {
   keep(ser, f) {
     const now = Date.now();
     const prev = this.sql.exec("SELECT key, d FROM last WHERE ser = ?", ser).toArray()[0];
-    const meta = { session: f.session, flag: f.flag, remaining: f.remaining, elapsed: f.elapsed, key: f.key };
+    const meta = { session: f.session, flag: f.flag, remaining: f.remaining, elapsed: f.elapsed, key: f.key, kind: f.kind || "race" };
     const same = prev && prev.key === f.key;
     let old = {};
     if (same) { try { old = Object.fromEntries(JSON.parse(prev.d).rows.map(r => [r.n, JSON.stringify(r)])); } catch (e) {} }
