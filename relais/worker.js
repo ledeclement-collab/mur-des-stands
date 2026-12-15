@@ -2,7 +2,9 @@
 // 1. /wec : transmet le chronométrage WEC, lisible seulement depuis fiawec.com.
 // 2. Notifications : toutes les 2 minutes, il regarde le chronométrage WEC et IMSA, le programme
 //    des séances et les infos importantes, puis envoie les alertes aux téléphones abonnés.
-// Il a besoin d'un espace de stockage KV relié sous le nom MDS et d'un déclencheur « */2 * * * * ».
+// 3. Enregistreur : pendant chaque course WEC ou IMSA, il note toutes les 15 s ce qui change pour chaque Hypercar/GTP
+//    (stockage SQLite d'un Durable Object « Rec », relié sous le nom REC). L'app télécharge cet historique quand on l'ouvre en pleine course (/live/status, /live/hist).
+// Il a besoin d'un espace KV relié sous le nom MDS, du Durable Object REC (classe Rec) et d'un déclencheur « * * * * * ».
 const SOURCE = "https://storage.googleapis.com/ecm-prod/live/WEC/data.json";
 const IMSA = ["https://dcqsrdkhg933g.cloudfront.net/", "https://scoring.imsa.com/scoring_data/"];
 const APP = "https://ledeclement-collab.github.io";
@@ -74,10 +76,19 @@ export default {
         return json({ error: String(e.message || e) }, 500);
       }
     }
+    if (request.method === "GET" && url.pathname.startsWith("/live/")) {
+      if (!env.REC) return json({ error: "enregistreur REC non relié au relais" }, 503);
+      try {
+        const r = await rec(env).fetch("https://rec" + url.pathname + url.search);
+        return new Response(r.body, { status: r.status, headers: { ...cors, "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8" } });
+      } catch (e) { return json({ error: String(e.message || e) }, 500); }
+    }
     return new Response("Introuvable", { status: 404, headers: cors });
   },
   async scheduled(event, env, ctx) {
-    if (env.MDS) ctx.waitUntil(tick(env));
+    // notifications toutes les 2 minutes, enregistrement des courses chaque minute
+    if (env.MDS && new Date(event.scheduledTime).getUTCMinutes() % 2 === 0) ctx.waitUntil(tick(env));
+    if (env.REC) ctx.waitUntil(record(env));
   },
 };
 
@@ -306,3 +317,93 @@ async function sendPush(env, sub, data) {
   });
 }
 
+
+// ---------------- Enregistreur de course ----------------
+// Même lecture que l'app (mêmes champs), pour que l'app puisse rejouer l'historique tel quel.
+const pick = (o, ks) => { for (const k of ks) { if (o && o[k] != null && o[k] !== "") return o[k]; } return null; };
+const secsN = t => { if (t == null || t === "") return null; if (typeof t === "number") return t; let tot = 0; for (const p of String(t).replace(/^\+/, "").trim().split(":")) { const v = parseFloat(p); if (isNaN(v)) return null; tot = tot * 60 + v; } return tot; };
+const compFromFeed = v => { const x = String(v ?? "").trim(); if (/soft|tendre/i.test(x) || /^S$/i.test(x)) return "S"; if (/medium|médium/i.test(x)) return "M"; if (/hard|dur/i.test(x) || /^H$/i.test(x)) return "H"; if (/wet|rain|pluie|inter/i.test(x) || /^W$/i.test(x)) return "W"; return ""; };
+const titleCase = x => String(x || "").toLowerCase().replace(/(^|[\s\-'])\S/g, m => m.toUpperCase());
+function wecDriver(c) { const d = (c.drivers || []).find(x => x.driverId === c.driverId); if (d && (d.firstName || d.lastName)) return (d.firstName || "") + " " + titleCase(d.lastName || ""); const m = String(c.driver || "").match(/^([A-ZÀ-Ý' \-]+)\s+(.+)$/); return m ? m[2] + " " + titleCase(m[1]) : String(c.driver || ""); }
+async function frameWec() {
+  const r = await fetch(SOURCE + "?t=" + Date.now(), { headers: { "Origin": "https://www.fiawec.com", "User-Agent": "MurDesStands/1.0" } });
+  if (!r.ok) throw new Error("WEC " + r.status);
+  const d = await r.json(), p = d.params || {};
+  const rows = (d.entries || []).filter(c => c && /hyper|hy\b/i.test(String(c.category || ""))).map(c => {
+    const gl = String(c.classGapLaps ?? ""); const gap = +c.categoryPosition === 1 ? "0" : (gl && gl !== "-" ? gl : (c.classGapTime != null ? String((+c.classGapTime || 0) / 1000) : String(pick(c, ["classGap", "gap"]) ?? "")));
+    return { n: String(c.number), cls: c.category, pos: +c.categoryPosition || +c.ranking || 0, laps: +c.lap || 0, gap, last: c.lastlapTime ? c.lastlapTime / 1000 : secsN(c.lastlap), best: c.bestlapTime ? c.bestlapTime / 1000 : secsN(pick(c, ["bestLap", "bestlap"])), pits: c.pitstop != null ? +c.pitstop : null, comp: compFromFeed(pick(c, ["tyreCompound", "compound", "tyre", "tire"])), inPit: /^(in|pit)/i.test(String(c.state || "")), driver: wecDriver(c), model: c.car || "", team: c.team || "" };
+  });
+  const flag = String(pick(p, ["raceState", "racestate"]) || "") + (p.safetyCar && p.safetyCar !== "N/A" && !/^(green|chk)/i.test(String(p.raceState || "")) ? " " + p.safetyCar : "");
+  return { rows, session: [p.eventName, p.sessionName].filter(Boolean).join(" · ") || "Session WEC", sname: String(p.sessionName || ""), flag, remaining: +p.remaining || 0, elapsed: +pick(p, ["elapsedTime", "elapsed"]) || 0, key: String(p.sessionId || "") };
+}
+async function frameImsa() {
+  let last;
+  for (const b of IMSA) {
+    try {
+      const get = async n => { const r = await fetch(b + n + "_JSONP.json?callback=cb&t=" + Date.now()); if (!r.ok) throw new Error("IMSA " + r.status); const t = await r.text(); return JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")"))); };
+      const rr = await get("RaceResults"); let si = {}; try { si = await get("SessionInfo"); } catch (e) {}
+      const rows = (rr.B || []).filter(c => /gtp/i.test(c.C || "")).map(c => ({ n: String(c.N), cls: c.C, pos: +c.PIC || +c.A || 0, laps: +c.L || 0, gap: c.PIC == 1 ? "0" : String(c.DIC ?? ""), last: secsN(c.LL), best: secsN(pick(c, ["BL", "BT"])), pits: c.PS != null ? +c.PS : null, comp: compFromFeed(pick(c, ["TC", "TY", "Tire", "Compound"])), inPit: !!c.P && c.P !== "0", driver: c.F || "", model: c.V || "", team: pick(c, ["T", "TN"]) || "" }));
+      return { rows, session: [si.E, si.S].filter(Boolean).join(" · ") || "Session IMSA", sname: String(si.S || ""), flag: String(si.F || ""), remaining: secsN(si.TR) || 0, elapsed: secsN(pick(si, ["TE", "ET"])) || 0, key: String(si.E || "") + "|" + String(si.S || "") };
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rec = env => env.REC.get(env.REC.idFromName("main"));
+// Chaque minute : 4 relevés à 15 s d'intervalle pour chaque série, seulement pendant une course.
+async function record(env) {
+  const one = async (ser, read) => {
+    for (let k = 0; k < 4; k++) {
+      if (k) await sleep(15000);
+      let f; try { f = await read(); } catch (e) { return; }
+      if (!f || !f.key || f.key === "|" || !f.rows.length) return;
+      if (qKind(f.sname || f.session) !== "race") return;
+      await rec(env).fetch("https://rec/keep?ser=" + ser, { method: "POST", body: JSON.stringify(f) });
+    }
+  };
+  await Promise.allSettled([one("wec", frameWec), one("imsa", frameImsa)]);
+}
+// Stockage : on ne garde que ce qui change d'un relevé à l'autre (les voitures dont un champ a bougé), et l'état complet dans « last ».
+export class Rec {
+  constructor(ctx, env) {
+    this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS frames (ser TEXT, key TEXT, t INTEGER, d TEXT)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS frames_k ON frames (ser, key, t)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS last (ser TEXT PRIMARY KEY, key TEXT, t INTEGER, d TEXT)");
+  }
+  async fetch(request) {
+    const url = new URL(request.url), J = o => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+    const ser = url.searchParams.get("ser") === "wec" ? "wec" : "imsa";
+    if (url.pathname === "/keep") { this.keep(ser, await request.json()); return J({ ok: true }); }
+    if (url.pathname === "/live/status") {
+      const out = {};
+      for (const r of this.sql.exec("SELECT ser, key, t, d FROM last").toArray()) {
+        let d = {}; try { d = JSON.parse(r.d); } catch (e) {}
+        const age = Math.round((Date.now() - r.t) / 1000);
+        out[r.ser] = { key: r.key, session: d.session, flag: d.flag, remaining: d.remaining, age, live: age < 180 && flagKind(d.flag) !== "c" };
+      }
+      return J(out);
+    }
+    if (url.pathname === "/live/hist") {
+      const since = +url.searchParams.get("since") || 0;
+      const last = this.sql.exec("SELECT key FROM last WHERE ser = ?", ser).toArray()[0];
+      if (!last) return J({ key: "", frames: [] });
+      const fr = this.sql.exec("SELECT t, d FROM frames WHERE ser = ? AND key = ? AND t > ? ORDER BY t", ser, last.key, since).toArray();
+      return J({ key: last.key, frames: fr.map(r => [r.t, JSON.parse(r.d)]) });
+    }
+    return new Response("Introuvable", { status: 404 });
+  }
+  keep(ser, f) {
+    const now = Date.now();
+    const prev = this.sql.exec("SELECT key, d FROM last WHERE ser = ?", ser).toArray()[0];
+    const meta = { session: f.session, flag: f.flag, remaining: f.remaining, elapsed: f.elapsed, key: f.key };
+    const same = prev && prev.key === f.key;
+    let old = {};
+    if (same) { try { old = Object.fromEntries(JSON.parse(prev.d).rows.map(r => [r.n, JSON.stringify(r)])); } catch (e) {} }
+    const changed = f.rows.filter(r => old[r.n] !== JSON.stringify(r));
+    if (same && !changed.length && flagKind(f.flag) === "c") return;   // course finie, plus rien ne bouge
+    this.sql.exec("INSERT INTO frames (ser, key, t, d) VALUES (?, ?, ?, ?)", ser, f.key, now, JSON.stringify({ m: meta, r: changed, full: same ? 0 : 1 }));
+    this.sql.exec("INSERT INTO last (ser, key, t, d) VALUES (?, ?, ?, ?) ON CONFLICT(ser) DO UPDATE SET key = excluded.key, t = excluded.t, d = excluded.d", ser, f.key, now, JSON.stringify({ ...meta, rows: f.rows }));
+    if (Math.random() < .01) this.sql.exec("DELETE FROM frames WHERE t < ?", now - 10 * 864e5);
+  }
+}

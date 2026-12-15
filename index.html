@@ -326,7 +326,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 11h52</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 13h31</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -921,7 +921,7 @@ function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)ret
 let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
 const lstate={key:'',cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',okAt:0,err:'',errN:0,remAt:0,rem:0,elapsed:0,session:'',flag:'',top3:''};
 function resetLive(key){Object.assign(lstate,{wx:null,wf:{},lc:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
-function addLive(m){const d=new Date();lstate.log.unshift([(RP&&RP.on)?fmtT(RP.t):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
+function addLive(m){const d=CATCH!=null?new Date(CATCH*1000):new Date();lstate.log.unshift([(RP&&RP.on)?fmtT(RP.t):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
 async function fetchText(url,ua){
   if(!/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/?=&%\-]*$/.test(url)) throw new Error('adresse refusée');
   const plat=await desktop.os.platform().catch(()=> 'darwin');
@@ -1022,6 +1022,7 @@ function ingest(d){
   const rows=d.rows.filter(r=>r.pos>0).sort((a,b)=>a.pos-b.pos);
   if(rows[0]&&rows[0].n!==lstate.lastLeader){if(lstate.lastLeader)addLive('Nouveau leader : #'+rows[0].n);lstate.lastLeader=rows[0].n}
   lstate.okAt=now;lstate.err='';lstate.errN=0;
+  if(d.light)return;   // rattrapage : l'analyse complète n'est refaite que de temps en temps
   liveVM=buildLiveVM(rows);
   qIngest();
   const top=liveVM.cars.filter(c=>c.sPos<=3).sort((a,b)=>a.sPos-b.sPos).map(c=>c.n).join(',');
@@ -1116,7 +1117,7 @@ function buildLiveVM(rows){
   return {cars:list,stint:classStint,loss:classLoss,classPace,fcyLoss:Math.round(classLoss*NEUT.RSC),neut};
 }
 var RP={on:false,playing:false,key:store.get('mds-rp','sebring'),data:null,t:0,base:0,speed:store.get('mds-rp-sp',60),seeking:false};
-var vnow=()=>(RP&&RP.on)?RP.base+RP.t:Date.now()/1000;
+var CATCH=null;var vnow=()=>(RP&&RP.on)?RP.base+RP.t:(CATCH!=null?CATCH:Date.now()/1000);
 async function poll(){
   if(!live)return;
   if(typeof RP!=='undefined'&&RP.on)return;
@@ -2469,7 +2470,38 @@ function route(){let h=location.hash.slice(1);if(h==='actus')h='infos';const v=V
 addEventListener('hashchange',route);
 $('#bnMore').addEventListener('click',e=>{e.stopPropagation();const sh=$('#moreSheet');sh.hidden=!sh.hidden;$('#bnMore').setAttribute('aria-expanded',String(!sh.hidden))});
 document.addEventListener('click',e=>{const sh=$('#moreSheet');if(!sh.hidden&&!e.target.closest('#moreSheet,#bnMore')){sh.hidden=true;$('#bnMore').setAttribute('aria-expanded','false')}});
-let lastRef=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(live){clearTimeout(pollTimer);poll()}if((STANDALONE||canDesk())&&Date.now()-lastRef>10*60*1000){lastRef=Date.now();refreshInfos()}});
+// ================= Direct automatique et rattrapage =================
+// Le relais enregistre chaque course (toutes les 15 s, même app fermée). À l'ouverture, l'app voit qu'une course est en cours,
+// passe toute seule sur le bon direct, télécharge ce qu'elle a manqué et le rejoue en accéléré : relais, arrêts et rythmes sont à jour.
+const RELAY_BASE=(WEC_RELAY||'https://mur-des-stands-relais.ledeclement2.workers.dev/wec').replace(/\/wec\/?$/,'');
+const LV={rows:{},t:0,key:''};let catching=false;
+async function liveCatchUp(ser){
+  if(!RELAY_BASE||catching)return false;catching=true;
+  try{const since=LV.key&&lstate.key===LV.key?LV.t:0;
+    const h=await getJson(RELAY_BASE+'/live/hist?ser='+ser+'&since='+since);
+    if(!h||!h.frames||!h.frames.length)return false;
+    if(!since||h.key!==LV.key){LV.rows={};LV.key=h.key}
+    const t0=performance.now();const n=h.frames.length;if(n>20)$('#liveMsg').innerHTML='<b>Rattrapage de la course…</b> '+n+' relevés à rejouer.';
+    await new Promise(r=>setTimeout(r,30));
+    h.frames.forEach(([t,f],i)=>{if(f.full)LV.rows={};for(const r of f.r||[])LV.rows[r.n]=r;LV.t=t;CATCH=t/1000;ingest({rows:Object.values(LV.rows),...f.m,light:i<n-1&&i%20!==0})});
+    CATCH=null;lstate.cuMs=Math.round(performance.now()-t0);if(n>20)addLive('Rattrapage : '+n+' relevés du relais rejoués, la course est à jour');
+    return true}
+  catch(e){return false}
+  finally{CATCH=null;catching=false}
+}
+async function autoLive(){
+  if(!RELAY_BASE||(RP&&RP.on))return;
+  let st;try{st=await getJson(RELAY_BASE+'/live/status')}catch(e){return}
+  const ser=['wec','imsa'].find(s=>st&&st[s]&&st[s].live);if(!ser)return;
+  if(!(source===ser&&live)){stopLive();source=ser;store.set('mds-src',ser);selN=null;prevPos={};liveVM=null;resetLive('');LV.key='';LV.t=0;$('#lUrl').value=store.get('mds-url-'+ser,'');renderLiveBox()}
+  if(await liveCatchUp(ser))render();
+  if(!live)startLive();
+  if(!autoLive.told){autoLive.told=true;addLive('Direct lancé automatiquement : '+(st[ser].session||'course en cours'))}
+}
+setTimeout(autoLive,1200);
+setInterval(()=>{if(!live&&document.visibilityState==='visible')autoLive()},120000);
+let lastRef=Date.now();document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible')return;
+  if(live&&!(RP&&RP.on)){clearTimeout(pollTimer);await liveCatchUp(source);poll()}else autoLive();if((STANDALONE||canDesk())&&Date.now()-lastRef>10*60*1000){lastRef=Date.now();refreshInfos()}});
 setup($('#raceSel').value);
 $('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';
 route();render();renderLiveBox();requestAnimationFrame(loop);
