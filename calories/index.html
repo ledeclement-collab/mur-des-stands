@@ -205,18 +205,13 @@ nav.tabs a.plus[aria-current=page]{background:none}
   </div>
 
   <div class="card">
-    <div class="head"><h3>Repas</h3><button class="go sm" data-go="ajout">+ Ajouter</button></div>
+    <div class="head"><h3>Repas</h3><button class="go sm" id="btnGoRepas">+ Ajouter</button></div>
     <ul class="list" id="repasList"></ul>
   </div>
 
   <div class="card">
-    <h3>Nutriments</h3>
-    <div class="macros" id="nut"></div>
-    <p class="hint">Orange : minimum pas encore atteint. Rouge : plafond dépassé.</p>
-  </div>
-
-  <div class="card">
-    <h3>Activité</h3>
+    <div class="head"><h3>Sport et pas</h3><button class="go sm" id="btnGoSport">+ Ajouter</button></div>
+    <ul class="list" id="sportList"></ul>
     <div class="row">
       <div><label for="inPas">Pas</label><input id="inPas" type="number" inputmode="numeric" min="0" placeholder="ex. 8500"></div>
       <div><label for="inActives">Énergie active (kcal)</label><input id="inActives" type="number" inputmode="numeric" min="0" placeholder="montre"></div>
@@ -227,17 +222,12 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <input id="santeTxt" placeholder="pas=8421;actives=512">
       <p class="hint">Le raccourci se crée en deux minutes : explications dans Réglages.</p>
     </details>
-    <h3 style="margin-top:18px">Séances</h3>
-    <ul class="list" id="sportList"></ul>
-    <div class="row">
-      <div style="flex:2 1 200px"><label for="selSport">Activité</label><select id="selSport"></select></div>
-      <div><label for="inMin">Minutes</label><input id="inMin" type="number" inputmode="numeric" min="1" value="45"></div>
-    </div>
-    <div class="btns"><button class="dark" id="btnSport">Ajouter la séance</button></div>
-    <label for="sportTxt">Ou décris-la, Claude l'estime</label>
-    <textarea id="sportTxt" placeholder="ex. 1 h de wakeboard avec 6 descentes, puis 20 min de gainage"></textarea>
-    <div class="btns"><button id="btnSportIA">Estimer avec Claude</button></div>
-    <p class="hint" id="sportIAmsg"></p>
+  </div>
+
+  <div class="card">
+    <h3>Nutriments</h3>
+    <div class="macros" id="nut"></div>
+    <p class="hint">Orange : minimum pas encore atteint. Rouge : plafond dépassé.</p>
   </div>
 
   <div class="card">
@@ -249,6 +239,8 @@ nav.tabs a.plus[aria-current=page]{background:none}
 
 <!-- ============ AJOUT ============ -->
 <section class="view" id="v-ajout">
+  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-mode="repas">Repas</button><button data-mode="sport">Sport et pas</button></div>
+  <div id="modeRepas">
   <div class="card">
     <div class="cap">
       <button class="go" id="btnPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Prendre une photo</button>
@@ -290,6 +282,44 @@ nav.tabs a.plus[aria-current=page]{background:none}
       </div>
       <div class="btns"><button class="dark" id="btnManuel">Ajouter</button></div>
     </details>
+  </div>
+  </div>
+
+  <div id="modeSport" hidden>
+  <div class="card">
+    <label for="sportTxt" style="margin-top:0">Raconte ta séance et ta journée</label>
+    <textarea id="sportTxt" style="min-height:140px" placeholder="ex. Musculation 1 h 15 : squat, développé couché, tractions, 4 séries de 8, 2 min de repos. Puis 20 min de vélo d'appartement assez dur. Environ 9 000 pas sur la journée."></textarea>
+    <p class="hint">Plus tu donnes de détails (durée, intensité, repos, distance, dénivelé), plus l'estimation est juste. Tu peux aussi juste écrire ton nombre de pas.</p>
+    <div class="btns"><button class="dark" id="btnSportIA">Estimer avec Claude</button></div>
+    <p class="hint" id="sportIAmsg"></p>
+  </div>
+
+  <div class="card" id="sportRes" hidden>
+    <h3>Estimation</h3>
+    <p class="small mut" id="sportComment"></p>
+    <ul class="list" id="sportDraft"></ul>
+    <div id="pasDraftRow" class="row"><div><label for="pasDraft">Pas de la journée</label><input id="pasDraft" type="number" inputmode="numeric" min="0"></div></div>
+    <p class="hint">Corrige les minutes ou les pas si besoin avant d'ajouter.</p>
+    <div class="btns"><button id="btnSportCancel">Annuler</button><button class="go" id="btnSportSave">Ajouter au carnet</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Pas de la journée</h3>
+    <div class="row">
+      <div><label for="inPas2">Nombre de pas</label><input id="inPas2" type="number" inputmode="numeric" min="0" placeholder="ex. 8500"></div>
+      <div style="flex:0 0 auto"><button class="dark" id="btnPas2">Enregistrer</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <details><summary>Choisir une activité dans la liste</summary>
+      <div class="row">
+        <div style="flex:2 1 200px"><label for="selSport">Activité</label><select id="selSport"></select></div>
+        <div><label for="inMin">Minutes</label><input id="inMin" type="number" inputmode="numeric" min="1" value="45"></div>
+      </div>
+      <div class="btns"><button class="dark" id="btnSport">Ajouter la séance</button></div>
+    </details>
+  </div>
   </div>
 </section>
 
@@ -556,7 +586,7 @@ let weekEnd=today();
 function renderHero(v){
   const isJour=v==='jour';$('heroJour').hidden=!isJour;$('heroTitle').hidden=isJour;$('hero').classList.toggle('slim',!isJour);
   const titles={poids:'Ton poids',science:'La science derrière',reglages:'Profil et réglages'};
-  $('heroTitle').textContent=v==='ajout'?`Repas, ${labelDate(cur)}`:titles[v]||'';
+  $('heroTitle').textContent=v==='ajout'?`${mode==='sport'?'Sport et pas':'Repas'}, ${labelDate(cur)}`:titles[v]||'';
   if(!isJour)return;
   if(cur>weekEnd||cur<=shift(weekEnd,-7))weekEnd=shift(cur,3)>today()?today():shift(cur,3);
   let h='';for(let i=6;i>=0;i--){const k=shift(weekEnd,-i);
@@ -654,8 +684,8 @@ const SCH_REPAS={type:'object',additionalProperties:false,required:['aliments','
     properties:{nom:{type:'string'},portion:{type:'string'},grammes:{type:'number'},kcal:{type:'number'},proteines_g:{type:'number'},glucides_g:{type:'number'},
       sucres_g:{type:'number'},lipides_g:{type:'number'},ags_g:{type:'number'},fibres_g:{type:'number'},sel_g:{type:'number'}}}},
   confiance:{type:'string',enum:['faible','moyenne','bonne']},commentaire:{type:'string'}}};
-const SCH_SPORT={type:'object',additionalProperties:false,required:['seances'],properties:{seances:{type:'array',items:{type:'object',additionalProperties:false,
-  required:['nom','met','minutes'],properties:{nom:{type:'string'},met:{type:'number'},minutes:{type:'number'}}}}}};
+const SCH_SPORT={type:'object',additionalProperties:false,required:['seances','pas','commentaire'],properties:{seances:{type:'array',items:{type:'object',additionalProperties:false,
+  required:['nom','met','minutes'],properties:{nom:{type:'string'},met:{type:'number'},minutes:{type:'number'}}}},pas:{type:['number','null']},commentaire:{type:'string'}}};
 const promptRepas=(desc,n)=>`Tu es diététicien. Estime au plus juste la composition nutritionnelle de ce qu'une personne en France a mangé ou bu${n?` (${n} photo${n>1?'s':''} jointe${n>1?'s':''})`:''}.
 Description de la personne : ${desc?`« ${desc} »`:'(aucune, fie-toi aux photos)'}
 
@@ -794,7 +824,7 @@ function go(v){if(!VIEWS.includes(v))v='jour';view=v;
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   render();window.scrollTo(0,0)}
 function render(){renderHero(view);
-  if(view==='jour')renderJour();else if(view==='ajout'){renderRecents();renderMoments()}else if(view==='poids')renderPoids();
+  if(view==='jour')renderJour();else if(view==='ajout')renderAjout();else if(view==='poids')renderPoids();
   else if(view==='science')renderScience();else renderReglages()}
 document.querySelectorAll('nav.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.v)});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -811,16 +841,48 @@ function lireSante(txt,k){
 $('santeTxt').oninput=()=>{if(lireSante($('santeTxt').value,cur)){$('santeTxt').value='';render()}};
 const sel=$('selSport');sel.innerHTML=SPORTS.map(([n,m],i)=>`<option value="${i}">${n} (MET ${String(m).replace('.',',')})</option>`).join('');
 $('btnSport').onclick=()=>{const [n,m]=SPORTS[+sel.value],min=num($('inMin').value);if(!(min>0)){toast('Indique la durée');return}
-  jour().sports.push({id:uid(),nom:n,met:m,min});save(cur);render();toast('Séance ajoutée')};
-$('btnSportIA').onclick=async()=>{const t=$('sportTxt').value.trim();if(!t){toast('Décris ta séance');return}
-  const msg=$('sportIAmsg'),k=cur;msg.className='hint';msg.innerHTML='<span class="spin"></span>Claude estime la séance…';$('btnSportIA').disabled=true;
-  try{const r=await askClaude(`Une personne décrit sa séance de sport : « ${t} ».
-Découpe-la en activités et donne pour chacune un nom court en français, la durée en minutes (estime-la si elle n'est pas donnée) et le MET le plus proche dans le Compendium of Physical Activities 2024 pour adultes, selon l'intensité décrite. Ne compte pas les longues pauses.`,SCH_SPORT);
-    const L=(r.seances||[]).filter(s=>s.minutes>0&&s.met>0);
-    for(const s of L)jour(k).sports.push({id:uid(),nom:s.nom,met:s.met,min:Math.round(s.minutes)});
-    save(k);$('sportTxt').value='';msg.textContent=`${L.length} activité${L.length>1?'s':''} ajoutée${L.length>1?'s':''}.`;render()}
+  jour().sports.push({id:uid(),nom:n,met:m,min});save(cur);toast('Séance ajoutée');go('jour')};
+let mode='repas',sportDraft=null;
+function renderAjout(){
+  $('modeRepas').hidden=mode!=='repas';$('modeSport').hidden=mode!=='sport';
+  $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  if(mode==='repas'){renderRecents();renderMoments()}else{$('inPas2').value=jour().pas??'';renderSportDraft()}}
+$('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+$('btnGoSport').onclick=()=>{mode='sport';go('ajout')};
+$('btnGoRepas').onclick=()=>{mode='repas';go('ajout')};
+const kcalSeance=(s,k)=>{const d=depense(k);return d?Math.max(0,s.met*1.05*d.poids-d.mb/24)*s.min/60:0};
+function renderSportDraft(){
+  const c=$('sportRes');if(!sportDraft){c.hidden=true;return}c.hidden=false;
+  $('sportComment').textContent=sportDraft.commentaire||'';
+  const ul=$('sportDraft');ul.innerHTML='';
+  if(!sportDraft.seances.length)ul.innerHTML='<li class="empty">Pas de séance repérée, seulement les pas.</li>';
+  sportDraft.seances.forEach((s,i)=>{const li=document.createElement('li');
+    li.innerHTML=`<div class="grow"><div></div><div class="sub"></div></div><input type="number" inputmode="numeric" min="0" style="width:76px;min-height:40px;padding:4px 8px;text-align:right" aria-label="Minutes"><span class="small mut">min</span><button class="x" aria-label="Retirer">×</button>`;
+    li.querySelector('.grow>div').textContent=s.nom;
+    li.querySelector('.sub').textContent=`MET ${fmt1(s.met)} · ≈ ${fmt(kcalSeance(s,cur))} kcal`;
+    const inp=li.querySelector('input');inp.value=s.min;inp.onchange=()=>{const v=num(inp.value);if(v!=null&&v>=0){s.min=v;renderSportDraft()}};
+    li.querySelector('.x').onclick=()=>{sportDraft.seances.splice(i,1);renderSportDraft()};
+    ul.appendChild(li)});
+  $('pasDraft').value=sportDraft.pas??''}
+$('btnSportIA').onclick=async()=>{const t=$('sportTxt').value.trim();if(!t){toast('Décris ta séance ou tes pas');return}
+  const msg=$('sportIAmsg');msg.className='hint';msg.innerHTML='<span class="spin"></span>Claude estime ta séance…';$('btnSportIA').disabled=true;
+  try{const r=await askClaude(`Une personne décrit son activité physique d'une journée : « ${t} ».
+1. Découpe les séances en activités distinctes. Pour chacune : un nom court en français, la durée en minutes (estime-la si elle n'est pas donnée, sans compter les longues pauses ; pour la musculation, compte le temps total de la séance repos compris) et le MET le plus proche dans le Compendium of Physical Activities 2024 pour adultes, selon l'intensité décrite.
+2. N'inclus pas la marche du quotidien dans les séances : elle est comptée par les pas. Une marche sportive, une randonnée ou une course vont dans les séances.
+3. « pas » : le nombre de pas de la journée s'il est donné, sinon null.
+4. « commentaire » : une phrase en français sur l'hypothèse la plus incertaine (intensité, durée).`,SCH_SPORT);
+    sportDraft={seances:(r.seances||[]).filter(s=>s.met>0).map(s=>({nom:s.nom,met:s.met,min:Math.round(s.minutes||0)})),pas:r.pas!=null&&r.pas>=0?Math.round(r.pas):null,commentaire:r.commentaire||''};
+    msg.textContent='';renderSportDraft();$('sportRes').scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){msg.className='err';msg.textContent=errMsg(e)}
   finally{$('btnSportIA').disabled=false}};
+$('btnSportCancel').onclick=()=>{sportDraft=null;renderSportDraft()};
+$('btnSportSave').onclick=()=>{const k=cur,j=jour(k);let n=0;
+  for(const s of sportDraft.seances)if(s.min>0){j.sports.push({id:uid(),nom:s.nom,met:s.met,min:s.min});n++}
+  const p=num($('pasDraft').value);if(p!=null)j.pas=Math.round(p);
+  save(k);sportDraft=null;$('sportTxt').value='';
+  toast(`${n} séance${n>1?'s':''}${p!=null?' et '+fmt(p)+' pas':''} ajouté${n>1||p!=null?'s':''}`);go('jour')};
+$('btnPas2').onclick=()=>{const v=num($('inPas2').value);if(v==null||v<0){toast('Nombre de pas invalide');return}
+  jour().pas=Math.round(v);save(cur);toast(`${fmt(v)} pas enregistrés pour ${labelDate(cur)}`);render()};
 $('eauPlus').onclick=()=>{jour().eau+=250;save(cur);render()};
 $('eauMoins').onclick=()=>{const j=jour();j.eau=Math.max(0,j.eau-250);save(cur);render()};
 $('btnPhoto').onclick=()=>$('filePhoto').click();
