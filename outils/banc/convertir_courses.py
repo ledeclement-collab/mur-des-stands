@@ -62,7 +62,7 @@ for ser,cls in [('imsa','GTP'),('wec','HYPERCAR')]:
             win=max(out,key=lambda c:(len(c['laps']),-c['laps'][-1][0]))
             dur=win['laps'][-1][0]
             key='h-%s-%s-%s'%(ser,y,re.sub(r'^\d+-','',ev.name)[:24])
-            R={'key':key,'name':'%s %s %s'%(ser.upper(),y,ev.name),'season':int(y),'ser':ser,'track':'','date':'','dur':dur,'cars':out,'fcy':fcy}
+            R={'key':key,'name':'%s %s %s'%(ser.upper(),y,re.sub(r'^\d+-','',ev.name).replace('-',' ')),'season':int(y),'ser':ser,'track':'','date':'','dur':dur,'cars':out,'fcy':fcy}
             (OUT/(key+'.json')).write_text(json.dumps(R,separators=(',',':')))
             made.append((key,len(out),round(dur/3600,1),len(fcy),sum(len(c['pits']) for c in out)))
 for m in made: print(*m)

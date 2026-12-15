@@ -1,6 +1,6 @@
-// Banc d'essai du classement stratégique : rejoue chaque course jusqu'à la dernière neutralisation (+2, +5, +10 min)
-// et compare le classement stratégique à l'arrivée. KEYS=liste de replays, TUNE=réglages JSON.
-// MODE=last (dernière neutralisation +2/+5/+10 min), frac (50/75/90 % de la course), during (début et fin de chaque neutralisation).
+// Banc d'essai du classement stratégique : rejoue chaque course et compare le classement stratégique à l'arrivée.
+// KEYS=liste de replays, TUNE=réglages JSON. MODE=flag (indicateur de référence : dernier drapeau vert, + contrôle au damier),
+// last (dernière neutralisation +2/+5/+10 min), frac (50/75/90 % de la course), during (début et fin de chaque neutralisation).
 const {chromium}=require('playwright');const fs=require('fs');const out='/tmp/claude-0/s/398542619120/scratchpad/';
 const KEYS=(process.env.KEYS||'').split(',').filter(Boolean);const OFFS=(process.env.OFFS||'120,300,600').split(',').map(Number);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1300,height:900}});
@@ -19,6 +19,7 @@ for(const k of KEYS){
     const fc=D.fcy.filter(f=>f[1]<D.dur-200);const MODE=window.__MODE||'last';
     let pts=[];
     if(MODE==='last'){if(!fc.length)return {skip:'pas de neutralisation'};const lastF=Math.max(...fc.map(f=>f[1]));pts=OFFS.map(o=>[o,Math.min(D.dur-60,lastF+o)])}
+    else if(MODE==='flag'){const fz=D.fcy.filter(f=>f[1]<D.dur-60);if(!fz.length)return {skip:'pas de neutralisation'};const lf=Math.max(...fz.map(f=>f[1]));pts=[['drapeau',lf+5],['damier',D.dur-20]]}
     else if(MODE==='frac')pts=[[50,.5*D.dur],[75,.75*D.dur],[90,.9*D.dur]];
     else if(MODE==='during')pts=D.fcy.filter(f=>f[1]-f[0]>150&&f[0]>.25*D.dur&&f[1]<D.dur-120).flatMap(f=>[['n'+(f[2]||'sc')+'-debut',f[0]+60],['n'+(f[2]||'sc')+'-fin',f[0]+.7*(f[1]-f[0])]]);
     if(!pts.length)return {skip:'aucun point'};
