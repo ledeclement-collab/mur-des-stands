@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carnet des fêtes</title>
-<meta name="claude:search" content="Carnet alimentaire pour traverser les fêtes sans prendre de poids : on photographie ou décrit son repas et Claude estime calories, protéines, glucides, lipides, fibres, sucres et sel. Calcule la dépense du jour à partir du profil, des pas et des séances de sport, affiche le déficit ou l'excédent, suit le poids avec une tendance sur 7 jours. Onglet Science avec les équations et les études citées. Tableau de bord vert sapin et clémentine, anneau de calories, semaine en pastilles.">
+<title>Journal de santé</title>
+<meta name="claude:search" content="Journal de santé : carnet alimentaire et d'entraînement pour suivre son poids et sa forme, notamment pendant les fêtes : on photographie ou décrit son repas et Claude estime calories, protéines, glucides, lipides, fibres, sucres et sel. Calcule la dépense du jour à partir du profil, des pas et des séances de sport, affiche le déficit ou l'excédent, suit le poids avec une tendance sur 7 jours. Onglet Science avec les équations et les études citées. Tableau de bord vert sapin et clémentine, anneau de calories, semaine en pastilles.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#0d2b22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Carnet">
+<meta name="apple-mobile-web-app-title" content="Journal santé">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
 <header class="hero" id="hero">
   <div class="wrap">
     <div class="topline">
-      <div class="brand">Carnet <span>des fêtes</span></div>
+      <div class="brand">Journal <span>de santé</span></div>
       <button class="ico" data-go="reglages" aria-label="Profil et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     </div>
     <div id="heroJour">
@@ -1539,7 +1539,7 @@ const TYPES={
   muscu:['Musculation',[3.0,3.5,5.0,6.0]],course:['Course',[6.0,8.3,9.8,11.5]],velo:['Vélo',[5.0,6.8,8.0,10.0]],velo_app:["Vélo d'appartement",[3.5,5.5,7.0,8.8]],
   elliptique:['Elliptique',[4.0,5.0,6.5,8.0]],rameur:['Rameur',[4.8,7.0,8.5,12.0]],natation:['Natation',[5.0,5.8,8.3,9.8]],
   marche:['Marche',[2.8,3.5,4.3,5.0]],rando:['Randonnée',[4.5,6.0,7.0,8.0]],hiit:['HIIT / circuit',[5.0,6.5,8.0,10.0]],
-  collectif:['Sport collectif',[5.0,7.0,8.0,10.0]],raquette:['Sport de raquette',[4.5,6.0,7.5,9.0]],combat:['Sport de combat',[5.0,7.0,8.5,10.3]],
+  rugby:['Rugby',[5.0,6.3,8.3,10.0]],collectif:['Sport collectif',[5.0,7.0,8.0,10.0]],raquette:['Sport de raquette',[4.5,6.0,7.5,9.0]],combat:['Sport de combat',[5.0,7.0,8.5,10.3]],
   hiver:["Sport d'hiver",[4.5,6.0,8.0,10.0]],nautique:['Sport nautique',[3.0,4.5,6.0,7.5]],escalade:['Escalade',[5.0,5.8,7.5,8.0]],
   danse:['Danse',[4.0,5.0,7.0,8.0]],yoga:['Yoga / mobilité',[2.0,2.5,3.0,4.0]],autre:['Autre',[3.0,4.5,6.0,8.0]]};
 const DIST_TYPES=['course','velo','marche','rando','natation','rameur'];
@@ -1608,7 +1608,8 @@ function renderSport(){
   $('spReperes').innerHTML=R.map(x=>`<div class="tip" style="display:flex;gap:10px;align-items:flex-start"><span class="tag ${x.ok?'ok':x.warn?'ko':'mid'}">${x.ok?'OK':'à revoir'}</span><span class="small">${esc(x.t)}</span></div>`).join('');
   renderCharge();renderProgression()}
 function renderSportForm(){
-  const isM=spType==='muscu';$('spExos').hidden=!isM;$('spDistBox').hidden=!DIST_TYPES.includes(spType);
+  const isM=spType==='muscu';$('spExos').hidden=!isM;
+  $('spPrec').placeholder={muscu:'ex. jambes, haut du corps, full body',course:'ex. footing, fractionné 10 × 400 m, trail',rugby:'ex. match, entraînement, rugby à toucher, poste',nautique:'ex. wakeboard, ski nautique, surf',raquette:'ex. padel, tennis, badminton'}[spType]||'ex. précise l\'activité';$('spDistBox').hidden=!DIST_TYPES.includes(spType);
   if(isM&&!$('spExoRows').children.length)addExo();
   $('dlExos').innerHTML=[...new Set([...EXOS,...tousExos()])].map(n=>`<option value="${esc(n)}">`).join('');
   majRpe()}

@@ -8,7 +8,7 @@ Application de suivi WEC Hypercar et IMSA GTP, installable sur iPhone depuis Saf
 - `live.json` : actualités des sites spécialisés, relues toutes les heures par le robot
   `.github/workflows/actualites.yml` (script `scripts/update_news.py`).
 
-## Carnet des fêtes (`calories/`)
+## Journal de santé (`calories/`)
 
 Deuxième application, indépendante : calories, nutriments, activité et poids, avec estimation
 des repas (photo ou texte) par Claude. Installable de la même façon depuis

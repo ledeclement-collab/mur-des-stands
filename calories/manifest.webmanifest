@@ -1,6 +1,6 @@
 {
- "name": "Carnet des fêtes",
- "short_name": "Carnet",
+ "name": "Journal de santé",
+ "short_name": "Journal santé",
  "lang": "fr",
  "description": "Calories, nutriments, activité et poids, avec estimation des repas par Claude",
  "start_url": "./",
