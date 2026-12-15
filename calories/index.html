@@ -254,11 +254,6 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <ul id="finJourL" style="margin:0;padding-left:1.2em"></ul>
   </div>
 
-  <div class="card">
-    <div class="head"><h3>Eau des boissons</h3><b class="num" id="eauVal" style="font:700 20px Outfit,sans-serif"></b></div>
-    <div class="bar"><i id="eauBar"></i></div>
-    <div class="btns"><button id="eauMoins">− 25 cl</button><button class="dark" id="eauPlus">+ 25 cl</button></div>
-  </div>
 </section>
 
 <!-- ============ AJOUT ============ -->
@@ -472,7 +467,6 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li><b>Fibres</b> : au moins 30 g (Anses 2016).</li>
       <li><b>Sucres</b> : au plus 100 g de sucres totaux hors lactose (Anses 2016).</li>
       <li><b>Sel</b> : moins de 5 g (OMS).</li>
-      <li><b>Eau des boissons</b> : 2,0 L (homme) ou 1,6 L (femme), l'EFSA fixant l'eau totale à 2,5 et 2,0 L dont environ 20 % apportés par les aliments.</li>
     </ul>
     <h3>3 bis. Les objectifs</h3>
     <div id="sciButs"></div>
@@ -850,7 +844,7 @@ function renderJour(){
       toast('Séance supprimée',()=>{jour(k).sports.splice(i,0,s);save(k);render()})};
     sl.appendChild(li)}
   if(!j.sports.length)sl.innerHTML='<li class="empty">Aucune séance.</li>';
-  const eo=o?o.eau:2000;$('eauVal').textContent=`${fmt1(j.eau/1000)} / ${fmt1(eo/1000)} L`;$('eauBar').style.width=Math.min(100,j.eau/eo*100)+'%'}
+}
 
 /* ---------- Claude ---------- */
 let sampleNs=null;
@@ -1096,8 +1090,6 @@ $('btnSportSave').onclick=()=>{const k=cur,j=jour(k);let n=0;
   toast(`${n} séance${n>1?'s':''}${p!=null?' et '+fmt(p)+' pas':''} ajouté${n>1||p!=null?'s':''}`);go('jour')};
 $('btnPas2').onclick=()=>{const v=num($('inPas2').value);if(v==null||v<0){toast('Nombre de pas invalide');return}
   jour().pas=Math.round(v);save(cur);toast(`${fmt(v)} pas enregistrés pour ${labelDate(cur)}`);render()};
-$('eauPlus').onclick=()=>{jour().eau+=250;save(cur);render()};
-$('eauMoins').onclick=()=>{const j=jour();j.eau=Math.max(0,j.eau-250);save(cur);render()};
 $('btnPhoto').onclick=()=>$('filePhoto').click();
 $('btnLib').onclick=()=>$('fileLib').click();
 $('filePhoto').onchange=e=>{addFiles(e.target.files);e.target.value=''};
@@ -1348,7 +1340,6 @@ function conseilsSemaine(r){
     const manque=x.c-x.v,{choix,apport,kc}=combler(IDEES[f],manque);
     out.push({t:`${nom} : il manque ${fmt(manque)} g par jour`,cls:x.s,l:[`Par exemple, chaque jour : ${choix.map(c=>c[0]).join(' + ')}, soit +${fmt(apport)} g pour ${fmt(kc)} kcal.`,
       ...(f==='fib'?['Monte progressivement et bois davantage : les fibres demandent de l\'eau.']:[])]})}
-  const eau=st('eau');if(eau.s!=='ok')out.push({t:`Eau : ${fmt1(eau.v/1000)} L par jour sur ${fmt1(eau.c/1000)} L`,cls:eau.s,l:ASTUCES.eau});
   for(const [f,nom] of [['ags','Graisses saturées'],['l','Lipides'],['suc','Sucres'],['sel','Sel'],['g','Glucides']]){const x=st(f);if(x.s==='ok')continue;
     const trop=x.v>x.c;const key=f==='g'?(trop?'g_ko':'g_mid'):f==='l'&&!trop?'l_mid':f;
     out.push({t:`${nom} : ${f==='sel'?fmt1(x.v):fmt(x.v)} g par jour pour ${f==='g'||f==='l'?'une cible':'un plafond'} de ${fmt(x.c)} g`,cls:x.s,l:ASTUCES[key]})}
@@ -1406,7 +1397,7 @@ function texteSante(f,cls,ratio,type){const S_=SANTE[f];if(!S_)return '';
   return (ratio>1?S_.haut:S_.bas)||''}
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
-const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['eau','Eau des boissons','eau','min','L'],['g','Glucides','glu','cible','g'],
+const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['g','Glucides','glu','cible','g'],
   ['l','Lipides','lip','cible','g'],['ags','Graisses saturées','ags','max','g'],['suc','Sucres','suc','max','g'],['sel','Sel','sel','max','g'],['alc','Alcool','alc','max','verres']];
 function recap(end){
   const days=[];for(let i=6;i>=0;i--)days.push(shift(end,-i));
