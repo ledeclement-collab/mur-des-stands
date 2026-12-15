@@ -162,6 +162,7 @@ svg.chart text{font:19px "Nunito Sans",sans-serif;fill:var(--mut)}
 .sheetbg[hidden]{display:none}
 .sheet{width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;margin:0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 ul.list li.tap{cursor:pointer}
+.tip .tag{flex:none}
 .tip{background:var(--bg);border-radius:18px;padding:12px 14px;margin-top:10px}.tip b{font:600 16px Outfit,sans-serif}.tip ul{margin:6px 0 0;padding-left:1.2em;font-size:15px}
 .refs{padding-left:1.2em}.refs li{margin-bottom:.7em}
 details summary{cursor:pointer;font:600 16px Outfit,sans-serif;min-height:36px;display:flex;align-items:center}
@@ -258,7 +259,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
 
 <!-- ============ AJOUT ============ -->
 <section class="view" id="v-ajout">
-  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-mode="repas">Repas</button><button data-mode="plat">Mon plat</button><button data-mode="sport">Sport et pas</button></div>
+  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-mode="repas">Repas</button><button data-mode="plat">Mon plat</button></div>
   <div id="modeRepas">
   <div class="card">
     <div class="cap">
@@ -373,22 +374,66 @@ nav.tabs a.plus[aria-current=page]{background:none}
   </div>
   </div>
 
-  <div id="modeSport" hidden>
-  <div class="card">
-    <label for="sportTxt" style="margin-top:0">Raconte ta séance et ta journée</label>
-    <textarea id="sportTxt" style="min-height:140px" placeholder="ex. Musculation 1 h 15 : squat, développé couché, tractions, 4 séries de 8, 2 min de repos. Puis 20 min de vélo d'appartement assez dur. Environ 9 000 pas sur la journée."></textarea>
-    <p class="hint">Plus tu donnes de détails (durée, intensité, repos, distance, dénivelé), plus l'estimation est juste. Tu peux aussi juste écrire ton nombre de pas.</p>
-    <div class="btns"><button class="dark" id="btnSportIA">Estimer avec Claude</button></div>
-    <p class="hint" id="sportIAmsg"></p>
+</section>
+
+<!-- ============ ENTRAÎNEMENT ============ -->
+<section class="view" id="v-sport">
+  <div class="card" style="padding:10px 12px">
+    <div class="row" style="align-items:center;flex-wrap:nowrap">
+      <button class="sm" id="spPrevDay" aria-label="Jour précédent" style="flex:0 0 auto">‹</button>
+      <b id="spJour" style="flex:1;text-align:center;font:600 17px Outfit,sans-serif"></b>
+      <button class="sm" id="spNextDay" aria-label="Jour suivant" style="flex:0 0 auto">›</button>
+    </div>
   </div>
 
-  <div class="card" id="sportRes" hidden>
-    <h3>Estimation</h3>
-    <p class="small mut" id="sportComment"></p>
-    <ul class="list" id="sportDraft"></ul>
-    <div id="pasDraftRow" class="row"><div><label for="pasDraft">Pas de la journée</label><input id="pasDraft" type="number" inputmode="numeric" min="0"></div></div>
-    <p class="hint">Corrige les minutes ou les pas si besoin avant d'ajouter.</p>
-    <div class="btns"><button id="btnSportCancel">Annuler</button><button class="go" id="btnSportSave">Ajouter au carnet</button></div>
+  <div class="card">
+    <div class="head"><h3>Séances du jour</h3><b class="num" id="spTotJour" style="font:700 18px Outfit,sans-serif"></b></div>
+    <ul class="list" id="spListe"></ul>
+  </div>
+
+  <div class="card" id="spForm">
+    <h3 id="spTitre">Nouvelle séance</h3>
+    <label style="margin-top:0">Type</label>
+    <div class="chips" id="spTypes"></div>
+    <label for="spPrec">Précision (facultatif)</label>
+    <input id="spPrec" placeholder="ex. jambes, fractionné 10 × 400 m, padel, wakeboard">
+    <div class="row">
+      <div><label for="spMin">Durée (min)</label><input id="spMin" type="number" inputmode="numeric" min="1" value="45"></div>
+      <div id="spDistBox"><label for="spDist">Distance (km)</label><input id="spDist" type="number" inputmode="decimal" min="0" step="0.1" placeholder="facultatif"></div>
+    </div>
+    <label for="spRpe">Intensité ressentie : <b id="spRpeTxt" style="color:var(--ink)"></b></label>
+    <input id="spRpe" type="range" min="1" max="10" step="1" value="6" style="padding:0;min-height:36px;accent-color:var(--clem)">
+    <p class="hint" id="spRpeHint" style="margin-top:2px"></p>
+    <details><summary>Fréquence cardiaque ou montre (facultatif)</summary>
+      <div class="row">
+        <div><label for="spFc">Fréquence cardiaque moyenne (bpm)</label><input id="spFc" type="number" inputmode="numeric" min="60" max="220"></div>
+        <div><label for="spKcal">Calories actives de la montre</label><input id="spKcal" type="number" inputmode="numeric" min="0"></div>
+      </div>
+      <p class="hint">Les calories de la montre, sinon la fréquence cardiaque (équation de Keytel), remplacent le calcul par l'intensité.</p>
+    </details>
+    <div id="spExos" hidden>
+      <label>Exercices (pour suivre ta progression)</label>
+      <div id="spExoRows"></div>
+      <datalist id="dlExos"></datalist>
+      <div class="btns" style="margin-top:6px"><button class="sm" id="spAddExo">+ Exercice</button></div>
+    </div>
+    <label for="spNote">Note</label><input id="spNote" placeholder="ex. bonnes sensations, épaule un peu raide">
+    <div class="where" id="spPrev"></div>
+    <div class="btns"><button id="spAnnuler" hidden>Annuler</button><button class="go" id="spSave">Ajouter la séance</button></div>
+  </div>
+
+  <div class="card">
+    <label for="sportTxt" style="margin-top:0">Ou raconte ta séance, Claude la découpe</label>
+    <textarea id="sportTxt" style="min-height:110px" placeholder="ex. Muscu 1 h 15 : squat, développé couché, tractions, 4 séries de 8, 2 min de repos. Puis 20 min de vélo d'appartement assez dur. Environ 9 000 pas sur la journée."></textarea>
+    <div class="btns"><button class="dark" id="btnSportIA">Estimer avec Claude</button></div>
+    <p class="hint" id="sportIAmsg"></p>
+    <div id="sportRes" hidden>
+      <h3 style="margin-top:12px">Estimation</h3>
+      <p class="small mut" id="sportComment"></p>
+      <ul class="list" id="sportDraft"></ul>
+      <div id="pasDraftRow" class="row"><div><label for="pasDraft">Pas de la journée</label><input id="pasDraft" type="number" inputmode="numeric" min="0"></div></div>
+      <div class="btns"><button id="btnSportCancel">Annuler</button><button class="go" id="btnSportSave">Ajouter</button></div>
+    </div>
   </div>
 
   <div class="card">
@@ -400,14 +445,21 @@ nav.tabs a.plus[aria-current=page]{background:none}
   </div>
 
   <div class="card">
-    <details><summary>Choisir une activité dans la liste</summary>
-      <div class="row">
-        <div style="flex:2 1 200px"><label for="selSport">Activité</label><select id="selSport"></select></div>
-        <div><label for="inMin">Minutes</label><input id="inMin" type="number" inputmode="numeric" min="1" value="45"></div>
-      </div>
-      <div class="btns"><button class="dark" id="btnSport">Ajouter la séance</button></div>
-    </details>
+    <h3>Tes 7 derniers jours</h3>
+    <div class="big" id="spSemaine"></div>
+    <div id="spReperes"></div>
   </div>
+
+  <div class="card">
+    <h3>Charge d'entraînement, 8 semaines</h3>
+    <div id="spCharge"></div>
+    <p class="hint">Charge = intensité ressentie × minutes (méthode de Foster). Une semaine plus de 1,5 fois au-dessus de la moyenne des 4 précédentes augmente le risque de blessure.</p>
+  </div>
+
+  <div class="card">
+    <h3>Progression en musculation</h3>
+    <select id="spExoSel"></select>
+    <div id="spProg" style="margin-top:8px"></div>
   </div>
 </section>
 
@@ -479,6 +531,9 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <div id="sciButs"></div>
     <h3>3 ter. Vitamines et minéraux</h3>
     <p>Claude estime pour chaque repas le fer, le calcium, la vitamine D, les oméga-3 EPA et DHA, le magnésium et le potassium, d'après la table Ciqual. Le bilan les compare aux références de l'Anses (2021) et de l'EFSA : fer 11 mg (homme) ou 16 mg (femme), calcium 950 mg (1 000 mg avant 25 ans), vitamine D 15 µg, EPA + DHA 500 mg, magnésium 420 mg (homme) ou 360 mg (femme), potassium 3 500 mg. Seuls les repas estimés par Claude contiennent ces valeurs : le bilan les extrapole à toute la journée et indique la part des calories couverte. En hiver, la vitamine D vient surtout du soleil et peu de l'alimentation : en parler à ton médecin si elle est basse.</p>
+    <h3>3 quater. L'entraînement</h3>
+    <p>Chaque séance est convertie en dépense dans cet ordre de priorité : les calories actives de ta montre si tu les saisis ; sinon ta fréquence cardiaque moyenne (équation de Keytel et al. 2005, selon sexe, âge et poids, valable surtout entre 90 et 150 bpm) ; sinon la vitesse pour la course, la marche et le vélo (équations de l'ACSM) ; sinon le type d'activité et l'intensité ressentie (échelle de Borg sur 10) traduits en MET du Compendium 2024. La dépense de repos pendant la séance est retirée pour ne pas la compter deux fois.</p>
+    <p>La <b>charge d'entraînement</b> vaut intensité ressentie × minutes (Foster et al. 2001). Une hausse de plus de 50 % par rapport aux 4 semaines précédentes est associée à plus de blessures (Gabbett 2016). En musculation, la charge maximale sur une répétition est estimée par la formule d'Epley : charge × (1 + répétitions / 30). Repères de l'OMS (2020) : 150 à 300 min d'activité modérée ou 75 à 150 min intense par semaine, et du renforcement musculaire au moins 2 jours.</p>
     <h3>4. Des calories au poids</h3>
     <p>La courbe « poids attendu » compte environ 7 700 kcal par kg. C'est une approximation : Hall et al. (2011) montrent que le corps s'adapte et que la variation ralentit. Sur quelques semaines, elle suffit pour vérifier que l'estimation et la balance racontent la même histoire. Si elles divergent plus de deux semaines, ta dépense réelle diffère de l'estimation : ajuste l'objectif.</p>
     <h3>4 bis. La dépense ajustée sur ton poids</h3>
@@ -522,6 +577,11 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li>Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. <i>Int J Sport Nutr Exerc Metab</i> 2011;21(2):97-104. <a href="https://doi.org/10.1123/ijsnem.21.2.97" target="_blank" rel="noopener">doi:10.1123/ijsnem.21.2.97</a></li>
       <li>Iraki J, Fitschen P, Espinar S, Helms E. Nutrition recommendations for bodybuilders in the off-season: a narrative review. <i>Sports</i> 2019;7(7):154. <a href="https://pubmed.ncbi.nlm.nih.gov/31247944/" target="_blank" rel="noopener">PubMed 31247944</a></li>
       <li>Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement: nutrition and athletic performance. <i>Med Sci Sports Exerc</i> 2016;48(3):543-568. <a href="https://doi.org/10.1249/MSS.0000000000000852" target="_blank" rel="noopener">doi:10.1249/MSS.0000000000000852</a></li>
+      <li>Keytel LR, Goedecke JH, Noakes TD, et al. Prediction of energy expenditure from heart rate monitoring during submaximal exercise. <i>J Sports Sci</i> 2005;23(3):289-297. <a href="https://doi.org/10.1080/02640410470001730089" target="_blank" rel="noopener">doi:10.1080/02640410470001730089</a></li>
+      <li>Foster C, Florhaug JA, Franklin J, et al. A new approach to monitoring exercise training. <i>J Strength Cond Res</i> 2001;15(1):109-115. <a href="https://pubmed.ncbi.nlm.nih.gov/11708692/" target="_blank" rel="noopener">PubMed 11708692</a></li>
+      <li>Gabbett TJ. The training-injury prevention paradox: should athletes be training smarter and harder? <i>Br J Sports Med</i> 2016;50(5):273-280. <a href="https://doi.org/10.1136/bjsports-2015-095788" target="_blank" rel="noopener">doi:10.1136/bjsports-2015-095788</a></li>
+      <li>Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <i>Br J Sports Med</i> 2020;54(24):1451-1462. <a href="https://doi.org/10.1136/bjsports-2020-102955" target="_blank" rel="noopener">doi:10.1136/bjsports-2020-102955</a></li>
+      <li>Borg GA. Psychophysical bases of perceived exertion. <i>Med Sci Sports Exerc</i> 1982;14(5):377-381. <a href="https://pubmed.ncbi.nlm.nih.gov/7154893/" target="_blank" rel="noopener">PubMed 7154893</a></li>
       <li>Anses. Les références nutritionnelles en vitamines et minéraux. Avis et rapport, 2021. <a href="https://www.anses.fr" target="_blank" rel="noopener">anses.fr</a></li>
       <li>Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <i>Lancet</i> 2019;393(10170):434-445. <a href="https://doi.org/10.1016/S0140-6736(18)31809-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31809-9</a></li>
       <li>Hooper L, Martin N, Jimoh OF, et al. Reduction in saturated fat intake for cardiovascular disease. <i>Cochrane Database Syst Rev</i> 2020;5:CD011737. <a href="https://doi.org/10.1002/14651858.CD011737.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD011737.pub3</a></li>
@@ -537,6 +597,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
 
 <!-- ============ RÉGLAGES ============ -->
 <section class="view" id="v-reglages">
+  <div class="card"><div class="head"><h3>La science derrière l'app</h3><button class="sm" data-go="science">Ouvrir</button></div><p class="small mut" style="margin:0">Équations, repères et études utilisés pour tous les calculs.</p></div>
   <div class="card">
     <h3>Profil</h3>
     <div class="row">
@@ -602,7 +663,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
   <a href="#jour" data-v="jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>Jour</a>
   <a href="#poids" data-v="poids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg>Bilan</a>
   <a href="#ajout" data-v="ajout" class="plus" aria-label="Ajouter un repas"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
-  <a href="#science" data-v="science"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg>Science</a>
+  <a href="#sport" data-v="sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Sport</a>
   <a href="#reglages" data-v="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</a>
 </nav>
 <div class="sheetbg" id="editBg" hidden><div class="sheet card" role="dialog" aria-modal="true" aria-labelledby="edTitle">
@@ -729,7 +790,7 @@ function depenseBrute(k){
   const pasEst=j.pas==null;
   const pas=pasEst?(p.pasDef??6000):+j.pas;
   const marche=pas*foulee(p)/1000*0.5*w;
-  const sport=(j.sports||[]).reduce((s,x)=>s+Math.max(0,x.met*1.05*w-mb/24)*x.min/60,0);
+  const sport=(j.sports||[]).reduce((s,x)=>s+kcalNet(x,w,mb,p),0);
   const base=mb*(montre?1.10:1.15);
   const total=montre?base+(+j.actives):base+marche+sport;
   return {mb,base,marche,sport,pas,pasEst,montre,total,poids:w}}
@@ -796,7 +857,7 @@ function ring(eat,target){
 let weekEnd=today();
 function renderHero(v){
   const isJour=v==='jour';$('heroJour').hidden=!isJour;$('heroTitle').hidden=isJour;$('hero').classList.toggle('slim',!isJour);
-  const titles={poids:'Ton bilan',science:'La science derrière',reglages:'Profil et réglages'};
+  const titles={sport:'Entraînement',poids:'Ton bilan',science:'La science derrière',reglages:'Profil et réglages'};
   $('heroTitle').textContent=v==='ajout'?`${mode==='sport'?'Sport et pas':mode==='plat'?'Mon plat':'Repas'}, ${labelDate(cur)}`:titles[v]||'';
   if(!isJour)return;
   if(cur>weekEnd||cur<=shift(weekEnd,-7))weekEnd=shift(cur,3)>today()?today():shift(cur,3);
@@ -846,10 +907,10 @@ function renderJour(){
     d.pasEst?`Pas non saisis : ${fmt(d.pas)} comptés par défaut (≈ ${fmt(d.marche)} kcal).`:`${fmt(d.pas)} pas ≈ ${fmt1(d.pas*foulee(prof())/1000)} km ≈ ${fmt(d.marche)} kcal nettes.`}
   const sl=$('sportList');sl.innerHTML='';const d=o?o.dep:null;
   for(const s of j.sports){const li=document.createElement('li');
-    const kc=d?Math.max(0,s.met*1.05*d.poids-d.mb/24)*s.min/60:0;
+    const kc=kcalSeance(s,cur);
     li.innerHTML=`<div class="grow"><div></div><div class="sub"></div></div><span class="k num">${fmt(kc)}</span><button class="x" aria-label="Supprimer">×</button>`;
-    li.querySelector('.grow>div').textContent=s.nom;
-    li.querySelector('.sub').textContent=`${s.min} min · MET ${fmt1(s.met)}${d&&d.montre?' · déjà comptée par la montre':''}`;
+    li.querySelector('.grow>div').textContent=nomSeance(s);li.classList.add('tap');li.onclick=e=>{if(!e.target.closest('.x'))editerSeance(s)};
+    li.querySelector('.sub').textContent=`${s.min} min · ${s.rpe!=null?NIV[niveau(s.rpe)]:'MET '+fmt1(s.met)}${d&&d.montre?' · déjà comptée par la montre':''}`;
     li.querySelector('.x').onclick=()=>{const k=cur,i=j.sports.indexOf(s);j.sports.splice(i,1);save(k);render();
       toast('Séance supprimée',()=>{jour(k).sports.splice(i,0,s);save(k);render()})};
     sl.appendChild(li)}
@@ -1038,7 +1099,7 @@ function renderReglages(){
   $('pCle').value=S.cle?'••••••••'+S.cle.slice(-4):'';renderMode()}
 
 /* ---------- Navigation ---------- */
-const VIEWS=['jour','ajout','poids','science','reglages'];
+const VIEWS=['jour','ajout','poids','sport','science','reglages'];
 let view='jour';
 function go(v){if(!VIEWS.includes(v))v='jour';view=v;
   for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);
@@ -1047,7 +1108,7 @@ function go(v){if(!VIEWS.includes(v))v='jour';view=v;
   render();window.scrollTo(0,0)}
 function render(){renderHero(view);
   if(view==='jour')renderJour();else if(view==='ajout')renderAjout();else if(view==='poids')renderPoids();
-  else if(view==='science')renderScience();else renderReglages()}
+  else if(view==='sport')renderSport();else if(view==='science')renderScience();else renderReglages()}
 document.querySelectorAll('nav.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.v)});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view)go(h)});
@@ -1061,18 +1122,14 @@ function lireSante(txt,k){
   const j=jour(k);if(pas!=null)j.pas=Math.round(pas);if(act!=null)j.actives=Math.round(act);save(k);
   toast([pas!=null?fmt(pas)+' pas':'',act!=null?fmt(act)+' kcal actives':''].filter(Boolean).join(' · ')+' importés');return true}
 $('santeTxt').oninput=()=>{if(lireSante($('santeTxt').value,cur)){$('santeTxt').value='';render()}};
-const sel=$('selSport');sel.innerHTML=SPORTS.map(([n,m],i)=>`<option value="${i}">${n} (MET ${String(m).replace('.',',')})</option>`).join('');
-$('btnSport').onclick=()=>{const [n,m]=SPORTS[+sel.value],min=num($('inMin').value);if(!(min>0)){toast('Indique la durée');return}
-  jour().sports.push({id:uid(),nom:n,met:m,min});save(cur);toast('Séance ajoutée');go('jour')};
 let mode='repas',sportDraft=null;
 function renderAjout(){
-  $('modeRepas').hidden=mode!=='repas';$('modePlat').hidden=mode!=='plat';$('modeSport').hidden=mode!=='sport';
+  $('modeRepas').hidden=mode!=='repas';$('modePlat').hidden=mode!=='plat';
   $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
-  if(mode==='repas'){renderRecents();renderMoments();renderProduits();renderBoissons()}else if(mode==='plat'){renderPlats();renderBuilder();renderMoments()}else{$('inPas2').value=jour().pas??'';renderSportDraft()}}
+  if(mode==='repas'){renderRecents();renderMoments();renderProduits();renderBoissons()}else if(mode==='plat'){renderPlats();renderBuilder();renderMoments()}}
 $('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
-$('btnGoSport').onclick=()=>{mode='sport';go('ajout')};
+$('btnGoSport').onclick=()=>{viderForm();go('sport')};
 $('btnGoRepas').onclick=()=>{mode='repas';go('ajout')};
-const kcalSeance=(s,k)=>{const d=depense(k);return d?Math.max(0,s.met*1.05*d.poids-d.mb/24)*s.min/60:0};
 function renderSportDraft(){
   const c=$('sportRes');if(!sportDraft){c.hidden=true;return}c.hidden=false;
   $('sportComment').textContent=sportDraft.commentaire||'';
@@ -1099,10 +1156,10 @@ $('btnSportIA').onclick=async()=>{const t=$('sportTxt').value.trim();if(!t){toas
   finally{$('btnSportIA').disabled=false}};
 $('btnSportCancel').onclick=()=>{sportDraft=null;renderSportDraft()};
 $('btnSportSave').onclick=()=>{const k=cur,j=jour(k);let n=0;
-  for(const s of sportDraft.seances)if(s.min>0){j.sports.push({id:uid(),nom:s.nom,met:s.met,min:s.min});n++}
+  for(const s of sportDraft.seances)if(s.min>0){j.sports.push({id:uid(),nom:s.nom,met:s.met,min:s.min,src:'claude'});n++}
   const p=num($('pasDraft').value);if(p!=null)j.pas=Math.round(p);
   save(k);sportDraft=null;$('sportTxt').value='';
-  toast(`${n} séance${n>1?'s':''}${p!=null?' et '+fmt(p)+' pas':''} ajouté${n>1||p!=null?'s':''}`);go('jour')};
+  toast(`${n} séance${n>1?'s':''}${p!=null?' et '+fmt(p)+' pas':''} ajouté${n>1||p!=null?'s':''}`);render()};
 $('btnPas2').onclick=()=>{const v=num($('inPas2').value);if(v==null||v<0){toast('Nombre de pas invalide');return}
   jour().pas=Math.round(v);save(cur);toast(`${fmt(v)} pas enregistrés pour ${labelDate(cur)}`);render()};
 $('btnPhoto').onclick=()=>$('filePhoto').click();
@@ -1351,8 +1408,12 @@ function conseilsSemaine(r){
       out.push({t:`Rythme : ${sg(pc)} % du poids cette semaine`,cls:Math.abs(pc-(lo+hi)/2)>0.8?'ko':'mid',l:[`Pour « ${b.court} », le rythme visé est de ${sg(lo/100*r.poidsFin)} à ${sg(hi/100*r.poidsFin)} kg par semaine (${sg(lo)} à ${sg(hi)} %).`,
         `Tu manges selon l'objectif mais le poids ${pc>hi?'monte plus (ou descend moins)':'descend plus (ou monte moins)'} que prévu : ta dépense est sans doute ${pc>hi?'surestimée':'sous-estimée'}. L'ajustement automatique de l'onglet Bilan la corrigera après 2 semaines de données ; en attendant, ${pc>hi?'retire':'ajoute'} environ ${fmt(adj)} kcal par jour.`,
         'Juge sur au moins 2 semaines : une semaine de fêtes fait bouger l\'eau et le contenu digestif.']})}}
-   if(b.sport){const muscu=r.days.reduce((a,k)=>a+((peek(k)||{}).sports||[]).filter(s=>/muscu|circuit|hiit|crossfit|gainage|poids|force/i.test(s.nom)).length,0);
+   if(b.sport){const muscu=r.days.reduce((a,k)=>a+((peek(k)||{}).sports||[]).filter(isMuscu).length,0);
      if(muscu<b.sport)out.push({t:`Musculation : ${muscu} séance${muscu>1?'s':''} sur 7 jours`,cls:muscu===0?'ko':'mid',l:[`Pour « ${b.court} », il en faut au moins ${b.sport} par semaine : sans ce signal, le corps ne construit ni ne garde le muscle, et le surplus ou le déficit portent surtout sur le gras.`,'Même pendant les fêtes : 3 séances de 45 min corps entier (squat, développé, tirage, soulevé de terre) suffisent.']})}}
+  // activité physique (repères OMS)
+  if(r.sport.oms<150){const manque=150-r.sport.oms;out.push({t:`Activité : ${fmt(r.sport.oms)} min « équivalent modéré » sur 150`,cls:r.sport.oms<75?'ko':'mid',
+    l:[`L'OMS conseille 150 à 300 min d'activité modérée par semaine (ou 75 à 150 min intense), plus 2 jours de renforcement musculaire : moins de risque cardiovasculaire, de diabète, de dépression, et un meilleur sommeil.`,
+       `Il te manque environ ${fmt(manque)} min : par exemple ${fmt(Math.ceil(manque/30))} marche${manque>30?'s':''} rapide${manque>30?'s':''} de 30 min, ou ${fmt(Math.ceil(manque/2/25))} footing${manque>50?'s':''} de 25 min.`]})}
   // protéines et fibres : aliments chiffrés
   for(const [f,nom] of [['p','Protéines'],['fib','Fibres']]){const x=st(f);if(x.s==='ok')continue;
     const manque=x.c-x.v,{choix,apport,kc}=combler(IDEES[f],manque);
@@ -1472,6 +1533,138 @@ function renderTrend(){
   const first=ok[0],last=ok[ok.length-1],d=last.v-first.v;
   $('trendHint').textContent=`Moyenne par jour, semaine par semaine (date de fin de semaine). Trait pointillé : ${key==='kcal'?'ton objectif':W.find(w=>w.v!=null).type==='max'?'le plafond':'le besoin'}.${ok.length>1?` Depuis ${ok.length} semaines : ${d>=0?'+':'−'}${u==='verres'?fmt1(Math.abs(d)):fmt(Math.abs(d))} ${u}.`:''}${isMicro?' Seules les semaines assez estimées par Claude sont affichées.':''}`}
 
+/* ---------- Entraînement ---------- */
+// MET par niveau d'intensité [léger, modéré, intense, très intense], d'après le Compendium 2024 (valeurs arrondies)
+const TYPES={
+  muscu:['Musculation',[3.0,3.5,5.0,6.0]],course:['Course',[6.0,8.3,9.8,11.5]],velo:['Vélo',[5.0,6.8,8.0,10.0]],velo_app:["Vélo d'appartement",[3.5,5.5,7.0,8.8]],
+  elliptique:['Elliptique',[4.0,5.0,6.5,8.0]],rameur:['Rameur',[4.8,7.0,8.5,12.0]],natation:['Natation',[5.0,5.8,8.3,9.8]],
+  marche:['Marche',[2.8,3.5,4.3,5.0]],rando:['Randonnée',[4.5,6.0,7.0,8.0]],hiit:['HIIT / circuit',[5.0,6.5,8.0,10.0]],
+  collectif:['Sport collectif',[5.0,7.0,8.0,10.0]],raquette:['Sport de raquette',[4.5,6.0,7.5,9.0]],combat:['Sport de combat',[5.0,7.0,8.5,10.3]],
+  hiver:["Sport d'hiver",[4.5,6.0,8.0,10.0]],nautique:['Sport nautique',[3.0,4.5,6.0,7.5]],escalade:['Escalade',[5.0,5.8,7.5,8.0]],
+  danse:['Danse',[4.0,5.0,7.0,8.0]],yoga:['Yoga / mobilité',[2.0,2.5,3.0,4.0]],autre:['Autre',[3.0,4.5,6.0,8.0]]};
+const DIST_TYPES=['course','velo','marche','rando','natation','rameur'];
+const RPE=['','Très facile','Facile','Léger','Modéré','Modéré','Assez dur','Dur','Très dur','Épuisant','Maximal'];
+const RPE_HINT=['','récupération','tu parles sans effort','tu parles facilement','tu parles par phrases','tu parles par phrases','phrases courtes, souffle marqué','quelques mots seulement','difficile de parler','impossible de parler','effort maximal'];
+const niveau=r=>r<=3?0:r<=6?1:r<=8?2:3;
+const NIV=['léger','modéré','intense','très intense'];
+const EXOS=['Squat','Développé couché','Soulevé de terre','Développé militaire','Tractions','Rowing barre','Fentes','Hip thrust','Dips','Presse à cuisses','Tirage vertical','Développé incliné haltères','Curl biceps','Extension triceps','Élévations latérales','Leg curl','Mollets'];
+const isMuscu=s=>s.type==='muscu'||(!s.type&&/muscu|circuit|crossfit|force|poids|haltère/i.test(s.nom||''));
+function metSeance(s){
+  if(!s.type||!TYPES[s.type]||s.rpe==null)return +s.met||0;
+  if(s.dist>0&&s.min>0){const v=s.dist*1000/s.min,kmh=v*60/1000;
+    if(s.type==='course')return (0.2*v+3.5)/3.5;
+    if(s.type==='marche')return (0.1*v+3.5)/3.5;
+    if(s.type==='velo')return kmh<16?4:kmh<19?6.8:kmh<22?8:kmh<25?10:kmh<30?12:15.8}
+  return TYPES[s.type][1][niveau(s.rpe)]}
+function kcalNet(s,w,mb,p){const min=+s.min||0;if(!min)return 0;
+  if(s.kcalMontre>0)return +s.kcalMontre;
+  if(s.fc>=90&&s.fc<=200&&p){const A=+p.age,H=p.sexe==='H';
+    const kj=H?-55.0969+0.6309*s.fc+0.1988*w+0.2017*A:-20.4022+0.4472*s.fc-0.1263*w+0.074*A;
+    return Math.max(0,(kj/4.184-mb/1440)*min)}
+  return Math.max(0,metSeance(s)*1.05*w-mb/24)*min/60}
+function kcalSeance(s,k){const d=depenseBrute(k);return d?kcalNet(s,d.poids,d.mb,prof()):0}
+const rpeSeance=s=>s.rpe!=null?+s.rpe:(()=>{const m=+s.met||4;return m<3?2:m<6?5:m<9?7:9})();
+const chargeSeance=s=>rpeSeance(s)*(+s.min||0);
+const methode=s=>s.kcalMontre>0?'montre':s.fc>=90?'fréquence cardiaque':s.dist>0&&['course','marche','velo'].includes(s.type)?'vitesse':'intensité';
+function nomSeance(s){return s.type&&TYPES[s.type]?TYPES[s.type][0]+(s.prec?' · '+s.prec:''):s.nom}
+function statsSemaine(end){
+  const days=[];for(let i=6;i>=0;i--)days.push(shift(end,-i));
+  const r={n:0,min:0,kcal:0,charge:0,oms:0,muscuJours:0,types:{}};
+  for(const k of days){const j=peek(k);if(!j)continue;let mu=false;
+    for(const s of j.sports||[]){r.n++;r.min+=+s.min||0;r.kcal+=kcalSeance(s,k);r.charge+=chargeSeance(s);
+      const met=metSeance(s)||4,lvl=s.rpe!=null?niveau(s.rpe):met<6?1:2;r.oms+=(s.min||0)*(lvl>=2?2:met>=3?1:0);
+      if(isMuscu(s))mu=true;const t=nomSeance(s).split(' · ')[0];r.types[t]=(r.types[t]||0)+(+s.min||0)}
+    if(mu)r.muscuJours++}
+  return r}
+let spType='muscu',spEdit=null;
+function renderSport(){
+  $('spJour').textContent=labelDate(cur).replace(/^./,c=>c.toUpperCase());$('spNextDay').disabled=cur>=today();
+  // types
+  $('spTypes').innerHTML=Object.entries(TYPES).map(([k,[n]])=>`<button aria-pressed="${k===spType}" data-t="${k}">${n}</button>`).join('');
+  $('spTypes').querySelectorAll('button').forEach(b=>b.onclick=()=>{spType=b.dataset.t;renderSportForm();$('spTypes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===spType))});
+  renderSportForm();
+  // séances du jour
+  const j=jour(),ul=$('spListe');ul.innerHTML='';let tot=0;
+  for(const s of j.sports){const kc=kcalSeance(s,cur);tot+=kc;const li=document.createElement('li');li.className='tap';
+    li.innerHTML=`<div class="grow"><div></div><div class="sub"></div></div><span class="k num">${fmt(kc)}</span><button class="x" aria-label="Supprimer">×</button>`;
+    li.querySelector('.grow>div').textContent=nomSeance(s);
+    li.querySelector('.sub').textContent=`${s.min} min · ${s.rpe!=null?`${NIV[niveau(s.rpe)]} (${s.rpe}/10)`:`MET ${fmt1(s.met)}`}${s.dist?` · ${fmt1(s.dist)} km`:''}${s.exos&&s.exos.length?` · ${s.exos.length} exercice${s.exos.length>1?'s':''}`:''} · calcul : ${methode(s)}`;
+    li.onclick=e=>{if(!e.target.closest('.x'))editerSeance(s)};
+    li.querySelector('.x').onclick=()=>{const k=cur,i=j.sports.indexOf(s);j.sports.splice(i,1);save(k);render();toast('Séance supprimée',()=>{jour(k).sports.splice(i,0,s);save(k);render()})};
+    ul.appendChild(li)}
+  if(!j.sports.length)ul.innerHTML=`<li class="empty">Aucune séance ${labelDate(cur)==="aujourd'hui"?"aujourd'hui":'ce jour-là'}.</li>`;
+  $('spTotJour').textContent=j.sports.length?`${fmt(tot)} kcal`:'';
+  $('inPas2').value=j.pas??'';renderSportDraft();
+  // semaine
+  const w=statsSemaine(cur),p=prof(),b=p?but(p):null;
+  $('spSemaine').innerHTML=`<div><span>Séances</span><b class="num">${w.n}</b></div><div><span>Durée</span><b class="num">${fmt1(w.min/60)} h</b></div>
+    <div><span>Dépensé en séance</span><b class="num">${fmt(w.kcal)} <small style="font-size:14px">kcal</small></b></div><div><span>Jours de musculation</span><b class="num">${w.muscuJours}</b></div>`;
+  const R=[];
+  R.push({ok:w.oms>=150,t:`Activité selon l'OMS : ${fmt(w.oms)} min « équivalent modéré » sur 150 à 300 conseillées (une minute intense compte double).`});
+  R.push({ok:w.muscuJours>=2,t:`Renforcement musculaire : ${w.muscuJours} jour${w.muscuJours>1?'s':''} sur 2 conseillés par l'OMS.`});
+  if(b&&b.sport)R.push({ok:w.muscuJours>=b.sport,t:`Ton objectif « ${b.court} » demande au moins ${b.sport} séances de musculation par semaine.`});
+  const ch=[0,1,2,3,4].map(i=>statsSemaine(shift(cur,-7*i)).charge),moy4=(ch[1]+ch[2]+ch[3]+ch[4])/4;
+  if(moy4>0){const ratio=ch[0]/moy4;R.push({ok:ratio>=0.8&&ratio<=1.3,warn:ratio>1.5,t:`Charge de la semaine : ${fmt(ch[0])} (moyenne des 4 précédentes : ${fmt(moy4)}), soit ×${fmt1(ratio)}.${ratio>1.5?' Hausse brutale : augmente plus progressivement (10 à 20 % par semaine).':ratio<0.8?' Semaine plus légère : bien pour récupérer, à condition de reprendre ensuite.':''}`})}
+  $('spReperes').innerHTML=R.map(x=>`<div class="tip" style="display:flex;gap:10px;align-items:flex-start"><span class="tag ${x.ok?'ok':x.warn?'ko':'mid'}">${x.ok?'OK':'à revoir'}</span><span class="small">${esc(x.t)}</span></div>`).join('');
+  renderCharge();renderProgression()}
+function renderSportForm(){
+  const isM=spType==='muscu';$('spExos').hidden=!isM;$('spDistBox').hidden=!DIST_TYPES.includes(spType);
+  if(isM&&!$('spExoRows').children.length)addExo();
+  $('dlExos').innerHTML=[...new Set([...EXOS,...tousExos()])].map(n=>`<option value="${esc(n)}">`).join('');
+  majRpe()}
+function majRpe(){const r=+$('spRpe').value;$('spRpeTxt').textContent=`${r}/10 · ${RPE[r]} (${NIV[niveau(r)]})`;$('spRpeHint').textContent=`Repère : ${RPE_HINT[r]}.`;prevSeance()}
+function lireForm(){const s={type:spType,prec:$('spPrec').value.trim(),min:num($('spMin').value)||0,rpe:+$('spRpe').value,dist:DIST_TYPES.includes(spType)?num($('spDist').value):null,
+  fc:num($('spFc').value),kcalMontre:num($('spKcal').value),note:$('spNote').value.trim()};
+  if(spType==='muscu')s.exos=[...$('spExoRows').children].map(d=>({nom:d.querySelector('.en').value.trim(),series:num(d.querySelector('.es').value),reps:num(d.querySelector('.er').value),kg:num(d.querySelector('.ek').value)})).filter(e=>e.nom);
+  s.nom=nomSeance(s);s.met=metSeance(s);return s}
+function prevSeance(){const s=lireForm(),kc=kcalSeance(s,cur);
+  $('spPrev').innerHTML=s.min>0?`<div><b>≈ ${fmt(kc)} kcal</b> en plus de ta dépense de repos · ${esc(NIV[niveau(s.rpe)])}, MET ${fmt1(metSeance(s))} · charge ${fmt(chargeSeance(s))}<br><span class="mut">Calcul par ${methode(s)}. La séance s'ajoute à ta dépense du jour et au bilan.</span></div>`:''}
+['spMin','spDist','spFc','spKcal','spPrec'].forEach(i=>$(i).addEventListener('input',prevSeance));
+$('spRpe').addEventListener('input',majRpe);
+function addExo(e){e=e||{};const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 64px 36px;gap:6px;margin-bottom:6px;align-items:center';
+  d.innerHTML=`<input class="en" list="dlExos" placeholder="Exercice" aria-label="Exercice"><input class="es" type="number" inputmode="numeric" placeholder="séries" aria-label="Séries"><input class="er" type="number" inputmode="numeric" placeholder="reps" aria-label="Répétitions"><input class="ek" type="number" inputmode="decimal" placeholder="kg" aria-label="Charge en kg"><button class="x" aria-label="Retirer">×</button>`;
+  d.querySelectorAll('input').forEach(x=>x.style.padding='8px 6px');
+  d.querySelector('.en').value=e.nom||'';d.querySelector('.es').value=e.series??'';d.querySelector('.er').value=e.reps??'';d.querySelector('.ek').value=e.kg??'';
+  d.querySelector('.x').onclick=()=>d.remove();$('spExoRows').appendChild(d)}
+$('spAddExo').onclick=()=>addExo();
+function viderForm(){spEdit=null;['spPrec','spDist','spFc','spKcal','spNote'].forEach(i=>$(i).value='');$('spMin').value=45;$('spRpe').value=6;$('spExoRows').innerHTML='';
+  $('spTitre').textContent='Nouvelle séance';$('spSave').textContent='Ajouter la séance';$('spAnnuler').hidden=true}
+function editerSeance(s){spEdit=s;spType=s.type&&TYPES[s.type]?s.type:isMuscu(s)?'muscu':'autre';
+  $('spPrec').value=s.type?s.prec||'':s.nom||'';$('spMin').value=s.min||'';$('spRpe').value=rpeSeance(s);$('spDist').value=s.dist??'';$('spFc').value=s.fc??'';$('spKcal').value=s.kcalMontre??'';$('spNote').value=s.note||'';
+  $('spExoRows').innerHTML='';for(const e of s.exos||[])addExo(e);
+  $('spTitre').textContent='Modifier la séance';$('spSave').textContent='Enregistrer';$('spAnnuler').hidden=false;
+  if(view!=='sport')go('sport');else renderSport();$('spForm').scrollIntoView({behavior:'smooth',block:'start'})}
+$('spAnnuler').onclick=()=>{viderForm();renderSport()};
+$('spSave').onclick=()=>{const s=lireForm();if(!(s.min>0)){toast('Indique la durée');return}
+  const j=jour();if(spEdit){const i=j.sports.indexOf(spEdit);s.id=spEdit.id;if(i>=0)j.sports[i]=s;else j.sports.push(s)}else{s.id=uid();j.sports.push(s)}
+  const kc=kcalSeance(s,cur),modif=!!spEdit;save(cur);viderForm();render();toast(`${modif?'Séance modifiée':'Séance ajoutée'} : ${fmt(kc)} kcal`)};
+$('spPrevDay').onclick=()=>{cur=shift(cur,-1);viderForm();render()};
+$('spNextDay').onclick=()=>{if(cur<today()){cur=shift(cur,1);viderForm();render()}};
+function renderCharge(){const W=[];for(let i=7;i>=0;i--){const end=shift(cur,-7*i);W.push({end,c:statsSemaine(end).charge})}
+  const mx=Math.max(100,...W.map(w=>w.c))*1.15,Wd=640,H=220,P={l:62,r:10,t:14,b:34},bw=(Wd-P.l-P.r)/W.length,y=v=>P.t+(1-v/mx)*(H-P.t-P.b);
+  let g='';for(const f of [0,0.5,1]){const v=mx*f/1.15;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l-8}" y="${y(v)+6}" text-anchor="end">${fmt(v)}</text>`}
+  W.forEach((w,i)=>{const cx=P.l+i*bw,prev=W.slice(Math.max(0,i-4),i).filter(x=>x.c>0),m=prev.length?prev.reduce((a,x)=>a+x.c,0)/prev.length:0,ratio=m?w.c/m:1;
+    if(w.c>0)g+=`<rect x="${cx+6}" y="${y(w.c)}" width="${bw-12}" height="${Math.max(2,y(0)-y(w.c))}" rx="5" fill="${ratio>1.5?'var(--ko)':'var(--acc)'}"><title>Semaine au ${dshort(w.end)} : ${fmt(w.c)}</title></rect>`;
+    if(i%2===1||i===W.length-1)g+=`<text x="${cx+bw/2}" y="${H-6}" text-anchor="${i===W.length-1?'end':'middle'}">${dshort(w.end)}</text>`});
+  $('spCharge').innerHTML=`<svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Charge d'entraînement par semaine">${g}</svg>`}
+function tousExos(){const m=new Set();for(const k in S.jours)for(const s of S.jours[k].sports||[])for(const e of s.exos||[])if(e.nom)m.add(e.nom);return [...m]}
+const e1rm=e=>e.kg>0&&e.reps>0?e.kg*(1+Math.min(e.reps,12)/30):0;
+function renderProgression(){const L=tousExos(),sel=$('spExoSel');
+  if(!L.length){sel.hidden=true;$('spProg').innerHTML='<p class="empty">Ajoute des exercices (séries, répétitions, charge) à tes séances de musculation pour suivre ta progression ici.</p>';return}
+  sel.hidden=false;const cur_=sel.value&&L.includes(sel.value)?sel.value:L[0];
+  sel.innerHTML=L.map(n=>`<option ${n===cur_?'selected':''}>${esc(n)}</option>`).join('');sel.onchange=renderProgression;
+  const pts=[];for(const k of Object.keys(S.jours).sort())for(const s of S.jours[k].sports||[])for(const e of s.exos||[])if(e.nom===cur_){const v=e1rm(e);if(v)pts.push({k,v,e})}
+  if(!pts.length){$('spProg').innerHTML='<p class="empty">Pas encore de charge notée pour cet exercice.</p>';return}
+  const best={};for(const p_ of pts)if(!best[p_.k]||p_.v>best[p_.k].v)best[p_.k]=p_;const B=Object.values(best).slice(-12);
+  const lo=Math.min(...B.map(b=>b.v))*0.95,hi=Math.max(...B.map(b=>b.v))*1.05,Wd=640,H=220,P={l:58,r:14,t:14,b:34},x=i=>P.l+(B.length>1?i/(B.length-1):0.5)*(Wd-P.l-P.r),y=v=>P.t+(hi-v)/(hi-lo||1)*(H-P.t-P.b);
+  let g='';for(const f of [0,0.5,1]){const v=lo+(hi-lo)*f;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l-8}" y="${y(v)+6}" text-anchor="end">${fmt(v)}</text>`}
+  if(B.length>1)g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round" points="${B.map((b,i)=>x(i)+','+y(b.v)).join(' ')}"/>`;
+  B.forEach((b,i)=>{g+=`<circle cx="${x(i)}" cy="${y(b.v)}" r="5" fill="var(--acc)"><title>${dshort(b.k)} : ${fmt(b.v)} kg</title></circle>`;if(i===0||i===B.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':'end'}">${dshort(b.k)}</text>`});
+  const d=B.length>1?(B[B.length-1].v-B[0].v)/B[0].v*100:0;
+  $('spProg').innerHTML=`<svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Progression">${g}</svg>
+   <p class="small">Charge maximale estimée sur 1 répétition (formule d'Epley) : <b>${fmt(B[B.length-1].v)} kg</b>${B.length>1?`, ${d>=0?'+':'−'}${fmt1(Math.abs(d))} % depuis le ${dshort(B[0].k)}`:''}.</p>
+   <p class="hint">Dernières séances : ${pts.slice(-3).reverse().map(p_=>`${dshort(p_.k)} ${p_.e.series||'?'} × ${p_.e.reps} à ${fmt1(p_.e.kg)} kg`).join(' · ')}</p>`}
+
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
 const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['g','Glucides','glu','cible','g'],
@@ -1489,6 +1682,7 @@ function recap(end){
   for(const k of days){const j=peek(k);if(!j)continue;r.seances+=(j.sports||[]).length;r.minutes+=(j.sports||[]).reduce((a,s)=>a+(+s.min||0),0);if(j.pas!=null){pasN++;pasS+=+j.pas}}
   if(pasN)r.pas=pasS/pasN;
   r.alcTot=days.reduce((a,k)=>a+totaux(k).alc,0);
+  r.sport=statsSemaine(end);
   {let kT=0,kC=0;const sm={};for(const k of logged)for(const x of peek(k).repas){kT+=+x.kcal||0;if(x.micro){kC+=+x.kcal||0;for(const m of MICRO)sm[m[0]]=(sm[m[0]]||0)+(+x[m[0]]||0)}}
    r.microCov=kT?kC/kT:0;r.micro={};r.microCib={};
    for(const m of MICRO){r.microCib[m[0]]=m[4](prof());r.micro[m[0]]=kC>0?sm[m[0]]/r.n/r.microCov:null}}
@@ -1514,7 +1708,8 @@ function renderRecap(){
     <div><span>Bilan moyen</span><b class="num" style="color:var(--${bal>100?'ko':'ok'})">${bal>=0?'+':''}${fmt(bal)} <small style="font-size:14px">kcal/j</small></b></div>
     <div><span>Équivalent sur 7 jours</span><b class="num">${bal>=0?'+':''}${fmt1(bal*7/7700)} kg</b></div>
     <div><span>Tendance du poids</span><b class="num">${dp==null?'–':(dp>=0?'+':'')+fmt1(dp)+' kg'}</b></div>
-    <div><span>Sport</span><b class="num">${r.seances} séance${r.seances>1?'s':''}${r.minutes?` · ${fmt1(r.minutes/60)} h`:''}</b></div>
+    <div><span>Entraînement</span><b class="num">${r.seances} séance${r.seances>1?'s':''}${r.minutes?` · ${fmt1(r.minutes/60)} h`:''}</b></div>
+    <div><span>Dépensé en séance</span><b class="num">${fmt(r.sport.kcal)} <small style="font-size:14px">kcal</small></b></div>
     ${r.pas!=null?`<div><span>Pas en moyenne</span><b class="num">${fmt(r.pas)}</b></div>`:''}
     <div><span>Alcool sur 7 jours</span><b class="num" style="color:var(--${r.alcTot>100?'ko':'ok'})">${fmt1(r.alcTot/10)} <small style="font-size:14px">verres / 10</small></b></div>`;
   const rk=r.kcal/r.obj,[kc,kl]=rk<0.85?['mid','Bas']:rk>1.08?(rk>1.2?['ko','Excès']:['mid','Au-dessus']):['ok','Correct'],tk=texteSante('kcal',kc,rk,'cible');
@@ -1542,7 +1737,7 @@ Profil : ${p.sexe==='H'?'homme':'femme'}, ${p.age} ans, ${p.taille} cm, ${fmt1(p
 Jours notés : ${r.n} sur 7. Moyennes des jours notés :
 - Calories : ${fmt(r.kcal)} kcal/j mangées, ${fmt(r.dep)} kcal/j dépensées (${calibration().ok&&calibration().actif?'ajustées sur l\'évolution réelle du poids':'estimation'}), objectif ${fmt(r.obj)} kcal/j
 ${lignes}
-Sport : ${r.seances} séance(s), ${fmt(r.minutes)} min au total. Pas moyens : ${r.pas!=null?fmt(r.pas):'non saisis'}.
+Entraînement : ${r.seances} séance(s), ${fmt(r.minutes)} min, ${fmt(r.sport.kcal)} kcal dépensées en séance, ${r.sport.muscuJours} jour(s) de musculation, ${fmt(r.sport.oms)} min équivalent modéré (OMS : 150 à 300), types : ${Object.entries(r.sport.types).map(([t,m])=>t+' '+fmt(m)+' min').join(', ')||'aucun'}. Pas moyens : ${r.pas!=null?fmt(r.pas):'non saisis'}.
 Évolution de la tendance du poids sur la semaine : ${r.poidsFin!=null&&r.poidsDebut!=null?fmt1(r.poidsFin-r.poidsDebut)+' kg':'inconnue'}.
 ${r.microCov>=0.4?`Vitamines et minéraux estimés (moyenne par jour, sur ${Math.round(r.microCov*100)} % des calories, extrapolés) :\n${MICRO.map(m=>`- ${m[1]} : ${fmt(r.micro[m[0]])} ${m[3]} pour un besoin de ${fmt(r.microCib[m[0]])} ${m[3]}`).join('\n')}\n`:''}Aliments notés : ${ali}
 
