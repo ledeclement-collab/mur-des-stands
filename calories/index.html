@@ -160,6 +160,7 @@ svg.chart text{font:19px "Nunito Sans",sans-serif;fill:var(--mut)}
 .sheetbg[hidden]{display:none}
 .sheet{width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;margin:0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 ul.list li.tap{cursor:pointer}
+.tip{background:var(--bg);border-radius:18px;padding:12px 14px;margin-top:10px}.tip b{font:600 16px Outfit,sans-serif}.tip ul{margin:6px 0 0;padding-left:1.2em;font-size:15px}
 .refs{padding-left:1.2em}.refs li{margin-bottom:.7em}
 details summary{cursor:pointer;font:600 16px Outfit,sans-serif;min-height:36px;display:flex;align-items:center}
 ol.steps{padding-left:1.3em}ol.steps li{margin-bottom:.4em}
@@ -244,6 +245,11 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <h3>Nutriments</h3>
     <div class="macros" id="nut"></div>
     <p class="hint">Orange : minimum pas encore atteint. Rouge : plafond dépassé.</p>
+  </div>
+
+  <div class="card" id="finJour" hidden>
+    <h3>Pour finir la journée</h3>
+    <ul id="finJourL" style="margin:0;padding-left:1.2em"></ul>
   </div>
 
   <div class="card">
@@ -415,6 +421,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <div style="display:flex;gap:4px"><button class="sm" id="rPrev" aria-label="Semaine précédente">‹</button><button class="sm" id="rNext" aria-label="Semaine suivante">›</button></div></div>
     <div class="big" id="recapChiffres"></div>
     <div id="recapNut" style="margin-top:8px"></div>
+    <div id="recapConseils"></div>
     <p class="hint">Moyennes sur les jours où tu as noté au moins un repas. Une semaine en partie notée sous-estime ce que tu manges.</p>
     <div class="btns"><button class="dark" id="btnAnalyse">Analyse de Claude</button></div>
     <p class="hint" id="analyseMsg"></p>
@@ -775,6 +782,7 @@ function renderJour(){
       if(k==='max'&&f>1)cls='over';else if(k==='cible'&&f>1.1)cls='over';else if(k==='min'&&f<1)cls='low';
       return `<div class="mac"><div class="t"><span>${n}</span><span>${k}</span></div><b class="num">${n==='Sel'||n==='Alcool'?fmt1(v):fmt(v)} <small>/ ${fmt(c)} ${n==='Calories'?'kcal':n==='Alcool'?'verres':'g'}</small></b><div class="bar"><i class="${cls}" style="width:${Math.min(100,f*100)}%"></i></div></div>`}).join('')}
   else $('nut').innerHTML='<p class="empty">Remplis ton profil pour voir tes objectifs.</p>';
+  renderFinJour(o,t);
   const rl=$('repasList');rl.innerHTML='';
   if(!j.repas.length)rl.innerHTML=`<li class="empty">Rien de noté pour ${esc(labelDate(cur))}.</li>`;
   for(const r of j.repas){const li=document.createElement('li');
@@ -1245,6 +1253,71 @@ function renderCalib(){const c=calibration(),w=$('calibInfo');
   ${c.actif?(pf?` L'app corrige tes dépenses de ${pf>0?'+':''}${pf} %${c.conf<1?' (correction adoucie tant qu\'il y a moins de 21 jours)':''}.`:' Aucune correction nécessaire.'):' La correction est désactivée dans Réglages.'}</p>
   <p class="hint">Fiable seulement si tu notes tout ce que tu manges, les jours de fête compris.</p>`}
 
+/* ---------- Idées pour rééquilibrer ---------- */
+// [aliment et portion, apport du nutriment (g), kcal]
+const IDEES={
+  p:[['1 skyr ou fromage blanc 0 % (150 g)',15,90],['1 boîte de thon au naturel (100 g)',25,110],['1 blanc de poulet (120 g)',30,140],['100 g de crevettes',20,95],
+     ['2 œufs',13,150],['2 tranches de jambon blanc découenné',16,90],['200 g de lentilles cuites',18,230]],
+  fib:[['200 g de haricots verts ou de brocolis',6,60],['1 pomme ou 1 poire avec la peau',5,80],['200 g de lentilles ou pois chiches cuits',14,250],
+     ['40 g de flocons d\'avoine',4,150],['2 tranches de pain complet',4,140],['2 kiwis',4,90],['30 g d\'amandes',4,180]]};
+const ASTUCES={
+  eau:['Un grand verre d\'eau à chaque repas, et un entre chaque verre d\'alcool.','Une bouteille de 50 cl à finir avant midi, une autre avant le soir.','Tisane ou eau pétillante citronnée le soir.'],
+  l:['Fromage : une portion de 30 g (la taille du pouce) plutôt que se servir sur le plateau.','Yaourt grec ou fromage blanc à la place de la crème dans les sauces et les gratins.','Une cuillère à soupe d\'huile mesurée pour la cuisson, plutôt qu\'un filet à l\'œil.'],
+  ags:['Charcuterie, fromage, beurre et viennoiseries font l\'essentiel des graisses saturées : un seul des quatre par repas.','Volaille, poisson et œufs plutôt que viandes grasses et charcuterie.','Huile d\'olive ou de colza à la place du beurre.'],
+  suc:['Une part de dessert par repas de fête, des fruits frais les autres jours.','Eau ou eau pétillante plutôt que sodas et jus de fruits.','2 carrés de chocolat noir à 70 % plutôt que des chocolats fourrés.'],
+  sel:['Pas d\'apéritif salé, de charcuterie et de fromage le même jour.','Goûter avant de saler ; herbes, épices et citron à la place.','Pain, charcuterie et plats préparés sont les premières sources de sel : regarde l\'étiquette.'],
+  g_ko:['Un tiers de pain et de féculents en moins les jours de repas de fête.','La moitié de l\'assiette en légumes.'],
+  g_mid:['Une portion de féculents complets (riz, pâtes, pain complet) autour de tes entraînements.'],
+  l_mid:['Une source de bons gras chaque jour : huile de colza ou d\'olive, une poignée de noix, un avocat ou un poisson gras.'],
+  alc:['Un verre d\'eau entre chaque verre d\'alcool.','Au moins 2 jours sans alcool dans la semaine.','Une coupe de champagne (1 verre) plutôt qu\'un cocktail (souvent 2 verres ou plus).']};
+// choisit 1 à 3 aliments pour combler un manque, les moins caloriques d'abord
+function combler(liste,manque,kcalMax){const tri=liste.slice().sort((a,b)=>a[2]/a[1]-b[2]/b[1]),choix=[];let reste=manque,kc=0;
+  for(const x of tri){if(reste<=0||choix.length>=3)break;if(kcalMax!=null&&kc+x[2]>kcalMax)continue;choix.push(x);reste-=x[1];kc+=x[2]}
+  return {choix,apport:manque-reste,kc}}
+function conseilsSemaine(r){
+  const out=[],p=prof();if(!p||!r.n)return out;
+  const st=f=>{const n=NUTS.find(x=>x[0]===f),v=r.moy[f]||0,c=r.cib[f]||1;return {v,c,s:statut(n[3],v/c)[0]}};
+  // calories
+  const bal=r.kcal-r.dep;
+  if(bal>100){const k1000=foulee(p)*0.5*poidsDuJour(r.end),pas=bal>250?4000:2000,kPas=pas/1000*k1000;
+    const RETIRER=[['une part de dessert ou de bûche',300],['60 g de fromage',230],['2 verres de vin ou de champagne',180],['2 tranches de pain',150],['une poignée de chips ou de biscuits apéritif',150],['la sauce ou le beurre ajouté',100]];
+    let reste=Math.max(0,bal-kPas);const choix=[];for(const x of RETIRER){if(reste<=0)break;choix.push(x);reste-=x[1]}
+    out.push({t:`Calories : +${fmt(bal)} kcal par jour`,cls:bal>300?'ko':'mid',l:[`Pour revenir à l'équilibre : environ ${fmt(bal)} kcal de moins par jour par rapport à cette semaine.`,
+      `Marche : ${fmt(pas)} pas de plus par jour (≈ ${fmt(kPas)} kcal).`,
+      ...(choix.length?[`Assiette : ${choix.map(x=>`${x[0]} (≈ ${x[1]} kcal)`).join(', ')} en moins par jour.`]:[]),
+      ...(bal*7>3000?[`Les ≈ ${fmt1(bal*7/7700)} kg de cette semaine se reperdent en douceur : garde ensuite 250 kcal de moins par jour pendant ${Math.ceil(bal*7/250/7)} semaine${bal*7/250/7>1?'s':''}, sans te priver d'un coup.`]:[])]})}
+  else if(bal<-700)out.push({t:`Calories : ${fmt(bal)} kcal par jour`,cls:'mid',l:['Ton déficit est fort : au-delà de 500 à 700 kcal par jour, la fatigue et la perte de muscle augmentent.','Ajoute une collation riche en protéines (skyr, œufs, jambon) et une portion de féculents.']});
+  // protéines et fibres : aliments chiffrés
+  for(const [f,nom] of [['p','Protéines'],['fib','Fibres']]){const x=st(f);if(x.s==='ok')continue;
+    const manque=x.c-x.v,{choix,apport,kc}=combler(IDEES[f],manque);
+    out.push({t:`${nom} : il manque ${fmt(manque)} g par jour`,cls:x.s,l:[`Par exemple, chaque jour : ${choix.map(c=>c[0]).join(' + ')}, soit +${fmt(apport)} g pour ${fmt(kc)} kcal.`,
+      ...(f==='fib'?['Monte progressivement et bois davantage : les fibres demandent de l\'eau.']:[])]})}
+  const eau=st('eau');if(eau.s!=='ok')out.push({t:`Eau : ${fmt1(eau.v/1000)} L par jour sur ${fmt1(eau.c/1000)} L`,cls:eau.s,l:ASTUCES.eau});
+  for(const [f,nom] of [['ags','Graisses saturées'],['l','Lipides'],['suc','Sucres'],['sel','Sel'],['g','Glucides']]){const x=st(f);if(x.s==='ok')continue;
+    const trop=x.v>x.c;const key=f==='g'?(trop?'g_ko':'g_mid'):f==='l'&&!trop?'l_mid':f;
+    out.push({t:`${nom} : ${f==='sel'?fmt1(x.v):fmt(x.v)} g par jour pour ${f==='g'||f==='l'?'une cible':'un plafond'} de ${fmt(x.c)} g`,cls:x.s,l:ASTUCES[key]})}
+  if(r.alcTot>100||(r.moy.alc||0)>20)out.push({t:`Alcool : ${fmt1(r.alcTot/10)} verres sur 7 jours`,cls:r.alcTot>140?'ko':'mid',l:ASTUCES.alc});
+  return out}
+function renderConseils(r){const w=$('recapConseils'),L=conseilsSemaine(r);
+  if(!r.n||!prof()){w.innerHTML='';return}
+  if(!L.length){w.innerHTML='<h3 style="margin-top:16px">Pour rééquilibrer</h3><p class="small">Rien à corriger : ta semaine est équilibrée sur tous les repères suivis.</p>';return}
+  w.innerHTML='<h3 style="margin-top:16px">Pour rééquilibrer</h3>'+L.map(b=>`<div class="tip"><div class="head" style="margin:0"><b>${esc(b.t)}</b><span class="tag ${b.cls}">${b.cls==='ko'?'priorité':'à ajuster'}</span></div><ul>${b.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+
+/* ---------- Pour finir la journée ---------- */
+function renderFinJour(o,t){const w=$('finJour');
+  if(!o||!t.kcal||cur!==today()||new Date().getHours()<14){w.hidden=true;return}
+  const reste=o.kcal-t.kcal,mp=o.prot-t.p,mf=o.fib-t.fib,L=[];
+  if(reste<-100){const k1000=foulee(prof())*0.5*o.dep.poids;
+    L.push(`Tu as dépassé ton objectif de ${fmt(-reste)} kcal. Pour la suite : légumes, bouillon, tisane.`);
+    const pas=Math.round(-reste/k1000*1000/500)*500,min=Math.round(pas/100/5)*5;
+    L.push(min<=60?`Une marche de ${min} min (environ ${fmt(pas)} pas) compenserait cet écart.`:`Une marche d'une heure (environ 6 000 pas) en compenserait ${fmt(6*k1000)} kcal ; le reste se rattrape sur les prochains jours.`)}
+  else{
+    if(mp>15){const c=combler(IDEES.p,mp,Math.max(0,reste));if(c.choix.length)L.push(`Protéines : il te manque ${fmt(mp)} g. Idée : ${c.choix.map(x=>x[0]).join(' + ')} (+${fmt(c.apport)} g, ${fmt(c.kc)} kcal).`)}
+    if(mf>8){const c=combler(IDEES.fib,mf,Math.max(0,reste-150));if(c.choix.length)L.push(`Fibres : il te manque ${fmt(mf)} g. Idée : ${c.choix.map(x=>x[0]).join(' + ')} (+${fmt(c.apport)} g).`)}
+    if(reste>0)L.push(`Il te reste ${fmt(reste)} kcal pour atteindre ton objectif.`)}
+  if(!L.length){w.hidden=true;return}
+  w.hidden=false;$('finJourL').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('')}
+
 /* ---------- Bilan de la semaine ---------- */
 let recapEnd=null;
 const NUTS=[['p','Protéines','prot','min','g'],['fib','Fibres','fib','min','g'],['eau','Eau des boissons','eau','min','L'],['g','Glucides','glu','cible','g'],
@@ -1276,7 +1349,7 @@ function renderRecap(){
   $('recapTitre').textContent=recapEnd===today()?'Tes 7 derniers jours':`Semaine du ${dshort(r.days[0])} au ${dshort(recapEnd)}`;
   $('rNext').disabled=recapEnd>=today();
   if(!prof()){$('recapChiffres').innerHTML='<p class="empty">Remplis ton profil pour voir ton bilan.</p>';$('recapNut').innerHTML='';$('btnAnalyse').hidden=true;return}
-  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
+  if(!r.n){$('recapChiffres').innerHTML='<p class="empty">Aucun repas noté sur ces 7 jours.</p>';$('recapNut').innerHTML='';$('recapConseils').innerHTML='';$('btnAnalyse').hidden=true;$('analyse').innerHTML='';return}
   $('btnAnalyse').hidden=false;
   const bal=r.kcal-r.dep,dp=r.poidsFin!=null&&r.poidsDebut!=null?r.poidsFin-r.poidsDebut:null;
   $('recapChiffres').innerHTML=`<div><span>Jours notés</span><b class="num">${r.n} / 7</b></div>
@@ -1290,14 +1363,16 @@ function renderRecap(){
   $('recapNut').innerHTML=NUTS.map(([f,n,,type,u])=>{const v=r.moy[f]||0,c=r.cib[f]||1,ratio=v/c,[cls,lab]=statut(type,ratio);
     const vv=u==='L'?fmt1(v/1000):u==='verres'?fmt1(v/10):f==='sel'?fmt1(v):fmt(v),cc=u==='L'?fmt1(c/1000):u==='verres'?fmt1(c/10):fmt(c);
     return `<div class="rc"><span class="n">${n}</span><span class="tag ${cls}">${lab}</span><span class="v">${vv} ${u} par jour, ${type==='max'?'plafond':type==='min'?'besoin':'cible'} ${cc} ${u}</span><div class="bar"><i class="${cls==='ok'?'':cls==='mid'?'low':'over'}" style="width:${Math.min(100,ratio*100)}%"></i></div></div>`}).join('');
-  renderAnalyse()}
+  renderConseils(r);renderAnalyse()}
 function renderAnalyse(){const a=S.recaps[recapEnd],w=$('analyse');
   if(!a){w.innerHTML='';$('btnAnalyse').textContent='Analyse de Claude';return}
   $('btnAnalyse').textContent='Refaire l\'analyse';
   const L=(t,xs)=>xs&&xs.length?`<h4>${t}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  w.innerHTML=`<p>${esc(a.resume)}</p>${L('Ce qui va bien',a.points_forts)}${L('À surveiller',a.a_surveiller)}${L('Pour la semaine prochaine',a.conseils)}<p class="hint">Analyse du ${esc(a.date||'')}. Repères généraux, pas un avis médical.</p>`}
-const SCH_ANALYSE={type:'object',additionalProperties:false,required:['resume','points_forts','a_surveiller','conseils'],properties:{
-  resume:{type:'string'},points_forts:{type:'array',items:{type:'string'}},a_surveiller:{type:'array',items:{type:'string'}},conseils:{type:'array',items:{type:'string'}}}};
+  w.innerHTML=`<p>${esc(a.resume)}</p>${L('Ce qui va bien',a.points_forts)}${L('À surveiller',a.a_surveiller)}${L('Pour la semaine prochaine',a.conseils)}${a.remplacements&&a.remplacements.length?`<h4>Remplacements</h4><div style="overflow-x:auto"><table class="items"><tr><th>Au lieu de</th><th style="text-align:left">Plutôt</th><th style="text-align:left">Ce que ça change</th></tr>${a.remplacements.map(x=>`<tr><td>${esc(x.au_lieu_de)}</td><td style="text-align:left">${esc(x.plutot)}</td><td style="text-align:left" class="small">${esc(x.gain)}</td></tr>`).join('')}</table></div>`:''}${a.journee_type&&a.journee_type.length?`<h4>Une journée type pour rééquilibrer</h4><ul>${a.journee_type.map(x=>`<li><b>${esc(x.moment)}</b> : ${esc(x.menu)}</li>`).join('')}</ul>`:''}<p class="hint">Analyse du ${esc(a.date||'')}. Repères généraux, pas un avis médical.</p>`}
+const SCH_ANALYSE={type:'object',additionalProperties:false,required:['resume','points_forts','a_surveiller','conseils','remplacements','journee_type'],properties:{
+  resume:{type:'string'},points_forts:{type:'array',items:{type:'string'}},a_surveiller:{type:'array',items:{type:'string'}},conseils:{type:'array',items:{type:'string'}},
+  remplacements:{type:'array',items:{type:'object',additionalProperties:false,required:['au_lieu_de','plutot','gain'],properties:{au_lieu_de:{type:'string'},plutot:{type:'string'},gain:{type:'string'}}}},
+  journee_type:{type:'array',items:{type:'object',additionalProperties:false,required:['moment','menu'],properties:{moment:{type:'string'},menu:{type:'string'}}}}}};
 $('btnAnalyse').onclick=async()=>{const r=recap(recapEnd),p=prof();if(!r.n)return;
   const m=$('analyseMsg');m.className='hint';m.innerHTML='<span class="spin"></span>Claude analyse ta semaine…';$('btnAnalyse').disabled=true;
   const cv=(f,v,u)=>u==='L'?fmt1(v/1000):u==='verres'?fmt1(v/10):fmt1(v);
@@ -1317,6 +1392,8 @@ Réponds en français, en tutoyant, de façon concrète et sans moraliser :
 - « points_forts » : 1 à 3 points.
 - « a_surveiller » : les carences et excès probables, chiffres à l'appui. Ajoute les micronutriments qui risquent de manquer d'après les aliments notés (par exemple vitamine D, calcium, fer, oméga-3, potassium, magnésium), en disant que c'est une déduction d'après les aliments et non une mesure. 2 à 5 points.
 - « conseils » : 3 actions simples et précises pour la semaine prochaine, adaptées aux repas de fête (aliments ou quantités à privilégier).
+- « remplacements » : 3 à 5 échanges tirés des aliments réellement notés cette semaine : « au_lieu_de » (un aliment noté, avec sa quantité), « plutot » (l'équivalent proposé, avec sa quantité), « gain » (ce que ça change, chiffré : kcal, sel, fibres, protéines…).
+- « journee_type » : une journée de menus pour rééquilibrer (petit-déjeuner, déjeuner, collation, dîner), qui corrige les manques et excès repérés, tient dans l'objectif de ${fmt(r.obj)} kcal et reste réaliste en période de fêtes ; quantités en grammes et kcal approximatives par repas.
 Si moins de 4 jours sont notés, dis-le dans le résumé et reste prudent.`,SCH_ANALYSE);
     S.recaps[recapEnd]={...a,date:dshort(today())};save('recap-'+recapEnd);m.textContent='';renderAnalyse()}
   catch(e){m.className='err';m.textContent=errMsg(e)}
