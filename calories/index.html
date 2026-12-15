@@ -255,7 +255,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
 
 <!-- ============ AJOUT ============ -->
 <section class="view" id="v-ajout">
-  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-mode="repas">Repas</button><button data-mode="sport">Sport et pas</button></div>
+  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-mode="repas">Repas</button><button data-mode="plat">Mon plat</button><button data-mode="sport">Sport et pas</button></div>
   <div id="modeRepas">
   <div class="card">
     <div class="cap">
@@ -293,37 +293,6 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <p class="hint">1 verre standard = 10 g d'alcool pur. Pour un autre verre, décris-le à Claude (« 2 verres de vin chaud ») : il compte l'alcool aussi.</p>
   </div>
 
-  <div class="card">
-    <div class="head"><h3>Mes plats</h3><button class="sm" id="btnNewPlat">+ Nouveau plat</button></div>
-    <div class="chips" id="plats"></div>
-    <div id="platUse" hidden style="margin-top:10px">
-      <p class="small" id="platInfo" style="margin:0"></p>
-      <div class="row">
-        <div><label for="platQ" id="platQLbl">Parts mangées</label><input id="platQ" type="number" inputmode="decimal" min="0" step="0.25"></div>
-        <div style="flex:0 0 auto"><button class="go" id="btnPlatAdd">Ajouter</button></div>
-      </div>
-      <p class="hint" id="platPrev"></p>
-      <div class="btns"><button class="sm" id="btnPlatSuppr">Supprimer ce plat</button><button class="sm" id="btnPlatFermer">Fermer</button></div>
-    </div>
-    <div id="platNew" hidden style="margin-top:6px">
-      <label for="pnNom">Nom du plat</label><input id="pnNom" placeholder="ex. Gratin dauphinois maison">
-      <label for="pnRecette">Ingrédients et quantités pour toute la recette</label>
-      <textarea id="pnRecette" placeholder="ex. 1 kg de pommes de terre, 50 cl de crème entière, 25 cl de lait, 30 g de beurre, 100 g de gruyère râpé, 1 gousse d'ail"></textarea>
-      <div class="row">
-        <div><label for="pnParts">Nombre de parts</label><input id="pnParts" type="number" inputmode="numeric" min="1" value="6"></div>
-        <div><label for="pnPoids">Poids total cuit (g, facultatif)</label><input id="pnPoids" type="number" inputmode="decimal" min="0"></div>
-      </div>
-      <p class="hint">Avec le poids total cuit, tu pourras ensuite noter ta part en grammes.</p>
-      <div class="btns"><button id="btnPlatAnnuler">Annuler</button><button class="dark" id="btnPlatCalc">Calculer avec Claude</button></div>
-      <p class="hint" id="platMsg"></p>
-      <div id="platRes" hidden>
-        <div style="overflow-x:auto"><table class="items" id="platTable"></table></div>
-        <p class="hint" id="platTot"></p>
-        <div class="btns"><button class="go" id="btnPlatSave">Enregistrer le plat</button></div>
-      </div>
-    </div>
-  </div>
-
   <div class="card" id="etiqCard">
     <h3>Valeurs de l'emballage</h3>
     <div class="btns" style="margin-top:0"><button class="go" id="btnEtiq">Photo de l'étiquette</button><button id="btnEtiqMain">Saisir moi-même</button></div>
@@ -352,6 +321,52 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <div class="btns"><button id="btnEtiqAnnuler">Annuler</button><button class="go" id="btnEtiqAjout">Ajouter au carnet</button></div>
     </div>
   </div>
+  </div>
+  </div>
+
+  <div id="modePlat" hidden>
+  <div class="card">
+    <h3>Mes plats enregistrés</h3>
+    <div class="chips" id="plats"></div>
+    <div id="platUse" hidden style="margin-top:10px">
+      <p class="small" id="platInfo" style="margin:0"></p>
+      <div class="row">
+        <div><label for="platQ" id="platQLbl">Parts mangées</label><input id="platQ" type="number" inputmode="decimal" min="0" step="0.25"></div>
+        <div style="flex:0 0 auto"><button class="go" id="btnPlatAdd">Ajouter ma part</button></div>
+      </div>
+      <p class="hint" id="platPrev"></p>
+      <div class="btns"><button class="sm" id="btnPlatEdit">Modifier la recette</button><button class="sm" id="btnPlatSuppr">Supprimer</button><button class="sm" id="btnPlatFermer">Fermer</button></div>
+    </div>
+  </div>
+
+  <div class="card" id="platBuilder">
+    <h3 id="pbTitre">Créer mon plat</h3>
+    <label for="pnNom" style="margin-top:0">Nom du plat</label><input id="pnNom" placeholder="ex. Gratin dauphinois maison">
+    <label>Ingrédients de tout le plat (quantités crues)</label>
+    <div id="pnRows"></div>
+    <datalist id="dlProduits"></datalist>
+    <div class="btns" style="margin-top:6px"><button class="sm" id="btnAddRow">+ Ingrédient</button></div>
+    <p class="hint">Un ingrédient de « Mes produits » (valeurs de l'emballage) est compté exactement, sans passer par Claude.</p>
+    <div class="row">
+      <div><label for="pnParts">Nombre de parts</label><input id="pnParts" type="number" inputmode="numeric" min="1" value="4"></div>
+      <div><label for="pnPoids">Poids du plat cuit (g)</label><input id="pnPoids" type="number" inputmode="decimal" min="0" placeholder="facultatif"></div>
+    </div>
+    <p class="hint">Pèse le plat une fois cuit pour noter ta part au gramme près (la cuisson fait perdre ou gagner de l'eau).</p>
+    <div class="btns"><button class="dark" id="btnPlatCalc">Calculer le plat</button></div>
+    <p class="hint" id="platMsg"></p>
+    <div id="platRes" hidden>
+      <div style="overflow-x:auto;margin-top:8px"><table class="items" id="platTable"></table></div>
+      <div class="big" id="platTotaux" style="margin-top:12px"></div>
+      <h3 style="margin-top:18px">Ta part</h3>
+      <div class="row">
+        <div><label for="partQ">Quantité mangée</label><input id="partQ" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="partU">Unité</label><select id="partU"><option value="g">grammes</option><option value="parts">parts</option></select></div>
+      </div>
+      <p class="hint" id="partPrev"></p>
+      <label>Moment</label><div class="seg" id="momentsPlat"></div>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500"><input type="checkbox" id="pnGarder" checked style="width:22px;min-height:22px">Garder ce plat dans mes plats</label>
+      <div class="btns"><button id="btnPlatSave">Enregistrer sans manger</button><button class="go" id="btnPartAdd">Ajouter ma part au carnet</button></div>
+    </div>
   </div>
   </div>
 
@@ -728,7 +743,7 @@ let weekEnd=today();
 function renderHero(v){
   const isJour=v==='jour';$('heroJour').hidden=!isJour;$('heroTitle').hidden=isJour;$('hero').classList.toggle('slim',!isJour);
   const titles={poids:'Ton bilan',science:'La science derrière',reglages:'Profil et réglages'};
-  $('heroTitle').textContent=v==='ajout'?`${mode==='sport'?'Sport et pas':'Repas'}, ${labelDate(cur)}`:titles[v]||'';
+  $('heroTitle').textContent=v==='ajout'?`${mode==='sport'?'Sport et pas':mode==='plat'?'Mon plat':'Repas'}, ${labelDate(cur)}`:titles[v]||'';
   if(!isJour)return;
   if(cur>weekEnd||cur<=shift(weekEnd,-7))weekEnd=shift(cur,3)>today()?today():shift(cur,3);
   let h='';for(let i=6;i>=0;i--){const k=shift(weekEnd,-i);
@@ -856,8 +871,8 @@ function renderPhotos(){const w=$('photos');w.innerHTML='';photos.forEach((b,i)=
   const im=document.createElement('img');im.src=URL.createObjectURL(b);im.alt='Photo '+(i+1);
   const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Retirer la photo');x.onclick=()=>{photos.splice(i,1);renderPhotos()};
   d.append(im,x);w.appendChild(d)})}
-function renderMoments(){$('moments').innerHTML=MOMENTS.map(m=>`<button aria-pressed="${m===moment}" data-m="${m}">${m}</button>`).join('');
-  $('moments').querySelectorAll('button').forEach(b=>b.onclick=()=>{moment=b.dataset.m;renderMoments()})}
+function renderMoments(){for(const id of ['moments','momentsPlat']){const w=$(id);w.innerHTML=MOMENTS.map(m=>`<button aria-pressed="${m===moment}" data-m="${m}">${m}</button>`).join('');
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{moment=b.dataset.m;renderMoments()})}}
 async function analyser(){
   const desc=$('desc').value.trim();
   if(!desc&&!photos.length){toast('Décris le repas ou prends une photo');return}
@@ -989,9 +1004,9 @@ $('btnSport').onclick=()=>{const [n,m]=SPORTS[+sel.value],min=num($('inMin').val
   jour().sports.push({id:uid(),nom:n,met:m,min});save(cur);toast('Séance ajoutée');go('jour')};
 let mode='repas',sportDraft=null;
 function renderAjout(){
-  $('modeRepas').hidden=mode!=='repas';$('modeSport').hidden=mode!=='sport';
+  $('modeRepas').hidden=mode!=='repas';$('modePlat').hidden=mode!=='plat';$('modeSport').hidden=mode!=='sport';
   $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
-  if(mode==='repas'){renderRecents();renderMoments();renderProduits();renderBoissons();renderPlats()}else{$('inPas2').value=jour().pas??'';renderSportDraft()}}
+  if(mode==='repas'){renderRecents();renderMoments();renderProduits();renderBoissons()}else if(mode==='plat'){renderPlats();renderBuilder();renderMoments()}else{$('inPas2').value=jour().pas??'';renderSportDraft()}}
 $('modeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
 $('btnGoSport').onclick=()=>{mode='sport';go('ajout')};
 $('btnGoRepas').onclick=()=>{mode='repas';go('ajout')};
@@ -1129,56 +1144,95 @@ function renderBoissons(){$('boissons').innerHTML=BOISSONS.map(([n,ml,deg],i)=>`
     jour(k).repas.push(c);save(k);toast(`${n} ajouté (${fmt(c.kcal)} kcal)`,()=>{const j=jour(k);j.repas=j.repas.filter(x=>x!==c);save(k);render()})})}
 
 /* ---------- Mes plats ---------- */
-let platDraft=null,platSel=null;
+let platDraft=null,platSel=null,platEditId=null;
 const TOTF=['kcal','p','g','l','fib','suc','ags','sel','alc'];
+const PF={kcal:'kcal',p:'proteines_g',g:'glucides_g',l:'lipides_g',fib:'fibres_g',suc:'sucres_g',ags:'ags_g',sel:'sel_g',alc:'alcool_g'};
 function renderPlats(){const w=$('plats');w.innerHTML='';
-  if(!S.plats.length){w.innerHTML='<span class="empty">Enregistre une recette maison une fois, puis note juste ta part.</span>';return}
+  if(!S.plats.length){w.innerHTML='<span class="empty">Tes plats apparaîtront ici : ensuite, tu n\'auras plus qu\'à indiquer ta part.</span>';return}
   for(const pl of S.plats){const b=document.createElement('button');b.textContent=`${pl.nom} · ${fmt(pl.tot.kcal/pl.parts)} kcal/part`;
-    b.setAttribute('aria-pressed',platSel===pl);b.onclick=()=>{platSel=pl;$('platNew').hidden=true;ouvrirPlat()};w.appendChild(b)}}
+    b.onclick=()=>{platSel=pl;ouvrirPlat()};w.appendChild(b)}}
 function ouvrirPlat(){const pl=platSel;$('platUse').hidden=false;
   $('platInfo').textContent=`${fmt(pl.parts)} parts${pl.poids?`, ${fmt(pl.poids)} g cuit au total (≈ ${fmt(pl.poids/pl.parts)} g la part)`:''} · ${fmt(pl.tot.kcal)} kcal pour tout le plat.`;
   $('platQLbl').textContent=pl.poids?'Quantité mangée (g)':'Parts mangées';$('platQ').value=pl.poids?r0(pl.poids/pl.parts):1;$('platQ').step=pl.poids?'10':'0.25';
-  prevPlat();renderPlats()}
+  prevPlat()}
 const facteurPlat=()=>{const pl=platSel,q=num($('platQ').value);return q>0?(pl.poids?q/pl.poids:q/pl.parts):0};
 function prevPlat(){const f=facteurPlat(),t=platSel.tot;$('platPrev').textContent=f?`${fmt(t.kcal*f)} kcal · P ${fmt(t.p*f)} · G ${fmt(t.g*f)} · L ${fmt(t.l*f)} g`:''}
 $('platQ').oninput=prevPlat;
-$('btnPlatFermer').onclick=()=>{platSel=null;$('platUse').hidden=true;renderPlats()};
-$('btnPlatAdd').onclick=()=>{const pl=platSel,f=facteurPlat(),q=num($('platQ').value);if(!f){toast('Indique la quantité');return}
-  const e={};for(const x of TOTF)e[x]=(pl.tot[x]||0)*f;
-  jour().repas.push({id:uid(),moment,nom:pl.poids?`${pl.nom} (${fmt(q)} g)`:`${pl.nom} (${fmt1(q)} part${q>1?'s':''})`,base:pl.nom,qte:pl.poids?q:null,...e,src:'plat'});
-  save(cur);platSel=null;$('platUse').hidden=true;toast('Ajouté au carnet');go('jour')};
+$('btnPlatFermer').onclick=()=>{platSel=null;$('platUse').hidden=true};
+function ajouterPart(pl,q,unite){const tot=pl.tot,base=unite==='g'?(pl.poids||pl.cru):pl.parts,f=q/base,e={};
+  for(const x of TOTF)e[x]=(tot[x]||0)*f;
+  jour().repas.push({id:uid(),moment,nom:unite==='g'?`${pl.nom} (${fmt(q)} g)`:`${pl.nom} (${fmt1(q)} part${q>1?'s':''})`,base:pl.nom,qte:unite==='g'?q:null,...e,src:'plat'});
+  save(cur);toast(`Ajouté : ${fmt(e.kcal)} kcal`);go('jour')}
+$('btnPlatAdd').onclick=()=>{const pl=platSel,q=num($('platQ').value);if(!(q>0)){toast('Indique la quantité');return}
+  ajouterPart(pl,q,pl.poids?'g':'parts');platSel=null;$('platUse').hidden=true};
 $('btnPlatSuppr').onclick=()=>{const pl=platSel,i=S.plats.indexOf(pl);S.plats.splice(i,1);save('plats');platSel=null;$('platUse').hidden=true;renderPlats();
   toast('Plat supprimé',()=>{S.plats.splice(i,0,pl);save('plats');renderPlats()})};
-$('btnNewPlat').onclick=()=>{platSel=null;$('platUse').hidden=true;$('platNew').hidden=false;renderPlats();$('pnNom').focus()};
-$('btnPlatAnnuler').onclick=()=>{platDraft=null;$('platNew').hidden=true;$('platRes').hidden=true;$('platMsg').textContent=''};
-$('btnPlatCalc').onclick=async()=>{const nom=$('pnNom').value.trim(),rec=$('pnRecette').value.trim();
-  if(!nom||!rec){toast('Donne le nom et les ingrédients');return}
-  const m=$('platMsg');m.className='hint';m.innerHTML='<span class="spin"></span>Claude calcule la recette…';$('btnPlatCalc').disabled=true;
-  try{const r=await askClaude(`Tu es diététicien. Calcule la composition nutritionnelle de la recette entière « ${nom} » (pas d'une part).
-Ingrédients donnés par la personne : « ${rec} »
-- Liste chaque ingrédient avec sa masse crue en grammes (ml pour les liquides, densité 1 ; 1 cl = 10 ml). Si une quantité manque, prends une quantité habituelle pour ce plat et dis-le dans le commentaire.
-- Valeurs crues de la table Ciqual de l'Anses pour 100 g, appliquées à la masse. ags_g = acides gras saturés, sucres_g = sucres totaux, sel_g = sel, alcool_g = grammes d'alcool pur s'il y a du vin ou un alcool (compte qu'environ 70 % de l'alcool s'évapore à la cuisson longue), sinon 0.
-- « portion » : la quantité telle que donnée par la personne.
-- « commentaire » : une phrase sur ce qui est le plus incertain.`,SCH_REPAS);
-    if(!r||!Array.isArray(r.aliments)||!r.aliments.length)throw new Error("Claude n'a reconnu aucun ingrédient : précise la recette.");
-    platDraft={nom,items:r.aliments.map(a=>({...a,g0:a.grammes||100})),commentaire:r.commentaire||''};m.textContent=platDraft.commentaire;renderPlatDraft()}
+$('btnPlatEdit').onclick=()=>{const pl=platSel;platEditId=pl.id;$('pnNom').value=pl.nom;$('pnParts').value=pl.parts;$('pnPoids').value=pl.poids||'';
+  $('pnRows').innerHTML='';for(const i of pl.ingredients||[])addRow(i.nom,i.grammes);addRow();
+  $('pbTitre').textContent='Modifier mon plat';platDraft=null;$('platRes').hidden=true;$('platUse').hidden=true;platSel=null;
+  $('platBuilder').scrollIntoView({behavior:'smooth',block:'start'})};
+function addRow(nom,g){const d=document.createElement('div');d.className='row';d.style.marginBottom='8px';d.style.alignItems='center';
+  d.innerHTML=`<input class="rn" list="dlProduits" placeholder="Ingrédient" style="flex:3 1 140px" aria-label="Ingrédient"><input class="rg" type="number" inputmode="decimal" min="0" placeholder="g" style="flex:0 0 96px" aria-label="Grammes"><button class="x" aria-label="Retirer" style="flex:0 0 auto">×</button>`;
+  d.querySelector('.rn').value=nom||'';d.querySelector('.rg').value=g??'';
+  d.querySelector('.x').onclick=()=>{d.remove();if(!$('pnRows').children.length)addRow()};
+  $('pnRows').appendChild(d)}
+function renderBuilder(){if(!$('pnRows').children.length){addRow();addRow();addRow()}
+  $('dlProduits').innerHTML=S.produits.map(p=>`<option value="${esc(p.nom)}">`).join('')}
+$('btnAddRow').onclick=()=>{addRow();$('pnRows').lastElementChild.querySelector('.rn').focus()};
+const lignesPlat=()=>[...$('pnRows').children].map(d=>({nom:d.querySelector('.rn').value.trim(),g:num(d.querySelector('.rg').value)})).filter(l=>l.nom);
+$('btnPlatCalc').onclick=async()=>{const nom=$('pnNom').value.trim(),L=lignesPlat();
+  if(!nom){toast('Donne un nom au plat');return}
+  if(!L.length){toast('Ajoute au moins un ingrédient');return}
+  if(L.some(l=>!(l.g>0))){toast('Indique les grammes de chaque ingrédient');return}
+  const m=$('platMsg');m.className='hint';
+  const items=[],inconnus=[];
+  for(const l of L){const pr=S.produits.find(p=>p.nom.toLowerCase()===l.nom.toLowerCase());
+    if(pr){const a={nom:pr.nom,portion:'mes produits',grammes:l.g,g0:100};for(const k of TOTF)a[PF[k]]=pr.v[k]||0;items.push(a)}
+    else{items.push(null);inconnus.push(l)}}
+  try{
+    if(inconnus.length){m.innerHTML='<span class="spin"></span>Claude calcule les ingrédients…';$('btnPlatCalc').disabled=true;
+      const r=await askClaude(`Tu es diététicien. Donne la composition nutritionnelle de chacun de ces ingrédients crus, pour exactement la masse indiquée, dans le même ordre, un objet par ingrédient :
+${inconnus.map((l,i)=>`${i+1}. ${l.nom} : ${l.g} g`).join('\n')}
+- Valeurs de la table Ciqual de l'Anses (ingrédient cru ou tel qu'acheté), appliquées à la masse. « grammes » = la masse indiquée. ml = g pour les liquides.
+- ags_g = acides gras saturés, sucres_g = sucres totaux, sel_g = sel, alcool_g = grammes d'alcool pur pour un vin ou un alcool (compte qu'environ 70 % s'évapore à la cuisson longue), sinon 0.
+- « portion » : rappel court de la quantité. « commentaire » : une phrase sur l'ingrédient le plus incertain (variété, matière grasse…).
+Plat : « ${nom} ».`,SCH_REPAS);
+      const A=r.aliments||[];if(A.length<inconnus.length)throw new Error("Claude n'a pas reconnu tous les ingrédients : précise leurs noms.");
+      let j=0;for(let i=0;i<items.length;i++)if(!items[i]){const a=A[j],l=inconnus[j];j++;items[i]={...a,nom:l.nom,g0:a.grammes||l.g,grammes:l.g}}
+      m.textContent=r.commentaire||''}
+    else m.textContent='Tous les ingrédients viennent de Mes produits.';
+    platDraft={nom,items};renderPlatDraft();$('platRes').scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){m.className='err';m.textContent=errMsg(e)}
   finally{$('btnPlatCalc').disabled=false}};
 function totPlat(){const t={};for(const x of TOTF)t[x]=0;for(const a of platDraft.items){const s=scaled(a);for(const x of TOTF)t[x]+=s[x]||0}return t}
+const cruPlat=()=>platDraft.items.reduce((a,x)=>a+(+x.grammes||0),0);
 function renderPlatDraft(){$('platRes').hidden=false;
   let h='<tr><th>Ingrédient</th><th>g</th><th>kcal</th><th>P</th><th>G</th><th>L</th></tr>';
   platDraft.items.forEach((a,i)=>{const s=scaled(a);h+=`<tr><td>${esc(a.nom)}</td><td><input type="number" inputmode="decimal" data-i="${i}" value="${r0(a.grammes)}" aria-label="Grammes de ${esc(a.nom)}"></td><td class="num">${fmt(s.kcal)}</td><td class="num">${fmt(s.p)}</td><td class="num">${fmt(s.g)}</td><td class="num">${fmt(s.l)}</td></tr>`});
-  const t=totPlat(),parts=num($('pnParts').value)||1;
-  h+=`<tr><th>Total</th><th></th><th class="num">${fmt(t.kcal)}</th><th class="num">${fmt(t.p)}</th><th class="num">${fmt(t.g)}</th><th class="num">${fmt(t.l)}</th></tr>`;
-  $('platTable').innerHTML=h;$('platTot').textContent=`Par part (${fmt(parts)} parts) : ${fmt(t.kcal/parts)} kcal · P ${fmt(t.p/parts)} · G ${fmt(t.g/parts)} · L ${fmt(t.l/parts)} g`;
-  $('platTable').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const v=num(inp.value);if(v!=null&&v>=0){platDraft.items[+inp.dataset.i].grammes=v;renderPlatDraft()}})}
-$('pnParts').oninput=()=>{if(platDraft)renderPlatDraft()};
-$('btnPlatSave').onclick=()=>{const parts=num($('pnParts').value),poids=num($('pnPoids').value);
-  if(!(parts>0)){toast('Indique le nombre de parts');return}
-  const pl={id:uid(),nom:platDraft.nom,parts,poids:poids>0?poids:null,tot:totPlat(),ingredients:platDraft.items.map(a=>({nom:a.nom,grammes:r0(a.grammes)}))};
-  S.plats=[pl,...S.plats.filter(x=>x.nom!==pl.nom)].slice(0,40);save('plats');
-  platDraft=null;['pnNom','pnRecette','pnPoids'].forEach(i=>$(i).value='');$('pnParts').value=6;$('platNew').hidden=true;$('platRes').hidden=true;$('platMsg').textContent='';
-  platSel=pl;ouvrirPlat();toast('Plat enregistré : indique ta part')};
+  const t=totPlat(),parts=num($('pnParts').value)||1,poids=num($('pnPoids').value),cru=cruPlat();
+  h+=`<tr><th>Total</th><th class="num">${fmt(cru)}</th><th class="num">${fmt(t.kcal)}</th><th class="num">${fmt(t.p)}</th><th class="num">${fmt(t.g)}</th><th class="num">${fmt(t.l)}</th></tr>`;
+  $('platTable').innerHTML=h;
+  $('platTable').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const v=num(inp.value);if(v!=null&&v>=0){platDraft.items[+inp.dataset.i].grammes=v;renderPlatDraft()}});
+  const ref=poids>0?poids:cru;
+  $('platTotaux').innerHTML=`<div><span>Tout le plat</span><b class="num">${fmt(t.kcal)} <small style="font-size:14px">kcal</small></b></div>
+    <div><span>Par part (${fmt(parts)})</span><b class="num">${fmt(t.kcal/parts)} <small style="font-size:14px">kcal</small></b></div>
+    <div><span>Pour 100 g ${poids>0?'cuits':'(poids cru)'}</span><b class="num">${fmt(t.kcal/ref*100)} <small style="font-size:14px">kcal</small></b></div>
+    <div><span>Protéines par part</span><b class="num">${fmt(t.p/parts)} <small style="font-size:14px">g</small></b></div>`;
+  if(!num($('partQ').value)){$('partU').value=poids>0?'g':'parts';$('partQ').value=poids>0?r0(poids/parts):1}
+  prevPart()}
+function prevPart(){if(!platDraft)return;const t=totPlat(),q=num($('partQ').value),u=$('partU').value,poids=num($('pnPoids').value),parts=num($('pnParts').value)||1;
+  const base=u==='g'?(poids>0?poids:cruPlat()):parts,f=q>0?q/base:0;
+  $('partPrev').textContent=f?`${fmt(t.kcal*f)} kcal · P ${fmt(t.p*f)} · G ${fmt(t.g*f)} · L ${fmt(t.l*f)} g${u==='g'&&!(poids>0)?' (calculé sur le poids cru : pèse le plat cuit pour plus de justesse)':''}`:''}
+['partQ','partU'].forEach(i=>$(i).addEventListener('input',prevPart));
+['pnParts','pnPoids'].forEach(i=>$(i).addEventListener('input',()=>{if(platDraft)renderPlatDraft()}));
+function construirePlat(){const parts=num($('pnParts').value),poids=num($('pnPoids').value);
+  return {id:platEditId||uid(),nom:platDraft.nom,parts:parts>0?parts:1,poids:poids>0?poids:null,cru:cruPlat(),tot:totPlat(),ingredients:platDraft.items.map(a=>({nom:a.nom,grammes:r0(a.grammes)}))}}
+function garderPlat(pl){S.plats=[pl,...S.plats.filter(x=>x.id!==pl.id&&x.nom!==pl.nom)].slice(0,40);save('plats')}
+function viderBuilder(){platDraft=null;platEditId=null;$('pnNom').value='';$('pnPoids').value='';$('pnParts').value=4;$('partQ').value='';
+  $('pnRows').innerHTML='';$('platRes').hidden=true;$('platMsg').textContent='';$('pbTitre').textContent='Créer mon plat'}
+$('btnPlatSave').onclick=()=>{if(!platDraft)return;garderPlat(construirePlat());viderBuilder();renderAjout();toast('Plat enregistré dans Mes plats')};
+$('btnPartAdd').onclick=()=>{if(!platDraft)return;const q=num($('partQ').value);if(!(q>0)){toast('Indique la quantité mangée');return}
+  const pl=construirePlat();if($('pnGarder').checked)garderPlat(pl);viderBuilder();ajouterPart(pl,q,$('partU').value)};
 
 /* ---------- Dépense réelle ---------- */
 function renderCalib(){const c=calibration(),w=$('calibInfo');
