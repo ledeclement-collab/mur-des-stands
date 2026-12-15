@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-15",
+   "series": "WEC",
+   "title": "INSIGHT: Why Genesis Felt ‘Satisfied’ & ‘Frustrated’ in Year 1",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.substack.com/p/insight-why-genesis-feels-satisfied"
+  },
+  {
+   "date": "2026-12-15",
    "series": "WEC · IMSA",
    "title": "Viessmann Acquires Minority Stake in United Autosports",
    "source": "Sportscar365",
@@ -9,15 +16,15 @@
   },
   {
    "date": "2026-12-15",
-   "series": "WEC",
-   "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
+   "series": "IMSA",
+   "title": "Why I Race: Helio Castroneves",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/15/why-i-race-helio-castroneves"
   },
   {
    "date": "2026-12-15",
    "series": "WEC",
-   "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford's WEC Hypercar seat",
+   "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford WEC Hypercar seat",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/how-mike-rockenfeller-fought-his-way-back-from-dtm-exit-to-fords-wec-hypercar-seat/10882886/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
    "important": true
@@ -39,6 +46,13 @@
    "lang": "fr"
   },
   {
+   "date": "2026-12-15",
+   "series": "WEC",
+   "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
+  },
+  {
    "date": "2026-12-14",
    "series": "IMSA",
    "title": "Flying Lizard Enters BMW for Daytona Season Opener",
@@ -51,20 +65,6 @@
    "title": "IDEC Sport Recruits Lomko, Pradel, Quintarelli",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/elms/idec-sport-recruits-lomko-pradel-quintarelli/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Baker, Stallion Join Forces for Two-Car TCR Effort in 2027",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/impc/baker-stallion-join-forces-for-two-car-tcr-effort-in-2027/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "IDEC Sport Finalises 2027 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
@@ -89,6 +89,20 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/porsche-devoile-ses-32-pilotes-sous-contrat-pour-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "IMSA",
+   "title": "Baker, Stallion Join Forces for Two-Car TCR Effort in 2027",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/baker-stallion-join-forces-for-two-car-tcr-effort-in-2027/"
+  },
+  {
+   "date": "2026-12-14",
+   "series": "WEC",
+   "title": "IDEC Sport Finalises 2027 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
@@ -120,6 +134,21 @@
   },
   {
    "date": "2026-12-13",
+   "series": "WEC · IMSA",
+   "title": "What’s new in the Aston Martin Valkyrie evo update for 2027?",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/whats-new-in-the-aston-martin-valkyrie-evo-update-for-2027/10882270/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-13",
+   "series": "WEC",
+   "title": "Logan Sargeant est \"beaucoup plus à l'aise en Hypercar\" qu'en GT3\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/logan-sargeant-plus-aise-hypercar-vs-gt3-ford-2027/10882140/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-13",
    "series": "IMSA",
    "title": "WATCH: Corvette Z06 GT3.R EVO Tech Tour",
    "source": "DailySportscar",
@@ -133,18 +162,18 @@
    "url": "https://www.dailysportscar.com/2026/12/13/campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing.html?utm_source=rss&utm_medium=rss&utm_campaign=campbell-aiming-to-do-the-best-job-possible-in-first-mustang-gt3-outing"
   },
   {
-   "date": "2026-12-13",
-   "series": "WEC · IMSA",
-   "title": "What’s new in the Aston Martin Valkyrie evo update for 2027?",
+   "date": "2026-12-12",
+   "series": "IMSA",
+   "title": "Nato, Wayne Taylor Racing Cadillac stand fastest overall as Daytona IMSA Test concludes",
    "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/whats-new-in-the-aston-martin-valkyrie-evo-update-for-2027/10882270/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+   "url": "https://www.motorsport.com/imsa/news/nato-cadillac-stand-fastest-overall-as-daytona-imsa-test-concludes/10882361/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
-   "date": "2026-12-13",
+   "date": "2026-12-12",
    "series": "WEC",
-   "title": "Logan Sargeant est \"beaucoup plus à l'aise en Hypercar\" qu'en GT3\"",
+   "title": "Genesis poursuit son projet GT3 mais cultive le mystère",
    "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/logan-sargeant-plus-aise-hypercar-vs-gt3-ford-2027/10882140/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "url": "https://fr.motorsport.com/wec/news/genesis-poursuit-projet-gt3-mystere/10881944/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
   },
   {
@@ -161,21 +190,6 @@
    "title": "Updated Valkyrie notches up first laps at IMSA Daytona test",
    "source": "RACER",
    "url": "https://racer.com/2026/12/12/updated-valkyrie-notches-up-first-laps-at-imsa-daytona-test"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "IMSA",
-   "title": "Nato, Wayne Taylor Racing Cadillac stand fastest overall as Daytona IMSA Test concludes",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/nato-cadillac-stand-fastest-overall-as-daytona-imsa-test-concludes/10882361/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "WEC",
-   "title": "Genesis poursuit son projet GT3 mais cultive le mystère",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/genesis-poursuit-projet-gt3-mystere/10881944/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
   },
   {
    "date": "2026-12-12",
@@ -559,23 +573,11 @@
    "title": "61-car provisional entry for 65th Rolex 24 At Daytona",
    "source": "RACER",
    "url": "https://racer.com/2026/12/09/61-car-provisional-entry-for-65th-rolex-24-at-daytona"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "IMSA GTP opportunity for Harper coming in a key year for BMW program",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/09/imsa-gtp-opportunity-for-harper-coming-in-a-key-year-for-bmw-program"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Check Out First Photos as Teams Unload for IMSA Sanctioned Test",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/photography/check-out-first-photos-as-teams-unload-for-daytona-test/"
   }
  ],
  "fr": {},
- "errors": [],
- "updated": "2026-12-15T12:40+00:00"
+ "errors": [
+  "DailySportscar: HTTPError"
+ ],
+ "updated": "2026-12-15T14:57+00:00"
 }
