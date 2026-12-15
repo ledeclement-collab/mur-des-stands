@@ -76,6 +76,7 @@ button:disabled{opacity:.45;cursor:default}
 .lt{display:flex;gap:4px;margin:14px 0 0;border-bottom:2px solid var(--ink);overflow-x:auto}
 .lt button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;padding:10px 14px;border-radius:10px 10px 0 0;color:#5b6168;cursor:pointer;white-space:nowrap}
 .lt button[aria-selected=true]{background:var(--ink);color:#fff}
+.mkdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .slope{background:var(--asph);border-radius:14px;padding:6px 0 10px;overflow:hidden}
 .slope svg{display:block;width:100%}
 .slope text{font-family:Barlow,system-ui,sans-serif}
@@ -325,7 +326,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 11h36</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 11h52</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -335,7 +336,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     <button data-src="demo">Démo</button>
     <button data-src="imsa"><span class="dot"></span>Direct IMSA</button>
     <button data-src="wec"><span class="dot"></span>Direct WEC</button>
-    <button data-src="replay">Rejeu 2026</button>
+    <button data-src="replay">Rejeu</button>
   </div>
   <div class="livebox" id="livebox">
     <p id="liveMsg"></p>
@@ -919,7 +920,7 @@ function trackNow(){const k=$('#lTrack')?.value||'auto';if(k!=='auto')return TRA
 function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)return {name:null,loss:F.loss,stint:F.stint};return {name:t[1],loss:t[4],stint:Math.round((source==='wec'?3000:2850)/t[3])}}
 let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
 const lstate={key:'',cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',okAt:0,err:'',errN:0,remAt:0,rem:0,elapsed:0,session:'',flag:'',top3:''};
-function resetLive(key){Object.assign(lstate,{wf:{},lc:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
+function resetLive(key){Object.assign(lstate,{wx:null,wf:{},lc:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
 function addLive(m){const d=new Date();lstate.log.unshift([(RP&&RP.on)?fmtT(RP.t):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
 async function fetchText(url,ua){
   if(!/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/?=&%\-]*$/.test(url)) throw new Error('adresse refusée');
@@ -985,7 +986,7 @@ function gapToSecs(g,pace){const s=String(g||'').trim();if(!s||s==='0'||s==='-')
 function ingest(d){
   if(d.key!==lstate.key){resetLive(d.key);addLive('Session détectée : '+d.session)}
   const now=vnow(),yellow=flagKind(d.flag)==='y';
-  lstate.session=d.session;lstate.flag=d.flag;lstate.rem=d.remaining||0;lstate.remAt=now;lstate.elapsed=d.elapsed||0;lstate.ser=d.ser||source;
+  lstate.session=d.session;lstate.flag=d.flag;lstate.rem=d.remaining||0;lstate.remAt=now;lstate.elapsed=d.elapsed||0;lstate.ser=d.ser||source;if(d.wx!==undefined)lstate.wx=d.wx;
   if(lstate.wasY&&!yellow)lstate.yEnd=now;
   if(yellow&&!lstate.wasY){lstate.yStart=now;lstate.yElapsed=lstate.elapsed;lstate.yRem=lstate.rem;lstate.yAfterGreen=lstate.yEnd?now-lstate.yEnd:1e9}
   lstate.yKind=yellow?neutKind(d.flag,lstate.ser):'';
@@ -1119,7 +1120,7 @@ var vnow=()=>(RP&&RP.on)?RP.base+RP.t:Date.now()/1000;
 async function poll(){
   if(!live)return;
   if(typeof RP!=='undefined'&&RP.on)return;
-  try{const d=source==='imsa'?await readImsa():await readWec();if(!d.rows.length)throw new Error('aucune voiture '+FEEDS[source].name+' dans le flux (pas de session en cours ?)');ingest(d)}
+  try{const d=source==='imsa'?await readImsa():await readWec();if(!d.rows.length)throw new Error('aucune voiture '+FEEDS[source].name+' dans le flux (pas de session en cours ?)');ingest(d);wxLive()}
   catch(e){lstate.err=String(e.message||e);lstate.errN++}
   render();
   clearTimeout(pollTimer);pollTimer=setTimeout(poll,lstate.err?Math.min(30000,5000*lstate.errN):5000);
@@ -1131,7 +1132,7 @@ function liveViewModel(){
   if(!liveVM) return {cars:[],title:FEEDS[source].name+' en direct',clock:'–',remain:'',flag:'En attente du flux',fk:'c',yellow:false,log:lstate.log,hist:[],tyreKnown:false,eLabel:'Relais (estimé)'};
   const vm=buildLiveVM(liveVM.cars.map(c=>lstate.cars[c.n].row).filter(Boolean).sort((a,b)=>a.pos-b.pos));
   const rem=Math.max(0,lstate.rem-(now-lstate.remAt));
-  return {neut:vm.neut,cars:vm.cars,title:lstate.session+' · '+FEEDS[source].name,clock:lstate.elapsed?fmtT(lstate.elapsed+(flagKind(lstate.flag)==='c'?0:now-lstate.remAt)):fmtT(rem),remain:lstate.elapsed?'restant '+fmtT(rem):'restant',flag:flagFr(lstate.flag),fk:flagKind(lstate.flag),yellow:flagKind(lstate.flag)==='y',log:lstate.log,hist:lstate.hist,tyreKnown:false,eLabel:'Relais (estimé)',loss:vm.loss,fcyLoss:vm.fcyLoss};
+  return {wx:lstate.wx,neut:vm.neut,cars:vm.cars,title:lstate.session+' · '+FEEDS[source].name,clock:lstate.elapsed?fmtT(lstate.elapsed+(flagKind(lstate.flag)==='c'?0:now-lstate.remAt)):fmtT(rem),remain:lstate.elapsed?'restant '+fmtT(rem):'restant',flag:flagFr(lstate.flag),fk:flagKind(lstate.flag),yellow:flagKind(lstate.flag)==='y',log:lstate.log,hist:lstate.hist,tyreKnown:false,eLabel:'Relais (estimé)',loss:vm.loss,fcyLoss:vm.fcyLoss};
 }
 
 // ================= Rendu =================
@@ -1302,6 +1303,7 @@ function renderStrip(vm){
   const lead=[...vm.cars].sort((a,b)=>a.tPos-b.tPos)[0],sl=[...vm.cars].sort((a,b)=>a.sPos-b.sPos)[0];
   const mine=vm.cars.filter(c=>favs.has(c.n)).sort((a,b)=>a.tPos-b.tPos).slice(0,3);
   let h='<span class="flag'+(vm.fk?' '+vm.fk:'')+'">'+esc(vm.flag)+'</span><span class="it"><b>'+esc(vm.remain.replace('restant ','')||'–')+'</b><span class="note">restant</span></span><span class="it note">'+esc(vm.clock)+' écoulé</span>';
+  h+=wxChip(vm.wx);
   if(lead)h+='<span class="it"><span class="note">En tête</span>'+sw(lead,null,40)+'</span>';
   if(sl&&lead&&sl.n!==lead.n)h+='<span class="it"><span class="note">Vrai leader</span>'+sw(sl,null,40)+'</span>';
   h+=mine.map(c=>'<span class="it">★ '+sw(c,null,40)+' P'+c.tPos+' → '+c.sPos+(c.inPit?' · stand':c.unk?'':' · arrêt '+(c.lapsLeft<=2?'imminent':'dans '+Math.max(0,Math.floor(c.lapsLeft)-2)+' t.'))+'</span>').join('');
@@ -1345,7 +1347,7 @@ function renderLiveBox(){
   box.classList.toggle('on',source!=='demo');
   $('#srcNote').textContent=source==='demo'?'Démo : le plateau 2027 est réel, les rythmes, arrêts et neutralisations sont simulés. Passez sur « Direct IMSA » ou « Direct WEC » pendant une course.':'Direct : données du chronométrage officiel, mises à jour toutes les 5 secondes. L\'énergie n\'est pas publiée : elle est estimée à partir des tours parcourus depuis le dernier arrêt. Si vous rejoignez une course en cours, chaque voiture devient lisible après son premier arrêt observé.';
   if(source==='demo'){box.dataset.mode='';return}
-  if(RP&&RP.on){if(box.dataset.mode!=='replay'){box.dataset.mode='replay';$('#liveBtns').innerHTML=''}rpBox();$('#srcNote').textContent='Rejeu : vraie course 2026, données officielles IMSA tour par tour (temps, pilote au volant, arrêts, neutralisations). Les pneus ne sont pas publiés.';return}
+  if(RP&&RP.on){if(box.dataset.mode!=='replay'){box.dataset.mode='replay';$('#liveBtns').innerHTML=''}rpBox();rpIndex();$('#srcNote').textContent='Rejeu : vraie course, données officielles tour par tour (temps, pilote au volant, arrêts, neutralisations). Les pneus ne sont pas publiés.';return}
   if(!canLive()){
     if(box.dataset.mode==='install')return;box.dataset.mode='install';
     msg.innerHTML='<b>Le direct fonctionne dans l\'application de bureau.</b> Une page web n\'a pas le droit de lire les sites de chronométrage ; installée depuis l\'application Claude pour ordinateur, cette page interroge elle-même le chronométrage officiel toutes les 5 secondes.';
@@ -1361,6 +1363,21 @@ function renderLiveBox(){
   msg.innerHTML=lstate.err?'<span class="err">'+esc(lstate.err)+'</span> · nouvel essai automatique'+(lstate.okAt?' · dernières données il y a '+Math.round(now-lstate.okAt)+' s':''):(lstate.okAt?(qKind(lstate.session)!=='race'?'<b>Séance de '+qKindFr[qKind(lstate.session)].toLowerCase()+' en cours :</b> <a href="#qualifs">ouvrez l\'onglet Qualifs</a> pour la ligne de coupure et les écarts. ':'')+'<span class="ok">En direct</span> · mis à jour il y a <b>'+Math.round(now-lstate.okAt)+' s</b> · '+n+' voitures'+(lstate.trackName?' · '+esc(lstate.trackName):'')+' · arrêt ≈ <b>'+lstate.lossUsed+' s</b> '+(lstate.lossAuto?'(mesuré, '+lstate.losses.length+' arrêts)':'(valeur du circuit)')+' · relais ≈ <b>'+lstate.stintUsed+' tours</b> '+(lstate.stintAuto?'(mesuré)':'(valeur du circuit)'):'Connexion…');
   if(!$('#stopLive')){btns.innerHTML='<button id="stopLive">Arrêter le direct</button>';$('#stopLive').onclick=stopLive}
 }
+// ================= Météo et historique des circuits =================
+// histo.json : 61 courses IMSA/WEC 2023-2026 (données de tours publiques) : vainqueurs, neutralisations, relais, météo, rythme des marques.
+let HISTO=null,histoP=null;
+function loadHisto(){if(HISTO)return Promise.resolve(HISTO);if(histoP)return histoP;
+  histoP=(async()=>{try{const u='histo.json';HISTO=canDesk()?JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/'+u,UA_APP)):await fetch((STANDALONE?'':'https://ledeclement-collab.github.io/mur-des-stands/')+u,{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){HISTO=null}histoP=null;return HISTO})();return histoP}
+function trackKeyOf(name){const t=TRACKS.find(t=>t[2].test(name||''));if(t)return t[0];if(/mosport|canadian tire|ctmp/i.test(name||''))return 'ctmp';if(/portim|algarve/i.test(name||''))return 'portimao';return null}
+const RAINC=[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99];
+async function meteo(lat,lon,q){const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&'+q+'&timezone=auto';return canDesk()?JSON.parse(await fetchText(u,UA_APP)):await fetch(u).then(r=>r.ok?r.json():null)}
+// direct : météo autour du circuit (Open-Meteo), relue toutes les 10 min
+const WXL={key:'',at:0};
+async function wxLive(){const t=trackNow();const k=t?t[0]:null;if(!k||(WXL.key===k&&Date.now()-WXL.at<600e3))return;WXL.key=k;WXL.at=Date.now();
+  const H=(await loadHisto()||{})[k];if(!H)return;
+  try{const d=await meteo(H.lat,H.lon,'current=temperature_2m%2Cprecipitation%2Cweather_code&hourly=precipitation_probability&forecast_hours=3');if(!d)return;const c=d.current||{},pp=(d.hourly&&d.hourly.precipitation_probability)||[];
+    lstate.wx={air:c.temperature_2m,track:null,rain:(c.precipitation||0)>.1||RAINC.includes(c.weather_code),p2h:pp.length?Math.max(...pp.slice(0,3)):null,src:'prévision'}}catch(e){}}
+const wxChip=w=>!w||w.air==null?'':'<span class="it" title="'+(w.src==='relevé'?'Relevé officiel du circuit':'Météo autour du circuit (Open-Meteo)')+'">'+(w.rain?'🌧':w.p2h>=50?'🌦':'☀')+' '+Math.round(w.air)+'°'+(w.track!=null?' <span class="note">piste</span> '+Math.round(w.track)+'°':'')+(w.rain?' <b>pluie</b>':'')+'</span>';
 // Le vrai classement : deux colonnes (piste / réel) reliées par une ligne par voiture
 function renderSlope(vm){
   const s=$('#slopeSvg'),box=$('#slopeBox');const W=box.clientWidth;if(!W)return;
@@ -1414,6 +1431,8 @@ function renderWatch(vm){
   const T=[...C].sort((a,b)=>a.tPos-b.tPos),S=[...C].sort((a,b)=>a.sPos-b.sPos),out=[];
   const tag=c=>'<b>#'+esc(c.n)+'</b>';
   if(vm.yellow&&vm.neut){out.push(['🟨',vm.neut.kind==='fcy'?'FCY : stands fermés, écarts gardés. Le vrai classement bouge peu.':vm.neut.pitsOpen?'Voiture de sécurité, stands ouverts : un arrêt coûte ≈ '+(vm.fcyLoss||30)+' s au lieu de ≈ '+Math.round(vm.loss||70)+' s. Celles dont la fenêtre approche vont rentrer.':'Voiture de sécurité, stands fermés : les écarts s\'effacent, pas les arrêts à faire.'])}
+  const W=vm.wx;if(W&&W.rain)out.push(['🌧','Il pleut'+(W.track!=null?' (piste à '+Math.round(W.track)+'°)':'')+' : les arrêts pour pneus pluie rebattent les cartes, le vrai classement est moins sûr.']);
+  else if(W&&W.p2h>=40)out.push(['🌦','Risque de pluie '+W.p2h+' % d\'ici 2 h : les équipes peuvent avancer un arrêt pour mettre des pneus pluie.']);
   if(S[0]&&T[0]&&S[0].n!==T[0].n){const a=S[0],b=T[0];out.push(['👑',tag(a)+' est le vrai leader, '+a.tPos+(a.tPos>1?'e':'er')+' en piste : '+(b.owe>a.owe?tag(b)+' doit encore s\'arrêter une fois de plus.':'son retard sera comblé aux arrêts.')])}
   const pits=C.filter(c=>!c.inPit&&!c.unk&&!(c.remT>60&&c.need<=.001)).sort((a,b)=>a.lapsLeft-b.lapsLeft);
   if(pits[0]){const c=pits[0],l=Math.floor(c.lapsLeft);out.push(['⛽',l<=2?tag(c)+' doit s\'arrêter maintenant (fenêtre ouverte).':'Prochain arrêt : '+tag(c)+' dans '+(l-2)+' tour'+(l-2>1?'s':'')+' (≈ '+Math.max(1,Math.round((l-2)*c.pace/60))+' min).'])}
@@ -1650,7 +1669,7 @@ function renderSeason(){
   $('#sSrc').textContent=st?(CH.live[sSer]?'Classement relu sur Wikipédia à l\'ouverture de l\'app':'Classement de la mise à jour quotidienne')+' · '+done+' manche'+(done>1?'s':'')+' courue'+(done>1?'s':'')+' sur '+cal.length:'Avant-saison : le classement apparaîtra ici dès la première course.';
   const nx=cal.findIndex(r=>dayDiff(r[1])>=0);
   $('#sNext').innerHTML=nx>=0?'<div><span><strong>'+esc(cal[nx][0])+'</strong>Manche '+(nx+1)+' sur '+cal.length+' · '+fd(cal[nx][1])+'</span><b>'+(dayDiff(cal[nx][1])===0?'Aujourd\'hui':'J−'+dayDiff(cal[nx][1]))+'</b></div>':'<div><span><strong>Saison terminée</strong></span></div>';
-  try{$('#sProg').innerHTML=nx>=0?progHTML(sSer,cal[nx][0],cal[nx][1]):''}catch(e){}
+  try{$('#sProg').innerHTML=nx>=0?'<button class="pri" data-race="'+sSer+':'+season+':'+(nx+1)+'" style="margin:4px 0 8px">Avant-course : '+esc(cal[nx][0])+' →</button>'+progHTML(sSer,cal[nx][0],cal[nx][1]):''}catch(e){}
   const remain=cal.slice(done).reduce((a,r)=>a+roundPts(sSer,r[0]),0);
   // pilotes
   const rounds=st?st.rounds:cal.map(r=>r[0].replace(/^(\d+ Heures (de |du |d')?|Rolex 24 at )/i,'').slice(0,3).toUpperCase());
@@ -2091,7 +2110,49 @@ function openRace(ser,season,rnd){
   if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
   $('#cdBody').scrollTop=0;return true;
 }
-document.addEventListener('click',e=>{const t=e.composedPath().find(el=>el.dataset&&el.dataset.race);if(!t||e.target.closest('[data-sheet],[data-pilot],a'))return;const [ser,season,rnd]=t.dataset.race.split(':');if(openRace(ser,season,+rnd))e.preventDefault()});
+// ================= Fiche avant-course (course à venir) =================
+async function openPreRace(ser,season,rnd){
+  const cal=qCal(ser,season)[rnd-1];if(!cal)return false;
+  const imsa=ser==='imsa',iso=cal.iso||null,dd=iso?dayDiff(iso):null,tk=trackKeyOf(cal.name);
+  const dlg=$('#carDlg');
+  const show=h=>{$('#cdBody').innerHTML=h;$('#cdClose').onclick=()=>dlg.close();if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+  let h='<div class="cdHead"><h2 id="cdTitle" style="margin:0;font-size:24px">'+esc(cal.name)+' · '+(imsa?'IMSA GTP':'WEC Hypercar')+'</h2><button id="cdClose" aria-label="Fermer">Fermer</button></div>';
+  h+='<p class="note" style="margin:0 0 10px">Avant-course · '+esc(cal.date||'')+(dd!=null&&dd>=0?' · <b>'+(dd===0?'aujourd\'hui':'J−'+dd)+'</b>':'')+'</p>';
+  show(h+'<p class="note">Chargement de l\'historique du circuit…</p>');
+  const H=(await loadHisto()||{})[tk]||null,past=H?H[ser]||[]:[];
+  // météo prévue (Open-Meteo, jusqu'à 16 jours avant)
+  let wxh='<p class="note">Prévisions météo disponibles 16 jours avant la course.</p>';
+  if(H&&iso&&dd!=null&&dd>=0&&dd<=15){try{const d=await meteo(H.lat,H.lon,'daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Cweather_code&start_date='+iso+'&end_date='+iso);const D=d&&d.daily;
+    if(D&&D.time&&D.time.length){const p=D.precipitation_probability_max[0],tx=D.temperature_2m_max[0],tn=D.temperature_2m_min[0];
+      wxh='<div class="qfacts"><div><span class="note">Ciel</span><b>'+(RAINC.includes(D.weather_code[0])||p>=60?'🌧 pluie probable':p>=30?'🌦 averses possibles':'☀ sec')+'</b>le jour de la course</div><div><span class="note">Température</span><b>'+Math.round(tn)+'° → '+Math.round(tx)+'°</b>air, min et max</div><div><span class="note">Risque de pluie</span><b>'+p+' %</b>sur la journée</div></div>'+(p>=40?'<p class="note">Pluie possible : les pneus pluie et le moment de les mettre peuvent décider de la course. Le Direct le signalera dans « À surveiller ».</p>':'')}}catch(e){}}
+  h+='<h3 style="margin:10px 0 6px">Météo prévue</h3>'+wxh;
+  // pronostic : power ranking de la saison + rythme des marques ici les années passées
+  const lap=(TRACKS.find(t=>t[0]===tk)||[])[3]||100;
+  const hist={};past.slice(0,3).forEach((r,i)=>{const w=[1,.6,.35][i];(r.pace||[]).forEach(([m,d])=>{const o=(hist[m]=hist[m]||{s:0,w:0});o.s+=w*100*d/lap;o.w+=w})});
+  let B=[];try{B=blended(ser,season)}catch(e){}
+  const mks=[...new Set([...B.map(b=>b.m),...Object.keys(hist)])];
+  const pr=mks.map(m=>{const b=B.find(x=>x.m===m),t=hist[m];const bx=b?b.x:null,tx=t?t.s/t.w:null;return {m,x:bx!=null&&tx!=null?.6*bx+.4*tx:bx!=null?bx:tx+.3,bx,tx}}).filter(r=>r.x!=null).sort((a,b)=>a.x-b.x);
+  if(pr.length){const top=pr.slice(0,3),out=pr.slice(3).sort((a,b)=>(a.tx??9)-(b.tx??9))[0];
+    h+='<h3 style="margin:16px 0 6px">Pronostic</h3><ol class="moves">'+top.map((r,i)=>'<li><b>'+esc(mkName(r.m))+'</b> · '+(r.bx!=null?'rythme de la saison '+(r.bx<.05?'le meilleur':'+'+r.bx.toFixed(2).replace('.',',')+' %'):'nouvelle marque')+(r.tx!=null?', ici les années passées '+(r.tx<.05?'la plus rapide':'+'+r.tx.toFixed(2).replace('.',',')+' %'):', pas d\'historique ici')+'</li>').join('')+'</ol>'
+      +(out&&out.tx!=null&&out.tx<.4?'<p class="note">Outsider : <b>'+esc(mkName(out.m))+'</b>, souvent rapide sur ce circuit (+'+out.tx.toFixed(2).replace('.',',')+' % seulement).</p>':'')
+      +'<p class="note">Écarts en % d\'un tour. 60 % power ranking de la saison (avec la BoP), 40 % rythme de course des marques ici les trois dernières années. La BoP de la course peut tout changer.</p>'}
+  // ce que dit l'histoire du circuit
+  if(past.length){const n=past.length,fc=past.reduce((a,r)=>a+r.fcy,0)/n,fm=past.reduce((a,r)=>a+r.fcyMin,0)/n,st=past.filter(r=>r.stint).map(r=>r.stint),hrs=past[0].h;
+    const stm=st.length?Math.round(st.reduce((a,b)=>a+b,0)/st.length):null,stops=stm?Math.max(0,Math.round(hrs*60/stm)-1):null;
+    const tr=past.filter(r=>r.wx&&r.wx.track!=null),rain=past.filter(r=>r.wx&&r.wx.rain>0).length;
+    h+='<h3 style="margin:16px 0 6px">Ce qu\'il faut savoir</h3><ul class="moves">'
+      +'<li><b>'+fc.toFixed(1).replace('.',',')+' neutralisations</b> par course en moyenne ici (≈ '+Math.round(fm)+' min au total)'+(fc>=6?' : course à rebondissements, une voiture de sécurité au bon moment peut tout changer.':fc<=2?' : course plutôt fluide, la stratégie et le rythme décident.':'.')+'</li>'
+      +(stm?'<li>Relais d\'environ <b>'+stm+' min</b> : ≈ '+stops+' arrêts par voiture sur '+String(hrs).replace('.',',')+' h.</li>':'')
+      +(tr.length?'<li>Piste à <b>'+Math.round(tr.reduce((a,r)=>a+r.wx.track,0)/tr.length)+'°</b> en moyenne (jusqu\'à '+Math.max(...tr.map(r=>r.wx.trackMax))+'°)'+(rain?', pluie sur '+rain+' des '+n+' dernières éditions.':', sans pluie ces dernières années.')+'</li>':'')
+      +'</ul>';
+    h+='<h3 style="margin:16px 0 6px">Les éditions passées</h3><div class="scroll"><table><thead><tr><th class="n">Année</th><th>Vainqueur</th><th>Podium</th><th class="n">Neutra.</th><th class="n">Relais</th><th class="n">Piste</th></tr></thead><tbody>'
+      +past.map(r=>'<tr><td class="n"><b>'+r.y+'</b></td><td><span class="mkdot" style="background:'+colOf(r.win.mk)+'"></span>#'+esc(r.win.n)+' '+esc(mkName(r.win.mk))+'<br><span class="note">'+esc(r.win.team)+'</span></td><td class="note">'+r.pod.slice(1).map(p=>'#'+esc(p.n)+' '+esc(mkName(p.mk))).join(', ')+'</td><td class="n">'+r.fcy+'</td><td class="n">'+(r.stint?r.stint+' min':'–')+'</td><td class="n">'+(r.wx&&r.wx.track!=null?Math.round(r.wx.track)+'°'+(r.wx.rain?' 🌧':''):'–')+'</td></tr>').join('')+'</tbody></table></div>'
+      +'<p class="note">Source : chronométrage officiel tour par tour (données publiques rassemblées par tobi/imsa_data). Rejouez ces courses dans Course en direct → Rejeu.</p>'}
+  else h+='<p class="note" style="margin-top:14px">Pas d\'historique Hypercar/GTP sur ce circuit dans nos données (première visite ou circuit nouveau).</p>';
+  try{if(iso)h+='<h3 style="margin:16px 0 6px">Programme</h3>'+progHTML(ser,cal.name,iso)}catch(e){}
+  show(h);$('#cdBody').scrollTop=0;return true;
+}
+document.addEventListener('click',e=>{const t=e.composedPath().find(el=>el.dataset&&el.dataset.race);if(!t||e.target.closest('[data-sheet],[data-pilot],a'))return;const [ser,season,rnd]=t.dataset.race.split(':');if(openRace(ser,season,+rnd)){e.preventDefault();return}if(qCal(ser,season)[+rnd-1]){e.preventDefault();openPreRace(ser,season,+rnd)}});
 // ================= Notifications (point 2) =================
 const PUSH_TYPES=[['seance','Rappel 30 min avant les qualifs et la course (WEC), début des séances (IMSA)',true],['pole','Fin des qualifs et pole position',true],['course','Départ et vainqueur de chaque course',true],['rouge','Drapeaux rouges',true],['neutra','Neutralisations en course (FCY, voiture de sécurité)',false],['favori','Voitures suivies ★ : arrêts aux stands et prise de la tête',true],['infos','Infos importantes : constructeurs, calendrier, règlement',true]];
 const relayBase=()=>String(WEC_RELAY||'').replace(/\/wec\/?$/,'');
@@ -2206,6 +2267,14 @@ $('#bYears').addEventListener('click',e=>{const b=e.target.closest('[data-by]');
 $('#bMode').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b){bMode=b.dataset.bm;renderBop()}});
 
 // ================= Rejeu de vraies courses (chronométrage officiel tour par tour) =================
+// Liste des rejeux : 2026 d'abord, puis les courses IMSA et WEC 2023-2025 (données de tours publiques)
+let RPI=null;
+function rpOptions(){
+  if(!RPI)return REPLAYS.map(r=>'<option value="'+r[0]+'"'+(r[0]===RP.key?' selected':'')+'>'+esc(r[1])+' 2026</option>').join('');
+  const G={};RPI.forEach(r=>{const g=r.season+' · '+(r.ser==='wec'?'WEC Hypercar':'IMSA GTP');(G[g]=G[g]||[]).push(r)});
+  return Object.entries(G).map(([g,L])=>'<optgroup label="'+esc(g)+'">'+L.map(r=>'<option value="'+esc(r.key)+'"'+(r.key===RP.key?' selected':'')+'>'+esc(r.name)+' '+r.season+' ('+r.h+' h)</option>').join('')+'</optgroup>').join('');
+}
+async function rpIndex(){if(RPI)return;try{const u='replay/index.json';const d=canDesk()?JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/'+u,UA_APP)):await fetch((STANDALONE?'':'https://ledeclement-collab.github.io/mur-des-stands/')+u,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(Array.isArray(d)&&d.length){RPI=d;const sel=$('#rpSel');if(sel)sel.innerHTML=rpOptions()}}catch(e){}}
 const REPLAYS=[['sebring','12 Heures de Sebring'],['daytona','Rolex 24 at Daytona'],['petit','Petit Le Mans (10 h)'],['glen','6 Heures de Watkins Glen'],['longbeach','Grand Prix de Long Beach (1 h 40)']];
 async function rpLoad(key){let d=null;
   try{if(canDesk())d=JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/replay/'+key+'.json',UA_APP));
@@ -2221,9 +2290,10 @@ function rpRead(){const D=RP.data,t=RP.t;
   const lead=st[0],lp=lead.last||100;
   const rows=st.map((s,i)=>{let gap='0';if(i&&s.k){const g=s.cross-lead.c.end[s.k-1];const down=Math.floor(g/lp);gap=lead.k-s.k>=1&&down>=1?down+' L':g.toFixed(3)}else if(i)gap='';
     return {n:s.c.n,cls:'GTP',pos:i+1,laps:s.k,gap,last:s.last,best:s.best||null,pits:s.pits,comp:'',inPit:s.inPit,driver:s.driver,model:s.c.veh,team:s.c.team}});
-  const done=t>=D.dur,fz=D.fcy.find(f=>f[0]<=t&&t<f[1]);
+  const done=t>=D.dur,fz=D.fcy.find(f=>f[0]<=t&&t<f[1]);let w=null;for(const x of (D.wx||[])){if(x[0]<=t)w=x;else break}
+  const wx=w?{air:w[1],track:w[2],rain:!!w[3],src:'relevé'}:null;
   // WEC : FCY (80 km/h) ou voiture de sécurité ; IMSA : la FCY est une voiture de sécurité
-  return {rows,ser:D.ser||'imsa',session:D.name+' 2026 · Course',flag:done?'Checkered':fz?((D.ser==='wec'&&fz[2]==='sc')?'SC':'FCY'):'Green',remaining:Math.max(0,D.dur-t),elapsed:Math.min(t,D.dur),key:'replay-'+D.key};
+  return {rows,wx,ser:D.ser||'imsa',session:(D.title||D.name)+' '+(D.season||2026)+' · Course',flag:done?'Checkered':fz?((D.ser==='wec'&&fz[2]==='sc')?'SC':'FCY'):'Green',remaining:Math.max(0,D.dur-t),elapsed:Math.min(t,D.dur),key:'replay-'+D.key};
 }
 function rpSeek(t){const D=RP.data;if(!D)return;t=Math.max(30,Math.min(t,D.dur+120));
   resetLive('replay-'+D.key);liveVM=null;prevPos={};
@@ -2234,8 +2304,8 @@ function rpSeek(t){const D=RP.data;if(!D)return;t=Math.max(30,Math.min(t,D.dur+1
 async function rpStart(key){
   stopLive();RP.on=true;RP.playing=false;RP.data=null;source='imsa';RP.key=key;store.set('mds-rp',key);selN=null;prevPos={};liveVM=null;resetLive('replay-'+key);lstate.err='';
   $('#liveMsg').innerHTML='Chargement du rejeu…';
-  try{RP.data=await rpLoad(key)}catch(e){lstate.err=String(e.message||e);$('#liveMsg').innerHTML='<span class="err">'+esc(lstate.err)+'</span>';return}
-  RP.base=Date.now()/1000;live=true;RP.t=30;RP.snap=null;RP.verdict=null;ingest(rpRead());addLive('Rejeu : '+RP.data.name+' 2026, départ');RP.playing=true;rpLast=performance.now();render();
+  try{RP.data=await rpLoad(key);source=RP.data.ser==='wec'?'wec':'imsa'}catch(e){lstate.err=String(e.message||e);$('#liveMsg').innerHTML='<span class="err">'+esc(lstate.err)+'</span>';return}
+  RP.base=Date.now()/1000;live=true;RP.t=30;RP.snap=null;RP.verdict=null;ingest(rpRead());addLive('Rejeu : '+(RP.data.title||RP.data.name)+' '+(RP.data.season||2026)+', départ');RP.playing=true;rpLast=performance.now();render();
 }
 function rpStop(){RP.on=false;RP.playing=false;RP.data=null}
 // Bilan de précision : le classement stratégique pris juste après la dernière neutralisation, comparé à l'arrivée
@@ -2277,7 +2347,7 @@ setInterval(()=>{const nowR=performance.now(),dt=Math.min(1,(nowR-rpLast)/1000);
 },400);
 function rpBox(){
   const msg=$('#liveMsg'),btns=$('#liveBtns'),D=RP.data;
-  if(!$('#rpSel')){btns.innerHTML='<select id="rpSel" aria-label="Course à rejouer">'+REPLAYS.map(r=>'<option value="'+r[0]+'">'+esc(r[1])+' 2026</option>').join('')+'</select><button class="pri" id="rpPlay">Pause</button><div class="seg" role="group" aria-label="Vitesse du rejeu" id="rpSp">'+[10,60,240,600].map(v=>'<button data-rsp="'+v+'">×'+v+'</button>').join('')+'</div><label class="rpseek">Aller à <input type="range" id="rpSeek" min="0" max="1000" value="0" aria-label="Moment de la course"> <span id="rpPos"></span></label>';
+  if(!$('#rpSel')){btns.innerHTML='<select id="rpSel" aria-label="Course à rejouer">'+rpOptions()+'</select><button class="pri" id="rpPlay">Pause</button><div class="seg" role="group" aria-label="Vitesse du rejeu" id="rpSp">'+[10,60,240,600].map(v=>'<button data-rsp="'+v+'">×'+v+'</button>').join('')+'</div><label class="rpseek">Aller à <input type="range" id="rpSeek" min="0" max="1000" value="0" aria-label="Moment de la course"> <span id="rpPos"></span></label>';
     $('#rpSel').value=RP.key;
     $('#rpSel').onchange=e=>rpStart(e.target.value);
     $('#rpPlay').onclick=()=>{if(!RP.data)return;if(RP.t>=RP.data.dur+120){rpSeek(30)}RP.playing=!RP.playing;rpLast=performance.now();rpBox()};

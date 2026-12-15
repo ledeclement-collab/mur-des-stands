@@ -1,5 +1,3 @@
-# Courses historiques : données de tours Al Kamel du dépôt public tobi/imsa_data (IMSA GTP et WEC Hypercar 2023-2026)
-# usage : python3 convertir_courses.py <dossier data du dépôt> <dossier de sortie des replays>
 # Convertit les tours Al Kamel (dépôt tobi/imsa_data) en replays au format de l'appli
 import csv,json,sys,pathlib,re,glob,os
 D=pathlib.Path(sys.argv[1]);OUT=pathlib.Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
