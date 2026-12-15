@@ -73,6 +73,19 @@ button:disabled{opacity:.45;cursor:default}
 .track{position:relative;height:220px;transition:height .2s;border-radius:12px;background:var(--asph);overflow:hidden}
 .track svg{position:absolute;inset:0;width:100%;height:100%}
 .note{font-size:14px;color:var(--mut)}
+.lt{display:flex;gap:4px;margin:14px 0 0;border-bottom:2px solid var(--ink);overflow-x:auto}
+.lt button{font:inherit;font-weight:700;font-size:15px;border:0;background:none;padding:10px 14px;border-radius:10px 10px 0 0;color:#5b6168;cursor:pointer;white-space:nowrap}
+.lt button[aria-selected=true]{background:var(--ink);color:#fff}
+.slope{background:var(--asph);border-radius:14px;padding:6px 0 10px;overflow:hidden}
+.slope svg{display:block;width:100%}
+.slope text{font-family:Barlow,system-ui,sans-serif}
+.slopeKey{margin:8px 2px 0}
+.watch{display:grid;gap:10px;margin-top:14px}
+.watch .w{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35}
+.watch .w i{font-style:normal;font-size:22px;text-align:center}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.strip{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+@media(max-width:700px){.cols2{grid-template-columns:minmax(0,1fr)}.watch .w{font-size:15px}}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:18px;align-items:start}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -312,7 +325,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 11h16</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 11h32</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -353,26 +366,40 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
     </div>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="track" id="track"><svg id="trackSvg" role="img" aria-label="Règle des écarts : chaque voiture placée selon son retard sur le leader ; voitures au stand et à un tour ou plus en bas"></svg></div>
-  <p class="note" id="srcNote"></p>
-
+  <div class="lt" role="tablist" aria-label="Affichage du direct">
+    <button role="tab" data-lt="vrai">Vrai classement</button><button role="tab" data-lt="tab">Tableau</button><button role="tab" data-lt="ecarts">Écarts</button><button role="tab" data-lt="journal">Journal</button>
+  </div>
   <div class="grid">
     <div>
-      <div class="tools"><h2 style="margin:0">Classement piste et stratégique</h2>
+      <div data-lp="vrai">
+        <div class="slope" id="slopeBox"><svg id="slopeSvg" role="img" aria-label="Le vrai classement : à gauche l'ordre en piste, à droite le classement une fois les arrêts à venir comptés ; une ligne qui monte est une voiture mieux placée qu'elle n'en a l'air"></svg></div>
+        <p class="note slopeKey">À gauche, l'ordre en piste. À droite, le <b>vrai classement</b> une fois comptés les arrêts qui restent. Une ligne qui <b style="color:var(--good)">monte</b> : mieux placée qu'il n'y paraît. Touchez une voiture pour sa fiche.</p>
+        <div class="watch" id="watch"></div>
+      </div>
+      <div data-lp="tab" hidden>
+        <div class="tools"><h2 style="margin:0">Classement piste et stratégique</h2>
         <div class="seg" role="group" aria-label="Affichage" id="viewSeg"><button data-view="simple">Vue simple</button><button data-view="full">Vue complète</button></div></div>
-      <div class="scroll"><table id="tbl"><thead><tr>
+        <div class="scroll"><table id="tbl"><thead><tr>
         <th><span class="note" title="Favoris">★</span></th><th class="n">Piste</th><th class="n" title="Classement corrigé des arrêts restants et du rythme">Strat.</th><th>Voiture</th><th class="n d">Tours</th><th class="n">Écart</th><th class="n d" title="Écart avec la voiture devant en piste">Interv.</th><th class="n d">Dernier</th><th class="n d" title="Médiane des tours propres récents (hors stands et drapeaux jaunes)">Rythme</th><th class="n d" title="Perte ou gain de temps par tour au fil du relais">Dégr.</th><th id="thE" class="m">Relais</th><th class="n d" id="thT">Pneus</th><th class="n d">Arrêts</th><th class="n m" title="Arrêts encore nécessaires jusqu'à l'arrivée">À faire</th><th class="n" title="Écart corrigé avec le premier du classement stratégique, avec sa marge d'erreur">Écart réel</th>
       </tr></thead><tbody id="tb"></tbody></table></div>
       <p class="note">Strat. = position corrigée : écart en piste, plus le temps des arrêts qui restent à faire (selon l'énergie encore à bord et la longueur de relais de chaque voiture), plus l'effet du rythme et de l'usure des pneus sur les deux prochains relais. La marge ± dit à quel point le calcul est sûr. Touchez ☆ pour suivre une voiture, touchez une ligne pour son détail. <span class="fl">Violet</span> = meilleur tour, <span class="pb">vert</span> = record personnel.</p>
-      <h3>Écart réel, tour après tour</h3>
-      <div class="fig" id="gapFig"><svg id="gapSvg" role="img" aria-label="Écart corrigé des six premières voitures du classement stratégique"></svg></div>
-      <div class="legend" id="gapLeg"></div>
+      </div>
+      <div data-lp="ecarts" hidden>
+        <h3 style="margin-top:0">Sur la piste</h3>
+        <div class="track" id="track"><svg id="trackSvg" role="img" aria-label="Règle des écarts : chaque voiture placée selon son retard sur le leader ; voitures au stand et à un tour ou plus en bas"></svg></div>
+        <p class="note" id="srcNote"></p>
+        <h3>Écart réel, tour après tour</h3>
+        <div class="fig" id="gapFig"><svg id="gapSvg" role="img" aria-label="Écart corrigé des six premières voitures du classement stratégique"></svg></div>
+        <div class="legend" id="gapLeg"></div>
+      </div>
+      <div data-lp="journal" hidden>
+        <div class="cols2"><div class="panel"><h3>Prochains arrêts</h3><ul class="pw" id="pitw"></ul></div>
+        <div class="panel"><h3>Duels stratégiques</h3><div id="duels"></div></div></div>
+        <div class="panel" style="margin-top:16px"><h3>Journal de course</h3><ul class="log" id="log"></ul></div>
+      </div>
     </div>
     <aside>
       <div class="panel" id="focus"></div>
-      <div class="panel" style="margin-top:16px"><h3>Prochains arrêts</h3><ul class="pw" id="pitw"></ul></div>
-      <div class="panel" style="margin-top:16px"><h3>Duels stratégiques</h3><div id="duels"></div></div>
-      <div class="panel" style="margin-top:16px"><h3>Journal de course</h3><ul class="log" id="log"></ul></div>
     </aside>
   </div>
 </section>
@@ -1278,9 +1305,6 @@ function renderStrip(vm){
   if(lead)h+='<span class="it"><span class="note">En tête</span>'+sw(lead,null,40)+'</span>';
   if(sl&&lead&&sl.n!==lead.n)h+='<span class="it"><span class="note">Vrai leader</span>'+sw(sl,null,40)+'</span>';
   h+=mine.map(c=>'<span class="it">★ '+sw(c,null,40)+' P'+c.tPos+' → '+c.sPos+(c.inPit?' · stand':c.unk?'':' · arrêt '+(c.lapsLeft<=2?'imminent':'dans '+Math.max(0,Math.floor(c.lapsLeft)-2)+' t.'))+'</span>').join('');
-  if(vm.yellow&&vm.neut&&vm.neut.kind==='fcy')h+='<span class="hint">FCY : stands fermés (sauf urgence), écarts gardés. Le classement stratégique ne change presque pas.</span>';
-  else if(vm.yellow&&vm.neut&&!vm.neut.pitsOpen)h+='<span class="hint">Neutralisation courte : stands fermés. Les écarts vont s\'effacer, pas les arrêts qu\'il reste à faire.</span>';
-  else if(vm.yellow&&vm.fcyLoss&&vm.loss)h+='<span class="hint">Voiture de sécurité, stands ouverts : s\'arrêter maintenant coûte ≈ '+vm.fcyLoss+' s au lieu de ≈ '+Math.round(vm.loss)+' s (mesuré sur 61 courses). Les voitures dont la fenêtre est proche ont intérêt à rentrer ; celles qui restent en piste gagnent des places pour l\'instant.</span>';
   $('#strip').innerHTML=h;
 }
 function renderPitWindows(vm){
@@ -1337,12 +1361,66 @@ function renderLiveBox(){
   msg.innerHTML=lstate.err?'<span class="err">'+esc(lstate.err)+'</span> · nouvel essai automatique'+(lstate.okAt?' · dernières données il y a '+Math.round(now-lstate.okAt)+' s':''):(lstate.okAt?(qKind(lstate.session)!=='race'?'<b>Séance de '+qKindFr[qKind(lstate.session)].toLowerCase()+' en cours :</b> <a href="#qualifs">ouvrez l\'onglet Qualifs</a> pour la ligne de coupure et les écarts. ':'')+'<span class="ok">En direct</span> · mis à jour il y a <b>'+Math.round(now-lstate.okAt)+' s</b> · '+n+' voitures'+(lstate.trackName?' · '+esc(lstate.trackName):'')+' · arrêt ≈ <b>'+lstate.lossUsed+' s</b> '+(lstate.lossAuto?'(mesuré, '+lstate.losses.length+' arrêts)':'(valeur du circuit)')+' · relais ≈ <b>'+lstate.stintUsed+' tours</b> '+(lstate.stintAuto?'(mesuré)':'(valeur du circuit)'):'Connexion…');
   if(!$('#stopLive')){btns.innerHTML='<button id="stopLive">Arrêter le direct</button>';$('#stopLive').onclick=stopLive}
 }
+// Le vrai classement : deux colonnes (piste / réel) reliées par une ligne par voiture
+function renderSlope(vm){
+  const s=$('#slopeSvg'),box=$('#slopeBox');const W=box.clientWidth;if(!W)return;
+  const cars=vm.cars;if(!cars.length){s.setAttribute('viewBox','0 0 '+W+' 90');s.innerHTML='<text x="'+W/2+'" y="50" text-anchor="middle" style="fill:#cfd3d8">En attente des voitures…</text>';s.style.height='90px';return}
+  const n=cars.length,rh=W<500?34:38,top=46,H=top+n*rh+6,cw=W<500?42:52,ch=rh-10;
+  const gw=W<500?54:80,xl=30,xr=W-(cw+8+26+gw+10),ann=xr+cw+8;
+  const yOf=p=>top+(p-1)*rh+rh/2;const sel=window.__picked?selN:null;
+  let h='';
+  if(vm.yellow)h+='<rect x="0" y="0" width="'+W+'" height="'+(top-8)+'" fill="#ffd400"/>';
+  const hc=vm.yellow?'#111':'#aab0b7';
+  h+='<text x="'+xl+'" y="26" style="fill:'+hc+';font-size:12px;font-weight:700;letter-spacing:.06em">EN PISTE</text>';
+  h+='<text x="'+(xr+cw)+'" y="26" text-anchor="end" style="fill:'+hc+';font-size:12px;font-weight:700;letter-spacing:.06em">'+(W<500?'VRAI':'VRAI CLASSEMENT')+'</text>';
+  if(vm.yellow&&vm.neut&&W>=500)h+='<text x="'+(xl+xr+cw)/2+'" y="26" text-anchor="middle" style="fill:#111;font-size:12px;font-weight:700">'+(vm.neut.kind==='fcy'?'FCY':'VOITURE DE SÉCURITÉ')+'</text>';
+  // zébrures de lignes
+  for(let p=1;p<=n;p++)if(p%2===0)h+='<rect x="0" y="'+(yOf(p)-rh/2)+'" width="'+W+'" height="'+rh+'" fill="rgba(255,255,255,.035)"/>';
+  const order=[...cars].sort((a,b)=>Math.abs(a.tPos-a.sPos)-Math.abs(b.tPos-b.sPos));
+  // lignes
+  for(const c of order){const l=livOf(curSer(),c.n,c.mk);const y1=yOf(c.tPos),y2=yOf(c.sPos),x1=xl+cw,x2=xr,mx=(x1+x2)/2,d=c.tPos-c.sPos;
+    const on=sel?sel===c.n:true;const col=d>0?'#3ddc84':d<0?'#ff5c5c':l[0];
+    h+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+col+'" stroke-width="'+(d?3.2:1.6)+'" stroke-linecap="round" opacity="'+(on?(d?1:.45):.12)+'"/>'}
+  // pastilles
+  const chip=(c,x,y,dim)=>{const l=livOf(curSer(),c.n,c.mk);const fg=lum(l[0])>.6?'#111':'#fff';const isS=sel===c.n;
+    return '<g data-n="'+esc(c.n)+'" style="cursor:pointer" opacity="'+(dim?.35:1)+'"><rect x="'+x+'" y="'+(y-ch/2)+'" width="'+cw+'" height="'+ch+'" rx="6" fill="'+l[0]+'" stroke="'+(isS?'#fff':'rgba(0,0,0,.4)')+'" stroke-width="'+(isS?2.5:1)+'"/><rect x="'+x+'" y="'+(y+ch/2-4)+'" width="'+cw+'" height="4" fill="'+l[1]+'"/><text x="'+(x+cw/2)+'" y="'+(y+5)+'" text-anchor="middle" style="fill:'+fg+';font-weight:700;font-size:14px">'+esc(c.n)+(favs.has(c.n)?'★':'')+'</text></g>'};
+  for(const c of cars){const dim=sel&&sel!==c.n;const y1=yOf(c.tPos),y2=yOf(c.sPos);
+    h+='<text x="'+(xl-6)+'" y="'+(y1+5)+'" text-anchor="end" style="fill:#7d848c;font-size:12px">'+c.tPos+'</text>';
+    h+=chip(c,xl,y1,dim)+chip(c,xr,y2,dim);
+    const d=c.tPos-c.sPos;
+    // à droite : variation de places, puis jauge du réservoir (tours avant l'arrêt)
+    const dl=d>0?'▲'+d:d<0?'▼'+(-d):'';const gx=ann+26,gy=y2-7;
+    let frac=0,lab='',gc='#8fd19e',tc='#0b0d10';
+    if(c.inPit){frac=1;lab='STAND';gc='#ffd400'}
+    else if(c.unk){frac=0;lab='?';tc='#cfd3d8'}
+    else if(c.remT>60&&c.need<=.001){frac=1;lab='✓ fin';gc='#3ddc84'}
+    else{const left=Math.max(0,Math.floor(c.lapsLeft));frac=Math.max(.04,Math.min(1,c.lapsLeft/(c.stint||1)));lab=left<=2?'ARRÊT':left-2+' t.';gc=left<=2?'#ffd400':frac<.3?'#ffb347':'#8fd19e';if(frac<.45&&left>2)tc='#fff'}
+    h+='<g opacity="'+(dim?.35:1)+'">'+(dl?'<text x="'+ann+'" y="'+(y2+5)+'" style="fill:'+(d>0?'#3ddc84':'#ff7b7b')+';font-weight:700;font-size:13px">'+dl+'</text>':'')
+      +'<rect x="'+gx+'" y="'+gy+'" width="'+gw+'" height="14" rx="4" fill="rgba(255,255,255,.12)"/><rect x="'+gx+'" y="'+gy+'" width="'+(gw*frac).toFixed(1)+'" height="14" rx="4" fill="'+gc+'"/>'
+      +'<text x="'+(gx+gw/2)+'" y="'+(gy+11)+'" text-anchor="middle" style="fill:#0b0d10;stroke:rgba(255,255,255,.85);stroke-width:3px;paint-order:stroke;font-size:11px;font-weight:700">'+esc(lab)+'</text></g>'}
+  h+='<text x="'+(ann+26+gw)+'" y="26" text-anchor="end" style="fill:'+hc+';font-size:11px;font-weight:700">RÉSERVOIR</text>';
+  s.setAttribute('viewBox','0 0 '+W+' '+H);s.style.height=H+'px';s.innerHTML=h;
+}
+// À surveiller : trois phrases au plus, les plus utiles maintenant
+function renderWatch(vm){
+  const C=vm.cars;if(!C.length){$('#watch').innerHTML='';return}
+  const T=[...C].sort((a,b)=>a.tPos-b.tPos),S=[...C].sort((a,b)=>a.sPos-b.sPos),out=[];
+  const tag=c=>'<b>#'+esc(c.n)+'</b>';
+  if(vm.yellow&&vm.neut){out.push(['🟨',vm.neut.kind==='fcy'?'FCY : stands fermés, écarts gardés. Le vrai classement bouge peu.':vm.neut.pitsOpen?'Voiture de sécurité, stands ouverts : un arrêt coûte ≈ '+(vm.fcyLoss||30)+' s au lieu de ≈ '+Math.round(vm.loss||70)+' s. Celles dont la fenêtre approche vont rentrer.':'Voiture de sécurité, stands fermés : les écarts s\'effacent, pas les arrêts à faire.'])}
+  if(S[0]&&T[0]&&S[0].n!==T[0].n){const a=S[0],b=T[0];out.push(['👑',tag(a)+' est le vrai leader, '+a.tPos+(a.tPos>1?'e':'er')+' en piste : '+(b.owe>a.owe?tag(b)+' doit encore s\'arrêter une fois de plus.':'son retard sera comblé aux arrêts.')])}
+  const pits=C.filter(c=>!c.inPit&&!c.unk&&!(c.remT>60&&c.need<=.001)).sort((a,b)=>a.lapsLeft-b.lapsLeft);
+  if(pits[0]){const c=pits[0],l=Math.floor(c.lapsLeft);out.push(['⛽',l<=2?tag(c)+' doit s\'arrêter maintenant (fenêtre ouverte).':'Prochain arrêt : '+tag(c)+' dans '+(l-2)+' tour'+(l-2>1?'s':'')+' (≈ '+Math.max(1,Math.round((l-2)*c.pace/60))+' min).'])}
+  for(let i=1;i<S.length&&out.length<3;i++){const a=S[i-1],b=S[i],d=b.gapProj-a.gapProj;if(d<6){out.push(['⚔️','Duel pour la '+a.sPos+(a.sPos>1?'e':'re')+' place : '+tag(a)+' et '+tag(b)+', '+Math.abs(d).toFixed(1).replace('.',',')+' s d\'écart réel.']);break}}
+  const fav=C.filter(c=>favs.has(c.n)).sort((a,b)=>a.sPos-b.sPos)[0];
+  if(fav&&out.length<4)out.push(['★',tag(fav)+' : '+fav.tPos+(fav.tPos>1?'e':'re')+' en piste, '+fav.sPos+(fav.sPos>1?'e':'re')+' au vrai classement.'+(fav.inPit?' Au stand.':'')]);
+  $('#watch').innerHTML=out.slice(0,4).map(([i,t])=>'<div class="w"><i aria-hidden="true">'+i+'</i><span>'+t+'</span></div>').join('');
+}
 function render(){
   const vm=source==='demo'?simVM():liveViewModel();
   $('#raceTitle').textContent=vm.title;$('#clk').textContent=vm.clock;$('#rem').textContent=vm.remain;
   const f=$('#flag');f.className='flag'+(vm.fk?' '+vm.fk:'');f.textContent=vm.flag;
   $('#thE').textContent='Relais';$('#thT').textContent=vm.tyreKnown?'Pneus':'Tours relais';
-  renderStrip(vm);renderTrack(vm);renderTable(vm);renderFocus(vm);renderGap(vm);renderPitWindows(vm);renderDuels(vm);
+  renderStrip(vm);renderSlope(vm);renderWatch(vm);renderTrack(vm);renderTable(vm);renderFocus(vm);renderGap(vm);renderPitWindows(vm);renderDuels(vm);
   $('#log').innerHTML=vm.log.slice(0,50).map(([tt,m])=>'<li><time>'+esc(tt)+'</time>'+esc(m)+'</li>').join('')||'<li class="note">Rien pour l\'instant.</li>';
   if(source!=='demo'){renderLiveBox();renderQLive()}
 }
@@ -1363,6 +1441,11 @@ $('#play').addEventListener('click',()=>{if(t>=R.h*3600){setup(R.id);running=tru
 document.querySelectorAll('[data-sp]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.sp===speed);b.addEventListener('click',()=>{speed=+b.dataset.sp;store.set('mds-speed',speed);document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
 $('#fcyBtn').addEventListener('click',()=>{if(fcy)fcyEnd=t;else startFcy(false);render()});
 $('#tb').addEventListener('pointerdown',()=>{holdUntil=performance.now()+700});
+$('#slopeSvg').addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(!g){if(window.__picked){window.__picked=false;render()}return}const same=window.__picked&&selN===g.dataset.n;window.__picked=!same;selN=same&&innerWidth<900?null:g.dataset.n;holdUntil=0;render();if(selN&&innerWidth<900)$('#focus').scrollIntoView({block:'start',behavior:'smooth'})});
+// onglets du direct
+function setLT(k){document.querySelectorAll('.lt [data-lt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lt===k)));document.querySelectorAll('[data-lp]').forEach(p=>p.hidden=p.dataset.lp!==k);store.set('mds-lt',k);render()}
+document.querySelectorAll('.lt [data-lt]').forEach(b=>b.addEventListener('click',()=>setLT(b.dataset.lt)));
+setTimeout(()=>setLT(store.get('mds-lt','vrai')),0);
 $('#trackSvg').addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(!g)return;selN=g.dataset.n;holdUntil=0;render();const tr=document.querySelector('#tb tr[data-n="'+CSS.escape(selN)+'"]');if(tr&&innerWidth<900)tr.scrollIntoView({block:'center',behavior:'smooth'})});
 $('#tb').addEventListener('click',e=>{holdUntil=0;const st=e.target.closest('[data-star]');if(st){const n=st.dataset.star;favs.has(n)?favs.delete(n):favs.add(n);store.set('mds-fav',[...favs]);render();return}
   const tr=e.target.closest('tr[data-n]');if(tr){selN=(innerWidth<900&&selN===tr.dataset.n)?null:tr.dataset.n;render()}});
@@ -2200,7 +2283,7 @@ function rpBox(){
   if(D&&!RP.seeking){$('#rpSeek').value=Math.round(1000*Math.min(1,RP.t/D.dur));$('#rpPos').textContent=fmtT(Math.min(RP.t,D.dur))+' / '+fmtT(D.dur)}
   if(!D){if(!lstate.err)msg.innerHTML='Chargement du rejeu…';return}
   if(RP.verdict){const v=RP.verdict;msg.innerHTML='<b>Bilan du classement stratégique</b> : au dernier drapeau vert ('+fmtT(v.t)+', relance après la dernière neutralisation), il avait <b>'+v.S.good+' voitures sur '+v.n+'</b> à leur place finale, écart moyen '+v.S.err.toFixed(1).replace('.',',')+' place. L\'ordre en piste au même moment : '+v.P.good+' sur '+v.n+', écart '+v.P.err.toFixed(1).replace('.',',')+'.'+(Object.keys(v.inc||{}).length?' Voitures non comptées (incident imprévisible après la relance) : '+Object.entries(v.inc).map(([n,w])=>'#'+n+' ('+w+')').join(', ')+'.':'')+' Les abandons ne comptent pas non plus. Référence sur 66 courses 2023-2026, mesurée de la même façon : 1,09 place d\'écart pour le classement stratégique, 1,05 pour l\'ordre en piste.';return}
-  msg.innerHTML='<b>Rejeu</b> de la vraie course, avec les données officielles du chronométrage IMSA tour par tour. Le classement stratégique calcule comme en direct, sans connaître la suite. Vitesse <b>×'+RP.speed+'</b> : une heure de course en '+(3600/RP.speed<60?Math.round(3600/RP.speed)+' s':fmtDur(3600/RP.speed))+'.';
+  msg.innerHTML='<b>Rejeu</b> d\'une vraie course, comme en direct, sans connaître la suite. <b>×'+RP.speed+'</b> : 1 h de course en '+(3600/RP.speed<60?Math.round(3600/RP.speed)+' s':fmtDur(3600/RP.speed))+'.';
 }
 
 // ================= Power ranking constructeurs =================
