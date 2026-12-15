@@ -9,6 +9,21 @@
   },
   {
    "date": "2026-12-15",
+   "series": "WEC",
+   "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC",
+   "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford's WEC Hypercar seat",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/how-mike-rockenfeller-fought-his-way-back-from-dtm-exit-to-fords-wec-hypercar-seat/10882886/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-15",
    "series": "WEC · IMSA",
    "title": "Ce qui change sur l'Aston Martin Valkyrie Evo pour 2027",
    "source": "Motorsport.com France",
@@ -171,17 +186,17 @@
   },
   {
    "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Porsche Penske Bookends IMSA Sanctioned Test With 1-2 In  Final Session",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/11/porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session.html?utm_source=rss&utm_medium=rss&utm_campaign=porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session"
-  },
-  {
-   "date": "2026-12-11",
    "series": "WEC",
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-11",
+   "series": "IMSA",
+   "title": "Porsche Penske Bookends IMSA Sanctioned Test With 1-2 In  Final Session",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/11/porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session.html?utm_source=rss&utm_medium=rss&utm_campaign=porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session"
   },
   {
    "date": "2026-12-11",
@@ -557,23 +572,9 @@
    "title": "GR GT3 Appears At IMSA Sanctioned Test",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/09/gr-gt3-appears-at-imsa-sanctioned-test.html?utm_source=rss&utm_medium=rss&utm_campaign=gr-gt3-appears-at-imsa-sanctioned-test"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Updated Aston Martin Valkyrie AMR-LMH Unloads At Daytona",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/updated-aston-martin-valkyrie-amr-lmh-unloads-at-daytona.html?utm_source=rss&utm_medium=rss&utm_campaign=updated-aston-martin-valkyrie-amr-lmh-unloads-at-daytona"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Bourdais Relishing “Unseen Option” at JDC-Miller",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/bourdais-relishing-unseen-option-at-jdc-miller/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-15T09:10+00:00"
+ "updated": "2026-12-15T10:54+00:00"
 }
