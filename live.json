@@ -80,13 +80,6 @@
   },
   {
    "date": "2026-12-15",
-   "series": "IMSA",
-   "title": "Gurney Among Latest Batch of Sebring “Class of 75” Inductees",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/gurney-among-latest-batch-of-sebring-class-of-75/"
-  },
-  {
-   "date": "2026-12-15",
    "series": "WEC · IMSA",
    "title": "Viessmann Sports Group Named Strategic Shareholder Of United Autosports",
    "source": "DailySportscar",
@@ -121,6 +114,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/changements-evolutions-aston-martin-valkyrie-hypercar-2027/10882319/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "IMSA",
+   "title": "Gurney Among Latest Batch of Sebring “Class of 75” Inductees",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/gurney-among-latest-batch-of-sebring-class-of-75/"
   },
   {
    "date": "2026-12-15",
@@ -578,5 +578,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-16T15:49+00:00"
+ "updated": "2026-12-16T16:50+00:00"
 }
