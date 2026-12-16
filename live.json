@@ -101,13 +101,6 @@
   },
   {
    "date": "2026-12-15",
-   "series": "IMSA",
-   "title": "Why I Race: Helio Castroneves",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/15/why-i-race-helio-castroneves"
-  },
-  {
-   "date": "2026-12-15",
    "series": "WEC",
    "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford WEC Hypercar seat",
    "source": "Motorsport.com",
@@ -136,6 +129,13 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/classic/le-mans-classic-fetera-ses-25-ans-en-2027-puis-reviendra-a-un-format-tous-les-deux-ans.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "IMSA",
+   "title": "Why I Race: Helio Castroneves",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/15/why-i-race-helio-castroneves"
   },
   {
    "date": "2026-12-15",
@@ -578,5 +578,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-16T14:57+00:00"
+ "updated": "2026-12-16T15:49+00:00"
 }
