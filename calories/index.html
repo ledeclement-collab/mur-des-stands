@@ -453,7 +453,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
   <div class="card">
     <h3>Charge d'entraînement, 8 semaines</h3>
     <div id="spCharge"></div>
-    <p class="hint">Charge = intensité ressentie × minutes (méthode de Foster). Une semaine plus de 1,5 fois au-dessus de la moyenne des 4 précédentes augmente le risque de blessure.</p>
+    <p class="hint">Charge = intensité ressentie × minutes (méthode de Foster). Une semaine plus de 1,5 fois au-dessus de la moyenne des 4 précédentes est associée à plus de blessures.</p>
   </div>
 
   <div class="card">
@@ -516,12 +516,12 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <p>Équation de <b>Mifflin-St Jeor</b> : 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge + 5 (homme) ou − 161 (femme). La revue systématique de Frankenfield (2005) l'a trouvée la plus juste chez l'adulte non obèse comme obèse : elle tombe à ±10 % de la mesure chez le plus grand nombre de personnes. Une erreur de 10 % reste possible pour toi, d'où la courbe de poids pour vérifier.</p>
     <h3>2. Dépense du jour</h3>
     <p><b>Base</b> = repos × 1,15 : environ 10 % pour digérer (effet thermique des aliments) et 5 % pour les gestes du quotidien hors marche.</p>
-    <p><b>Marche</b> : coût net de 0,5 kcal par kg et par km (équation de la marche de l'ACSM). Distance = pas × foulée estimée (0,415 × taille chez l'homme, 0,413 chez la femme).</p>
+    <p><b>Marche</b> : coût net de 0,5 kcal par kg et par km (équation de la marche de l'ACSM). Distance = pas × foulée estimée (0,415 × taille chez l'homme, 0,413 chez la femme : approximation courante, sans étude de référence précise).</p>
     <p><b>Séances</b> : MET du Compendium des activités physiques 2024. Énergie = MET × 1,05 × poids × durée, moins la dépense de repos sur la même durée, déjà comptée.</p>
     <p><b>Avec une montre</b> : option dans Réglages. La dépense devient repos × 1,10 + énergie active d'Apple Santé, et les séances saisies ne s'ajoutent plus. Les montres surestiment souvent : surveille la courbe.</p>
     <h3>3. Besoins en nutriments</h3>
     <ul>
-      <li><b>Protéines</b> : selon l'objectif et l'entraînement, de 1,0 g/kg (au-dessus de la référence EFSA de 0,83 g/kg) à 2,2 g/kg (voir 3 bis). Morton et al. (2018) : au-delà d'environ 1,6 g/kg, plus de gain de masse maigre en temps normal ; en déficit, les besoins montent (ISSN, Jäger et al. 2017). Au-dessus d'un IMC de 25, calcul sur le poids d'un IMC de 25.</li>
+      <li><b>Protéines</b> : selon l'objectif et l'entraînement, de 1,0 g/kg (au-dessus de la référence EFSA de 0,83 g/kg) à 2,2 g/kg (voir 3 bis). Morton et al. (2018) : chez les personnes qui font de la musculation, au-delà d'environ 1,6 g/kg, pas de gain supplémentaire de masse maigre en temps normal ; en déficit, les besoins montent (ISSN, Jäger et al. 2017). Au-dessus d'un IMC de 25, calcul sur le poids d'un IMC de 25.</li>
       <li><b>Lipides</b> : 30 % des calories (plage EFSA 20 à 35 %), dont <b>saturés</b> sous 10 % (OMS 2023).</li>
       <li><b>Glucides</b> : le reste, en général 45 à 55 % (plage EFSA 45 à 60 %).</li>
       <li><b>Fibres</b> : au moins 30 g (Anses 2016).</li>
@@ -531,10 +531,10 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <h3>3 bis. Les objectifs</h3>
     <div id="sciButs"></div>
     <h3>3 ter. Vitamines et minéraux</h3>
-    <p>Claude estime pour chaque repas le fer, le calcium, la vitamine D, les oméga-3 EPA et DHA, le magnésium et le potassium, d'après la table Ciqual. Le bilan les compare aux références de l'Anses (2021) et de l'EFSA : fer 11 mg (homme) ou 16 mg (femme), calcium 950 mg (1 000 mg avant 25 ans), vitamine D 15 µg, EPA + DHA 500 mg, magnésium 420 mg (homme) ou 360 mg (femme), potassium 3 500 mg. Seuls les repas estimés par Claude contiennent ces valeurs : le bilan les extrapole à toute la journée et indique la part des calories couverte. En hiver, la vitamine D vient surtout du soleil et peu de l'alimentation : en parler à ton médecin si elle est basse.</p>
+    <p>Claude estime pour chaque repas le fer, le calcium, la vitamine D, les oméga-3 EPA et DHA, le magnésium et le potassium, d'après la table Ciqual. Le bilan les compare aux références de l'Anses (2021, et 2011 pour les oméga-3) et de l'EFSA : fer 11 mg (16 mg pour une femme aux règles abondantes), calcium 950 mg (1 000 mg avant 25 ans), vitamine D 15 µg, EPA + DHA 500 mg, magnésium 420 mg (homme) ou 360 mg (femme), potassium 3 500 mg. Seuls les repas estimés par Claude contiennent ces valeurs : le bilan les extrapole à toute la journée et indique la part des calories couverte. En hiver, la vitamine D vient surtout du soleil et peu de l'alimentation : en parler à ton médecin si elle est basse.</p>
     <h3>3 quater. L'entraînement</h3>
     <p>Chaque séance est convertie en dépense dans cet ordre de priorité : les calories actives de ta montre si tu les saisis ; sinon ta fréquence cardiaque moyenne (équation de Keytel et al. 2005, selon sexe, âge et poids, valable surtout entre 90 et 150 bpm) ; sinon la vitesse pour la course, la marche et le vélo (équations de l'ACSM) ; sinon le type d'activité et l'intensité ressentie (échelle de Borg sur 10) traduits en MET du Compendium 2024. La dépense de repos pendant la séance est retirée pour ne pas la compter deux fois.</p>
-    <p>La <b>charge d'entraînement</b> vaut intensité ressentie × minutes (Foster et al. 2001). Une hausse de plus de 50 % par rapport aux 4 semaines précédentes est associée à plus de blessures (Gabbett 2016). En musculation, la charge maximale sur une répétition est estimée par la formule d'Epley : charge × (1 + répétitions / 30). Repères de l'OMS (2020) : 150 à 300 min d'activité modérée ou 75 à 150 min intense par semaine, et du renforcement musculaire au moins 2 jours.</p>
+    <p>La <b>charge d'entraînement</b> vaut intensité ressentie × minutes (Foster et al. 2001). Dans les sports collectifs, une hausse de plus de 50 % par rapport aux 4 semaines précédentes est associée à plus de blessures (Gabbett 2016), même si ce ratio est aujourd'hui débattu. En musculation, la charge maximale sur une répétition est estimée par la formule d'Epley : charge × (1 + répétitions / 30). Repères de l'OMS (2020) : 150 à 300 min d'activité modérée ou 75 à 150 min intense par semaine, et du renforcement musculaire au moins 2 jours.</p>
     <h3>4. Des calories au poids</h3>
     <p>La courbe « poids attendu » compte environ 7 700 kcal par kg. C'est une approximation : Hall et al. (2011) montrent que le corps s'adapte et que la variation ralentit. Sur quelques semaines, elle suffit pour vérifier que l'estimation et la balance racontent la même histoire. Si elles divergent plus de deux semaines, ta dépense réelle diffère de l'estimation : ajuste l'objectif.</p>
     <h3>4 bis. La dépense ajustée sur ton poids</h3>
@@ -549,8 +549,8 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li><b>Fibres</b> : 25 à 29 g par jour sont associés à 15 à 30 % de mortalité, de maladies cardiovasculaires, de diabète de type 2 et de cancer colorectal en moins (méta-analyse de Reynolds et al., Lancet 2019).</li>
       <li><b>Graisses saturées</b> : les réduire fait baisser le LDL-cholestérol et d'environ 17 % les accidents cardiovasculaires (revue Cochrane, Hooper et al. 2020).</li>
       <li><b>Sel</b> : réduire de 4 à 5 g par jour fait baisser la tension artérielle, surtout chez les personnes hypertendues (méta-analyse de He et al., BMJ 2013).</li>
-      <li><b>Sucres</b> : l'OMS (2015) fixe le plafond des sucres ajoutés à 10 % des calories pour limiter les caries et la prise de poids, et recommande 5 % si possible.</li>
-      <li><b>Alcool</b> : pas de niveau sans risque pour la santé globale (GBD 2016, Lancet 2018) ; classé cancérigène par le CIRC. Après l'effort, l'alcool réduit la synthèse des protéines musculaires de 24 à 37 % (Parr et al. 2014).</li>
+      <li><b>Sucres</b> : l'OMS (2015) fixe le plafond des sucres libres (sucres ajoutés, miel, sirops et jus) à 10 % des calories pour limiter les caries et la prise de poids, et recommande 5 % si possible.</li>
+      <li><b>Alcool</b> : pas de niveau sans risque pour la santé globale (GBD 2016, Lancet 2018) ; classé cancérigène par le CIRC. Après l'effort, une forte consommation d'alcool (environ 12 verres dans l'étude) réduit la synthèse des protéines musculaires de 24 à 37 % (Parr et al. 2014).</li>
       <li><b>Protéines</b> : un apport suffisant limite la perte de muscle en déficit et avec l'âge (ISSN, Jäger et al. 2017).</li>
     </ul>
     <p>Ces effets se jouent sur des mois et des années, pas sur une semaine de fêtes : le bilan sert à repérer les habitudes qui s'installent.</p>
@@ -562,7 +562,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <ol class="refs small">
       <li>Mifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure in healthy individuals. <i>Am J Clin Nutr</i> 1990;51(2):241-247. <a href="https://doi.org/10.1093/ajcn/51.2.241" target="_blank" rel="noopener">doi:10.1093/ajcn/51.2.241</a></li>
       <li>Frankenfield D, Roth-Yousey L, Compher C. Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. <i>J Am Diet Assoc</i> 2005;105(5):775-789. <a href="https://doi.org/10.1016/j.jada.2005.02.005" target="_blank" rel="noopener">doi:10.1016/j.jada.2005.02.005</a></li>
-      <li>Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities. <i>J Sport Health Sci</i> 2024;13(1):6-12. <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/" target="_blank" rel="noopener">PubMed 38242596</a> · <a href="https://pacompendium.com" target="_blank" rel="noopener">pacompendium.com</a></li>
+      <li>Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities. <i>J Sport Health Sci</i> 2024;13(1):6-12. <a href="https://doi.org/10.1016/j.jshs.2023.10.010" target="_blank" rel="noopener">doi:10.1016/j.jshs.2023.10.010</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/" target="_blank" rel="noopener">PubMed 38242596</a> · <a href="https://pacompendium.com" target="_blank" rel="noopener">pacompendium.com</a></li>
       <li>American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, équations métaboliques de la marche.</li>
       <li>Morton RW, et al. Protein supplementation and resistance training-induced gains in muscle mass and strength: systematic review, meta-analysis and meta-regression. <i>Br J Sports Med</i> 2018;52(6):376-384. <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">PubMed 28698222</a></li>
       <li>Jäger R, Kerksick CM, et al. ISSN Position Stand: protein and exercise. <i>J Int Soc Sports Nutr</i> 2017;14:20. <a href="https://doi.org/10.1186/s12970-017-0177-8" target="_blank" rel="noopener">doi:10.1186/s12970-017-0177-8</a></li>
@@ -583,9 +583,10 @@ nav.tabs a.plus[aria-current=page]{background:none}
       <li>Gabbett TJ. The training-injury prevention paradox: should athletes be training smarter and harder? <i>Br J Sports Med</i> 2016;50(5):273-280. <a href="https://doi.org/10.1136/bjsports-2015-095788" target="_blank" rel="noopener">doi:10.1136/bjsports-2015-095788</a></li>
       <li>Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. <i>Br J Sports Med</i> 2020;54(24):1451-1462. <a href="https://doi.org/10.1136/bjsports-2020-102955" target="_blank" rel="noopener">doi:10.1136/bjsports-2020-102955</a></li>
       <li>Borg GA. Psychophysical bases of perceived exertion. <i>Med Sci Sports Exerc</i> 1982;14(5):377-381. <a href="https://pubmed.ncbi.nlm.nih.gov/7154893/" target="_blank" rel="noopener">PubMed 7154893</a></li>
-      <li>Anses. Les références nutritionnelles en vitamines et minéraux. Avis et rapport, 2021. <a href="https://www.anses.fr" target="_blank" rel="noopener">anses.fr</a></li>
+      <li>Anses. Actualisation des apports nutritionnels conseillés pour les acides gras. Avis, 2011 (EPA 250 mg + DHA 250 mg par jour). <a href="https://www.anses.fr/fr/content/les-acides-gras-om%C3%A9ga-3" target="_blank" rel="noopener">anses.fr</a></li>
+      <li>Anses. Les références nutritionnelles en vitamines et minéraux. Avis et rapport, 2021. <a href="https://www.anses.fr/fr/content/les-references-nutritionnelles-en-vitamines-et-mineraux" target="_blank" rel="noopener">anses.fr</a></li>
       <li>Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <i>Lancet</i> 2019;393(10170):434-445. <a href="https://doi.org/10.1016/S0140-6736(18)31809-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31809-9</a></li>
-      <li>Hooper L, Martin N, Jimoh OF, et al. Reduction in saturated fat intake for cardiovascular disease. <i>Cochrane Database Syst Rev</i> 2020;5:CD011737. <a href="https://doi.org/10.1002/14651858.CD011737.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD011737.pub3</a></li>
+      <li>Hooper L, Martin N, Jimoh OF, et al. Reduction in saturated fat intake for cardiovascular disease. <i>Cochrane Database Syst Rev</i> 2020;8:CD011737. <a href="https://doi.org/10.1002/14651858.CD011737.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD011737.pub3</a></li>
       <li>He FJ, Li J, MacGregor GA. Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials. <i>BMJ</i> 2013;346:f1325. <a href="https://doi.org/10.1136/bmj.f1325" target="_blank" rel="noopener">doi:10.1136/bmj.f1325</a></li>
       <li>GBD 2016 Alcohol Collaborators. Alcohol use and burden for 195 countries and territories, 1990-2016. <i>Lancet</i> 2018;392(10152):1015-1035. <a href="https://doi.org/10.1016/S0140-6736(18)31310-2" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)31310-2</a></li>
       <li>Parr EB, Camera DM, Areta JL, et al. Alcohol ingestion impairs maximal post-exercise rates of myofibrillar protein synthesis following a single bout of concurrent training. <i>PLoS One</i> 2014;9(2):e88384. <a href="https://doi.org/10.1371/journal.pone.0088384" target="_blank" rel="noopener">doi:10.1371/journal.pone.0088384</a></li>
@@ -820,10 +821,10 @@ const BUTS={
     desc:"Manger autant que tu dépenses. Le bon choix pour traverser les fêtes sans prendre.",src:'Repères EFSA et Anses'},
   recompo:{nom:'Prendre du muscle en perdant du gras (recomposition)',court:'Recomposition',pct:-0.10,prot:[2.0,2.2],rythme:[-0.3,0],lip:.30,sport:3,
     desc:"Léger déficit (−10 %), beaucoup de protéines et musculation au moins 3 fois par semaine. Le poids bouge peu : ce sont le tour de taille et les charges soulevées qui doivent progresser. Ça marche le mieux chez les débutants, après une pause, ou avec du gras à perdre, mais c'est aussi possible chez les pratiquants entraînés.",
-    src:'Barakat et al. 2020 ; Longland et al. 2016 (2,4 g/kg de protéines en déficit : +1,2 kg de masse maigre et −4,8 kg de gras en 4 semaines)'},
+    src:'Barakat et al. 2020 ; Longland et al. 2016 (jeunes hommes, déficit d\'environ 40 % et entraînement intense 6 jours sur 7 : avec 2,4 g/kg de protéines, +1,2 kg de masse maigre et −4,8 kg de gras en 4 semaines)'},
   seche:{nom:'Perdre du gras en gardant le muscle (sèche)',court:'Sèche',pct:-0.20,prot:[1.8,2.2],rythme:[-1.0,-0.5],lip:.25,sport:2,
     desc:"Déficit de 20 %, protéines élevées et musculation maintenue, pour perdre 0,5 à 1 % du poids par semaine. Plus lent, c'est mieux pour garder le muscle.",
-    src:'Helms et al. 2014 ; Garthe et al. 2011 (perte à 0,7 %/semaine : plus de masse maigre gardée qu\'à 1,4 %)'},
+    src:'Helms et al. 2014 ; Garthe et al. 2011, athlètes d\'élite (perte à 0,7 %/semaine : masse maigre +2,1 %, contre stable à 1,4 %)'},
   perte_douce:{nom:'Perdre un peu de poids en douceur',court:'Perte douce',fix:-250,prot:[1.2,1.6],rythme:[-0.4,-0.1],lip:.30,
     desc:"−250 kcal par jour, environ −1 kg par mois, sans sensation de régime.",src:'Hall et al. 2011'},
   perte:{nom:'Perdre du poids',court:'Perte',fix:-500,prot:[1.2,1.8],rythme:[-0.8,-0.4],lip:.30,
@@ -954,7 +955,7 @@ function errMsg(e){const m=(e&&(e.message||e.code))||String(e);
   if(e&&e.code==='not_granted')return "L'accès à Claude n'a pas été autorisé pour cette page.";
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Pas de connexion : réessaie avec du réseau.";
   return m}
-const MICRO=[['fe','Fer','fer_mg','mg',p=>p.sexe==='H'?11:16],['ca','Calcium','calcium_mg','mg',p=>p.age<25?1000:950],
+const MICRO=[['fe','Fer','fer_mg','mg',()=>11],['ca','Calcium','calcium_mg','mg',p=>p.age<25?1000:950],
   ['vd','Vitamine D','vitamine_d_ug','µg',()=>15],['o3','Oméga-3 (EPA + DHA)','omega3_epa_dha_mg','mg',()=>500],
   ['mg','Magnésium','magnesium_mg','mg',p=>p.sexe==='H'?420:360],['k','Potassium','potassium_mg','mg',()=>3500]];
 const SCH_REPAS={type:'object',additionalProperties:false,required:['aliments','confiance','commentaire'],properties:{
@@ -1452,7 +1453,7 @@ const SANTE={
   p:{bas:"Trop peu de protéines : perte de muscle (surtout en déficit et avec l'âge), récupération plus lente après le sport, faim plus présente entre les repas.",
     ok:"Assez de protéines protège ton muscle, aide la récupération et rassasie : c'est le nutriment le plus utile pour ne pas craquer."},
   fib:{bas:"Peu de fibres : transit ralenti, faim qui revient vite, glycémie moins stable. Sur le long terme, un apport bas est lié à plus de cancers colorectaux, de maladies cardiovasculaires et de diabète de type 2.",
-    ok:"25 à 30 g de fibres par jour sont associés à 15 à 30 % de mortalité et de maladies cardiovasculaires en moins, à un meilleur transit et à une meilleure satiété."},
+    ok:"25 à 29 g de fibres par jour sont associés à 15 à 30 % de mortalité et de maladies cardiovasculaires en moins, à un meilleur transit et à une meilleure satiété."},
   eau:{bas:"Manquer d'eau donne fatigue, maux de tête, baisse de concentration et constipation ; c'est pire avec l'alcool, qui fait uriner. Sur la durée, ça favorise les calculs rénaux.",
     ok:"Bien hydraté : meilleure concentration, meilleures performances, moins de maux de tête, surtout les lendemains de fête."},
   g:{bas:"Peu de glucides : moins d'énergie à l'entraînement et récupération plus lente, surtout en endurance.",
@@ -1467,7 +1468,7 @@ const SANTE={
     ok:"Des sucres sous le plafond limitent les caries, les fringales et la charge pour ton foie."},
   sel:{haut:"Trop de sel fait monter la tension artérielle, principal facteur de risque d'AVC et de maladies cardiaques. Il fait aussi retenir de l'eau : +0,5 à 1 kg sur la balance le lendemain d'un repas salé, qui repart en 2 ou 3 jours.",
     ok:"Moins de 5 g de sel par jour protège ta tension et tes vaisseaux."},
-  alc:{haut:"L'alcool est cancérigène dès le premier verre (bouche, gorge, œsophage, foie, côlon, sein). Il fait aussi monter la tension, abîme le foie, dégrade le sommeil, freine la construction musculaire de 25 à 35 % après l'effort, et apporte des calories vides qui désinhibent l'appétit.",
+  alc:{haut:"L'alcool est cancérigène dès le premier verre (bouche, gorge, œsophage, foie, côlon, sein). Il fait aussi monter la tension, abîme le foie, dégrade le sommeil, réduit la synthèse des protéines musculaires après l'effort (de 24 à 37 % après une forte consommation, Parr et al. 2014), et apporte des calories vides qui désinhibent l'appétit.",
     ok:"Sous les repères (10 verres par semaine, 2 par jour, des jours sans), le risque est réduit, mais pas nul : moins, c'est toujours mieux."}};
 function texteSante(f,cls,ratio,type){const S_=SANTE[f];if(!S_)return '';
   if(cls==='ok')return S_.ok||'';
@@ -1605,7 +1606,7 @@ function renderSport(){
   R.push({ok:w.muscuJours>=2,t:`Renforcement musculaire : ${w.muscuJours} jour${w.muscuJours>1?'s':''} sur 2 conseillés par l'OMS.`});
   if(b&&b.sport)R.push({ok:w.muscuJours>=b.sport,t:`Ton objectif « ${b.court} » demande au moins ${b.sport} séances de musculation par semaine.`});
   const ch=[0,1,2,3,4].map(i=>statsSemaine(shift(cur,-7*i)).charge),moy4=(ch[1]+ch[2]+ch[3]+ch[4])/4;
-  if(moy4>0){const ratio=ch[0]/moy4;R.push({ok:ratio>=0.8&&ratio<=1.3,warn:ratio>1.5,t:`Charge de la semaine : ${fmt(ch[0])} (moyenne des 4 précédentes : ${fmt(moy4)}), soit ×${fmt1(ratio)}.${ratio>1.5?' Hausse brutale : augmente plus progressivement (10 à 20 % par semaine).':ratio<0.8?' Semaine plus légère : bien pour récupérer, à condition de reprendre ensuite.':''}`})}
+  if(moy4>0){const ratio=ch[0]/moy4;R.push({ok:ratio>=0.8&&ratio<=1.3,warn:ratio>1.5,t:`Charge de la semaine : ${fmt(ch[0])} (moyenne des 4 précédentes : ${fmt(moy4)}), soit ×${fmt1(ratio)}.${ratio>1.5?' Hausse brutale : augmente plus progressivement.':ratio<0.8?' Semaine plus légère : bien pour récupérer, à condition de reprendre ensuite.':''}`})}
   $('spReperes').innerHTML=R.map(x=>`<div class="tip" style="display:flex;gap:10px;align-items:flex-start"><span class="tag ${x.ok?'ok':x.warn?'ko':'mid'}">${x.ok?'OK':'à revoir'}</span><span class="small">${esc(x.t)}</span></div>`).join('');
   renderCharge();renderProgression()}
 function renderSportForm(){
@@ -1688,7 +1689,7 @@ function croiser(r){
     if(dA>300)out.push({cls:dA>800?'ko':'mid',t:`Les jours avec alcool : +${fmt(dA)} kcal`,x:`Sur ${avecA.length} jour${avecA.length>1?'s':''} avec alcool, tu manges en moyenne ${fmt(dA)} kcal de plus que les autres jours, alcool compris. L'alcool apporte ses propres calories et ouvre l'appétit : c'est souvent là que se fait l'excédent de la semaine.`})}
   // 3. alcool et récupération
   const aPres=D.filter(x=>x.muscu&&x.alc>=20).length;
-  if(aPres)out.push({cls:'mid',t:`Alcool les jours de musculation : ${aPres} fois`,x:`2 verres ou plus le jour d'une séance freinent la construction musculaire de 25 à 35 % (Parr et al. 2014) et dégradent le sommeil. Garde l'alcool pour les jours sans séance.`});
+  if(aPres)out.push({cls:'mid',t:`Alcool les jours de musculation : ${aPres} fois`,x:`L'alcool après une séance réduit la synthèse des protéines musculaires (de 24 à 37 % après une forte consommation, Parr et al. 2014) et dégrade le sommeil. Garde l'alcool pour les jours sans séance.`});
   // 4. entraînement et apports
   const tr=N.filter(x=>x.sport),re=N.filter(x=>!x.sport);
   if(tr.length&&re.length){const dT=moy(tr,x=>x.kcal)-moy(re,x=>x.kcal),dS=moy(tr,x=>x.kSport);
