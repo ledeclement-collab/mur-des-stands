@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-16",
+   "series": "IMSA",
+   "title": "Vanier Completes Gradient’s Mustang GT3 Lineup for Rolex 24",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/vanier-completes-gradients-lineup-for-rolex-24/"
+  },
+  {
+   "date": "2026-12-16",
    "series": "WEC · IMSA",
    "title": "Quinn “Gutted” by Peugeot Exit; “Turning the Page” in IMSA",
    "source": "Sportscar365",
@@ -567,16 +574,9 @@
    "title": "Aitken Could Drive for Action Express at 24H Le Mans",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/aitken-could-drive-for-action-express-at-24h-le-mans/"
-  },
-  {
-   "date": "2026-12-10",
-   "series": "IMSA",
-   "title": "Lone Star Taking Lessons from Indy 8H for Verstappen Entry",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/lone-star-taking-lessons-from-indy-8h-for-verstappen-entry/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-16T17:44+00:00"
+ "updated": "2026-12-16T18:52+00:00"
 }
