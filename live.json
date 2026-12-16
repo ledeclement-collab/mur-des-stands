@@ -1,25 +1,89 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "series": "WEC · IMSA",
+   "title": "Quinn “Gutted” by Peugeot Exit; “Turning the Page” in IMSA",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/quinn-absolutely-gutted-by-peugeot-exit-turning-page-in-imsa/",
+   "important": true
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC · IMSA",
+   "title": "Unconventional Racing to Continue With ORECA for 2028",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/unconventional-racing-to-continue-with-oreca-for-2028/"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "Forestier Racing by Panis Partners With CLX Motorsport",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/forestier-racing-by-panis-partners-with-clx-motorsport/"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "Martins Felt Valkyrie’s “Big Potential” in First Aston Test",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/martins-felt-valkyries-big-potential-in-first-aston-test/"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: Amateur Driver Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/2026-dsc-awards-amateur-driver-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-amateur-driver-of-the-year"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "Unconventional Racing Remains With ORECA For 2028 LMP2",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/unconventional-racing-remains-with-oreca-for-2028-lmp2.html?utm_source=rss&utm_medium=rss&utm_campaign=unconventional-racing-remains-with-oreca-for-2028-lmp2"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "CLX Motorsport To Support Forestier Racing By Panis In 2027",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/clx-motorsport-to-support-forestier-racing-by-panis-in-2027.html?utm_source=rss&utm_medium=rss&utm_campaign=clx-motorsport-to-support-forestier-racing-by-panis-in-2027"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "Le Mans Classic Reverts To Biennial Format",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/le-mans-classic-reverts-to-biennial-format.html?utm_source=rss&utm_medium=rss&utm_campaign=le-mans-classic-reverts-to-biennial-format"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, December 16",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/15/the-racer-mailbag-december-16"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "McLaren treating Stephane Ratel’s concerns over GT3 future “very seriously”",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/mclaren-treating-stephane-ratels-concerns-over-gt3-future-very-seriously/10883115/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "IMSA",
+   "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
    "date": "2026-12-15",
    "series": "IMSA",
    "title": "Gurney Among Latest Batch of Sebring “Class of 75” Inductees",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/gurney-among-latest-batch-of-sebring-class-of-75/"
-  },
-  {
-   "date": "2026-12-15",
-   "series": "WEC",
-   "title": "INSIGHT: Why Genesis Felt ‘Satisfied’ & ‘Frustrated’ in Year 1",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.substack.com/p/insight-why-genesis-feels-satisfied"
-  },
-  {
-   "date": "2026-12-15",
-   "series": "WEC · IMSA",
-   "title": "Viessmann Acquires Minority Stake in United Autosports",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/viessmann-acquires-minority-stake-in-united-autosports/"
   },
   {
    "date": "2026-12-15",
@@ -34,13 +98,6 @@
    "title": "With A Corvette Factory Deal Signed, Jonny Edgar Is Ready To Step Up",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/15/with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up.html?utm_source=rss&utm_medium=rss&utm_campaign=with-a-corvette-factory-deal-signed-jonny-edgar-is-ready-to-step-up"
-  },
-  {
-   "date": "2026-12-15",
-   "series": "IMSA",
-   "title": "Why I Race: Helio Castroneves",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/15/why-i-race-helio-castroneves"
   },
   {
    "date": "2026-12-15",
@@ -76,17 +133,31 @@
   {
    "date": "2026-12-15",
    "series": "IMSA",
+   "title": "Why I Race: Helio Castroneves",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/15/why-i-race-helio-castroneves"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC",
+   "title": "INSIGHT: Why Genesis Felt ‘Satisfied’ & ‘Frustrated’ in Year 1",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.substack.com/p/insight-why-genesis-feels-satisfied"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "IMSA",
    "title": "L’effet Verstappen ? Daytona rajoute des billets pour les 24 Heures",
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/leffet-verstappen-daytona-rajoute-des-billets-pour-les-24-heures.html",
    "lang": "fr"
   },
   {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "IDEC Sport Finalises 2027 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
+   "date": "2026-12-15",
+   "series": "WEC · IMSA",
+   "title": "Viessmann Acquires Minority Stake in United Autosports",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/viessmann-acquires-minority-stake-in-united-autosports/"
   },
   {
    "date": "2026-12-14",
@@ -95,6 +166,13 @@
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/risk-recovery-and-a-new-corvette-ollie-millroys-comeback-takes-shape-with-imsa-test-at-daytona/10882848/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www",
    "important": true
+  },
+  {
+   "date": "2026-12-14",
+   "series": "WEC",
+   "title": "IDEC Sport Finalises 2027 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/14/idec-sport-finalises-2027-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=idec-sport-finalises-2027-roster"
   },
   {
    "date": "2026-12-14",
@@ -496,87 +574,9 @@
    "title": "FIA WMSC Approves General Principles of 2030 Rules",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/fia-wmsc-approves-general-principles-of-2030-rules/"
-  },
-  {
-   "date": "2026-12-10",
-   "series": "IMSA",
-   "title": "The tech behind Cadillac's title-winning LMDh program",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/09/the-tech-behind-cadillac-s-title-winning-lmdh-program"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "WEC",
-   "title": "Mercedes still chasing first WEC victory after two LMGT3 seasons",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/mercedes-still-chasing-first-wec-victory-after-two-lmgt3-seasons/10881698/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "65th Rolex 24 At Daytona draws 61 entries across four classes for 2027 IMSA opener",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/65th-rolex-24-at-daytona-draws-61-entries-across-four-classes-for-2027-imsa-opener/10881887/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Max Verstappen unveils Rolex 24 at Daytona livery",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/max-verstappen-unveils-daytona-24-hours-livery/10881827/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Max Verstappen dévoile sa livrée pour les 24 Heures de Daytona",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/imsa/news/max-verstappen-devoile-livree-24h-daytona-2027/10881835/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=fr",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "IMSA Publishes 61-Car Daytona 24 Hours Entry List",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/imsa-publishes-61-car-daytona-24-hours-entry-list.html?utm_source=rss&utm_medium=rss&utm_campaign=imsa-publishes-61-car-daytona-24-hours-entry-list"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Daytona Sanctioned Test, Wednesday Prototype Notebook",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/daytona-sanctioned-test-wednesday-prototype-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-wednesday-prototype-notebook"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Daytona Sanctioned Test, Wednesday GT Notebook",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/daytona-sanctioned-test-wednesday-gt-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-wednesday-gt-notebook"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Hanley Returns To #2 United Crew For Rolex 24",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/hanley-returns-to-2-united-crew-for-rolex-24.html?utm_source=rss&utm_medium=rss&utm_campaign=hanley-returns-to-2-united-crew-for-rolex-24"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Thiim Joins Car Blanche For Rolex 24",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/09/thiim-joins-car-blanche-for-rolex-24.html?utm_source=rss&utm_medium=rss&utm_campaign=thiim-joins-car-blanche-for-rolex-24"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Daytona Wednesday Notebook",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/daytona-wednesday-notebook-19/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-15T18:28+00:00"
+ "updated": "2026-12-16T15:49+00:00"
 }
