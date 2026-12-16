@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "series": "IMSA",
+   "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
    "date": "2026-12-15",
    "series": "IMSA",
    "title": "Gurney Among Latest Batch of Sebring “Class of 75” Inductees",
@@ -567,16 +574,9 @@
    "title": "Thiim Joins Car Blanche For Rolex 24",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/09/thiim-joins-car-blanche-for-rolex-24.html?utm_source=rss&utm_medium=rss&utm_campaign=thiim-joins-car-blanche-for-rolex-24"
-  },
-  {
-   "date": "2026-12-09",
-   "series": "IMSA",
-   "title": "Daytona Wednesday Notebook",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/daytona-wednesday-notebook-19/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-15T18:28+00:00"
+ "updated": "2026-12-16T00:21+00:00"
 }
