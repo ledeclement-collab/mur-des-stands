@@ -222,7 +222,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
   </div>
   <form id="chat" class="card" style="display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:28px">
     <label for="chatTxt" style="position:absolute;width:1px;height:1px;overflow:hidden;margin:0">Décris ton repas</label>
-    <input id="chatTxt" placeholder="Décris ton repas, Claude s'occupe du reste…" autocomplete="off" style="flex:1;border:0;background:transparent;min-height:44px;padding:0">
+    <input id="chatTxt" placeholder="Décris ton repas, Claude l'estime…" autocomplete="off" style="flex:1;border:0;background:transparent;min-height:44px;padding:0">
     <button type="button" id="chatPhoto" aria-label="Photographier un repas" style="width:44px;min-height:44px;padding:0;border-radius:22px;background:var(--clem);color:#0A0B0F;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
   </form>
   <div id="recapBanner" class="card" hidden style="background:var(--clem);color:#0A0B0F">
@@ -552,7 +552,7 @@ nav.tabs a.plus[aria-current=page]{background:none}
     <h3>5. Pourquoi se peser pendant les fêtes</h3>
     <p>La prise de poids des fêtes est faible mais ne repart pas : +0,37 kg en moyenne chez Yanovski et al. (2000), toujours là au printemps. Helander et al. (2016) trouvent un poids environ 0,5 % plus élevé dix jours après Noël dans trois pays. Dans l'essai randomisé <i>Winter Weight Watch</i> (Mason et al., BMJ 2018), se peser régulièrement avec des repères simples et l'équivalent en activité des aliments de fête a suffi à éviter la prise de poids.</p>
     <h3>5 bis. Les effets sur la santé, au-delà du poids</h3>
-    <p>Dans le bilan, chaque élément est accompagné de son effet sur la santé. Les principaux repères :</p>
+    <p>Le bilan donne, pour chaque élément, son effet sur la santé. Les principaux repères :</p>
     <ul>
       <li><b>Fibres</b> : 25 à 29 g par jour sont associés à 15 à 30 % de mortalité, de maladies cardiovasculaires, de diabète de type 2 et de cancer colorectal en moins (méta-analyse de Reynolds et al., Lancet 2019).</li>
       <li><b>Graisses saturées</b> : les réduire fait baisser le LDL-cholestérol et d'environ 17 % les accidents cardiovasculaires (revue Cochrane, Hooper et al. 2020).</li>
@@ -826,7 +826,7 @@ function depense(k){const d=depenseBrute(k);if(!d)return null;
   return d}
 const BUTS={
   maintien:{nom:'Garder mon poids',court:'Maintien',fix:0,prot:[1.0,1.6],rythme:[-0.1,0.1],lip:.30,
-    desc:"Manger autant que tu dépenses. Le bon choix pour traverser les fêtes sans prendre.",src:'Repères EFSA et Anses'},
+    desc:"Manger autant que tu dépenses. Adapté aux fêtes si tu veux finir janvier au même poids.",src:'Repères EFSA et Anses'},
   recompo:{nom:'Prendre du muscle en perdant du gras (recomposition)',court:'Recomposition',pct:-0.10,prot:[2.0,2.2],rythme:[-0.3,0],lip:.30,sport:3,
     desc:"Léger déficit (−10 %), beaucoup de protéines et musculation au moins 3 fois par semaine. Le poids bouge peu : ce sont le tour de taille et les charges soulevées qui doivent progresser. Ça marche le mieux chez les débutants, après une pause, ou avec du gras à perdre, mais c'est aussi possible chez les pratiquants entraînés.",
     src:'Barakat et al. 2020 ; Longland et al. 2016 (jeunes hommes, déficit d\'environ 40 % et entraînement intense 6 jours sur 7 : avec 2,4 g/kg de protéines, +1,2 kg de masse maigre et −4,8 kg de gras en 4 semaines)'},
@@ -834,7 +834,7 @@ const BUTS={
     desc:"Déficit de 20 %, protéines élevées et musculation maintenue, pour perdre 0,5 à 1 % du poids par semaine. Plus lent, c'est mieux pour garder le muscle.",
     src:'Helms et al. 2014 ; Garthe et al. 2011, athlètes d\'élite (perte à 0,7 %/semaine : masse maigre +2,1 %, contre stable à 1,4 %)'},
   perte_douce:{nom:'Perdre un peu de poids en douceur',court:'Perte douce',fix:-250,prot:[1.2,1.6],rythme:[-0.4,-0.1],lip:.30,
-    desc:"−250 kcal par jour, environ −1 kg par mois, sans sensation de régime.",src:'Hall et al. 2011'},
+    desc:"−250 kcal par jour, environ −1 kg par mois : un écart qui se voit peu dans l'assiette.",src:'Hall et al. 2011'},
   perte:{nom:'Perdre du poids',court:'Perte',fix:-500,prot:[1.2,1.8],rythme:[-0.8,-0.4],lip:.30,
     desc:"−500 kcal par jour, environ −2 kg par mois. Garde des protéines et un peu de musculation pour limiter la perte de muscle.",src:'Hall et al. 2011 ; ISSN 2017'},
   muscle:{nom:'Prendre du muscle (prise de masse propre)',court:'Prise de muscle',pct:0.10,prot:[1.6,1.8],rythme:[0.25,0.5],lip:.25,sport:3,
@@ -1419,7 +1419,7 @@ function conseilsSemaine(r){
         `Tu manges selon l'objectif mais le poids ${pc>hi?'monte plus (ou descend moins)':'descend plus (ou monte moins)'} que prévu : ta dépense est sans doute ${pc>hi?'surestimée':'sous-estimée'}. L'ajustement automatique de l'onglet Bilan la corrigera après 2 semaines de données ; en attendant, ${pc>hi?'retire':'ajoute'} environ ${fmt(adj)} kcal par jour.`,
         'Juge sur au moins 2 semaines : une semaine de fêtes fait bouger l\'eau et le contenu digestif.']})}}
    if(b.sport){const muscu=r.days.reduce((a,k)=>a+((peek(k)||{}).sports||[]).filter(isMuscu).length,0);
-     if(muscu<b.sport)out.push({t:`Musculation : ${muscu} séance${muscu>1?'s':''} sur 7 jours`,cls:muscu===0?'ko':'mid',l:[`Pour « ${b.court} », il en faut au moins ${b.sport} par semaine : sans ce signal, le corps ne construit ni ne garde le muscle, et le surplus ou le déficit portent surtout sur le gras.`,'Même pendant les fêtes : 3 séances de 45 min corps entier (squat, développé, tirage, soulevé de terre) suffisent.']})}}
+     if(muscu<b.sport)out.push({t:`Musculation : ${muscu} séance${muscu>1?'s':''} sur 7 jours`,cls:muscu===0?'ko':'mid',l:[`Pour « ${b.court} », il en faut au moins ${b.sport} par semaine : sans musculation, le muscle ne se construit pas et se perd plus vite en déficit ; le surplus part alors surtout en gras.`,'Même pendant les fêtes : 3 séances de 45 min corps entier (squat, développé, tirage, soulevé de terre) suffisent.']})}}
   // activité physique (repères OMS)
   if(r.sport.oms<150){const manque=150-r.sport.oms;out.push({t:`Activité : ${fmt(r.sport.oms)} min « équivalent modéré » sur 150`,cls:r.sport.oms<75?'ko':'mid',
     l:[`L'OMS conseille 150 à 300 min d'activité modérée par semaine (ou 75 à 150 min intense), plus 2 jours de renforcement musculaire : moins de risque cardiovasculaire, de diabète, de dépression, et un meilleur sommeil.`,
@@ -1450,7 +1450,7 @@ function renderFinJour(o,t){const w=$('iaCard');
   else{L.push(`Il te reste ${fmt(Math.max(0,reste))} kcal${o.but?` pour ton objectif « ${o.but.court} »`:''}.`);
     if(mp>15){const c=combler(IDEES.p,mp,Math.max(0,reste));L.push(c.choix.length?`Il te manque ${fmt(mp)} g de protéines : ${c.choix.map(x=>x[0]).join(' + ')} suffirai${c.choix.length>1?'ent':'t'} (${fmt(c.kc)} kcal).`:`Il te manque ${fmt(mp)} g de protéines.`)}
     else if(mf>8){const c=combler(IDEES.fib,mf,Math.max(0,reste-150));if(c.choix.length)L.push(`Côté fibres, ajoute ${c.choix.map(x=>x[0]).join(' + ')} (+${fmt(c.apport)} g).`)}
-    else L.push('Tes protéines et tes fibres sont sur la bonne voie.')}
+    else L.push('Protéines et fibres : tu suis ton objectif pour l\'instant.')}
   if(auj&&h>=17&&!(peek(cur)||{sports:[]}).sports.length&&(peek(cur)||{}).pas==null)L.push('Pas de séance ni de pas notés aujourd\'hui : ajoute-les dans l\'onglet Sport pour un bilan juste.');
   $('iaTxt').innerHTML=esc(L.join(' '))+'<span class="curseur" aria-hidden="true"></span>'}
 $('iaRepas').onclick=()=>{mode='repas';go('ajout')};
@@ -1464,9 +1464,9 @@ $('chatPhoto').onclick=()=>{autoIA=true;$('filePhoto').click();mode='repas';go('
 const SANTE={
   kcal:{bas:"Un déficit trop fort fatigue, fait perdre du muscle, baisse les performances et l'humeur, et pousse aux fringales ; il ralentit aussi un peu la dépense.",
     haut:"Un surplus qui dure se stocke surtout en graisse, notamment autour du ventre, celle qui augmente le plus les risques de diabète de type 2, d'hypertension et de maladies cardiovasculaires. Les gros repas du soir perturbent aussi le sommeil et favorisent le reflux.",
-    ok:"Des apports proches de tes besoins gardent un poids stable, une énergie régulière et une bonne récupération."},
+    ok:"Des apports proches de tes besoins gardent ton poids stable et aident à récupérer après le sport."},
   p:{bas:"Trop peu de protéines : perte de muscle (surtout en déficit et avec l'âge), récupération plus lente après le sport, faim plus présente entre les repas.",
-    ok:"Assez de protéines protège ton muscle, aide la récupération et rassasie : c'est le nutriment le plus utile pour ne pas craquer."},
+    ok:"Assez de protéines protège ton muscle, aide la récupération et rassasie : à calories égales, c'est le nutriment qui rassasie le plus."},
   fib:{bas:"Peu de fibres : transit ralenti, faim qui revient vite, glycémie moins stable. Sur le long terme, un apport bas est lié à plus de cancers colorectaux, de maladies cardiovasculaires et de diabète de type 2.",
     ok:"25 à 29 g de fibres par jour sont associés à 15 à 30 % de mortalité et de maladies cardiovasculaires en moins, à un meilleur transit et à une meilleure satiété."},
   eau:{bas:"Manquer d'eau donne fatigue, maux de tête, baisse de concentration et constipation ; c'est pire avec l'alcool, qui fait uriner. Sur la durée, ça favorise les calculs rénaux.",
@@ -1475,7 +1475,7 @@ const SANTE={
     haut:"Beaucoup de glucides, surtout raffinés (pain blanc, desserts, boissons sucrées) : pics de glycémie, fringales et stockage plus facile quand les calories dépassent.",
     ok:"Des glucides à la mesure de ton activité alimentent tes muscles et ton cerveau sans excès."},
   l:{bas:"Trop peu de lipides (moins de 20 % des calories) gêne l'absorption des vitamines A, D, E et K et la production d'hormones, dont la testostérone.",
-    haut:"Beaucoup de lipides fait vite monter les calories (9 kcal par gramme) : c'est la première cause de surplus pendant les repas de fête (fromage, charcuterie, sauces, beurre).",
+    haut:"Beaucoup de lipides fait vite monter les calories (9 kcal par gramme) : c'est souvent là que se fait le surplus des repas de fête (fromage, charcuterie, sauces, beurre).",
     ok:"Des lipides en quantité correcte, surtout s'ils viennent d'huiles, de noix et de poissons gras, protègent le cœur et le cerveau."},
   ags:{haut:"Trop de graisses saturées (fromage, charcuterie, beurre, crème, viennoiseries) fait monter le LDL-cholestérol, le « mauvais », qui augmente le risque d'infarctus et d'AVC. Les réduire diminue d'environ 17 % les accidents cardiovasculaires.",
     ok:"Sous 10 % des calories, les graisses saturées ne pèsent pas sur ton cholestérol."},
@@ -1484,7 +1484,7 @@ const SANTE={
   sel:{haut:"Trop de sel fait monter la tension artérielle, principal facteur de risque d'AVC et de maladies cardiaques. Il fait aussi retenir de l'eau : +0,5 à 1 kg sur la balance le lendemain d'un repas salé, qui repart en 2 ou 3 jours.",
     ok:"Moins de 5 g de sel par jour protège ta tension et tes vaisseaux."},
   alc:{haut:"L'alcool est cancérigène dès le premier verre (bouche, gorge, œsophage, foie, côlon, sein). Il fait aussi monter la tension, abîme le foie, dégrade le sommeil, réduit la synthèse des protéines musculaires après l'effort (de 24 à 37 % après une forte consommation, Parr et al. 2014), et apporte des calories vides qui désinhibent l'appétit.",
-    ok:"Sous les repères (10 verres par semaine, 2 par jour, des jours sans), le risque est réduit, mais pas nul : moins, c'est toujours mieux."}};
+    ok:"Sous les repères (10 verres par semaine, 2 par jour, des jours sans), le risque est réduit, mais pas nul : moins tu bois, plus il baisse."}};
 function texteSante(f,cls,ratio,type){const S_=SANTE[f];if(!S_)return '';
   if(cls==='ok')return S_.ok||'';
   if(type==='min')return S_.bas||'';
@@ -1721,12 +1721,12 @@ function croiser(r){
   if(bal<-400&&ratio>1.3)out.push({cls:'ko',t:'Gros déficit et charge d\'entraînement en hausse',x:`Déficit de ${fmt(-bal)} kcal/j pendant que ta charge monte (×${fmt1(ratio)}) : risque de fatigue, de blessure et de perte musculaire. Réduis le déficit ou la charge cette semaine.`});
   if(b.gluKg&&(r.moy.g||0)/w<b.gluKg&&r.sport.n>=3)out.push({cls:'mid',t:'Endurance : pas assez de glucides',x:`${fmt1((r.moy.g||0)/w)} g/kg de glucides pour ${b.gluKg} g/kg conseillés avec ${r.sport.n} séances : moins de réserves dans les muscles, des séances plus dures et une récupération plus lente.`});
   // 8. sédentarité
-  if(r.pas!=null&&r.pas<5000&&r.sport.oms<150)out.push({cls:'mid',t:'Peu de pas et peu d\'activité',x:`${fmt(r.pas)} pas par jour et ${fmt(r.sport.oms)} min d'activité modérée : le cumul des deux est le profil le plus lié aux maladies cardiovasculaires. +3 000 pas par jour (30 min de marche) changent déjà beaucoup.`});
+  if(r.pas!=null&&r.pas<5000&&r.sport.oms<150)out.push({cls:'mid',t:'Peu de pas et peu d\'activité',x:`${fmt(r.pas)} pas par jour et ${fmt(r.sport.oms)} min d'activité modérée : rester peu actif augmente le risque de maladies cardiovasculaires et de diabète. 3 000 pas de plus par jour (30 min de marche) te rapprochent des repères de l'OMS.`});
   // 9. combinaisons de nutriments
   const hi=f=>(r.moy[f]||0)>(r.cib[f]||1),lo=f=>(r.moy[f]||0)<0.8*(r.cib[f]||1),mlo=f=>r.microCov>=0.4&&(r.micro[f]||0)<0.8*r.microCib[f];
-  if(hi('sel')&&(mlo('k')||lo('fib')))out.push({cls:'ko',t:'Sel élevé avec peu de fruits et légumes',x:`Beaucoup de sel et ${mlo('k')?'peu de potassium':'peu de fibres'} : c'est la combinaison qui fait le plus monter la tension. Plus de légumes, de fruits et de légumineuses compense en partie.`});
+  if(hi('sel')&&(mlo('k')||lo('fib')))out.push({cls:'ko',t:'Sel élevé avec peu de fruits et légumes',x:`Beaucoup de sel et ${mlo('k')?'peu de potassium':'peu de fibres'} : le sodium fait monter la tension, et le potassium des fruits et légumes aide à la faire baisser. Plus de légumes, de fruits et de légumineuses compense en partie.`});
   if(hi('suc')&&lo('fib'))out.push({cls:'mid',t:'Beaucoup de sucres, peu de fibres',x:'Sans fibres pour la ralentir, la glycémie monte vite puis chute : fringales et stockage. Associe les desserts à un repas riche en légumes ou en céréales complètes.'});
-  if(hi('ags')&&(lo('fib')||mlo('o3')))out.push({cls:'mid',t:'Profil gras peu protecteur pour le cœur',x:`Graisses saturées élevées avec ${lo('fib')?'peu de fibres':''}${lo('fib')&&mlo('o3')?' et ':''}${mlo('o3')?'peu d\'oméga-3':''} : c'est le profil qui fait le plus monter le mauvais cholestérol. Remplace une portion de fromage ou de charcuterie par du poisson gras.`});
+  if(hi('ags')&&(lo('fib')||mlo('o3')))out.push({cls:'mid',t:'Profil gras peu protecteur pour le cœur',x:`Graisses saturées élevées avec ${lo('fib')?'peu de fibres':''}${lo('fib')&&mlo('o3')?' et ':''}${mlo('o3')?'peu d\'oméga-3':''} : les graisses saturées font monter le mauvais cholestérol, sans fibres ni oméga-3 pour compenser. Remplace une portion de fromage ou de charcuterie par du poisson gras.`});
   // tri : priorités d'abord
   const ord={ko:0,mid:1,ok:2};return out.sort((a,b)=>ord[a.cls]-ord[b.cls]).slice(0,8)}
 function renderCroise(r){const w=$('recapCroise');if(!r.n||!prof()){w.innerHTML='';return}
@@ -1813,7 +1813,7 @@ ${r.microCov>=0.4?`Vitamines et minéraux estimés (moyenne par jour, sur ${Math
 ${joursDetail(r).map(x=>`- ${dt(x.k).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})} : ${x.note?`${fmt(x.kcal)} kcal (objectif ${fmt(x.obj)}), ${fmt(x.p)} g de protéines, ${fmt1(x.alc/10)} verre(s)`:'repas non notés'}${x.sport?`, séance${x.muscu?' de musculation':''} (${fmt(x.kSport)} kcal)`:', pas de séance'}${x.pas!=null?`, ${fmt(x.pas)} pas`:''}${x.poids?`, pesée ${fmt1(x.poids)} kg`:''}`).join('\n')}
 Aliments notés : ${ali}
 
-Réponds en français, en tutoyant, de façon concrète et sans moraliser :
+Réponds en français, en tutoyant, de façon concrète et sans moraliser. Style : phrases courtes et chiffrées, des faits plutôt que des jugements, pas de formules creuses (« joue un rôle clé », « il est important de noter », « n'hésite pas », « sur la bonne voie »), pas de superlatif sans chiffre, pas d'emoji, pas de conclusion qui répète le reste :
 - « resume » : 2 phrases sur la semaine, qui relient alimentation, entraînement et poids.
 - « priorites » : les 3 changements qui auraient le plus d'effet la semaine prochaine, classés, en tenant compte de tout (objectif, entraînement, alimentation, alcool, poids).
 - « croisements » : 3 à 5 liens que tu observes entre les données (par exemple jours avec alcool et calories, jours d'entraînement et protéines, sel et poids, week-end et semaine, rythme du poids et objectif), chiffrés avec le détail jour par jour.
