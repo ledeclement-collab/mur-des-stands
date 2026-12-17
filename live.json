@@ -86,14 +86,6 @@
   },
   {
    "date": "2026-12-16",
-   "series": "WEC · IMSA",
-   "title": "Quinn “Gutted” by Peugeot Exit; “Turning the Page” in IMSA",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/quinn-absolutely-gutted-by-peugeot-exit-turning-page-in-imsa/",
-   "important": true
-  },
-  {
-   "date": "2026-12-16",
    "series": "IMSA",
    "title": "Burdon & Kraut Return To JDC-Miller For Part-Time LMP2 Effort",
    "source": "DailySportscar",
@@ -133,6 +125,14 @@
    "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC · IMSA",
+   "title": "Quinn “Gutted” by Peugeot Exit; “Turning the Page” in IMSA",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/quinn-absolutely-gutted-by-peugeot-exit-turning-page-in-imsa/",
+   "important": true
   },
   {
    "date": "2026-12-16",
@@ -575,5 +575,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-17T16:50+00:00"
+ "updated": "2026-12-17T17:44+00:00"
 }
