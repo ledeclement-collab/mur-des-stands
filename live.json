@@ -129,13 +129,6 @@
   },
   {
    "date": "2026-12-15",
-   "series": "WEC · IMSA",
-   "title": "Viessmann Sports Group Named Strategic Shareholder Of United Autosports",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/15/viessmann-sports-group-named-strategic-shareholder-of-united-autosports.html?utm_source=rss&utm_medium=rss&utm_campaign=viessmann-sports-group-named-strategic-shareholder-of-united-autosports"
-  },
-  {
-   "date": "2026-12-15",
    "series": "WEC",
    "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford WEC Hypercar seat",
    "source": "Motorsport.com",
@@ -156,6 +149,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/changements-evolutions-aston-martin-valkyrie-hypercar-2027/10882319/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-15",
+   "series": "WEC · IMSA",
+   "title": "Viessmann Sports Group Named Strategic Shareholder Of United Autosports",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/15/viessmann-sports-group-named-strategic-shareholder-of-united-autosports.html?utm_source=rss&utm_medium=rss&utm_campaign=viessmann-sports-group-named-strategic-shareholder-of-united-autosports"
   },
   {
    "date": "2026-12-15",
@@ -578,5 +578,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-17T08:58+00:00"
+ "updated": "2026-12-17T10:51+00:00"
 }
