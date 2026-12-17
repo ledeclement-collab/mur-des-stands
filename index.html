@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
-<meta name="theme-color" content="#d6001c">
+<meta name="theme-color" content="#0F1217">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mur des stands">
@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque jour : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Chaque voiture a sa fiche de saison : pilotes, résultats course par course, victoires et podiums. Chaque pilote a sa fiche de carrière tirée de Wikipédia. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-expert: a fan's pit-wall companion, dense like real timing, calm prose for the explanations
    IDEA the team's pit-wall timing monitor and the printed classification sheet
@@ -288,6 +288,52 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
 #qRes table td,#qLiveTb td{vertical-align:middle}
 .qgrp td{white-space:normal}
 @media(max-width:600px){#qRes .qrk,#qRes td .d,#qLiveTb td .d,#qRes .gbar{display:none}#qRes .carcell svg{width:40px;height:auto}#qRes table,#qLiveTb{font-size:13px}#qRes th,#qRes td,#qLiveTb th,#qLiveTb td{padding:6px 3px}.qclk{font-size:34px}}
+
+/* ===== Design « nuit de course » : ivoire froid, chronométrage sombre, rouge réservé au direct, violet chrono, cartes arrondies ===== */
+:root{--bg:light-dark(#F3F2EE,#0B0D11);--ink:light-dark(#14171C,#ECEEF1);--mut:light-dark(#5E6670,#A3AAB3);--line:light-dark(#E3E1DB,#262B33);--panel:light-dark(#FFFFFF,#161A21);--chip:light-dark(#E6E4DE,#222833);--red:light-dark(#C8102E,#FF4D61);--pur:light-dark(#6D3FD9,#B79BFF);--grn:light-dark(#0E8A4F,#46D48A);--yel:#F5C451;--asph:#0F1217;--night:#0F1217;--night2:#1B2029;--shadow:0 1px 2px rgba(20,23,28,.06),0 8px 24px rgba(20,23,28,.06);--mono:"JetBrains Mono",ui-monospace,monospace}
+body{font:16px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.005em}
+header.top{background:var(--night);border-radius:0 0 24px 24px}
+header.top::after{display:none}
+header.top .brand{font-size:24px;letter-spacing:.01em}
+nav.tabs a{font:600 15px/1 Inter,sans-serif;padding:10px 14px;border-radius:999px;opacity:.8}
+nav.tabs a[aria-current=page]{background:#fff;color:var(--night);opacity:1}
+nav.tabs a:hover{background:rgba(255,255,255,.12)}
+button,select{font:600 15px/1 Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+button.pri{border-radius:12px}
+.seg{border:0;background:var(--chip);border-radius:999px;padding:3px;gap:2px}
+.seg button{border-radius:999px;background:transparent;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.src{border:0;background:var(--chip);border-radius:999px;padding:4px;gap:2px}
+.src button{border-radius:999px;background:transparent;font-size:15px;min-height:40px}
+.src button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.flag{font:700 14px/1 Inter,sans-serif;letter-spacing:.02em;border-radius:999px;padding:7px 12px}
+.livebox{border:0;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);padding:16px 18px}
+.panel{border-radius:20px;box-shadow:var(--shadow)}
+.clock b,.strip b{font-family:var(--mono);font-weight:600;letter-spacing:-.02em}
+.strip{background:var(--night);color:#ECEEF1;border-bottom:0;border-radius:0 0 18px 18px;padding:10px max(16px,4vw);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.strip .note{color:#9AA3AE}
+.strip .it{background:var(--night2);border-radius:12px;padding:6px 10px}
+.lt{border-bottom:0;gap:6px;margin:16px 0 4px}
+.lt button{font-weight:600;font-size:14px;background:var(--chip);color:var(--mut);border-radius:999px;padding:10px 16px;min-height:40px}
+.lt button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.slope{background:var(--night);border-radius:20px;box-shadow:var(--shadow)}
+.track{background:var(--night);border-radius:20px}
+.watch .w{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px}
+.watch .w i{width:36px;height:36px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:18px}
+.scroll{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);overflow-x:auto}
+table{font-size:14px}
+th{font:600 11px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+td.n,th.n{font-variant-numeric:tabular-nums}
+.qnext{background:var(--night);color:#fff;border-radius:22px;box-shadow:var(--shadow)}
+.qnext .qj{font-family:var(--mono);font-weight:600;color:var(--yel)}
+.qfacts div{background:var(--panel);border-radius:16px;box-shadow:var(--shadow)}
+#carDlg{border-radius:24px;border:0;background:var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.bottomnav{background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(20,23,28,.06)}
+.bottomnav [aria-current=page]::before{left:30%;right:30%;height:3px;border-radius:0 0 4px 4px}
+h2{letter-spacing:-.005em}
+.sertabs{box-shadow:0 0 0 10px var(--bg)!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px!important;background:var(--chip)!important;border:0!important;border-radius:999px!important;padding:4px!important}
+.sertabs button{border:0!important;border-radius:999px!important;background:transparent!important;color:var(--mut)!important;font:600 15px/1 Inter,sans-serif!important;min-height:42px;padding:0 18px!important;box-shadow:none!important}
+.sertabs button[aria-selected=true]{background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(20,23,28,.14)!important}
 </style>
 </head>
 <body>
@@ -326,7 +372,7 @@ tr[data-race]{cursor:pointer}tr[data-race]:hover td{background:var(--panel)}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 15/12/2026 13h33</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 17/12/2026 08h36</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
