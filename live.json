@@ -23,6 +23,13 @@
   },
   {
    "date": "2026-12-17",
+   "series": "WEC",
+   "title": "2026 Goodbyes… Mike Conway",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/17/2026-goodbyes-mike-conway.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-mike-conway"
+  },
+  {
+   "date": "2026-12-17",
    "series": "IMSA",
    "title": "Luke Browning Joins Cadillac Whelen For Rolex 24",
    "source": "DailySportscar",
@@ -41,6 +48,13 @@
    "title": "2026 DSC Awards: Rising Star Of The Year",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/17/dscs-2026-rising-star-of-the-year-2.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-rising-star-of-the-year-2"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
   },
   {
    "date": "2026-12-17",
@@ -109,20 +123,6 @@
   {
    "date": "2026-12-16",
    "series": "WEC",
-   "title": "CLX Motorsport To Support Forestier Racing By Panis In 2027",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/clx-motorsport-to-support-forestier-racing-by-panis-in-2027.html?utm_source=rss&utm_medium=rss&utm_campaign=clx-motorsport-to-support-forestier-racing-by-panis-in-2027"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "JDC-Miller confirms LMP2 return for 2027",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/16/jdc-miller-confirms-lmp2-return-for-2027"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
    "title": "McLaren treating Stephane Ratel’s concerns over GT3 future “very seriously”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/mclaren-treating-stephane-ratels-concerns-over-gt3-future-very-seriously/10883115/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
@@ -133,6 +133,20 @@
    "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "CLX Motorsport To Support Forestier Racing By Panis In 2027",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/clx-motorsport-to-support-forestier-racing-by-panis-in-2027.html?utm_source=rss&utm_medium=rss&utm_campaign=clx-motorsport-to-support-forestier-racing-by-panis-in-2027"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "IMSA",
+   "title": "JDC-Miller confirms LMP2 return for 2027",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/16/jdc-miller-confirms-lmp2-return-for-2027"
   },
   {
    "date": "2026-12-16",
@@ -557,23 +571,9 @@
    "title": "Ilott ready to start a new chapter in IMSA",
    "source": "RACER",
    "url": "https://racer.com/2026/12/10/ilott-ready-to-start-a-new-chapter-in-imsa"
-  },
-  {
-   "date": "2026-12-10",
-   "series": "WEC · IMSA",
-   "title": "FIA locks in 2030 WEC Hypercar framework, but major questions remain",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/wec-imsa-hypercar-2030-regulations-wmsc-questions/10882000/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-10",
-   "series": "WEC",
-   "title": "Genesis continues GT3 project but makes no firm plans for its future",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/genesis-continues-gt3-project-but-makes-no-firm-plans-for-its-future/10881483/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-17T15:48+00:00"
+ "updated": "2026-12-17T16:50+00:00"
 }
