@@ -24,17 +24,17 @@
   {
    "date": "2026-12-18",
    "series": "WEC",
-   "title": "David Hallyday donnera le départ des 50es 24 Heures Motos",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/motogp/endurance-moto/david-hallyday-donnera-le-depart-des-50es-24-heures-motos.html",
-   "lang": "fr"
+   "title": "Team WRT Finalises LMGT3 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
   },
   {
    "date": "2026-12-18",
    "series": "WEC",
-   "title": "Team WRT Finalises LMGT3 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
+   "title": "David Hallyday donnera le départ des 50es 24 Heures Motos",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/motogp/endurance-moto/david-hallyday-donnera-le-depart-des-50es-24-heures-motos.html",
+   "lang": "fr"
   },
   {
    "date": "2026-12-17",
@@ -42,34 +42,6 @@
    "title": "IMSA Facing Oversubscribed Grids for Pilot Challenge",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/imsa-facing-oversubscribed-grids-for-pilot-challenge/"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "Browning joins Action Express Cadillac for Rolex 24",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/17/browning-joins-action-express-cadillac-for-rolex-24"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "\"Never take this for granted,\" says Heinrich after standout season",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "TDS in Talks With Genesis for 2028 IMSA GTP Program",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/tds-in-talks-with-genesis-for-2028-imsa-gtp-program/"
   },
   {
    "date": "2026-12-17",
@@ -98,6 +70,34 @@
    "title": "2026 DSC Awards: Rising Star Of The Year",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/17/dscs-2026-rising-star-of-the-year-2.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-rising-star-of-the-year-2"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "Browning joins Action Express Cadillac for Rolex 24",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/17/browning-joins-action-express-cadillac-for-rolex-24"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "\"Never take this for granted,\" says Heinrich after standout season",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "TDS in Talks With Genesis for 2028 IMSA GTP Program",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/tds-in-talks-with-genesis-for-2028-imsa-gtp-program/"
   },
   {
    "date": "2026-12-17",
@@ -575,8 +575,6 @@
   }
  ],
  "fr": {},
- "errors": [
-  "DailySportscar: HTTPError"
- ],
- "updated": "2026-12-18T11:48+00:00"
+ "errors": [],
+ "updated": "2026-12-18T12:59+00:00"
 }
