@@ -80,13 +80,6 @@
   {
    "date": "2026-12-16",
    "series": "WEC",
-   "title": "2026 Goodbyes… Ferrari’s 499P",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/2026-goodbyes-ferraris-499p.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-ferraris-499p"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
    "title": "McLaren treating Stephane Ratel’s concerns over GT3 future “very seriously”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/mclaren-treating-stephane-ratels-concerns-over-gt3-future-very-seriously/10883115/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
@@ -97,6 +90,13 @@
    "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-16",
+   "series": "WEC",
+   "title": "2026 Goodbyes… Ferrari’s 499P",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/16/2026-goodbyes-ferraris-499p.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-ferraris-499p"
   },
   {
    "date": "2026-12-16",
@@ -575,5 +575,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-18T03:53+00:00"
+ "updated": "2026-12-18T04:54+00:00"
 }
