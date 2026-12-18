@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-18",
+   "series": "IMSA",
+   "title": "Ilott Reveals Earlier Talks with BHA w/ PR1 Led To LMP2 Seat",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/ilott-reveals-earlier-talks-with-bha-w-pr1-led-to-lmp2-seat/"
+  },
+  {
+   "date": "2026-12-18",
    "series": "WEC",
    "title": "New Genesis Film Reveals Pre-Le Mans Test as “Awful” Moment",
    "source": "Sportscar365",
@@ -38,13 +45,6 @@
   },
   {
    "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "IMSA Facing Oversubscribed Grids for Pilot Challenge",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/impc/imsa-facing-oversubscribed-grids-for-pilot-challenge/"
-  },
-  {
-   "date": "2026-12-17",
    "series": "WEC",
    "title": "2026 Goodbyes… Mike Conway",
    "source": "DailySportscar",
@@ -74,16 +74,23 @@
   {
    "date": "2026-12-17",
    "series": "IMSA",
-   "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
+   "title": "\"Never take this for granted,\" says Heinrich after standout season",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
    "date": "2026-12-17",
    "series": "IMSA",
-   "title": "\"Never take this for granted,\" says Heinrich after standout season",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+   "title": "IMSA Facing Oversubscribed Grids for Pilot Challenge",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/imsa-facing-oversubscribed-grids-for-pilot-challenge/"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
   },
   {
    "date": "2026-12-17",
@@ -565,16 +572,9 @@
    "title": "Why riding a Mustang at Daytona gives Campbell a leg up in his fresh start with Ford Racing",
    "source": "RACER",
    "url": "https://racer.com/2026/12/11/why-riding-a-mustang-at-daytona-gives-campbell-a-leg-up-on-his-fresh-start-in-prototype-racing-with-ford"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW’s Vanthoor Paces Night Session at Daytona",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/bmws-vanthoor-paces-night-session-at-daytona/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-18T13:58+00:00"
+ "updated": "2026-12-18T14:54+00:00"
 }
