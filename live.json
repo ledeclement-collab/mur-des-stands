@@ -3,6 +3,13 @@
   {
    "date": "2026-12-18",
    "series": "IMSA",
+   "title": "Milesi, Rasmussen Complete Era Lineup for Rolex 24",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/milesi-rasmussen-complete-era-lineup-for-rolex-24/"
+  },
+  {
+   "date": "2026-12-18",
+   "series": "IMSA",
    "title": "Ilott Reveals Earlier Talks with BHA w/ PR1 Led To LMP2 Seat",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/ilott-reveals-earlier-talks-with-bha-w-pr1-led-to-lmp2-seat/"
@@ -30,10 +37,25 @@
   },
   {
    "date": "2026-12-18",
+   "series": "IMSA",
+   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
+   "important": true
+  },
+  {
+   "date": "2026-12-18",
    "series": "WEC",
    "title": "Team WRT Finalises LMGT3 Roster",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
+  },
+  {
+   "date": "2026-12-18",
+   "series": "IMSA",
+   "title": "IndyCar’s Rasmussen joins Dalziel, Milesi and Keating at Era Motorsport for Rolex 24",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/18/indycar-s-rasmussen-joins-dalziel-milesi-and-keating-in-era-motorsport-lmp2-for-rolex-24"
   },
   {
    "date": "2026-12-18",
@@ -552,30 +574,9 @@
    "title": "Toney Confirms Bogle, Buffomante for LMP3 Season",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/vp-racing-sportscar-challenge/toney-confirms-buffomante-bogle-for-lmp3-season/"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW, Porsche Penske top final IMSA test sessions at Daytona",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/11/bmw-porsche-penske-top-final-imsa-test-sessions-at-daytona"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Harper: Daytona Test “Biggest Learning Curve” in GTP Debut",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/harper-daytona-test-biggest-learning-curve-in-gtp-debut/"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Cadillac Locks Out Top Three In Second Session",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/11/cadillac-locks-out-top-three-in-second-session.html?utm_source=rss&utm_medium=rss&utm_campaign=cadillac-locks-out-top-three-in-second-session"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-18T15:45+00:00"
+ "updated": "2026-12-18T16:44+00:00"
 }
