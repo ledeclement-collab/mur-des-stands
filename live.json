@@ -52,28 +52,6 @@
   {
    "date": "2026-12-18",
    "series": "IMSA",
-   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
-   "important": true
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "R-ace GP Announces 2027 VP Challenge Entry, Targeting LMP2 Future",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future.html?utm_source=rss&utm_medium=rss&utm_campaign=r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "Team WRT Finalises LMGT3 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
    "title": "IndyCar’s Rasmussen joins Dalziel, Milesi and Keating at Era Motorsport for Rolex 24",
    "source": "RACER",
    "url": "https://racer.com/2026/12/18/indycar-s-rasmussen-joins-dalziel-milesi-and-keating-in-era-motorsport-lmp2-for-rolex-24"
@@ -110,6 +88,35 @@
    "lang": "fr"
   },
   {
+   "date": "2026-12-18",
+   "series": "IMSA",
+   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
+   "important": true
+  },
+  {
+   "date": "2026-12-18",
+   "series": "IMSA",
+   "title": "R-ace GP Announces 2027 VP Challenge Entry, Targeting LMP2 Future",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future.html?utm_source=rss&utm_medium=rss&utm_campaign=r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future"
+  },
+  {
+   "date": "2026-12-18",
+   "series": "WEC",
+   "title": "Team WRT Finalises LMGT3 Roster",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "IMSA",
+   "title": "\"Never take this for granted,\" says Heinrich after standout season",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
    "date": "2026-12-17",
    "series": "WEC",
    "title": "2026 Goodbyes… Mike Conway",
@@ -136,13 +143,6 @@
    "title": "2026 DSC Awards: Rising Star Of The Year",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/17/dscs-2026-rising-star-of-the-year-2.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-rising-star-of-the-year-2"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "\"Never take this for granted,\" says Heinrich after standout season",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
    "date": "2026-12-17",
@@ -578,6 +578,8 @@
   }
  ],
  "fr": {},
- "errors": [],
- "updated": "2026-12-19T05:44+00:00"
+ "errors": [
+  "DailySportscar: HTTPError"
+ ],
+ "updated": "2026-12-19T06:56+00:00"
 }
