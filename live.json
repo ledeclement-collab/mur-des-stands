@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "series": "WEC · IMSA",
+   "title": "Watch ‘Gen M Voices: Vincent Vosse’",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-gen-m-voices-vincent-vosse/"
+  },
+  {
    "date": "2026-12-18",
    "series": "IMSA",
    "title": "Forbush Partners With R-ace GP for Second LMP3 Entry",
@@ -568,16 +575,9 @@
    "title": "#24 WRT BMW Leads Daytona Test Session 3",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/11/24-wrt-bmw-leads-daytona-test-session-3.html?utm_source=rss&utm_medium=rss&utm_campaign=24-wrt-bmw-leads-daytona-test-session-3"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Nato’s Thursday Time Tops IMSA-Sanctioned Daytona Test",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/natos-thursday-time-stays-fastest-as-daytona-test-concludes/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-19T04:48+00:00"
+ "updated": "2026-12-19T05:44+00:00"
 }
