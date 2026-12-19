@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "Baker Racing, Stallion Motorsports Sets Driver Lineups",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/baker-racing-stallion-motorsports-sets-driver-lineups/"
+  },
+  {
+   "date": "2026-12-19",
    "series": "WEC · IMSA",
    "title": "Watch ‘Gen M Voices: Vincent Vosse’",
    "source": "Sportscar365",
@@ -21,6 +28,14 @@
    "title": "Sportscar Stars Score At BRDC Awards",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/19/sportscar-stars-score-at-brdc-awards.html?utm_source=rss&utm_medium=rss&utm_campaign=sportscar-stars-score-at-brdc-awards"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "WEC",
+   "title": "Why Aston Martin believes BoP will remain essential in WEC's 2030 Hypercar rules",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/why-aston-martin-believes-bop-will-remain-essential-in-wecs-2030-hypercar-rules/10883707/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
   },
   {
    "date": "2026-12-19",
@@ -143,17 +158,17 @@
   },
   {
    "date": "2026-12-17",
-   "series": "WEC",
-   "title": "2026 Goodbyes… Mike Conway",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/17/2026-goodbyes-mike-conway.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-mike-conway"
-  },
-  {
-   "date": "2026-12-17",
    "series": "IMSA",
    "title": "\"Never take this for granted,\" says Heinrich after standout season",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/never-take-this-for-granted-says-heinrich-after-standout-season/10883356/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-17",
+   "series": "WEC",
+   "title": "2026 Goodbyes… Mike Conway",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/17/2026-goodbyes-mike-conway.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-mike-conway"
   },
   {
    "date": "2026-12-17",
@@ -565,23 +580,9 @@
    "title": "Logan Sargeant feels \"more at home in hypercar” ahead of 2027 debut",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/logan-sargeant-feels-more-at-home-in-hypercar-ahead-of-2027-debut/10882135/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "Porsche Penske Bookends IMSA Sanctioned Test With 1-2 In  Final Session",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/11/porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session.html?utm_source=rss&utm_medium=rss&utm_campaign=porsche-penske-bookends-imsa-sanctioned-test-with-1-2-in-final-session"
-  },
-  {
-   "date": "2026-12-11",
-   "series": "IMSA",
-   "title": "BMW M Team WRT Opens Second Test Day With Top Time",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/11/bmw-m-team-wrt-opens-second-test-day-with-top-time.html?utm_source=rss&utm_medium=rss&utm_campaign=bmw-m-team-wrt-opens-second-test-day-with-top-time"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-19T15:40+00:00"
+ "updated": "2026-12-19T16:44+00:00"
 }
