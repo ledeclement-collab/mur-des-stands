@@ -3,7 +3,14 @@
   {
    "date": "2026-12-19",
    "series": "IMSA",
-   "title": "Baker Racing, Stallion Motorsports Sets Driver Lineups",
+   "title": "Random Vandals Pauses Sports Car Efforts for Next Year",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/sro/world-challenge-america/random-vandals-pauses-sports-car-efforts-for-next-season/"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "Baker Racing, Stallion Sets TCR  Driver Lineups",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/baker-racing-stallion-motorsports-sets-driver-lineups/"
   },
@@ -98,13 +105,6 @@
   },
   {
    "date": "2026-12-18",
-   "series": "WEC",
-   "title": "Watch ‘Hyperspeed: 500 Days to Survive 24 Hours’",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/watch-hyperspeed-500-days-to-survive-24-hours/"
-  },
-  {
-   "date": "2026-12-18",
    "series": "IMSA",
    "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
    "source": "DailySportscar",
@@ -146,6 +146,13 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/vice-champion-du-monde-lmgt3-riccardo-pera-recoit-la-porsche-cup-2026.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-18",
+   "series": "WEC",
+   "title": "Watch ‘Hyperspeed: 500 Days to Survive 24 Hours’",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-hyperspeed-500-days-to-survive-24-hours/"
   },
   {
    "date": "2026-12-18",
@@ -572,16 +579,9 @@
    "title": "Updated Valkyrie notches up first laps at IMSA Daytona test",
    "source": "RACER",
    "url": "https://racer.com/2026/12/12/updated-valkyrie-notches-up-first-laps-at-imsa-daytona-test"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "IMSA",
-   "title": "Daytona Sanctioned Test, Friday Notebook",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/12/daytona-sanctioned-test-friday-notebook.html?utm_source=rss&utm_medium=rss&utm_campaign=daytona-sanctioned-test-friday-notebook"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-19T17:37+00:00"
+ "updated": "2026-12-19T18:48+00:00"
 }
