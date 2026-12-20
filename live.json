@@ -1,6 +1,23 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "series": "WEC",
+   "title": "Pourquoi Peugeot mérite de la compassion après son retrait du WEC",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/peugeot-merite-compassion-retrait-wec/10883756/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr",
+   "important": true
+  },
+  {
+   "date": "2026-12-20",
+   "series": "IMSA",
+   "title": "Charles Milesi rejoint Era Motorsport pour une cinquième participation aux 24 Heures de Daytona",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/charles-milesi-rejoint-era-motorsport-pour-une-cinquieme-participation-aux-24-heures-de-daytona.html",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-19",
    "series": "IMSA",
    "title": "Random Vandals Pauses Sports Car Efforts for Next Year",
@@ -564,24 +581,9 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/genesis-poursuit-projet-gt3-mystere/10881944/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
-  },
-  {
-   "date": "2026-12-12",
-   "series": "WEC",
-   "title": "World Champions Crowned At FIA Gala",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/12/world-champions-crowned-at-fia-gala.html?utm_source=rss&utm_medium=rss&utm_campaign=world-champions-crowned-at-fia-gala",
-   "important": true
-  },
-  {
-   "date": "2026-12-12",
-   "series": "IMSA",
-   "title": "Updated Valkyrie notches up first laps at IMSA Daytona test",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/12/updated-valkyrie-notches-up-first-laps-at-imsa-daytona-test"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-20T06:58+00:00"
+ "updated": "2026-12-20T09:43+00:00"
 }
