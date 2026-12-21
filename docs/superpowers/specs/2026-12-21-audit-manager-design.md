@@ -47,3 +47,9 @@ fichiers, logique métier dans un module testé par `node --test`.
 - Une validation peut être annulée juste après, pour rattraper une erreur.
 - Un nouvel audit ne repart jamais de zéro : par défaut il conserve les documents de l'audit le plus récent
   (sinon tout le registre), avec versions, fichiers et dates limites.
+
+## Changement du 21/12/2026 : page privée claude.ai
+À la demande de l'utilisateur, pas de publication sur GitHub Pages pour l'instant. L'application est une page
+privée claude.ai, comme son application de suivi de thèse. Remplace l'IndexedDB et le mode hors connexion :
+fiches dans la base de la page (lecture et écriture réservées au propriétaire), fichiers dans son stockage,
+exports par le téléchargement de la plateforme. Accessible depuis tous ses appareils ; 24 Mo par fichier.

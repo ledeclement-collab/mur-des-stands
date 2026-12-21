@@ -199,3 +199,17 @@ test('valider un audit garde la V1 et sa date limite, qui s’active ensuite', (
   assert.equal(M.etatDocument(d, '2027-06-02'), 'perime');
   assert.equal(M.versionCourante(d).num, 'V1');
 });
+test('sauvegarde aux identifiants piégés refusée', () => {
+  const { e } = avecConstats();
+  for (const piege of [x => { x.documents[0].id = '"><img>'; }, x => { x.audits[0].attendus = ['a b']; }, x => { x.documents[0].versions[0].fichier = { id: '../x', nom: 'a' }; }]) {
+    const c = JSON.parse(JSON.stringify(e)); piege(c);
+    assert.throws(() => M.verifierEtat(c), /sauvegarde/);
+  }
+});
+test('formats de fichier acceptés', () => {
+  assert.equal(M.refusFichier('a.DOCX', 1000), null);
+  assert.match(M.refusFichier('a.doc', 1000), /\.docx/);
+  assert.match(M.refusFichier('a.exe', 1000), /format/);
+  assert.match(M.refusFichier('a.pdf', 25 * 1024 * 1024), /24 Mo/);
+  assert.match(M.refusFichier('a.pdf', 0), /vide/);
+});

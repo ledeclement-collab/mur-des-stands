@@ -3,17 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Audit Manager</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#1F3A5F">
+<meta name="claude:search" content="Application de suivi d'audits pour un système de management intégré : un onglet par audit, un registre de documents avec versions et dates limites, un plan d'action et des archives. On y range ses documents, on note non-conformités et points sensibles, puis valider un audit prépare le suivant. Les retards s'affichent en rouge. Interface bleu nuit à onglets de classeur. Autres noms : gestion documentaire qualité, suivi ISO 9001, GED d'audit.">
 <style>
-:root{color-scheme:light dark;--fond:#E9EDF1;--feuille:#fff;--encre:#17222E;--doux:#566372;--trait:#D3DAE2;--creux:#F4F6F8;
-  --bleu:#1F3A5F;--surbleu:#fff;--lien:#1D5C9C;--rouge:#B3261E;--rougef:#FBE6E4;--orange:#8A5200;--orangef:#FDEFD5;--vert:#1B6B43;--vertf:#DFF1E6}
-@media(prefers-color-scheme:dark){:root{--fond:#10161D;--feuille:#1A222B;--encre:#E6EBF0;--doux:#9DABB9;--trait:#303C48;--creux:#222C37;
-  --bleu:#16283F;--lien:#8DBDEE;--rouge:#FF9A92;--rougef:#45201E;--orange:#F3BE6B;--orangef:#3F2F14;--vert:#85D3A6;--vertf:#1A3A29}}
+:root{color-scheme:light dark;--fond:light-dark(#E9EDF1,#10161D);--feuille:light-dark(#fff,#1A222B);--encre:light-dark(#17222E,#E6EBF0);--doux:light-dark(#566372,#9DABB9);--trait:light-dark(#D3DAE2,#303C48);--creux:light-dark(#F4F6F8,#222C37);--bleu:light-dark(#1F3A5F,#16283F);--surbleu:#fff;--lien:light-dark(#1D5C9C,#8DBDEE);--rouge:light-dark(#B3261E,#FF9A92);--rougef:light-dark(#FBE6E4,#45201E);--orange:light-dark(#8A5200,#F3BE6B);--orangef:light-dark(#FDEFD5,#3F2F14);--vert:light-dark(#1B6B43,#85D3A6);--vertf:light-dark(#DFF1E6,#1A3A29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
 h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}h1{font-size:25px}h2{font-size:17px}
@@ -49,7 +43,7 @@ tr.retard td{background:var(--rougef)}
 .alerte{border-radius:9px;padding:12px 16px;background:var(--rougef);color:var(--rouge);font-weight:600}.alerte.o{background:var(--orangef);color:var(--orange)}
 .jauge{height:8px;border-radius:4px;background:var(--trait);overflow:hidden;min-width:90px}.jauge i{display:block;height:100%;background:#2E8B5B}
 .deux{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
-input,select,textarea{font:inherit;color:var(--encre);background:var(--feuille);border:1px solid var(--trait);border-radius:7px;padding:7px 10px;min-height:36px;max-width:100%}
+input,select,textarea{font:inherit;font-size:16px;color:var(--encre);background:var(--feuille);border:1px solid var(--trait);border-radius:7px;padding:7px 10px;min-height:36px;max-width:100%}
 .filtres{display:flex;gap:8px;flex-wrap:wrap}.filtres input[type=search]{flex:1 1 220px}
 dialog{border:1px solid var(--trait);border-radius:11px;padding:0;background:var(--feuille);color:var(--encre);width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
 dialog::backdrop{background:#0b1420a0}
@@ -64,8 +58,7 @@ fieldset{border:1px solid var(--trait);border-radius:7px;margin:0;padding:10px 1
 ul{margin:0;padding-left:20px}
 #avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17222E;color:#fff;border-radius:8px;padding:11px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 6px 24px #0005}
 #avis[hidden]{display:none}#avis button{color:#A9D2FF;font-weight:600}
-@media(max-width:600px){header,main{padding-left:14px;padding-right:14px}dialog form>.demi{grid-column:1/-1}}
-@media print{header,.b,.filtres,#avis{display:none}body,.carte{background:#fff}}
+@media(max-width:600px){.b,.t,nav a{min-height:44px}nav a{padding-top:11px}header,main{padding-left:14px;padding-right:14px}dialog form>.demi{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -76,7 +69,7 @@ ul{margin:0;padding-left:20px}
     <button class="b" data-act="restaurer">Restaurer</button></div>
   <nav id="nav" aria-label="Pages et audits"></nav>
 </header>
-<main id="main"></main>
+<main id="main"><p class="doux" role="status">Chargement de tes données…</p></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <div id="avis" role="status" hidden></div>
 <input type="file" id="fRest" accept=".zip" hidden>

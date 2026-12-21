@@ -296,6 +296,20 @@ export function enregistrerAction(etat, c, auj) {
 }
 
 /* Fichiers et sauvegarde */
+// Seulement des formats que la page sait rendre ensuite au téléchargement
+const FORMATS = 'pdf docx xlsx pptx csv txt md json png jpg jpeg gif webp svg tif tiff zip html'.split(' ');
+export function refusFichier(nom, taille) {
+  const e = nom.split('.').pop().toLowerCase(), neuf = { doc: '.docx', xls: '.xlsx', xlsm: '.xlsx', ppt: '.pptx' }[e];
+  if (neuf) return `« ${nom} » : ce format n'est pas accepté. Enregistre-le en ${neuf}, puis ajoute-le.`;
+  if (!FORMATS.includes(e)) return `« ${nom} » : ce format n'est pas accepté. Utilise un PDF, un Word, un Excel, un PowerPoint ou une image.`;
+  if (!taille) return `« ${nom} » est vide.`;
+  return taille > 24 * 1024 * 1024 ? `« ${nom} » dépasse 24 Mo.` : null;
+}
+export function remplacerFichiers(etat, ids) {
+  const f = x => { if (x.fichier) x.fichier.id = ids.get(x.fichier.id); };
+  for (const d of etat.documents) d.versions.forEach(f);
+  for (const a of archives(etat)) a.instantane.documents.forEach(f);
+}
 export function fichiersUtiles(etat) {
   const m = new Map();
   for (const d of etat.documents) for (const v of d.versions) if (v.fichier) m.set(v.fichier.id, v.fichier);
@@ -309,6 +323,9 @@ export function verifierEtat(o) {
     && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
     && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
     && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut]);
-  if (!valide) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
+  // Les identifiants finissent dans la page et dans des chemins : on n'accepte que des caractères sûrs.
+  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
+  const surs = x => x === null || typeof x !== 'object' || Object.entries(x).every(([k, v]) => cles.has(k) ? bon(v) : k === 'refs' || k === 'attendus' ? L(v) && v.every(bon) : k === 'couvre' ? Object.keys(v).every(bon) && Object.values(v).every(n => L(n) && n.every(texte)) : surs(v));
+  if (!valide || !surs(o)) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
   return o;
 }

@@ -11,7 +11,8 @@ Application de suivi WEC Hypercar et IMSA GTP, installable sur iPhone depuis Saf
 ## Audit Manager (`audit/`)
 
 Suivi des documents, des audits et du plan d'action d'un système de management intégré.
-Les données et les fichiers restent dans le navigateur de l'ordinateur : ne jamais en déposer dans ce dépôt public.
+Publié comme page privée sur claude.ai, pas sur GitHub Pages : la page a besoin d'un compte Claude pour ses données.
+Ne jamais déposer de document ni de donnée réelle dans ce dépôt public.
 
-- `metier.js` : règles ; `archive.js` : sauvegarde zip et Excel ; `stockage.js` : IndexedDB ; `app.js` : écrans.
+- `metier.js` : règles ; `archive.js` : sauvegarde zip et Excel ; `stockage.js` : données et fichiers ; `app.js` : écrans.
 - Tests : `node --test audit/tests/*.mjs`
