@@ -180,12 +180,19 @@ export function couverture(etat) {
 
 /* Audits */
 export const documentsLies = (etat, refs) => etat.documents.filter(d => d.statut !== 'Obsolète' && refs.some(r => d.couvre[r]?.length)).map(d => d.id);
-export function creerAudit(etat, { nom, type, date, auditeur, refs, reprendre }) {
+// Documents de départ : un audit précédent (son identifiant), 'registre', 'lies' ou rien.
+function documentsDepart(etat, source, refs) {
+  if (!source) return [];
+  if (source === 'lies') return documentsLies(etat, refs);
+  const garder = source === 'registre' ? null : new Set(trouver(etat.audits, source, 'Audit').attendus);
+  return etat.documents.filter(d => d.statut !== 'Obsolète' && (!garder || garder.has(d.id))).map(d => d.id);
+}
+export function creerAudit(etat, { nom, type, date, auditeur, refs, source }) {
   nom = net(nom);
   if (!nom) throw new Error("Donne un nom à l'audit.");
   if (!date) throw new Error("Indique la date de l'audit.");
   if (!refs?.length) throw new Error('Choisis au moins un référentiel.');
-  const a = { id: nouvelId(), nom, type: type || 'Interne', date, auditeur: net(auditeur), refs: [...refs], attendus: reprendre ? documentsLies(etat, refs) : [], constats: [], statut: 'ouvert', archiveLe: null, precedentId: null, suivantId: null, instantane: null };
+  const a = { id: nouvelId(), nom, type: type || 'Interne', date, auditeur: net(auditeur), refs: [...refs], attendus: documentsDepart(etat, source, refs), constats: [], statut: 'ouvert', archiveLe: null, precedentId: null, suivantId: null, instantane: null };
   etat.audits.push(a);
   return a;
 }

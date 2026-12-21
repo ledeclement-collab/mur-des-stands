@@ -1,5 +1,5 @@
 // Audit Manager : la page en ligne quand il y a du réseau, la copie hors connexion.
-const CACHE='audit-1';
+const CACHE='audit-2';
 const SHELL=['./','./index.html','./app.js','./metier.js','./stockage.js','./archive.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('audit-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

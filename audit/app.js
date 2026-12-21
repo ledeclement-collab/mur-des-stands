@@ -194,10 +194,11 @@ function formVersion(id) {
 }
 function formAudit(a) {
   const n = a || { nom: '', type: 'Interne', date: '', auditeur: '', refs: E.referentiels.slice(0, 1).map(r => r.id) };
+  const cycles = [...E.audits].sort((x, y) => y.date.localeCompare(x.date));
   fenetre(a ? "Modifier l'audit" : 'Nouvel audit', champ('nom', "Nom de l'audit", n.nom, 'autofocus placeholder="Audit interne 2027"', false) + liste('type', 'Type', M.TYPES_AUDIT, n.type) + champ('date', 'Date', n.date, 'type="date"') + champ('auditeur', 'Auditeur', n.auditeur, '', false)
-    + `<fieldset><legend>Référentiels</legend>${E.referentiels.map(r => coche('ref', r.id, esc(r.code), n.refs.includes(r.id))).join('')}</fieldset>` + (a ? '' : coche('reprendre', '1', 'Ajouter les documents du registre qui répondent à ces référentiels', true)),
+    + `<fieldset><legend>Référentiels</legend>${E.referentiels.map(r => coche('ref', r.id, esc(r.code), n.refs.includes(r.id))).join('')}</fieldset>` + (a ? '' : `<label class="c">Documents à conserver pour cet audit<select name="source">${opts([...cycles.map(x => [x.id, `Ceux de « ${x.nom} »`]), ['registre', 'Tous les documents du registre'], ['lies', 'Seulement ceux liés aux référentiels choisis'], ['', 'Aucun pour le moment']], cycles[0]?.id || 'registre')}</select></label><p class="doux petit">Les documents gardent leurs versions, leurs fichiers et leurs dates limites.</p>`),
     a ? 'Enregistrer' : "Créer l'audit", async (v, fd) => {
-      const c = { ...v, refs: fd.getAll('ref'), reprendre: !!v.reprendre };
+      const c = { ...v, refs: fd.getAll('ref') };
       const r = await changer(e => a ? M.modifierAudit(e, a.id, c) : M.creerAudit(e, c));
       if (!a) location.hash = '#/audit/' + r.id;
     }, a ? `<button type="button" class="b danger g" data-act="audit-suppr" data-id="${a.id}">Supprimer l'audit</button>` : '');
@@ -214,7 +215,7 @@ function formConstat(id) {
 function formValider(id) {
   const a = E.audits.find(x => x.id === id), docs = a.attendus.map(i => E.documents.find(d => d.id === i)).filter(Boolean), par = e => docs.filter(d => M.etatDocument(d, auj()) === e).length;
   const date = M.unAnApres(a.date), manq = par('manquant'), autres = par('perime') + par('avalider'), crees = a.constats.filter(c => c.type === 'creer').length;
-  fenetre(`Valider « ${esc(a.nom)} »`, `<ul><li>Cet audit part dans les archives et ne peut plus être modifié.</li><li>${a.constats.length ? `${pl(a.constats.length, 'constat rejoint', 'constats rejoignent')} le plan d'action.` : "Aucun constat n'a été noté."}</li><li>L'audit suivant est créé avec la même liste de documents${crees ? `, plus ${pl(crees, 'document à créer', 'documents à créer')}` : ''}.</li></ul>
+  fenetre(`Valider « ${esc(a.nom)} »`, `<ul><li>Cet audit part dans les archives et ne peut plus être modifié.</li><li>${a.constats.length ? `${pl(a.constats.length, 'constat rejoint', 'constats rejoignent')} le plan d'action.` : "Aucun constat n'a été noté."}</li><li>L'audit suivant conserve tous les documents, avec leurs versions et leurs fichiers${crees ? `, plus ${pl(crees, 'document à créer', 'documents à créer')}` : ''}.</li></ul>
     ${manq || autres ? `<p class="alerte o">${[manq && pl(manq, 'document manquant', 'documents manquants'), autres && pl(autres, 'document périmé ou à valider', 'documents périmés ou à valider')].filter(Boolean).join(', ')}.</p>` : ''}
     ${manq ? coche('manquants', '1', "Ajouter les documents manquants au plan d'action", true) : ''}` + champ('nom', "Nom de l'audit suivant", M.nomSuivant(a.nom, date)) + champ('date', "Date de l'audit suivant", date, 'type="date"'),
     "Valider l'audit", async v => {

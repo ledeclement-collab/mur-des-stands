@@ -9,7 +9,7 @@ function base() {
   const r14 = M.enregistrerReferentiel(e, { code: 'ISO 14001:2015', nom: 'Environnement', chapitres: [{ num: '5.2', titre: 'Politique' }] });
   const doc = M.enregistrerDocument(e, { ref: 'POL-01', titre: 'Politique QSE', statut: 'Applicable', echeance: '2027-06-01', couvre: { [r9.id]: ['5.2'], [r14.id]: ['5.2'] } });
   M.ajouterVersion(e, doc.id, { num: 'V1', date: '2026-01-01', auteur: 'A', modif: 'Création' });
-  const audit = M.creerAudit(e, { nom: 'Audit interne 2026', type: 'Interne', date: '2026-12-20', refs: [r9.id], reprendre: true });
+  const audit = M.creerAudit(e, { nom: 'Audit interne 2026', type: 'Interne', date: '2026-12-20', refs: [r9.id], source: 'lies' });
   return { e, r9, r14, doc, audit };
 }
 
@@ -167,4 +167,22 @@ test('sauvegarde étrangère refusée, état valide accepté', () => {
   assert.throws(() => M.verifierEtat({ format: 'audit-manager', version: 1, documents: [{}], audits: [], actions: [], referentiels: [] }), /sauvegarde/);
   const { e } = avecConstats();
   assert.deepEqual(M.verifierEtat(JSON.parse(JSON.stringify(e))), e);
+});
+test('un nouveau cycle conserve documents, versions et fichiers', () => {
+  const { e, r9, doc, audit } = base();
+  M.ajouterVersion(e, doc.id, { num: 'V2', date: AUJ, fichier: { id: 'f1', nom: 'p.docx', taille: 3 } });
+  const libre = M.enregistrerDocument(e, { titre: 'Sans chapitre' });
+  audit.attendus.push(libre.id);
+  const avant = structuredClone(e.documents);
+  const { suivant } = M.validerAudit(e, audit.id, {}, AUJ);
+  assert.deepEqual(e.documents, avant);
+  assert.deepEqual(suivant.attendus, [doc.id, libre.id]);
+  assert.ok(M.fichiersUtiles(e).has('f1'));
+  // Audit créé à la main : reprise d'un audit précédent, ou de tout le registre, même sans chapitre
+  const c = { nom: 'X', date: '2028-01-01', refs: [r9.id] };
+  assert.deepEqual(M.creerAudit(e, { ...c, source: audit.id }).attendus, [doc.id, libre.id]);
+  assert.deepEqual(M.creerAudit(e, { ...c, source: 'registre' }).attendus, [doc.id, libre.id]);
+  assert.deepEqual(M.creerAudit(e, { ...c, source: '' }).attendus, []);
+  doc.statut = 'Obsolète';
+  assert.deepEqual(M.creerAudit(e, { ...c, source: audit.id }).attendus, [libre.id]);
 });

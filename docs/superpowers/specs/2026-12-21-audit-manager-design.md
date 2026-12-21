@@ -45,3 +45,5 @@ fichiers, logique métier dans un module testé par `node --test`.
 - ISO 9001:2026 est parue : l'édition 2015 est préremplie, et un référentiel
   peut être dupliqué avec sa couverture pour préparer la transition.
 - Une validation peut être annulée juste après, pour rattraper une erreur.
+- Un nouvel audit ne repart jamais de zéro : par défaut il conserve les documents de l'audit le plus récent
+  (sinon tout le registre), avec versions, fichiers et dates limites.
