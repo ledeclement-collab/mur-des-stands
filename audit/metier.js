@@ -45,7 +45,7 @@ export function etatInitial() {
   return {
     format: 'audit-manager', version: 1, sauvegardeLe: null,
     referentiels: [{ id: nouvelId(), code: 'ISO 9001:2015', nom: 'Qualité', chapitres: ch(CH_9001) }],
-    documents: [], audits: [], actions: [], processus: [], cartographies: [],
+    documents: [], audits: [], actions: [], processus: [], cartographies: [], indicateurs: [],
   };
 }
 
@@ -383,7 +383,7 @@ export function changerStatutAction(a, statut, auj) {
 export function enregistrerAction(etat, c, auj) {
   if (!net(c.description)) throw new Error("Décris l'action.");
   let a = c.id ? trouver(etat.actions, c.id, 'Action') : null;
-  if (!a) { a = { id: nouvelId(), auditId: null, auditNom: '', chapitre: '', docId: null, creeLe: auj, realiseeLe: null, statut: 'afaire' }; etat.actions.push(a); }
+  if (!a) { a = { id: nouvelId(), auditId: null, auditNom: net(c.auditNom), indId: c.indId || null, chapitre: '', docId: null, creeLe: auj, realiseeLe: null, statut: 'afaire' }; etat.actions.push(a); }
   Object.assign(a, { type: c.type, description: net(c.description), cause: net(c.cause), action: net(c.action), responsable: net(c.responsable), echeance: c.echeance || null, commentaire: net(c.commentaire) });
   changerStatutAction(a, c.statut, auj);
   return a;
@@ -411,17 +411,19 @@ export function fichiersUtiles(etat) {
   return m;
 }
 export function verifierEtat(o) {
-  if (o && typeof o === 'object') { o.processus ??= []; o.cartographies ??= []; } // sauvegardes plus anciennes
+  if (o && typeof o === 'object') { o.processus ??= []; o.cartographies ??= []; o.indicateurs ??= []; } // sauvegardes plus anciennes
   const L = Array.isArray, id = x => x && typeof x.id === 'string', texte = x => typeof x === 'string';
+  const indics = l => L(l) && l.every(i => id(i) && texte(i.nom) && (i.cible === null || Number.isFinite(i.cible)) && L(i.mesures) && i.mesures.every(m => m && texte(m.date) && Number.isFinite(m.valeur)));
   const valide = o && o.format === 'audit-manager' && o.version === 1
     && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre) && [c, ...(L(c.sous ?? []) ? c.sous ?? [] : [null])].every(s => s && L(s.points ?? []))))
     && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
     && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
     && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut])
     && L(o.cartographies) && o.cartographies.every(c => id(c) && texte(c.nom))
-    && L(o.processus) && o.processus.every(p => id(p) && texte(p.nom) && L(p.docs) && LISTES_PROC.every(k => L(p[k]) && p[k].every(texte)) && L(p.indicateurs) && p.indicateurs.every(i => id(i) && texte(i.nom) && (i.cible === null || Number.isFinite(i.cible)) && L(i.mesures) && i.mesures.every(m => m && texte(m.date) && Number.isFinite(m.valeur))));
+    && L(o.processus) && o.processus.every(p => id(p) && texte(p.nom) && L(p.docs) && LISTES_PROC.every(k => L(p[k]) && p[k].every(texte)) && indics(p.indicateurs))
+    && indics(o.indicateurs);
   // Les identifiants finissent dans la page et dans des chemins : on n'accepte que des caractères sûrs.
-  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'ficheId', 'cartoId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
+  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'ficheId', 'cartoId', 'indId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
   const surs = x => x === null || typeof x !== 'object' || Object.entries(x).every(([k, v]) => cles.has(k) ? bon(v) : k === 'refs' || k === 'attendus' || k === 'docs' ? L(v) && v.every(bon) : k === 'couvre' ? Object.keys(v).every(bon) && Object.values(v).every(n => L(n) && n.every(texte)) : surs(v));
   if (!valide || !surs(o)) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
   return o;
@@ -504,29 +506,60 @@ export function manquesProcessus(etat, p) {
   return [[p.famille, 'famille'], [p.pilote, 'pilote'], [p.finalite, 'finalité'], [p.entrees.length, 'entrées'], [p.activites.length, 'activités'], [p.sorties.length, 'sorties'], [p.ressources.length, 'ressources'], [p.risques.length, 'risques et opportunités'], [p.indicateurs.length, 'indicateur'], [etat.documents.some(d => d.id === p.ficheId && d.versions.length), 'fiche']].filter(([v]) => !v).map(([, t]) => t);
 }
 export const nombre = v => { const t = net(v).replace(/\s/g, '').replace(',', '.').replace(/%$/, ''); return t && Number.isFinite(+t) ? +t : null; };
-export function enregistrerIndicateur(etat, procId, champs) {
-  const p = trouver(etat.processus, procId, 'Processus'), nom = net(champs.nom), cible = nombre(champs.cible);
+export const FREQUENCES = { semaine: 'Chaque semaine', mois: 'Chaque mois', trimestre: 'Chaque trimestre', semestre: 'Chaque semestre', an: 'Chaque année', '': 'Sans rappel' };
+export function frequenceDe(t) {
+  if (Object.hasOwn(FREQUENCES, t ?? '')) return t ?? '';
+  return [['semaine', /hebdo|semaine/i], ['semestre', /semest/i], ['trimestre', /trim/i], ['mois', /mens|mois/i], ['an', /annu|\ban\b|année/i]].find(([, r]) => r.test(t))?.[0] || '';
+}
+const plusMois = (date, n) => {
+  const m = +date.slice(5, 7) - 1 + n, a = +date.slice(0, 4) + Math.floor(m / 12), dernier = new Date(Date.UTC(a, m % 12 + 1, 0)).getUTCDate();
+  return `${a}-${String(m % 12 + 1).padStart(2, '0')}-${String(Math.min(+date.slice(8, 10), dernier)).padStart(2, '0')}`;
+};
+export function prochainReleve(i) {
+  const m = i.mesures[i.mesures.length - 1], fq = frequenceDe(i.frequence);
+  if (!m || !fq) return null;
+  return fq === 'semaine' ? new Date(Date.parse(m.date) + 7 * 864e5).toISOString().slice(0, 10) : plusMois(m.date, { mois: 1, trimestre: 3, semestre: 6, an: 12 }[fq]);
+}
+export const aRelever = (i, auj) => { const p = prochainReleve(i); return i.mesures.length ? !!p && p <= auj : true; };
+export const horsCible = (i, v) => i.cible !== null && (i.sens === 'max' ? v > i.cible : v < i.cible);
+export function tendance(i) {
+  const [a, b] = i.mesures.slice(-2);
+  if (!b) return '';
+  return a.valeur === b.valeur ? 'stable' : (b.valeur > a.valeur) === (i.sens !== 'max') ? 'mieux' : 'moins';
+}
+// Un indicateur appartient à un processus, ou à personne (procId vide) : il est alors indépendant.
+const indicateursDe = (etat, procId) => procId ? trouver(etat.processus, procId, 'Processus').indicateurs : etat.indicateurs;
+export const tousIndicateurs = etat => [...etat.indicateurs.map(i => ({ p: null, i })), ...etat.processus.flatMap(p => p.indicateurs.map(i => ({ p, i })))];
+export function enregistrerIndicateur(etat, procId, champs, ancienProc = procId) {
+  const liste = indicateursDe(etat, procId), nom = net(champs.nom), cible = nombre(champs.cible);
   if (!nom) throw new Error("Donne un nom à l'indicateur.");
   if (net(champs.cible) && cible === null) throw new Error('La cible doit être un nombre.');
-  const x = { nom, cible, sens: champs.sens === 'max' ? 'max' : 'min', unite: net(champs.unite), frequence: net(champs.frequence) };
-  const vieux = p.indicateurs.find(i => i.id === champs.id);
-  if (vieux) return Object.assign(vieux, x);
+  const x = { nom, cible, sens: champs.sens === 'max' ? 'max' : 'min', unite: net(champs.unite), frequence: frequenceDe(net(champs.frequence)) };
+  const vieux = champs.id && trouver(indicateursDe(etat, ancienProc), champs.id, 'Indicateur');
+  if (vieux) {
+    if (ancienProc !== procId) { supprimerIndicateur(etat, ancienProc, vieux.id); liste.push(vieux); }
+    return Object.assign(vieux, x);
+  }
   const n = { id: nouvelId(), ...x, mesures: [] };
-  p.indicateurs.push(n);
+  liste.push(n);
   return n;
 }
-export function releverIndicateur(etat, procId, id, { date, valeur }) {
-  const i = trouver(trouver(etat.processus, procId, 'Processus').indicateurs, id, 'Indicateur'), v = nombre(valeur);
+export function releverIndicateur(etat, procId, id, { date, valeur, note }) {
+  const i = trouver(indicateursDe(etat, procId), id, 'Indicateur'), v = nombre(valeur);
   if (v === null) throw new Error('Donne la valeur relevée, en chiffres.');
   if (!date) throw new Error('Indique la date du relevé.');
-  i.mesures = [...i.mesures.filter(m => m.date !== date), { date, valeur: v }].sort((a, b) => a.date.localeCompare(b.date));
+  i.mesures = [...i.mesures.filter(m => m.date !== date), { date, valeur: v, note: net(note) }].sort((a, b) => a.date.localeCompare(b.date));
 }
 export function supprimerIndicateur(etat, procId, id) {
-  const p = trouver(etat.processus, procId, 'Processus');
-  p.indicateurs = p.indicateurs.filter(i => i.id !== id);
+  const l = indicateursDe(etat, procId), n = l.findIndex(i => i.id === id);
+  if (procId && l.length === 1 && n === 0) throw new Error('Chaque processus doit garder au moins un indicateur. Ajoute le nouveau avant d’enlever celui-ci, ou modifie-le.');
+  if (n >= 0) l.splice(n, 1);
+}
+export function supprimerReleve(etat, procId, id, date) {
+  const i = trouver(indicateursDe(etat, procId), id, 'Indicateur');
+  i.mesures = i.mesures.filter(m => m.date !== date);
 }
 export function etatIndicateur(i) {
   const m = i.mesures[i.mesures.length - 1];
-  if (!m || i.cible === null) return 'sans';
-  return (i.sens === 'max' ? m.valeur <= i.cible : m.valeur >= i.cible) ? 'atteint' : 'rate';
+  return !m || i.cible === null ? 'sans' : horsCible(i, m.valeur) ? 'rate' : 'atteint';
 }

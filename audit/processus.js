@@ -3,15 +3,13 @@ import * as M from './metier.js';
 import * as IA from './ia.js';
 
 export function ecransProcessus(o) {
-  const { esc, fr, pl, etiq, carte, table, champ, zone, liste, coche, opts, fenetre, changer, avis, auj, pieces, etatDoc, limite, titreDoc, erreurs } = o;
+  const { esc, fr, pl, etiq, carte, table, IND, champ, zone, liste, coche, opts, fenetre, changer, avis, auj, pieces, etatDoc, limite, titreDoc, erreurs } = o;
   const E = () => o.etat(), un = id => E().processus.find(p => p.id === id), doc = id => E().documents.find(d => d.id === id);
-  const valeur = (i, v) => `${String(v).replace('.', ',')}${i.unite ? ' ' + esc(i.unite) : ''}`;
-  const cible = i => i.cible === null ? 'Sans cible' : `${i.sens === 'max' ? 'Au plus' : 'Au moins'} ${valeur(i, i.cible)}`;
-  const etatInd = i => ({ atteint: etiq('ok', 'Cible atteinte'), rate: etiq('bientot', 'Cible non atteinte'), sans: etiq('', i.mesures.length ? 'Sans cible' : 'À relever') })[M.etatIndicateur(i)];
+  const cible = IND.cible;
 
   function tuile(p) {
     const f = doc(p.ficheId), rates = p.indicateurs.filter(i => M.etatIndicateur(i) === 'rate').length, m = M.manquesProcessus(E(), p);
-    return `<a class="tuile" href="#processus-${p.id}"><b>${esc(p.nom)}</b><span class="petit">${p.pilote ? 'Pilote : ' + esc(p.pilote) : 'Pilote à définir'}</span><span class="marques">${f ? `<span class="petit">Fiche ${esc(M.versionCourante(f)?.num || '')}</span> ${etatDoc(f)}` : etiq('', 'Sans fiche')}${rates ? etiq('bientot', pl(rates, 'cible non atteinte', 'cibles non atteintes')) : ''}</span>${m.length ? `<span class="petit doux">Renseigné à ${10 - m.length} sur 10</span>` : ''}</a>`;
+    return `<a class="tuile" href="#processus-${p.id}"><b>${esc(p.nom)}</b><span class="petit">${p.pilote ? 'Pilote : ' + esc(p.pilote) : 'Pilote à définir'}</span><span class="marques">${f ? `<span class="petit">Fiche ${esc(M.versionCourante(f)?.num || '')}</span> ${etatDoc(f)}` : etiq('', 'Sans fiche')}${p.indicateurs.length ? '' : etiq('nc-majeure', 'Sans indicateur')}${rates ? etiq('bientot', pl(rates, 'cible non atteinte', 'cibles non atteintes')) : ''}</span>${m.length ? `<span class="petit doux">Renseigné à ${10 - m.length} sur 10</span>` : ''}</a>`;
   }
   let courante = null; // dernière cartographie consultée : « Processus » y revient
   const ARANGER = 'aranger';
@@ -28,7 +26,7 @@ export function ecransProcessus(o) {
     return `<div class="tete"><div><h1>Processus</h1><p class="doux">Une cartographie par activité</p></div></div>
       <nav class="onglets" aria-label="Cartographies">${cartos.map(x => onglet(x.id, x.nom, M.processusDe(E(), x.id).length)).join('')}${libres.length ? onglet(ARANGER, 'À ranger', libres.length) : ''}<button data-act="carto-form">+ Nouvelle cartographie</button></nav>
       <div class="tete"><div><h2>${c ? esc(c.nom) : 'À ranger'}</h2><p class="doux">${c ? `${pl(l.length, 'processus', 'processus')}, ${pl(tous.length, 'indicateur')}` : 'Ouvre chaque processus, puis « Modifier » pour choisir sa cartographie.'}</p></div>${c ? `<button class="b" data-act="carto-form" data-id="${c.id}">Renommer ou supprimer</button><button class="b p" data-act="proc-import">Importer des fiches</button>` : ''}</div>
-      ${rates ? `<p class="alerte o">${pl(rates, "indicateur n'atteint pas sa cible", "indicateurs n'atteignent pas leur cible")}.</p>` : ''}
+      ${rates ? `<p class="alerte o">${pl(rates, "indicateur n'atteint pas sa cible", "indicateurs n'atteignent pas leur cible")}. <a href="#indicateurs">Voir les courbes</a></p>` : ''}
       ${bande('', 'À classer', 'Modifie ces processus pour choisir leur famille.')}
       <div class="carto">${bande('pilotage', 'Management', 'Fixer le cap et améliorer')}<div class="flux"><p>Besoins des clients</p>${bande('realisation', 'Réalisation', 'Répondre au besoin du client')}<p>Clients satisfaits</p></div>${bande('support', 'Support', 'Fournir les moyens')}</div>`;
   }
@@ -41,7 +39,7 @@ export function ecransProcessus(o) {
       ${p.finalite ? `<p class="texte finalite">${esc(p.finalite)}</p>` : ''}
       <div class="carte trajet">${col('Entrées', 'entrees', 'Ce qui déclenche ou alimente le processus.')}${col('Activités', 'activites', 'Les grandes étapes.')}${col('Sorties', 'sorties', 'Ce que le processus produit.')}</div>
       <div class="deux"><section class="carte bloc">${col('Ressources', 'ressources', 'Personnes, équipements, logiciels, savoir-faire.')}</section><section class="carte bloc">${col('Risques et opportunités', 'risques', 'Ce qui peut mal tourner ou être une chance.')}</section></div>
-      ${carte('Indicateurs', table(['Indicateur', 'Cible', 'Dernier relevé', 'Résultat', ''], p.indicateurs.map(i => { const d = i.mesures.at(-1), av = i.mesures.at(-2); return `<tr><td><button class="t fort" data-act="ind-form" data-id="${p.id}" data-ind="${i.id}">${esc(i.nom)}</button>${i.frequence ? `<div class="petit doux">${esc(i.frequence)}</div>` : ''}</td><td>${cible(i)}</td><td>${d ? `<b>${valeur(i, d.valeur)}</b> <span class="petit doux">le ${fr(d.date)}</span>${av ? `<div class="petit doux">Avant : ${valeur(i, av.valeur)}, le ${fr(av.date)}</div>` : ''}` : '<span class="doux">Aucun</span>'}</td><td>${etatInd(i)}</td><td class="nb actes"><button class="b" data-act="ind-releve" data-id="${p.id}" data-ind="${i.id}" aria-label="Relever ${esc(i.nom)}">Relever</button></td></tr>`; }), 'Aucun indicateur. Un ou deux suffisent souvent pour savoir si le processus donne les résultats attendus.'), `<button class="b" data-act="ind-form" data-id="${p.id}">Ajouter un indicateur</button>`)}
+      ${IND.blocProcessus(p)}
       ${carte('Fiche et documents du processus', table(['Document', 'Version', 'État', 'Date limite', 'Fichier'], [f, ...docs].filter(Boolean).map(d => { const c = M.versionCourante(d); return `<tr class="${d.statut === 'Obsolète' ? '' : M.echeance(d.echeance, auj()).niveau}"><td>${titreDoc(d)}</td><td class="nb">${esc(c?.num || 'Aucune')}</td><td>${etatDoc(d)}</td><td>${limite(d.echeance)}</td><td>${c ? pieces(c) : ''} <button class="t petit" data-act="version" data-id="${d.id}" aria-label="Nouvelle version de ${esc(d.titre)}">Nouvelle version</button></td></tr>`; }), 'Aucun document relié.'), `${f ? '' : `<button class="b" data-act="proc-fiche" data-id="${p.id}">Ajouter la fiche</button>`}<button class="b" data-act="proc-docs" data-id="${p.id}">Relier des documents</button>`)}`;
   }
 
@@ -63,10 +61,12 @@ export function ecransProcessus(o) {
     fenetre(id ? `Modifier ${esc(p.nom)}` : 'Ajouter un processus', (prop ? '<p class="alerte o">Proposition de Claude d’après ta fiche : relis-la avant d’enregistrer. Ce que tu avais déjà rempli n’a pas changé.</p>' : '')
       + champ('nom', 'Nom du processus', p.nom, 'autofocus placeholder="Achats"', false) + choixCarto(M.cartoDe(E(), p)?.id) + familles(val('famille')) + champ('pilote', 'Pilote', val('pilote')) + zone('finalite', 'À quoi il sert', val('finalite'), 2)
       + '<p class="doux petit">Dans les cases suivantes, écris une idée par ligne.</p>' + zone('entrees', 'Entrées : ce qui déclenche ou alimente le processus', val('entrees'), 3) + zone('activites', 'Activités : les grandes étapes', val('activites'), 4) + zone('sorties', 'Sorties : ce qu’il produit', val('sorties'), 3) + zone('ressources', 'Ressources : personnes, équipements, logiciels, savoir-faire', val('ressources'), 3) + zone('risques', 'Risques et opportunités', val('risques'), 3)
-      + (inds.length ? `<fieldset><legend>Indicateurs trouvés dans la fiche</legend>${inds.map((i, n) => coche('ind', n, `${esc(i.nom)}${i.cible !== null ? ` <span class="petit doux">${cible(i)}</span>` : ''}`, true)).join('')}</fieldset>` : ''),
+      + (inds.length ? `<fieldset><legend>Indicateurs trouvés dans la fiche</legend>${inds.map((i, n) => coche('ind', n, `${esc(i.nom)}${i.cible !== null ? ` <span class="petit doux">${cible(i)}</span>` : ''}`, true)).join('')}</fieldset>` : '')
+      + (id ? '' : `<fieldset><legend>Son premier indicateur</legend><p class="petit doux">Chaque processus en a au moins un. Tu pourras le modifier et en ajouter d’autres.</p>${champ('i-nom', 'Nom de l’indicateur', '', 'placeholder="Commandes livrées à temps"', false)}${IND.champsIndicateur(IND.NEUF, 'i-')}</fieldset>`),
       'Enregistrer', async (v, fd) => {
-        const { ind, ...c } = v;
-        const r = await changer(e => { const x = M.enregistrerProcessus(e, id ? { ...c, id } : c); for (const n of fd.getAll('ind')) M.enregistrerIndicateur(e, x.id, inds[n]); return x; });
+        const c = Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'ind' && !k.startsWith('i-')));
+        if (!id && c.nom.trim() && !v['i-nom'].trim()) throw new Error('Donne au moins un indicateur à ce processus.');
+        const r = await changer(e => { const x = M.enregistrerProcessus(e, id ? { ...c, id } : c); for (const n of fd.getAll('ind')) M.enregistrerIndicateur(e, x.id, inds[n]); if (!id) M.enregistrerIndicateur(e, x.id, { nom: v['i-nom'], sens: v['i-sens'], cible: v['i-cible'], unite: v['i-unite'], frequence: 'mois' }); return x; });
         location.hash = '#processus-' + r.id; avis(`Processus « ${r.nom} » enregistré.`, true);
       }, id ? `<button type="button" class="b danger g" data-act="proc-suppr" data-id="${id}">Supprimer</button>` : '');
   }
@@ -103,7 +103,7 @@ export function ecransProcessus(o) {
       const l = noms.map((nom, i) => ({ nom, famille: fam[i], num: ver[i] }));
       M.importerFiches(structuredClone(E()), l.map(y => ({ ...y, version: version(null, y.num) })), v); // contrôle avant d'envoyer
       await envoyer(x, (e, f) => M.importerFiches(e, l.map((y, i) => ({ ...y, version: version(f[i], y.num) })), v));
-      location.hash = v.cartoId ? '#carto-' + v.cartoId : '#processus'; avis(`${pl(x.length, 'fiche importée', 'fiches importées')}.`, true);
+      location.hash = v.cartoId ? '#carto-' + v.cartoId : '#processus'; avis(`${pl(x.length, 'fiche importée', 'fiches importées')}. Pense à donner un indicateur à chaque processus.`, true);
     });
   }
   document.addEventListener('change', e => {
@@ -124,24 +124,12 @@ export function ecransProcessus(o) {
     if (!l.length) return fenetre('Relier des documents', '<p>Le registre ne contient pas encore d’autre document.</p>', '', null);
     fenetre('Relier des documents', `<div class="choix" style="max-height:50vh">${l.map(d => coche('doc', d.id, esc(d.titre), p.docs.includes(d.id))).join('')}</div>`, 'Enregistrer', async (v, fd) => { await changer(e => { e.processus.find(x => x.id === id).docs = fd.getAll('doc'); }); });
   }
-  function formIndicateur(id, ind) {
-    const i = un(id).indicateurs.find(x => x.id === ind) || { nom: '', cible: null, sens: 'min', unite: '', frequence: '', mesures: [] };
-    fenetre(ind ? "Modifier l'indicateur" : 'Ajouter un indicateur', champ('nom', 'Nom', i.nom, 'autofocus placeholder="Commandes livrées à temps"', false) + liste('sens', 'La cible est', [['min', 'Un minimum à atteindre'], ['max', 'Un maximum à ne pas dépasser']], i.sens) + champ('cible', 'Cible', i.cible === null ? '' : String(i.cible).replace('.', ','), 'inputmode="decimal" placeholder="95"') + champ('unite', 'Unité', i.unite, 'placeholder="%, jours, réclamations"') + champ('frequence', 'Fréquence du relevé', i.frequence, 'placeholder="Chaque mois"')
-      + (i.mesures.length ? `<fieldset><legend>Relevés</legend><ul>${[...i.mesures].reverse().map(m => `<li>${fr(m.date)} : ${valeur(i, m.valeur)}</li>`).join('')}</ul></fieldset>` : ''),
-      'Enregistrer', async v => { await changer(e => { M.enregistrerIndicateur(e, id, { ...v, id: ind }); }); }, ind ? `<button type="button" class="b danger g" data-act="ind-suppr" data-id="${id}" data-ind="${ind}">Supprimer</button>` : '');
-  }
-  function formReleve(id, ind) {
-    const i = un(id).indicateurs.find(x => x.id === ind);
-    fenetre(`Relever : ${esc(i.nom)}`, `<p class="doux">Cible : ${cible(i)}</p>` + champ('valeur', `Valeur${i.unite ? ` (${esc(i.unite)})` : ''}`, '', 'autofocus inputmode="decimal"') + champ('date', 'Date', auj(), 'type="date"'), 'Enregistrer', async v => { await changer(e => M.releverIndicateur(e, id, ind, v)); });
-  }
   return {
     page, pageUn,
     actes: {
       'carto-form': b => formCarto(b.id), 'carto-suppr': b => o.supprimer(e => M.supprimerCartographie(e, b.id), 'Cartographie supprimée.'),
       'proc-form': b => formProcessus(b.id, null, b.fam), 'proc-import': formImport, 'proc-fiche': b => formFiche(b.id), 'proc-docs': b => formDocs(b.id), 'proc-lire': b => lire(b.id),
       'proc-suppr': async b => { await o.supprimer(e => M.supprimerProcessus(e, b.id), 'Processus supprimé. Ses documents restent dans le registre.'); location.hash = '#processus'; },
-      'ind-form': b => formIndicateur(b.id, b.ind), 'ind-releve': b => formReleve(b.id, b.ind),
-      'ind-suppr': b => o.supprimer(e => M.supprimerIndicateur(e, b.id, b.ind), 'Indicateur supprimé.'),
     },
   };
 }

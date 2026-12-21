@@ -371,6 +371,26 @@ test('cartographies : mêmes noms possibles, déplacement, suppression sans pert
   assert.doesNotThrow(() => M.verifierEtat(structuredClone(e)));
   const vieux = structuredClone(e); delete vieux.cartographies; assert.deepEqual(M.verifierEtat(vieux).cartographies, []);
 });
+test('indicateurs : rappel, tendance, au moins un par processus', () => {
+  const { e } = base(), p = M.enregistrerProcessus(e, { nom: 'X' }), rel = (i, date, valeur) => M.releverIndicateur(e, p.id, i.id, { date, valeur, note: ' n ' });
+  const i = M.enregistrerIndicateur(e, p.id, { nom: 'Taux', cible: 95, frequence: 'Mensuelle' });
+  assert.equal(i.frequence, 'mois'); assert.ok(M.aRelever(i, AUJ));
+  rel(i, '2026-10-31', 90); assert.equal(M.prochainReleve(i), '2026-11-30');
+  rel(i, '2026-12-01', 96); assert.equal(M.prochainReleve(i), '2027-01-01'); assert.ok(!M.aRelever(i, AUJ)); assert.ok(M.aRelever(i, '2027-01-01'));
+  assert.equal(M.tendance(i), 'mieux'); i.sens = 'max'; assert.equal(M.tendance(i), 'moins'); assert.equal(i.mesures[0].note, 'n');
+  M.supprimerReleve(e, p.id, i.id, '2026-12-01'); assert.equal(i.mesures.length, 1); assert.equal(M.tendance(i), '');
+  assert.throws(() => M.supprimerIndicateur(e, p.id, i.id), /au moins un/);
+  M.enregistrerIndicateur(e, p.id, { nom: 'Autre' }); M.supprimerIndicateur(e, p.id, i.id); assert.equal(p.indicateurs.length, 1);
+  const libre = M.enregistrerIndicateur(e, '', { nom: 'Accidents', cible: 0, sens: 'max' });
+  M.releverIndicateur(e, '', libre.id, { date: AUJ, valeur: 1 }); assert.equal(M.etatIndicateur(libre), 'rate'); assert.equal(M.tousIndicateurs(e).length, 2);
+  M.enregistrerIndicateur(e, p.id, { ...libre }, ''); assert.equal(e.indicateurs.length, 0); assert.equal(p.indicateurs.at(-1).mesures.length, 1);
+  M.enregistrerIndicateur(e, '', { ...libre }, p.id); assert.equal(e.indicateurs.length, 1);
+  const seul = p.indicateurs[0]; assert.throws(() => M.enregistrerIndicateur(e, '', { ...seul }, p.id), /au moins un/); assert.equal(p.indicateurs.length, 1); assert.equal(e.indicateurs.length, 1);
+  M.supprimerIndicateur(e, '', libre.id); assert.equal(e.indicateurs.length, 0);
+  const sansCle = structuredClone(e); delete sansCle.indicateurs; assert.deepEqual(M.verifierEtat(sansCle).indicateurs, []);
+  const a = M.enregistrerAction(e, { type: 'sensible', statut: 'afaire', description: 'd', indId: i.id, auditNom: 'Indicateur' }, AUJ); assert.equal(a.indId, i.id);
+  assert.doesNotThrow(() => M.verifierEtat(structuredClone(e)));
+});
 test('nom et famille proposés à partir du fichier', () => {
   for (const [f, n] of [['FP-02_Fiche processus Achats V3.docx', 'Achats'], ['Fiche_processus_du_management.pdf', 'Management'], ['Processus de la réalisation des analyses.docx', 'Réalisation des analyses'], ['RH.docx', 'RH'], ['processus.docx', 'processus']]) assert.equal(M.nomDeFiche(f), n);
   assert.deepEqual(['FP Achats V3.docx', 'Achats_v1.2.pdf', 'Achats 2026.docx', 'ISO V8 achats.docx'].map(M.versionDeFiche), ['V3', 'V1.2', 'V1', 'V1']);

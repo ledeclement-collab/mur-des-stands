@@ -76,6 +76,9 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
   sorties, ressources, risques, indicateurs avec cible et relevés). La fiche est un document du registre, donc versions et
   date limite s'appliquent ; elle peut répondre au § 4.4. Import de plusieurs fiches ; Claude peut proposer le contenu à
   partir du Word ou du PDF, à relire avant d'enregistrer.
+- **Indicateurs** : au moins un par processus (exigé à la création, signalé après un import, le dernier ne se supprime
+  pas). D'autres sont indépendants, sans processus. Page d'ensemble avec courbe, cible et zone atteinte, saisie groupée des relevés, rappel selon la fréquence,
+  action créée depuis un écart. L'historique est comparé à la cible actuelle.
 - **Ergonomie** : l'audit se lit en trois volets (Exigences, Documents, Constats) avec leur avancement ; une exigence
   a une action principale, « Répondre », puis un seul choix (avec un document, sans document, non applicable) ;
   « Enregistrer et répondre à la suivante » enchaîne ; filtres par état ; le rouge est réservé aux retards et aux

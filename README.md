@@ -14,5 +14,5 @@ Suivi des documents, des audits et du plan d'action d'un système de management 
 Publié comme page privée sur claude.ai, pas sur GitHub Pages : la page a besoin d'un compte Claude pour ses données.
 Ne jamais déposer de document ni de donnée réelle dans ce dépôt public.
 
-- `metier.js` : règles ; `archive.js` : sauvegarde zip et Excel ; `stockage.js` : données et fichiers ; `app.js` et `processus.js` : écrans.
+- `metier.js` : règles ; `archive.js` : sauvegarde zip et Excel ; `stockage.js` : données et fichiers ; `app.js`, `processus.js` et `indicateurs.js` : écrans.
 - Tests : `node --test audit/tests/*.mjs`

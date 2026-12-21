@@ -1,6 +1,7 @@
 import * as M from './metier.js';
 import { ouvrir, natif } from './stockage.js';
 import * as IA from './ia.js';
+import { ecransIndicateurs } from './indicateurs.js';
 import { ecransProcessus } from './processus.js';
 import { creerZip, lireZip, creerXlsx } from './archive.js';
 
@@ -9,7 +10,7 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const auj = () => M.aujourdhui();
 const fr = d => d ? d.split('-').reverse().join('/') : '';
 const pl = (n, s, p = s + 's') => `${n} ${n > 1 ? p : s}`;
-const f = { q: '', etat: '', aaudit: '', atype: '', astatut: '', volet: 'exigences', ex: '' };
+const f = { q: '', etat: '', aaudit: '', atype: '', astatut: '', volet: 'exigences', ex: '', ind: '', icarto: '' };
 let S, E, sample = null, precedent = null, minuteur, file = Promise.resolve(), coupure = '';
 
 /* Écriture : on modifie une copie, elle ne remplace l'état qu'une fois enregistrée. Une modification à la fois. */
@@ -73,6 +74,7 @@ function pageTableau() {
   const taches = [
     ...docsSuivis().filter(d => proche(d.echeance)).map(d => ({ date: d.echeance, nature: 'Document à mettre à jour', titre: titreDoc(d), retard: M.echeance(d.echeance, j).niveau === 'retard', bouton: `<button class="b" data-act="version" data-id="${d.id}" aria-label="Ajouter une version de ${esc(d.titre)}">Nouvelle version</button>` })),
     ...E.actions.filter(a => actionOuverte(a) && proche(a.echeance)).map(a => ({ date: a.echeance, nature: 'Action à mener', titre: `<button class="t fort" data-act="action" data-id="${a.id}">${esc(a.description)}</button>${a.responsable ? `<div class="petit doux">${esc(a.responsable)}</div>` : ''}`, retard: M.actionEnRetard(a, j), bouton: `<button class="b" data-act="action" data-id="${a.id}" aria-label="Suivre l’action ${esc(a.description)}">Suivre</button>` })),
+    ...M.tousIndicateurs(E).map(x => ({ ...x, date: M.prochainReleve(x.i) })).filter(x => x.date && M.ecartJours(x.date, j) <= 7).map(({ p, i, date }) => ({ date, nature: 'Indicateur à relever', titre: `<button class="t fort" data-act="ind-voir" data-id="${p?.id || ''}" data-ind="${i.id}">${esc(i.nom)}</button><div class="petit doux">${esc(p?.nom || 'Indépendant')}</div>`, retard: date < j, bouton: `<button class="b" data-act="ind-releve" data-id="${p?.id || ''}" data-ind="${i.id}" aria-label="Relever ${esc(i.nom)}">Relever</button>` })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   const bilan = [retards && pl(retards, 'document à mettre à jour', 'documents à mettre à jour'), actRet && pl(actRet, 'action en retard', 'actions en retard')].filter(Boolean);
   const mesure = (t, n, total) => `<div class="mesure"><span>${t}</span><span class="nb">${n} sur ${total}</span>${jauge(total ? Math.round(100 * n / total) : 0)}</div>`;
@@ -143,7 +145,7 @@ function pagePlan() {
   const finies = E.actions.filter(a => ['realisee', 'verifiee'].includes(a.statut)).length, pct = E.actions.length ? Math.round(100 * finies / E.actions.length) : 0;
   return `<div class="tete"><div><h1>Plan d'action</h1><p class="doux">${finies} réalisées sur ${E.actions.length}, tous audits confondus</p></div><button class="b p" data-act="action">Ajouter une action</button></div>${E.actions.length ? jauge(pct) : ''}
   <div class="filtres"><select id="f1" data-f="aaudit" aria-label="Audit">${opts([['', 'Tous les audits'], ...noms], f.aaudit)}</select><select id="f2" data-f="atype" aria-label="Type">${opts([['', 'Tous les types'], ...Object.entries(M.TYPES_CONSTAT)], f.atype)}</select><select id="f3" data-f="astatut" aria-label="Statut">${opts([['', 'Tous les statuts'], ['retard', 'En retard'], ...Object.entries(M.STATUTS_ACTION)], f.astatut)}</select></div>
-  <section class="carte">${table(['Type', 'Constat et action', 'Audit d’origine', 'Responsable', 'Échéance', 'Avancement'], l.map(a => { const d = E.documents.find(x => x.id === a.docId); return `<tr class="${M.actionEnRetard(a, j) ? 'retard' : ''}"><td>${etiq(a.type, M.TYPES_CONSTAT[a.type] || a.type)}</td><td><button class="t fort" data-act="action" data-id="${a.id}">${esc(a.description)}</button>${a.action ? `<div>${esc(a.action)}</div>` : ''}${d ? `<div class="petit"><button class="t" data-act="doc" data-id="${d.id}">Voir le document</button> ${etatDoc(d)}</div>` : ''}</td><td>${a.auditId ? `<a href="#archive-${a.auditId}">${esc(a.auditNom)}</a>` : 'Hors audit'}${a.chapitre ? `<div class="petit doux">${esc(a.chapitre)}</div>` : ''}</td><td>${esc(a.responsable) || '<span class="doux">À définir</span>'}</td><td>${['realisee', 'verifiee'].includes(a.statut) ? fr(a.echeance) : a.echeance ? limite(a.echeance, 'Dans les temps') : '<span class="doux">À définir</span>'}</td><td><select data-statut="${a.id}" id="s${a.id}" aria-label="Avancement de ${esc(a.description)}">${opts(Object.entries(M.STATUTS_ACTION), a.statut)}</select>${a.realiseeLe ? `<div class="petit doux">Réalisée le ${fr(a.realiseeLe)}</div>` : ''}</td></tr>`; }), E.actions.length ? 'Aucune action ne correspond à ces filtres.' : 'Le plan d’action se remplit quand tu valides un audit.')}</section>`;
+  <section class="carte">${table(['Type', 'Constat et action', 'Origine', 'Responsable', 'Échéance', 'Avancement'], l.map(a => { const d = E.documents.find(x => x.id === a.docId); return `<tr class="${M.actionEnRetard(a, j) ? 'retard' : ''}"><td>${etiq(a.type, M.TYPES_CONSTAT[a.type] || a.type)}</td><td><button class="t fort" data-act="action" data-id="${a.id}">${esc(a.description)}</button>${a.action ? `<div>${esc(a.action)}</div>` : ''}${d ? `<div class="petit"><button class="t" data-act="doc" data-id="${d.id}">Voir le document</button> ${etatDoc(d)}</div>` : ''}</td><td>${a.auditId ? `<a href="#archive-${a.auditId}">${esc(a.auditNom)}</a>` : esc(a.auditNom) || 'Hors audit'}${a.chapitre ? `<div class="petit doux">${esc(a.chapitre)}</div>` : ''}</td><td>${esc(a.responsable) || '<span class="doux">À définir</span>'}</td><td>${['realisee', 'verifiee'].includes(a.statut) ? fr(a.echeance) : a.echeance ? limite(a.echeance, 'Dans les temps') : '<span class="doux">À définir</span>'}</td><td><select data-statut="${a.id}" id="s${a.id}" aria-label="Avancement de ${esc(a.description)}">${opts(Object.entries(M.STATUTS_ACTION), a.statut)}</select>${a.realiseeLe ? `<div class="petit doux">Réalisée le ${fr(a.realiseeLe)}</div>` : ''}</td></tr>`; }), E.actions.length ? 'Aucune action ne correspond à ces filtres.' : 'Le plan d’action se remplit quand tu valides un audit.')}</section>`;
 }
 function pageReferentiels() {
   const c = M.couverture(E);
@@ -169,11 +171,11 @@ function afficher() {
   const [p, id] = route(), a = E.audits.find(x => x.id === id), proc = p === 'processus' && E.processus.find(x => x.id === id);
   // Un lien vers un audit suit son état : ouvert ou archivé
   if (a && p === (a.statut === 'archive' ? 'audit' : 'archive')) { location.replace(`#${a.statut === 'archive' ? 'archive' : 'audit'}-${id}`); return; }
-  const pages = { tableau: pageTableau, documents: pageDocuments, processus: proc ? () => PROC.pageUn(proc) : PROC.page, carto: () => PROC.page(id), plan: pagePlan, referentiels: pageReferentiels, archives: pageArchives };
+  const pages = { tableau: pageTableau, documents: pageDocuments, processus: proc ? () => PROC.pageUn(proc) : PROC.page, carto: () => PROC.page(id), indicateurs: IND.page, plan: pagePlan, referentiels: pageReferentiels, archives: pageArchives };
   const vue = a ? () => (a.statut === 'archive' ? pageArchive : pageAudit)(a) : pages[p] || pageTableau;
   const cour = a ? (a.statut === 'archive' ? 'archives' : id) : p === 'carto' ? 'processus' : pages[p] ? p : 'tableau';
   const lien = (k, t, h = k, n = 0) => `<a href="#${h}"${k === cour ? ' aria-current="page"' : ''}>${esc(t)}${n ? ` <span class="pastille" title="En retard">${n}<span class="sr"> en retard</span></span>` : ''}</a>`;
-  $('#nav').innerHTML = lien('tableau', 'Tableau de bord') + lien('documents', 'Documents', 'documents', docsEnRetard().length) + lien('processus', 'Processus') + lien('plan', "Plan d'action", 'plan', actionsEnRetard().length) + lien('referentiels', 'Référentiels') + lien('archives', 'Archives');
+  $('#nav').innerHTML = lien('tableau', 'Tableau de bord') + lien('documents', 'Documents', 'documents', docsEnRetard().length) + lien('processus', 'Processus') + lien('indicateurs', 'Indicateurs') + lien('plan', "Plan d'action", 'plan', actionsEnRetard().length) + lien('referentiels', 'Référentiels') + lien('archives', 'Archives');
   $('#audits').innerHTML = '<span class="petit">Audits</span>' + E.audits.filter(x => x.statut === 'ouvert').sort((x, y) => x.date.localeCompare(y.date)).map(x => lien(x.id, x.nom, 'audit-' + x.id)).join('') + '<button data-act="audit-form">+ Nouvel audit</button>';
   for (const n of document.querySelectorAll('nav')) { const c = n.querySelector('[aria-current]'); if (c && (c.offsetLeft < n.scrollLeft || c.offsetLeft + c.offsetWidth > n.scrollLeft + n.clientWidth)) n.scrollLeft = c.offsetLeft - 16; }
   const foc = document.activeElement?.closest?.('main') && document.activeElement.id, sel = foc && document.activeElement.selectionStart;
@@ -426,10 +428,10 @@ function formValider(id) {
       avis(`Audit archivé. « ${r.suivant.nom} » est créé et le plan d'action est à jour.`, true);
     });
 }
-function formAction(id) {
-  const a = E.actions.find(x => x.id === id) || { type: 'sensible', statut: 'afaire' };
+function formAction(id, pre) {
+  const a = E.actions.find(x => x.id === id) || pre || { type: 'sensible', statut: 'afaire' };
   fenetre(id ? "Suivre l'action" : 'Ajouter une action', (a.auditNom ? `<p class="doux">Issue de ${esc(a.auditNom)}${a.chapitre ? ', ' + esc(a.chapitre) : ''}</p>` : '') + liste('type', 'Type', Object.entries(M.TYPES_CONSTAT), a.type) + liste('statut', 'Avancement', Object.entries(M.STATUTS_ACTION), a.statut) + zone('description', 'Constat', a.description) + zone('cause', 'Cause', a.cause) + zone('action', 'Action à mener', a.action) + champ('responsable', 'Responsable', a.responsable) + champ('echeance', 'Échéance', a.echeance || '', 'type="date"') + zone('commentaire', 'Suivi et preuve d’efficacité', a.commentaire),
-    'Enregistrer', v => changer(e => M.enregistrerAction(e, { ...v, id }, auj())).then(() => true), id ? `<button type="button" class="b danger g" data-act="action-suppr" data-id="${id}">Supprimer</button>` : '');
+    'Enregistrer', v => changer(e => M.enregistrerAction(e, { ...v, id, indId: a.indId, auditNom: a.auditNom }, auj())).then(() => true), id ? `<button type="button" class="b danger g" data-act="action-suppr" data-id="${id}">Supprimer</button>` : '');
 }
 function formReferentiel(id) {
   const r = E.referentiels.find(x => x.id === id);
@@ -447,6 +449,8 @@ function excel() {
       lignes: E.documents.map(d => { const v = M.versionCourante(d), e = M.etatDocument(d, j); return [d.ref, d.titre, d.type, d.responsable, d.statut, { texte: M.ETATS_DOC[e], style: { disponible: 'ok', avalider: 'bientot' }[e] || 'retard' }, v?.num, D(v?.date), D(d.echeance, sty(d.echeance)), Object.entries(d.couvre).map(([r, n]) => `${refCode(r)} : ${n.join(', ')}`).join('\n')]; }) },
     { nom: 'Processus', colonnes: [T(24, 'Cartographie'), T(30, 'Processus'), T(14, 'Famille'), T(20, 'Pilote'), T(40, 'Finalité'), ...['Entrées', 'Activités', 'Sorties', 'Ressources', 'Risques et opportunités'].map(t => T(36, t)), T(40, 'Indicateurs : cible et dernier relevé'), T(30, 'Fiche')],
       lignes: E.processus.map(p => { const d = E.documents.find(x => x.id === p.ficheId); return [M.cartoDe(E, p)?.nom || 'À ranger', p.nom, M.FAMILLES[p.famille] || 'À classer', p.pilote, p.finalite, ...M.LISTES_PROC.map(k => p[k].join('\n')), p.indicateurs.map(i => `${i.nom} : cible ${i.cible === null ? 'non fixée' : `${i.sens === 'max' ? 'au plus' : 'au moins'} ${i.cible} ${i.unite}`}, ${i.mesures.length ? `relevé ${i.mesures.at(-1).valeur} ${i.unite} le ${fr(i.mesures.at(-1).date)}` : 'pas de relevé'}`).join('\n'), d ? `${d.titre} ${M.versionCourante(d)?.num || ''}` : '']; }) },
+    { nom: 'Relevés', colonnes: [T(24, 'Cartographie'), T(28, 'Processus'), T(32, 'Indicateur'), T(12, 'Date'), T(12, 'Valeur'), T(12, 'Unité'), T(18, 'Cible'), T(14, 'Résultat'), T(40, 'Commentaire')],
+      lignes: M.tousIndicateurs(E).flatMap(({ p, i }) => i.mesures.map(m => [p ? M.cartoDe(E, p)?.nom || 'À ranger' : '', p?.nom || 'Indépendant', i.nom, fr(m.date), m.valeur, i.unite, i.cible === null ? '' : `${i.sens === 'max' ? 'au plus' : 'au moins'} ${i.cible}`, i.cible === null ? '' : M.horsCible(i, m.valeur) ? 'Hors cible' : 'Atteint', m.note || ''])) },
     { nom: 'Versions', colonnes: [T(14, 'Référence'), T(38, 'Titre'), T(10, 'Version'), T(13, 'Date'), T(20, 'Auteur'), T(44, 'Modification'), T(34, 'Fichier ou lien')],
       lignes: E.documents.flatMap(d => d.versions.map(v => [d.ref, d.titre, v.num, D(v.date), v.auteur, v.modif, v.fichier?.nom || v.lien])) },
     { nom: 'Matrice', colonnes: [T(10, 'Chapitre'), T(42, 'Intitulé'), T(60, 'Attendu'), ...E.referentiels.map(r => T(34, r.code))],
@@ -484,7 +488,7 @@ $('#fRest').addEventListener('change', async e => {
         }
         const neuf = structuredClone(o);
         M.remplacerFichiers(neuf, ids);
-        await changer(e => { for (const c of ['referentiels', 'documents', 'audits', 'actions', 'processus', 'cartographies']) e[c] = neuf[c]; });
+        await changer(e => { for (const c of ['referentiels', 'documents', 'audits', 'actions', 'processus', 'cartographies', 'indicateurs']) e[c] = neuf[c]; });
       } catch (e) { S.supprimerFichiers(ids.values()); throw e; }
       location.hash = '#tableau'; avis('Sauvegarde restaurée.', true);
     });
@@ -492,12 +496,14 @@ $('#fRest').addEventListener('change', async e => {
 });
 /* Actions des boutons */
 const supprimer = async (fn, texte) => { await changer(fn); fermer(); avis(texte, true); };
+const IND = ecransIndicateurs({ etat: () => E, esc, fr, pl, etiq, table, champ, zone, liste, opts, fenetre, changer, avis, auj, supprimer, formAction, f, afficher });
 const PROC = ecransProcessus({
+  IND,
   etat: () => E, sample: () => sample, stockage: () => S, esc, fr, pl, etiq, carte, table, champ, zone, liste, coche, opts, fenetre, changer, avis, auj, pieces, etatDoc, limite, titreDoc, supprimer,
   erreurs: IA.messageErreur, bouton: () => $('#dlg .b.p'), demande: () => demandeEnCours = new AbortController(), demandeFinie: () => { demandeEnCours = null; },
 });
 const ACTES = {
-  ...PROC.actes,
+  ...PROC.actes, ...IND.actes,
   fermer, excel, sauver,
   volet: b => { f.volet = b.v; afficher(); }, 'filtre-ex': b => { f.ex = b.v; afficher(); },
   deplier: b => { if (!deplies.delete(b.chap)) deplies.add(b.chap); afficher(); },
@@ -536,7 +542,7 @@ document.addEventListener('click', async e => {
   if (!b) return;
   e.preventDefault();
   if (!E && b.dataset.act !== 'fermer') return;
-  if (!['fermer', 'annuler', 'fichier', 'conseil', 'prendre', 'prendre-sans', 'volet', 'filtre-ex', 'deplier', 'deplier-tout'].includes(b.dataset.act)) derniere = { ...b.dataset };
+  if (!['fermer', 'annuler', 'fichier', 'conseil', 'prendre', 'prendre-sans', 'volet', 'filtre-ex', 'ind-filtre', 'mes-suppr', 'deplier', 'deplier-tout'].includes(b.dataset.act)) derniere = { ...b.dataset };
   if (!b.closest('#dlg')) origine = b.id;
   b.closest('.menu')?.removeAttribute('open');
   try { await ACTES[b.dataset.act]({ ...b.dataset }); }
