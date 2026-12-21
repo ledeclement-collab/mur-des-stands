@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Audit Manager</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1F3A5F">
+<style>
+:root{color-scheme:light dark;--fond:#E9EDF1;--feuille:#fff;--encre:#17222E;--doux:#566372;--trait:#D3DAE2;--creux:#F4F6F8;
+  --bleu:#1F3A5F;--surbleu:#fff;--lien:#1D5C9C;--rouge:#B3261E;--rougef:#FBE6E4;--orange:#8A5200;--orangef:#FDEFD5;--vert:#1B6B43;--vertf:#DFF1E6}
+@media(prefers-color-scheme:dark){:root{--fond:#10161D;--feuille:#1A222B;--encre:#E6EBF0;--doux:#9DABB9;--trait:#303C48;--creux:#222C37;
+  --bleu:#16283F;--lien:#8DBDEE;--rouge:#FF9A92;--rougef:#45201E;--orange:#F3BE6B;--orangef:#3F2F14;--vert:#85D3A6;--vertf:#1A3A29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}h1{font-size:25px}h2{font-size:17px}
+p{margin:0}a{color:var(--lien)}
+:focus-visible{outline:2px solid var(--lien);outline-offset:2px}
+header{background:var(--bleu);color:var(--surbleu);padding:14px 24px 0}
+.haut{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.marque{font-size:18px;font-weight:700;margin-right:auto}
+header .b{background:transparent;color:inherit;border-color:#ffffff55}header :focus-visible{outline-color:#fff}
+nav{display:flex;gap:3px;overflow-x:auto;padding:3px 3px 0}
+nav a{flex:none;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;border-radius:7px 7px 0 0;color:#fff;text-decoration:none;opacity:.82}
+nav a:hover{opacity:1;background:#ffffff1c}nav a.audit{background:#ffffff1f;opacity:1}
+nav a[aria-current]{background:var(--fond);color:var(--encre);font-weight:600;opacity:1}
+nav hr{flex:none;width:1px;border:0;background:#ffffff44;margin:6px 6px}
+main{max-width:1240px;margin:0 auto;padding:26px 24px 80px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.tete{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.tete>div:first-child{flex:1 1 320px}
+.doux{color:var(--doux)}.petit{font-size:13px}
+.b{font:inherit;font-weight:600;font-size:14px;min-height:36px;padding:6px 13px;border:1px solid var(--trait);border-radius:7px;background:var(--feuille);color:var(--encre);cursor:pointer}
+.b:hover{border-color:var(--doux)}.b.p{background:#24568C;border-color:#24568C;color:#fff}.b.danger{color:var(--rouge)}
+.t{border:0;background:none;padding:2px 0;font:inherit;color:var(--lien);cursor:pointer;text-align:left}.t:hover{text-decoration:underline}.t.fort{font-weight:600}
+.carte{background:var(--feuille);border:1px solid var(--trait);border-radius:9px;overflow:hidden}
+.carte>.titre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--trait)}.titre h2{margin-right:auto}
+.vide{padding:22px 16px;color:var(--doux)}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th{font-size:13px;font-weight:600;color:var(--doux);background:var(--creux);white-space:nowrap}
+th,td{text-align:left;padding:9px 16px;vertical-align:top;border-bottom:1px solid var(--trait)}tr:last-child td{border-bottom:0}
+td.nb{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.retard td{background:var(--rougef)}
+.e{display:inline-block;padding:1px 9px;border-radius:5px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--creux);color:var(--doux)}
+.e.retard,.e.perime,.e.manquant,.e.nc-majeure{background:var(--rougef);color:var(--rouge)}tr.retard .e.retard{background:var(--rouge);color:var(--feuille)}
+.e.bientot,.e.avalider,.e.nc-mineure,.e.sensible{background:var(--orangef);color:var(--orange)}
+.e.ok,.e.disponible{background:var(--vertf);color:var(--vert)}
+.alerte{border-radius:9px;padding:12px 16px;background:var(--rougef);color:var(--rouge);font-weight:600}.alerte.o{background:var(--orangef);color:var(--orange)}
+.jauge{height:8px;border-radius:4px;background:var(--trait);overflow:hidden;min-width:90px}.jauge i{display:block;height:100%;background:#2E8B5B}
+.deux{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
+input,select,textarea{font:inherit;color:var(--encre);background:var(--feuille);border:1px solid var(--trait);border-radius:7px;padding:7px 10px;min-height:36px;max-width:100%}
+.filtres{display:flex;gap:8px;flex-wrap:wrap}.filtres input[type=search]{flex:1 1 220px}
+dialog{border:1px solid var(--trait);border-radius:11px;padding:0;background:var(--feuille);color:var(--encre);width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:#0b1420a0}
+dialog form{display:grid;gap:14px;padding:20px 22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog form>*{grid-column:1/-1}dialog form>.demi{grid-column:span 1}
+label.c{display:grid;gap:4px;font-weight:600;font-size:14px}label.c>*{font-weight:400;font-size:15px;width:100%}
+label.k{display:flex;gap:9px;align-items:flex-start}label.k input{min-height:0;margin:4px 0 0;flex:none}
+fieldset{border:1px solid var(--trait);border-radius:7px;margin:0;padding:10px 14px;min-width:0}legend{font-weight:600;font-size:14px;padding:0 5px}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:3px 14px;max-height:240px;overflow:auto}
+.pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.pied .g{margin-right:auto}
+.erreur{color:var(--rouge);font-weight:600}.erreur:empty{display:none}
+ul{margin:0;padding-left:20px}
+#avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17222E;color:#fff;border-radius:8px;padding:11px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 6px 24px #0005}
+#avis[hidden]{display:none}#avis button{color:#A9D2FF;font-weight:600}
+@media(max-width:600px){header,main{padding-left:14px;padding-right:14px}dialog form>.demi{grid-column:1/-1}}
+@media print{header,.b,.filtres,#avis{display:none}body,.carte{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="haut"><span class="marque">Audit Manager</span>
+    <button class="b" data-act="excel">Exporter vers Excel</button>
+    <button class="b" data-act="sauver">Sauvegarder</button>
+    <button class="b" data-act="restaurer">Restaurer</button></div>
+  <nav id="nav" aria-label="Pages et audits"></nav>
+</header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="avis" role="status" hidden></div>
+<input type="file" id="fRest" accept=".zip" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

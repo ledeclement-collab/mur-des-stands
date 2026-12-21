@@ -1,0 +1,307 @@
+// Règles métier d'Audit Manager : fonctions sans affichage ni stockage, testées par audit/tests.
+
+export const ALERTE_JOURS = 30;
+export const STATUTS_DOC = ['À créer', 'Brouillon', 'En validation', 'Applicable', 'Obsolète'];
+export const TYPES_DOC = ['Politique', 'Manuel', 'Processus', 'Procédure', 'Instruction', 'Formulaire', 'Enregistrement', 'Document externe', 'Autre'];
+export const TYPES_AUDIT = ['Interne', 'Certification', 'Surveillance', 'Renouvellement', 'Client', 'Fournisseur', 'Autre'];
+export const TYPES_CONSTAT = { 'nc-majeure': 'Non-conformité majeure', 'nc-mineure': 'Non-conformité mineure', sensible: 'Point sensible', creer: 'Document à créer' };
+export const STATUTS_ACTION = { afaire: 'À faire', encours: 'En cours', realisee: 'Réalisée', verifiee: 'Efficacité vérifiée' };
+export const ETATS_DOC = { disponible: 'Disponible', avalider: 'À valider', perime: 'Périmé', manquant: 'Manquant' };
+
+export const nouvelId = () => globalThis.crypto.randomUUID();
+const ch = txt => txt.trim().split('\n').map(l => { const i = l.indexOf(' '); return { num: l.slice(0, i), titre: l.slice(i + 1) }; });
+
+// Numéros et intitulés abrégés seulement : le texte des normes est protégé.
+const CH_9001 = `4.1 Contexte de l'organisme
+4.2 Parties intéressées
+4.3 Domaine d'application
+4.4 Système de management et processus
+5.1 Leadership et engagement
+5.2 Politique
+5.3 Rôles, responsabilités et autorités
+6.1 Risques et opportunités
+6.2 Objectifs et planification
+6.3 Planification des modifications
+7.1 Ressources
+7.2 Compétences
+7.3 Sensibilisation
+7.4 Communication
+7.5 Informations documentées
+8.1 Planification et maîtrise opérationnelles
+8.2 Exigences relatives aux produits et services
+8.3 Conception et développement
+8.4 Prestataires externes
+8.5 Production et prestation de service
+8.6 Libération des produits et services
+8.7 Éléments de sortie non conformes
+9.1 Surveillance, mesure, analyse et évaluation
+9.2 Audit interne
+9.3 Revue de direction
+10.1 Généralités sur l'amélioration
+10.2 Non-conformité et action corrective
+10.3 Amélioration continue`;
+
+export function etatInitial() {
+  return {
+    format: 'audit-manager', version: 1, sauvegardeLe: null,
+    referentiels: [{ id: nouvelId(), code: 'ISO 9001:2015', nom: 'Qualité', chapitres: ch(CH_9001) }],
+    documents: [], audits: [], actions: [],
+  };
+}
+
+/* Dates : toujours des textes AAAA-MM-JJ, sans fuseau horaire */
+const jour = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
+export const ecartJours = (date, auj) => jour(date) - jour(auj);
+export function aujourdhui(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+export function unAnApres(date) {
+  const a = +date.slice(0, 4) + 1, reste = date.slice(4);
+  const bissextile = a % 4 === 0 && (a % 100 !== 0 || a % 400 === 0);
+  return a + (reste === '-02-29' && !bissextile ? '-02-28' : reste);
+}
+export function echeance(date, auj) {
+  if (!date) return { niveau: 'sans', jours: null };
+  const jours = ecartJours(date, auj);
+  return { niveau: jours < 0 ? 'retard' : jours <= ALERTE_JOURS ? 'bientot' : 'ok', jours };
+}
+
+const trouver = (liste, id, quoi) => { const x = liste.find(y => y.id === id); if (!x) throw new Error(`${quoi} introuvable.`); return x; };
+const net = t => String(t ?? '').trim();
+const cle = t => net(t).toLocaleLowerCase('fr').replace(/\s+/g, ' ');
+
+/* Documents */
+export const versionCourante = doc => doc.versions[doc.versions.length - 1] || null;
+export function etatDocument(doc, auj) {
+  if (!doc.versions.length || doc.statut === 'À créer') return 'manquant';
+  if (doc.statut === 'Obsolète' || echeance(doc.echeance, auj).niveau === 'retard') return 'perime';
+  return doc.statut === 'Applicable' ? 'disponible' : 'avalider';
+}
+export function enregistrerDocument(etat, champs) {
+  let doc = champs.id ? trouver(etat.documents, champs.id, 'Document') : null;
+  const f = { ...(doc || { ref: '', titre: '', type: 'Procédure', responsable: '', statut: 'À créer', echeance: null, couvre: {} }), ...champs };
+  f.titre = net(f.titre); f.ref = net(f.ref); f.responsable = net(f.responsable); f.echeance = f.echeance || null;
+  if (!f.titre) throw new Error('Donne un titre au document.');
+  if (f.ref && etat.documents.some(d => d.id !== f.id && cle(d.ref) === cle(f.ref))) throw new Error(`La référence ${f.ref} existe déjà.`);
+  f.couvre = Object.fromEntries(Object.entries(f.couvre).filter(([, n]) => n.length));
+  if (doc) return Object.assign(doc, f);
+  doc = { ...f, id: nouvelId(), versions: [] };
+  etat.documents.push(doc);
+  return doc;
+}
+export function versionSuivante(doc) {
+  const v = versionCourante(doc);
+  if (!v) return 'V1';
+  return /\d+(?=\D*$)/.test(v.num) ? v.num.replace(/\d+(?=\D*$)/, n => String(+n + 1).padStart(n.length, '0')) : v.num + ' 2';
+}
+export function ajouterVersion(etat, docId, v) {
+  const doc = trouver(etat.documents, docId, 'Document');
+  const num = net(v.num);
+  if (!num) throw new Error('Donne un numéro de version.');
+  if (doc.versions.some(x => cle(x.num) === cle(num))) throw new Error(`La version ${num} existe déjà.`);
+  const version = { id: nouvelId(), num, date: v.date || '', auteur: net(v.auteur), modif: net(v.modif), fichier: v.fichier || null, lien: net(v.lien) };
+  doc.versions.push(version);
+  if (doc.statut === 'À créer') doc.statut = 'Applicable';
+  return version;
+}
+const archives = etat => etat.audits.filter(a => a.statut === 'archive');
+export function supprimerVersion(etat, docId, versionId) {
+  if (archives(etat).some(a => a.instantane.documents.some(d => d.versionId === versionId))) throw new Error('Cette version figure dans un audit archivé : elle doit être conservée.');
+  const doc = trouver(etat.documents, docId, 'Document');
+  doc.versions = doc.versions.filter(v => v.id !== versionId);
+  if (!doc.versions.length) doc.statut = 'À créer';
+}
+export function supprimerDocument(etat, id) {
+  if (archives(etat).some(a => a.instantane.documents.some(d => d.docId === id))) throw new Error('Ce document figure dans un audit archivé. Passe-le plutôt au statut « Obsolète ».');
+  etat.documents = etat.documents.filter(d => d.id !== id);
+  for (const a of etat.audits) a.attendus = a.attendus.filter(x => x !== id);
+  for (const a of etat.actions) if (a.docId === id) a.docId = null;
+}
+
+/* Référentiels */
+export function lireChapitres(texte) {
+  const vus = new Set(), res = [];
+  for (const l of texte.split('\n')) {
+    const m = l.trim().match(/^(\S+)\s*(.*)$/);
+    if (m && !vus.has(m[1])) { vus.add(m[1]); res.push({ num: m[1], titre: m[2].trim() }); }
+  }
+  return res;
+}
+export function enregistrerReferentiel(etat, { id, code, nom, chapitres }) {
+  code = net(code); nom = net(nom);
+  if (!code) throw new Error('Donne un nom au référentiel.');
+  if (etat.referentiels.some(r => r.id !== id && cle(r.code) === cle(code))) throw new Error(`${code} existe déjà.`);
+  if (!chapitres.length) throw new Error('Ajoute au moins un chapitre.');
+  if (!id) { const r = { id: nouvelId(), code, nom, chapitres }; etat.referentiels.push(r); return r; }
+  const r = Object.assign(trouver(etat.referentiels, id, 'Référentiel'), { code, nom, chapitres });
+  const nums = new Set(chapitres.map(c => c.num));
+  for (const d of etat.documents) if (d.couvre[id]) {
+    d.couvre[id] = d.couvre[id].filter(n => nums.has(n));
+    if (!d.couvre[id].length) delete d.couvre[id];
+  }
+  return r;
+}
+export function dupliquerReferentiel(etat, id, code) {
+  const r = trouver(etat.referentiels, id, 'Référentiel');
+  const n = enregistrerReferentiel(etat, { code, nom: r.nom, chapitres: r.chapitres.map(c => ({ ...c })) });
+  for (const d of etat.documents) if (d.couvre[id]) d.couvre[n.id] = [...d.couvre[id]];
+  return n;
+}
+export function supprimerReferentiel(etat, id) {
+  if (etat.audits.some(a => a.statut === 'ouvert' && a.refs.includes(id))) throw new Error('Un audit en cours utilise ce référentiel.');
+  etat.referentiels = etat.referentiels.filter(r => r.id !== id);
+  for (const d of etat.documents) delete d.couvre[id];
+}
+export function compareNum(a, b) {
+  const x = a.split('.'), y = b.split('.');
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const c = (x[i] ?? '').localeCompare(y[i] ?? '', 'fr', { numeric: true });
+    if (c) return c;
+  }
+  return 0;
+}
+// Une ligne par chapitre commun (même numéro et même intitulé), une colonne par référentiel.
+export function couverture(etat) {
+  const lignes = new Map(), taux = {};
+  for (const r of etat.referentiels) {
+    let couverts = 0;
+    for (const c of r.chapitres) {
+      const docs = etat.documents.filter(d => d.statut !== 'Obsolète' && d.couvre[r.id]?.includes(c.num));
+      const couvert = docs.some(d => d.versions.length && d.statut === 'Applicable');
+      if (couvert) couverts++;
+      const k = c.num + '\n' + cle(c.titre);
+      if (!lignes.has(k)) lignes.set(k, { num: c.num, titre: c.titre, cellules: {} });
+      lignes.get(k).cellules[r.id] = { couvert, docs };
+    }
+    taux[r.id] = { couverts, total: r.chapitres.length };
+  }
+  return { lignes: [...lignes.values()].sort((a, b) => compareNum(a.num, b.num)), taux };
+}
+
+/* Audits */
+export const documentsLies = (etat, refs) => etat.documents.filter(d => d.statut !== 'Obsolète' && refs.some(r => d.couvre[r]?.length)).map(d => d.id);
+export function creerAudit(etat, { nom, type, date, auditeur, refs, reprendre }) {
+  nom = net(nom);
+  if (!nom) throw new Error("Donne un nom à l'audit.");
+  if (!date) throw new Error("Indique la date de l'audit.");
+  if (!refs?.length) throw new Error('Choisis au moins un référentiel.');
+  const a = { id: nouvelId(), nom, type: type || 'Interne', date, auditeur: net(auditeur), refs: [...refs], attendus: reprendre ? documentsLies(etat, refs) : [], constats: [], statut: 'ouvert', archiveLe: null, precedentId: null, suivantId: null, instantane: null };
+  etat.audits.push(a);
+  return a;
+}
+export function modifierAudit(etat, id, champs) {
+  const a = trouver(etat.audits, id, 'Audit');
+  ouvert(a);
+  if (!net(champs.nom)) throw new Error("Donne un nom à l'audit.");
+  if (!champs.date) throw new Error("Indique la date de l'audit.");
+  if (!champs.refs?.length) throw new Error('Choisis au moins un référentiel.');
+  return Object.assign(a, { nom: net(champs.nom), type: champs.type, date: champs.date, auditeur: net(champs.auditeur), refs: champs.refs });
+}
+const ouvert = a => { if (a.statut !== 'ouvert') throw new Error('Cet audit est archivé : il ne peut plus être modifié.'); };
+export function enregistrerConstat(audit, c) {
+  ouvert(audit);
+  const description = net(c.description);
+  if (!description) throw new Error(c.type === 'creer' ? 'Donne le nom du document à créer.' : 'Décris le constat.');
+  if (!TYPES_CONSTAT[c.type]) throw new Error('Type de constat inconnu.');
+  const f = { type: c.type, description, chapitre: c.chapitre || null, cause: net(c.cause), action: net(c.action), responsable: net(c.responsable), echeance: c.echeance || null };
+  if (c.id) return Object.assign(trouver(audit.constats, c.id, 'Constat'), f);
+  const n = { id: nouvelId(), ...f };
+  audit.constats.push(n);
+  return n;
+}
+export function avancement(etat, audit, auj) {
+  const docs = audit.attendus.map(id => etat.documents.find(d => d.id === id)).filter(Boolean);
+  const prets = docs.filter(d => etatDocument(d, auj) === 'disponible').length;
+  return { prets, total: docs.length, pct: docs.length ? Math.round(100 * prets / docs.length) : 0 };
+}
+// « Audit interne 2026 » devient « Audit interne 2027 » ; l'édition d'une norme (ISO 9001:2015) n'est pas touchée.
+export function nomSuivant(nom, date) {
+  const annee = date.slice(0, 4), re = /(?<![:\d-])20\d\d(?!\d)/;
+  return re.test(nom) ? nom.replace(re, annee) : `${nom} ${annee}`;
+}
+const actionActive = (etat, docId) => etat.actions.some(a => a.docId === docId && (a.statut === 'afaire' || a.statut === 'encours'));
+
+export function validerAudit(etat, auditId, options, auj) {
+  const audit = trouver(etat.audits, auditId, 'Audit');
+  if (audit.statut !== 'ouvert') throw new Error('Cet audit est déjà validé.');
+  const date = options.date || unAnApres(audit.date);
+  const codes = Object.fromEntries(etat.referentiels.map(r => [r.id, r.code]));
+  const libelle = c => c ? `${codes[c.refId] || ''} § ${c.num}`.trim() : '';
+
+  // 1. Archive figée : copie des documents tels qu'ils sont à cet instant
+  const docs = audit.attendus.map(id => etat.documents.find(d => d.id === id)).filter(Boolean);
+  audit.instantane = {
+    referentiels: audit.refs.map(id => codes[id]).filter(Boolean),
+    chapitres: Object.fromEntries(audit.constats.map(c => [c.id, libelle(c.chapitre)])),
+    documents: docs.map(d => {
+      const v = versionCourante(d);
+      return { docId: d.id, ref: d.ref, titre: d.titre, type: d.type, statut: d.statut, echeance: d.echeance, etat: etatDocument(d, auj), versionId: v?.id || null, num: v?.num || '', date: v?.date || '', fichier: v?.fichier ? { ...v.fichier } : null, lien: v?.lien || '' };
+    }),
+  };
+  audit.statut = 'archive'; audit.archiveLe = auj;
+
+  // 2. Plan d'action, et documents à créer inscrits au registre
+  const crees = [];
+  const action = (c, docId) => etat.actions.push({ id: nouvelId(), auditId: audit.id, auditNom: audit.nom, type: c.type, description: c.description, chapitre: libelle(c.chapitre), cause: c.cause || '', action: c.action || '', responsable: c.responsable || '', echeance: c.echeance || null, statut: 'afaire', commentaire: '', docId: docId || null, creeLe: auj, realiseeLe: null });
+  for (const c of audit.constats) {
+    if (c.type !== 'creer') { action(c); continue; }
+    let doc = etat.documents.find(d => cle(d.titre) === cle(c.description));
+    if (!doc) {
+      doc = enregistrerDocument(etat, { titre: c.description, responsable: c.responsable, couvre: {} });
+    }
+    if (c.chapitre && codes[c.chapitre.refId]) {
+      const n = doc.couvre[c.chapitre.refId] ||= [];
+      if (!n.includes(c.chapitre.num)) n.push(c.chapitre.num);
+    }
+    crees.push(doc.id);
+    if (!actionActive(etat, doc.id)) action(c, doc.id);
+  }
+  if (options.manquants) for (const d of docs) {
+    if (etatDocument(d, auj) === 'manquant' && !actionActive(etat, d.id)) action({ type: 'creer', description: d.titre, responsable: d.responsable }, d.id);
+  }
+
+  // 3. Audit suivant : documents encore utiles, plus les nouveaux
+  const attendus = [...new Set([...docs.filter(d => d.statut !== 'Obsolète').map(d => d.id), ...crees])];
+  const suivant = { id: nouvelId(), nom: net(options.nom) || nomSuivant(audit.nom, date), type: audit.type, date, auditeur: audit.auditeur, refs: audit.refs.filter(r => codes[r]), attendus, constats: [], statut: 'ouvert', archiveLe: null, precedentId: audit.id, suivantId: null, instantane: null };
+  etat.audits.push(suivant);
+  audit.suivantId = suivant.id;
+  return { archive: audit, suivant };
+}
+export function supprimerAudit(etat, id) {
+  ouvert(trouver(etat.audits, id, 'Audit'));
+  etat.audits = etat.audits.filter(a => a.id !== id);
+}
+
+/* Actions */
+export const actionEnRetard = (a, auj) => !!a.echeance && (a.statut === 'afaire' || a.statut === 'encours') && ecartJours(a.echeance, auj) < 0;
+export function changerStatutAction(a, statut, auj) {
+  if (!STATUTS_ACTION[statut]) throw new Error('Statut inconnu.');
+  a.statut = statut;
+  a.realiseeLe = statut === 'realisee' || statut === 'verifiee' ? a.realiseeLe || auj : null;
+}
+export function enregistrerAction(etat, c, auj) {
+  if (!net(c.description)) throw new Error("Décris l'action.");
+  let a = c.id ? trouver(etat.actions, c.id, 'Action') : null;
+  if (!a) { a = { id: nouvelId(), auditId: null, auditNom: '', chapitre: '', docId: null, creeLe: auj, realiseeLe: null, statut: 'afaire' }; etat.actions.push(a); }
+  Object.assign(a, { type: c.type, description: net(c.description), cause: net(c.cause), action: net(c.action), responsable: net(c.responsable), echeance: c.echeance || null, commentaire: net(c.commentaire) });
+  changerStatutAction(a, c.statut, auj);
+  return a;
+}
+
+/* Fichiers et sauvegarde */
+export function fichiersUtiles(etat) {
+  const m = new Map();
+  for (const d of etat.documents) for (const v of d.versions) if (v.fichier) m.set(v.fichier.id, v.fichier);
+  for (const a of archives(etat)) for (const d of a.instantane.documents) if (d.fichier) m.set(d.fichier.id, d.fichier);
+  return m;
+}
+export function verifierEtat(o) {
+  const L = Array.isArray, id = x => x && typeof x.id === 'string', texte = x => typeof x === 'string';
+  const valide = o && o.format === 'audit-manager' && o.version === 1
+    && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre)))
+    && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
+    && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
+    && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut]);
+  if (!valide) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
+  return o;
+}

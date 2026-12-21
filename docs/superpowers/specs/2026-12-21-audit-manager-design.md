@@ -26,7 +26,7 @@ fois et répond à plusieurs référentiels. Usage individuel, sur un ordinateur
      avec les documents attendus repris et les documents à créer ajoutés comme manquants.
 - **Plan d'action** : toutes les actions, tous audits confondus. Origine, type, cause, action,
   responsable, échéance, statut (à faire, en cours, réalisée, efficacité vérifiée). Filtres.
-- **Référentiels** : ISO 9001, 14001, 45001 au départ, modifiables ; matrice de couverture.
+- **Référentiels** : ISO 9001 seule au départ (demande du 21/12/2026), d'autres ajoutables ; matrice de couverture.
 - **Archives** : audits validés, en lecture seule.
 - **Export Excel** (registre, matrice, plan d'action) ; sauvegarde et restauration complètes.
 
@@ -39,3 +39,9 @@ fois et répond à plusieurs référentiels. Usage individuel, sur un ordinateur
 ## Choix techniques
 Dossier `audit/`, comme `calories/` : HTML et JavaScript sans dépendance, IndexedDB pour données et
 fichiers, logique métier dans un module testé par `node --test`.
+
+## Précisions décidées pendant la réalisation
+- Un document « à créer » entre tout de suite dans le registre, sans version ; il compte comme manquant.
+- ISO 9001:2026 est parue : l'édition 2015 est préremplie, et un référentiel
+  peut être dupliqué avec sa couverture pour préparer la transition.
+- Une validation peut être annulée juste après, pour rattraper une erreur.
