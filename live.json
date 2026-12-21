@@ -101,13 +101,6 @@
   {
    "date": "2026-12-19",
    "series": "IMSA",
-   "title": "Random Vandals Pauses Sports Car Efforts for Next Year",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/sro/world-challenge-america/random-vandals-pauses-sports-car-efforts-for-next-season/"
-  },
-  {
-   "date": "2026-12-19",
-   "series": "IMSA",
    "title": "WATCH/LISTEN: IMSA Endurance Hour With Gounon & Juncadella",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/19/watch-listen-imsa-endurance-hour-with-gounon-juncadella.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-listen-imsa-endurance-hour-with-gounon-juncadella"
@@ -126,13 +119,6 @@
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/19/2026-dsc-awards-comeback-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-comeback-of-the-year",
    "important": true
-  },
-  {
-   "date": "2026-12-19",
-   "series": "WEC",
-   "title": "Sportscar Stars Score At BRDC Awards",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/19/sportscar-stars-score-at-brdc-awards.html?utm_source=rss&utm_medium=rss&utm_campaign=sportscar-stars-score-at-brdc-awards"
   },
   {
    "date": "2026-12-19",
@@ -158,6 +144,20 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "Random Vandals Pauses Sports Car Efforts for Next Year",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/sro/world-challenge-america/random-vandals-pauses-sports-car-efforts-for-next-season/"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "WEC",
+   "title": "Sportscar Stars Score At BRDC Awards",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/19/sportscar-stars-score-at-brdc-awards.html?utm_source=rss&utm_medium=rss&utm_campaign=sportscar-stars-score-at-brdc-awards"
   },
   {
    "date": "2026-12-19",
@@ -587,5 +587,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-21T17:49+00:00"
+ "updated": "2026-12-21T19:51+00:00"
 }
