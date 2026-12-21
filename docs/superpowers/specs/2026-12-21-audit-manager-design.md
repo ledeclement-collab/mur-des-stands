@@ -66,6 +66,8 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
   Elle est gardée d'un cycle à l'autre ; l'archive fige la réponse telle qu'elle était.
 - **Plusieurs exigences, un document** : cases à cocher dans les attendus de l'audit, puis une seule réponse ;
   depuis une exigence, on peut aussi étendre le document choisi à d'autres.
+- **Audit depuis un référentiel présent** : premier choix de « Nouvel audit », et bouton sur la page Référentiels ;
+  exigences et réponses reprises, documents du dernier audit sur ce référentiel ou, à défaut, ceux qui y répondent.
 - **Ergonomie** : l'audit se lit en trois volets (Exigences, Documents, Constats) avec leur avancement ; une exigence
   a une action principale, « Répondre », puis un seul choix (avec un document, sans document, non applicable) ;
   « Enregistrer et répondre à la suivante » enchaîne ; filtres par état ; le rouge est réservé aux retards et aux

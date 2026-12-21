@@ -142,7 +142,7 @@ function pagePlan() {
 function pageReferentiels() {
   const c = M.couverture(E);
   return `<div class="tete"><div><h1>Référentiels</h1><p class="doux">Un chapitre est couvert quand un document applicable y répond, ou quand tu as expliqué comment tu y réponds sans document.</p></div><button class="b p" data-act="ref-form">Ajouter un référentiel</button></div>
-  <section class="carte">${table(['Référentiel', 'Chapitres couverts', '', ''], E.referentiels.map(r => { const t = c.taux[r.id]; return `<tr><td><b>${esc(r.code)}</b><div class="petit doux">${esc(r.nom)}</div></td><td class="nb">${t.couverts} sur ${t.total}</td><td style="width:26%">${jauge(Math.round(100 * t.couverts / (t.total || 1)))}</td><td><button class="t" data-act="ref-form" data-id="${r.id}">Modifier</button> · <button class="t" data-act="ref-dup" data-id="${r.id}">Dupliquer</button></td></tr>`; }), 'Aucun référentiel.')}</section>
+  <section class="carte">${table(['Référentiel', 'Chapitres couverts', '', ''], E.referentiels.map(r => { const t = c.taux[r.id]; return `<tr><td><b>${esc(r.code)}</b><div class="petit doux">${esc(r.nom)}</div></td><td class="nb">${t.couverts} sur ${t.total}</td><td style="width:26%">${jauge(Math.round(100 * t.couverts / (t.total || 1)))}</td><td class="nb actes"><button class="b" id="n-${r.id}" data-act="audit-ref" data-id="${r.id}" aria-label="Créer un audit ${esc(r.code)}">Créer un audit</button> <button class="t" data-act="ref-form" data-id="${r.id}">Modifier</button> <button class="t" data-act="ref-dup" data-id="${r.id}">Dupliquer</button></td></tr>`; }), 'Aucun référentiel.')}</section>
   ${E.referentiels.length ? carte('Matrice de couverture', table(['Chapitre', ...E.referentiels.map(r => esc(r.code))], c.lignes.map(l => `<tr><td><b>${esc(l.num)}</b> ${esc(l.titre)}${l.attendu ? `<div class="petit doux">${esc(l.attendu)}</div>` : ''}</td>${E.referentiels.map(r => { const x = l.cellules[r.id]; return `<td>${!x ? '<span class="doux">Sans objet</span>' : x.na ? `${etiq('', 'Non applicable')}<div class="petit">${esc(x.na)}</div>` : `${x.couvert ? '' : etiq('manquant', 'Non couvert')} ${x.reponse ? `<div class="petit">Sans document : ${esc(x.reponse)}</div>` : ''}${x.docs.map(d => `<div><button class="t" data-act="doc" data-id="${d.id}">${esc(d.ref || d.titre)}</button>${d.versions.length && d.statut === 'Applicable' ? '' : ` <span class="petit doux">(${esc(d.statut.toLowerCase())})</span>`}</div>`).join('')}`}</td>`; }).join('')}</tr>`), '')) : ''}`;
 }
 function pageArchives() {
@@ -263,11 +263,14 @@ function formVersion(id) {
       ficheDocument(id); return false;
     });
 }
-function formAudit(a) {
-  const n = a || { nom: '', type: 'Interne', date: '', auditeur: '', refs: E.referentiels.slice(0, 1).map(r => r.id) };
+// refId : référentiel du registre dont on part
+function formAudit(a, refId) {
+  const depart = E.referentiels.find(r => r.id === refId);
+  const n = a || { nom: depart ? `Audit ${depart.code}` : '', type: 'Interne', date: '', auditeur: '', refs: depart ? [refId] : E.referentiels.slice(0, 1).map(r => r.id) };
   const cycles = [...E.audits].sort((x, y) => y.date.localeCompare(x.date));
-  fenetre(a ? "Modifier l'audit" : 'Nouvel audit', champ('nom', "Nom de l'audit", n.nom, 'autofocus placeholder="Audit interne 2027"', false) + liste('type', 'Type', M.TYPES_AUDIT, n.type) + champ('date', 'Date', n.date, 'type="date"') + champ('auditeur', 'Auditeur', n.auditeur, '', false)
-    + `<fieldset><legend>Référentiels${a ? '' : ' (facultatif)'}</legend>${E.referentiels.map(r => coche('ref', r.id, esc(r.code), n.refs.includes(r.id))).join('')}</fieldset>` + (a ? '' : `<label class="c">Documents à conserver pour cet audit<select name="source">${opts([...cycles.map(x => [x.id, `Ceux de « ${x.nom} »`]), ['registre', 'Tous les documents du registre'], ['lies', 'Seulement ceux liés aux référentiels choisis'], ['', 'Aucun pour le moment']], cycles[0]?.id || 'registre')}</select></label><p class="doux petit">Les documents gardent leurs versions, leurs fichiers et leurs dates limites.</p>` + `<details class="large"><summary>Ajouter d’autres documents nécessaires</summary>${zone('documents', 'Un titre par ligne', '', 4)}</details><details class="large"><summary>Ajouter mon propre référentiel</summary>${champ('refCode', 'Nom', '', 'placeholder="Cahier des charges client"', false)}${zone('refCh', 'Exigences, une par ligne : numéro intitulé | attendu', '', 5)}</details>`),
+  const source = depart ? cycles.find(x => x.refs.includes(refId))?.id || 'lies' : cycles[0]?.id || 'registre';
+  fenetre(a ? "Modifier l'audit" : depart ? `Nouvel audit ${esc(depart.code)}` : 'Nouvel audit', (depart ? `<p>${pl(depart.chapitres.length, 'exigence sera reprise', 'exigences seront reprises')}, avec les réponses déjà données.</p>` : '') + champ('nom', "Nom de l'audit", n.nom, 'autofocus placeholder="Audit interne 2027"', false) + liste('type', 'Type', M.TYPES_AUDIT, n.type) + champ('date', 'Date', n.date, 'type="date"') + champ('auditeur', 'Auditeur', n.auditeur, '', false)
+    + `<fieldset><legend>Référentiels${a ? '' : ' (facultatif)'}</legend>${E.referentiels.map(r => coche('ref', r.id, esc(r.code), n.refs.includes(r.id))).join('')}</fieldset>` + (a ? '' : `<label class="c">Documents à conserver pour cet audit<select name="source">${opts([...cycles.map(x => [x.id, `Ceux de « ${x.nom} »`]), ['registre', 'Tous les documents du registre'], ['lies', 'Seulement ceux liés aux référentiels choisis'], ['', 'Aucun pour le moment']], source)}</select></label><p class="doux petit">Les documents gardent leurs versions, leurs fichiers et leurs dates limites.</p>` + `<details class="large"><summary>Ajouter d’autres documents nécessaires</summary>${zone('documents', 'Un titre par ligne', '', 4)}</details><details class="large"><summary>Ajouter mon propre référentiel</summary>${champ('refCode', 'Nom', '', 'placeholder="Cahier des charges client"', false)}${zone('refCh', 'Exigences, une par ligne : numéro intitulé | attendu', '', 5)}</details>`),
     a ? 'Enregistrer' : "Créer l'audit", async (v, fd) => {
       const c = { ...v, refs: fd.getAll('ref'), monRef: { code: v.refCode, chapitres: v.refCh || '' } };
       const r = await changer(e => a ? M.modifierAudit(e, a.id, c) : M.creerAudit(e, c));
@@ -348,7 +351,8 @@ async function conseiller(chap) {
 }
 const choisirMode = m => { $(`#dlg [name=mode][value=${m}]`).checked = true; };
 function choixAudit() {
-  fenetre('Nouvel audit', `<button type="button" class="choixb" data-act="norme"><b>À partir d'une norme</b><span>Donne son nom ou son PDF : Claude prépare les attendus, chapitre par chapitre, et les documents à présenter. Tu valides ensuite.</span></button>
+  fenetre('Nouvel audit', `${E.referentiels.length ? `<h3>Avec un référentiel déjà présent</h3><div class="deuxc">${E.referentiels.map(r => `<button type="button" class="choixb" data-act="audit-ref" data-id="${r.id}"><b>${esc(r.code)}</b><span>${r.nom ? esc(r.nom) + ', ' : ''}${pl(r.chapitres.length, 'exigence')}</span></button>`).join('')}</div><h3>Autrement</h3>` : ''}
+    <button type="button" class="choixb" data-act="norme"><b>À partir d'une nouvelle norme</b><span>Donne son nom ou son PDF : Claude prépare les attendus, chapitre par chapitre, et les documents à présenter. Tu valides ensuite.</span></button>
     <button type="button" class="choixb" data-act="manuel"><b>Je règle tout moi-même</b><span>Choisis les référentiels, les documents et les exigences.</span></button>`, '', null);
 }
 let demandeEnCours = null;
@@ -489,7 +493,7 @@ const ACTES = {
   'doc-suppr': b => supprimer(e => M.supprimerDocument(e, b.id), 'Document supprimé.'),
   'ver-suppr': b => supprimer(e => M.supprimerVersion(e, b.id, b.v), 'Version supprimée.'),
   fichier: async b => S.telecharger(new Blob([await S.lireFichier(b.id, b.nom)]), b.nom),
-  'audit-form': b => b.id ? formAudit(E.audits.find(a => a.id === b.id)) : choixAudit(), norme: formNorme, manuel: () => formAudit(), valider: b => formValider(b.id),
+  'audit-form': b => b.id ? formAudit(E.audits.find(a => a.id === b.id)) : choixAudit(), 'audit-ref': b => formAudit(null, b.id), norme: formNorme, manuel: () => formAudit(), valider: b => formValider(b.id),
   'audit-suppr': b => supprimer(e => M.supprimerAudit(e, b.id), 'Audit supprimé.'),
   retirer: b => { const id = auditOuvert().id; return changer(e => { const a = e.audits.find(x => x.id === id); a.attendus = a.attendus.filter(x => x !== b.id); }).then(() => avis('Document retiré de cet audit. Il reste dans le registre.', true)); },
   manquant: () => formDocument(null, auditOuvert().id),
