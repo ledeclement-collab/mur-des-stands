@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audit Manager</title>
-<meta name="claude:search" content="Application de suivi d'audits pour un système de management intégré : un onglet par audit, un registre de documents avec versions et dates limites, un plan d'action et des archives. On y range ses documents, on note non-conformités et points sensibles, puis valider un audit prépare le suivant. À partir du nom ou du PDF d'une norme, Claude propose les attendus et les documents. Les retards s'affichent en rouge. Interface bleu nuit à onglets de classeur. Autres noms : gestion documentaire qualité, suivi ISO 9001, GED d'audit.">
+<meta name="claude:search" content="Application de suivi d'audits pour un système de management intégré : un onglet par audit, un registre de documents avec versions et dates limites, un plan d'action et des archives. On y range ses documents, on note non-conformités et points sensibles, puis valider un audit prépare le suivant. À partir du nom ou du PDF d'une norme, Claude propose les attendus et les documents. Les retards s'affichent en rouge. Interface bleu nuit, avec un onglet par audit et une liste de ce qui reste à traiter. Autres noms : gestion documentaire qualité, suivi ISO 9001, GED d'audit.">
 <style>
 :root{color-scheme:light dark;--fond:light-dark(#E9EDF1,#10161D);--feuille:light-dark(#fff,#1A222B);--encre:light-dark(#17222E,#E6EBF0);--doux:light-dark(#566372,#9DABB9);--trait:light-dark(#D3DAE2,#303C48);--creux:light-dark(#F4F6F8,#222C37);--bleu:light-dark(#1F3A5F,#16283F);--surbleu:#fff;--lien:light-dark(#1D5C9C,#8DBDEE);--rouge:light-dark(#B3261E,#FF9A92);--rougef:light-dark(#FBE6E4,#45201E);--orange:light-dark(#8A5200,#F3BE6B);--orangef:light-dark(#FDEFD5,#3F2F14);--vert:light-dark(#1B6B43,#85D3A6);--vertf:light-dark(#DFF1E6,#1A3A29)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -13,19 +13,34 @@ body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.5 "Segoe UI"
 h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}h1{font-size:25px}h2{font-size:17px}
 p{margin:0}a{color:var(--lien)}
 :focus-visible{outline:2px solid var(--lien);outline-offset:2px}
-header{background:var(--bleu);color:var(--surbleu);padding:14px 24px 0}
-.haut{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.marque{font-size:18px;font-weight:700;margin-right:auto}
-header .b{background:transparent;color:inherit;border-color:#ffffff55}header :focus-visible{outline-color:#fff}
-nav{display:flex;gap:3px;overflow-x:auto;padding:3px 3px 0}
-nav a{flex:none;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;border-radius:7px 7px 0 0;color:#fff;text-decoration:none;opacity:.82}
-nav a:hover{opacity:1;background:#ffffff1c}nav a.audit{background:#ffffff1f;opacity:1}
-nav a[aria-current]{background:var(--fond);color:var(--encre);font-weight:600;opacity:1}
-nav hr{flex:none;width:1px;border:0;background:#ffffff44;margin:6px 6px}
+header{background:var(--bleu);color:var(--surbleu);padding:10px 24px 0}
+.haut{display:flex;align-items:center;gap:6px 18px;margin-bottom:8px}
+.marque{font-size:18px;font-weight:700;white-space:nowrap}
+header .b{background:transparent;color:inherit;border-color:#ffffff55}header :focus-visible{outline-color:#fff;outline-offset:-2px}
+nav{display:flex;gap:3px;overflow-x:auto;min-width:0;align-items:center;position:relative}#nav{flex:1}
+nav a,nav button{flex:none;font:inherit;border:0;background:none;cursor:pointer;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 13px;border-radius:7px;color:#fff;text-decoration:none}
+nav a:hover,nav button:hover{background:#ffffff1c}#nav a[aria-current]{background:#ffffff2b;font-weight:600}
+#audits a{border-radius:7px 7px 0 0;background:#ffffff1f}#audits a[aria-current]{background:var(--fond);color:var(--encre);font-weight:600}#audits>span{flex:none;opacity:.8;margin-right:8px}
+.pastille{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#C5352B;color:#fff;font-size:13px;font-weight:700;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.menu{position:relative;flex:none}.menu summary{list-style:none;margin:0;color:#fff;display:flex;align-items:center}.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:5;display:grid;min-width:230px;padding:6px;background:var(--feuille);border:1px solid var(--trait);border-radius:9px;box-shadow:0 8px 28px #0004}
+.menu>div button{font:inherit;text-align:left;border:0;background:none;color:var(--encre);padding:10px 12px;border-radius:6px;cursor:pointer}.menu>div button:hover{background:var(--creux)}.menu>div button:focus-visible{outline-color:var(--lien)}
+.volets{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.volet{font:inherit;color:inherit;text-align:left;display:grid;gap:2px;padding:12px 16px;border:1px solid var(--trait);border-radius:9px;background:none;cursor:pointer}.volet span{font-size:13px;color:var(--doux)}.volet b{font-size:16px}.volet:hover{border-color:var(--lien)}.volet[aria-pressed=true]{background:var(--feuille);border-color:var(--lien);box-shadow:inset 0 0 0 1px var(--lien)}
+.outils{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px}.puces{display:flex;gap:6px;flex-wrap:wrap}
+.puce{font:inherit;font-size:14px;color:inherit;padding:5px 12px;min-height:34px;border:1px solid var(--trait);border-radius:18px;background:none;cursor:pointer}.puce span{color:var(--doux)}.puce:hover{border-color:var(--lien)}.puce[aria-pressed=true]{background:#24568C;border-color:#24568C;color:#fff}.puce[aria-pressed=true] span{color:#fff}
+.actes>*+*{margin-left:14px}.actes{text-align:right}
+.audits{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.fiche{display:grid;gap:14px;padding:16px;align-content:start}.fiche h3{font-size:17px}.fiche .b{justify-self:start}
+a.b{display:inline-flex;align-items:center;text-decoration:none}
+.mesure{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:14px}.mesure .jauge{grid-column:1/-1}
+.etapes{counter-reset:e;list-style:none;margin:0;padding:6px 20px}.etapes li{counter-increment:e;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--trait)}.etapes li:last-child{border:0}.etapes li::before{content:counter(e);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#24568C;color:#fff;font-weight:700;display:grid;place-items:center}.etapes b{font-size:16px}.etapes span{color:var(--doux)}
+.modes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border:0;padding:0}.modes legend{padding:0 0 6px}.modes label{display:flex;gap:9px;padding:11px 12px;border:1px solid var(--trait);border-radius:9px;cursor:pointer}.modes label:has(:checked){border-color:var(--lien);box-shadow:inset 0 0 0 1px var(--lien);background:var(--creux)}.modes input{min-height:0;margin:4px 0 0;flex:none}.modes label>span{display:grid}
+.mode{display:none;gap:12px}form:has([name=mode][value=doc]:checked) [data-mode=doc],form:has([name=mode][value=sans]:checked) [data-mode=sans],form:has([name=mode][value=na]:checked) [data-mode=na]{display:grid}
 main{max-width:1240px;margin:0 auto;padding:26px 24px 80px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .tete{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.tete>div:first-child{flex:1 1 320px}
 .doux{color:var(--doux)}.petit{font-size:13px}
-.b{font:inherit;font-weight:600;font-size:14px;min-height:36px;padding:6px 13px;border:1px solid var(--trait);border-radius:7px;background:var(--feuille);color:var(--encre);cursor:pointer}
+.b{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--trait);border-radius:7px;background:var(--feuille);color:var(--encre);cursor:pointer}
 .b:hover{border-color:var(--doux)}.b.p{background:#24568C;border-color:#24568C;color:#fff}.b.danger{color:var(--rouge)}
 .t{border:0;background:none;padding:2px 0;font:inherit;color:var(--lien);cursor:pointer;text-align:left}.t:hover{text-decoration:underline}.t.fort{font-weight:600}
 .carte{background:var(--feuille);border:1px solid var(--trait);border-radius:9px;overflow:hidden}
@@ -55,24 +70,26 @@ fieldset{border:1px solid var(--trait);border-radius:7px;margin:0;padding:10px 1
 .choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:3px 14px;max-height:240px;overflow:auto}
 .choix.un{grid-template-columns:minmax(0,1fr);gap:8px;max-height:320px}
 .choixb{font:inherit;color:inherit;text-align:left;display:grid;gap:4px;padding:16px;border:1px solid var(--trait);border-radius:9px;background:var(--creux);cursor:pointer}.choixb:hover{border-color:var(--lien)}.choixb b{font-size:16px;color:var(--lien)}
+tr.na td:not(:last-child){color:var(--doux)}.barre{position:sticky;bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--feuille);border:1px solid var(--lien);border-radius:9px;padding:12px 16px;box-shadow:0 6px 24px #0003}.barre b{margin-right:auto}
 .texte{white-space:pre-line}.conseil{display:grid;gap:7px;justify-items:start;background:var(--creux);border-radius:9px;padding:12px 14px}
 .deuxc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 details.large>*{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--lien);margin-top:0}
-.pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.pied .g{margin-right:auto}
+.pied:last-child{position:sticky;bottom:0;margin:0 -22px -20px;padding:12px 22px;background:var(--feuille);border-top:1px solid var(--trait)}.pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.pied .g{margin-right:auto}
 .erreur{color:var(--rouge);font-weight:600}.erreur:empty{display:none}
 ul{margin:0;padding-left:20px}
-#avis{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17222E;color:#fff;border-radius:8px;padding:11px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 6px 24px #0005}
+#avis{position:fixed;left:12px;right:12px;bottom:22px;width:fit-content;margin:auto;background:#17222E;color:#fff;border-radius:8px;padding:11px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 6px 24px #0005}
 #avis[hidden]{display:none}#avis button{color:#A9D2FF;font-weight:600}
-@media(max-width:600px){.b,.t,nav a{min-height:44px}nav a{padding-top:11px}header,main{padding-left:14px;padding-right:14px}dialog form>.demi{grid-column:1/-1}}
+@media(max-width:900px){.haut{flex-wrap:wrap}.marque{margin-right:auto}#nav{order:3;flex:1 0 100%}}
+@media(max-width:600px){.b,.t,nav a,nav button,.puce{min-height:44px}nav a{padding-top:11px}.volet{padding:10px}.volet span{font-size:13px}.actes{text-align:left}label.k input{width:22px;height:22px;margin-top:0}
+.stack thead{display:none}.stack tr{display:block;padding:10px 16px;border-bottom:1px solid var(--trait)}.stack tr:last-child{border:0}.stack tr.retard{background:var(--rougef)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]:not([data-l=""])::before{content:attr(data-l) " : ";font-size:13px;color:var(--doux)}.stack td:first-child::before,.outils+.defile td::before,.stack td[data-l="§"]::before{content:none!important}.stack td:empty{display:none}.pied .b{flex:1 1 auto}header,main{padding-left:14px;padding-right:14px}dialog form>.demi{grid-column:1/-1}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-  <div class="haut"><span class="marque">Audit Manager</span>
-    <button class="b" data-act="excel">Exporter vers Excel</button>
-    <button class="b" data-act="sauver">Sauvegarder</button>
-    <button class="b" data-act="restaurer">Restaurer</button></div>
-  <nav id="nav" aria-label="Pages et audits"></nav>
+  <div class="haut"><span class="marque">Audit Manager</span><nav id="nav" aria-label="Pages"></nav>
+    <details class="menu"><summary class="b">Mes données</summary><div><button data-act="excel">Exporter vers Excel</button><button data-act="sauver">Sauvegarder</button><button data-act="restaurer">Restaurer une sauvegarde</button></div></details></div>
+  <nav id="audits" aria-label="Audits en cours"></nav>
 </header>
 <main id="main"><p class="doux" role="status">Chargement de tes données…</p></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>

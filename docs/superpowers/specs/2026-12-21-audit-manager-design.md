@@ -64,3 +64,12 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
 - **Répondre à une exigence** : soit une explication sans document (pratique, entretien, observation, logiciel),
   soit un document du registre, soit le document conseillé par Claude. Une réponse écrite vaut couverture.
   Elle est gardée d'un cycle à l'autre ; l'archive fige la réponse telle qu'elle était.
+- **Plusieurs exigences, un document** : cases à cocher dans les attendus de l'audit, puis une seule réponse ;
+  depuis une exigence, on peut aussi étendre le document choisi à d'autres.
+- **Ergonomie** : l'audit se lit en trois volets (Exigences, Documents, Constats) avec leur avancement ; une exigence
+  a une action principale, « Répondre », puis un seul choix (avec un document, sans document, non applicable) ;
+  « Enregistrer et répondre à la suivante » enchaîne ; filtres par état ; le rouge est réservé aux retards et aux
+  manques ; le tableau de bord commence par ce qu'il y a à traiter, avec l'action à côté ; accueil guidé au départ ;
+  export et sauvegarde dans « Mes données » ; tableaux lisibles sur téléphone ; Échap ne perd pas une saisie.
+- **Non applicable** : justification obligatoire, exigence sortie des compteurs et de la couverture, gardée d'un
+  cycle à l'autre et dans l'archive, réversible.

@@ -138,7 +138,7 @@ export function enregistrerReferentiel(etat, { id, code, nom, chapitres }) {
   if (!id) { const r = { id: nouvelId(), code, nom, chapitres }; etat.referentiels.push(r); return r; }
   const ancien = trouver(etat.referentiels, id, 'Référentiel'), avant = new Map(ancien.chapitres.map(c => [c.num, c]));
   // La saisie en texte ne porte ni les réponses ni les conseils : on les reprend par numéro.
-  for (const c of chapitres) for (const k of ['reponse', 'conseil']) if (c[k] === undefined && avant.get(c.num)?.[k]) c[k] = avant.get(c.num)[k];
+  for (const c of chapitres) for (const k of ['reponse', 'conseil', 'na']) if (c[k] === undefined && avant.get(c.num)?.[k]) c[k] = avant.get(c.num)[k];
   const r = Object.assign(ancien, { code, nom, chapitres });
   const nums = new Set(chapitres.map(c => c.num));
   for (const d of etat.documents) if (d.couvre[id]) {
@@ -174,12 +174,12 @@ export function couverture(etat) {
     for (const c of r.chapitres) {
       const docs = etat.documents.filter(d => d.statut !== 'Obsolète' && d.couvre[r.id]?.includes(c.num));
       const couvert = !!c.reponse || docs.some(d => d.versions.length && d.statut === 'Applicable');
-      if (couvert) couverts++;
+      if (couvert && !c.na) couverts++;
       const k = c.num + '\n' + cle(c.titre);
       if (!lignes.has(k)) lignes.set(k, { num: c.num, titre: c.titre, attendu: c.attendu || '', cellules: {} });
-      lignes.get(k).cellules[r.id] = { couvert, docs, reponse: c.reponse || '' };
+      lignes.get(k).cellules[r.id] = { couvert, docs, reponse: c.reponse || '', na: c.na || '' };
     }
-    taux[r.id] = { couverts, total: r.chapitres.length };
+    taux[r.id] = { couverts, total: r.chapitres.filter(c => !c.na).length };
   }
   return { lignes: [...lignes.values()].sort((a, b) => compareNum(a.num, b.num)), taux };
 }
@@ -258,21 +258,39 @@ export function nomSuivant(nom, date) {
 // Une exigence est couverte par un document disponible, ou par une explication écrite.
 export function etatExigence(etat, audit, ref, c, auj) {
   const docs = etat.documents.filter(d => audit.attendus.includes(d.id) && d.couvre[ref.id]?.includes(c.num));
-  return { docs, etat: docs.some(d => etatDocument(d, auj) === 'disponible') ? 'couvert' : c.reponse ? 'reponse' : docs.length ? 'preparation' : 'rien' };
+  return { docs, etat: c.na ? 'na' : docs.some(d => etatDocument(d, auj) === 'disponible') ? 'couvert' : c.reponse ? 'reponse' : docs.length ? 'preparation' : 'rien' };
 }
-export const ETATS_EXIGENCE = { couvert: 'Couvert', reponse: 'Répondu sans document', preparation: 'En préparation', rien: 'Sans réponse' };
-export function repondreExigence(etat, auditId, refId, num, { reponse, docId, nouveau, contenu, retirer }) {
+export const ETATS_EXIGENCE = { couvert: 'Couvert', reponse: 'Répondu sans document', preparation: 'En préparation', rien: 'Sans réponse', na: 'Non applicable' };
+export function bilanExigences(etat, audit, ref, auj) {
+  const l = ref.chapitres.map(c => etatExigence(etat, audit, ref, c, auj).etat), na = l.filter(x => x === 'na').length;
+  return { faits: l.filter(x => x === 'couvert' || x === 'reponse').length, total: l.length - na, na };
+}
+// Une exigence se désigne par « identifiant du référentiel|numéro ».
+export const lireCle = k => { const i = k.indexOf('|'); return [k.slice(0, i), k.slice(i + 1)]; };
+function exigence(etat, auditId, refId, num) {
   const audit = trouver(etat.audits, auditId, 'Audit');
   ouvert(audit);
   const c = trouver(etat.referentiels, refId, 'Référentiel').chapitres.find(x => x.num === num);
   if (!c) throw new Error('Chapitre introuvable.');
-  c.reponse = net(reponse);
-  if (c.reponse && retirer) for (const d of etat.documents) {
-    if (d.versions.length || !audit.attendus.includes(d.id) || !d.couvre[refId]?.includes(num)) continue;
+  return [audit, c];
+}
+// Le document ne sert plus à cette exigence. S'il est encore manquant et ne sert à rien d'autre ici, il sort de l'audit.
+function detacher(etat, audit, refId, num, concerne) {
+  for (const d of etat.documents) {
+    if (!audit.attendus.includes(d.id) || !d.couvre[refId]?.includes(num) || !concerne(d)) continue;
     d.couvre[refId] = d.couvre[refId].filter(n => n !== num);
     if (!d.couvre[refId].length) delete d.couvre[refId];
-    if (!audit.refs.some(r => d.couvre[r])) audit.attendus = audit.attendus.filter(x => x !== d.id);
+    if (!d.versions.length && !audit.refs.some(r => d.couvre[r])) audit.attendus = audit.attendus.filter(x => x !== d.id);
   }
+}
+const manquant = d => !d.versions.length;
+// « garder » : documents déjà reliés à conserver ; les autres sont détachés de l'exigence.
+export function repondreExigence(etat, auditId, refId, num, { reponse, docId, nouveau, contenu, retirer, garder }) {
+  const [audit, c] = exigence(etat, auditId, refId, num);
+  delete c.na;
+  if (reponse !== undefined) c.reponse = net(reponse);
+  if (c.reponse && retirer) detacher(etat, audit, refId, num, manquant);
+  if (garder) detacher(etat, audit, refId, num, d => !garder.includes(d.id));
   const ajouts = [];
   if (docId) ajouts.push(trouver(etat.documents, docId, 'Document'));
   if (net(nouveau)) ajouts.push(parTitre(etat, nouveau) || enregistrerDocument(etat, { titre: nouveau, contenu: net(contenu), couvre: {} }));
@@ -280,6 +298,20 @@ export function repondreExigence(etat, auditId, refId, num, { reponse, docId, no
     lier(d, refId, [num]);
     if (!audit.attendus.includes(d.id)) audit.attendus.push(d.id);
   }
+}
+export function repondreExigences(etat, auditId, cles, champs) {
+  for (const k of cles) repondreExigence(etat, auditId, ...lireCle(k), champs);
+}
+export function marquerNonApplicable(etat, auditId, cles, { justification, retirer }) {
+  if (!net(justification)) throw new Error("Explique pourquoi l'exigence ne s'applique pas : l'auditeur le demandera.");
+  for (const k of cles) {
+    const [audit, c] = exigence(etat, auditId, ...lireCle(k));
+    c.na = net(justification);
+    if (retirer) detacher(etat, audit, ...lireCle(k), manquant);
+  }
+}
+export function rendreApplicable(etat, auditId, cles) {
+  for (const k of cles) delete exigence(etat, auditId, ...lireCle(k))[1].na;
 }
 const actionActive = (etat, docId) => etat.actions.some(a => a.docId === docId && (a.statut === 'afaire' || a.statut === 'encours'));
 
@@ -302,7 +334,7 @@ export function validerAudit(etat, auditId, options, auj) {
   };
   audit.instantane.exigences = etat.referentiels.filter(r => audit.refs.includes(r.id)).flatMap(r => r.chapitres.map(c => {
     const x = etatExigence(etat, audit, r, c, auj);
-    return { ref: r.code, num: c.num, titre: c.titre, reponse: c.reponse || '', etat: x.etat, documents: x.docs.map(d => d.titre) };
+    return { ref: r.code, num: c.num, titre: c.titre, reponse: c.na || c.reponse || '', etat: x.etat, documents: x.docs.map(d => d.titre) };
   }));
   audit.statut = 'archive'; audit.archiveLe = auj;
 
