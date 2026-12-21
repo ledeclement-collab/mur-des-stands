@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-21",
+   "series": "IMSA",
+   "title": "IMSA Set for First-Ever Rookie Test at Road Atlanta",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/imsa-set-for-first-ever-rookie-test-at-road-atlanta/"
+  },
+  {
+   "date": "2026-12-21",
    "series": "WEC",
    "title": "Fenestraz Sees ELMS Move as Stepping Stone to Hypercar",
    "source": "Sportscar365",
@@ -13,6 +20,14 @@
    "title": "Watch the Entire Season of Ferrari’s ‘The Red Line’ Docuseries",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/watch-the-entire-season-of-ferraris-the-red-line-documentary/"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Au Explains FIA WEC Exit",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
+   "important": true
   },
   {
    "date": "2026-12-20",
@@ -62,31 +77,6 @@
   },
   {
    "date": "2026-12-19",
-   "series": "WEC",
-   "title": "Why Aston Martin believes BoP will remain essential in WEC's 2030 Hypercar rules",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/why-aston-martin-believes-bop-will-remain-essential-in-wecs-2030-hypercar-rules/10883707/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
-   "important": true
-  },
-  {
-   "date": "2026-12-19",
-   "series": "WEC",
-   "title": "Aston Martin juge la BoP indispensable au règlement Hypercar 2030",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/aston-martin-reglement-hypecar-2030-bop-indispensable/10883730/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr",
-   "important": true
-  },
-  {
-   "date": "2026-12-19",
-   "series": "WEC",
-   "title": "Button a cru que la NASCAR au Mans était \"la plus grosse erreur de sa vie\"",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-19",
    "series": "IMSA",
    "title": "WATCH/LISTEN: IMSA Endurance Hour With Gounon & Juncadella",
    "source": "DailySportscar",
@@ -115,6 +105,31 @@
    "url": "https://www.dailysportscar.com/2026/12/19/sportscar-stars-score-at-brdc-awards.html?utm_source=rss&utm_medium=rss&utm_campaign=sportscar-stars-score-at-brdc-awards"
   },
   {
+   "date": "2026-12-19",
+   "series": "WEC",
+   "title": "Why Aston Martin believes BoP will remain essential in WEC's 2030 Hypercar rules",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/why-aston-martin-believes-bop-will-remain-essential-in-wecs-2030-hypercar-rules/10883707/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-19",
+   "series": "WEC",
+   "title": "Aston Martin juge la BoP indispensable au règlement Hypercar 2030",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/aston-martin-reglement-hypecar-2030-bop-indispensable/10883730/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr",
+   "important": true
+  },
+  {
+   "date": "2026-12-19",
+   "series": "WEC",
+   "title": "Button a cru que la NASCAR au Mans était \"la plus grosse erreur de sa vie\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-18",
    "series": "IMSA",
    "title": "Forbush Partners With R-ace GP for Second LMP3 Entry",
@@ -124,9 +139,10 @@
   {
    "date": "2026-12-18",
    "series": "IMSA",
-   "title": "Milesi, Rasmussen Complete Era Lineup for Rolex 24",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/milesi-rasmussen-complete-era-lineup-for-rolex-24/"
+   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
+   "important": true
   },
   {
    "date": "2026-12-18",
@@ -145,10 +161,9 @@
   {
    "date": "2026-12-18",
    "series": "IMSA",
-   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
-   "important": true
+   "title": "Milesi, Rasmussen Complete Era Lineup for Rolex 24",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/milesi-rasmussen-complete-era-lineup-for-rolex-24/"
   },
   {
    "date": "2026-12-18",
@@ -566,26 +581,9 @@
    "title": "What’s new in the Aston Martin Valkyrie evo update for 2027?",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/whats-new-in-the-aston-martin-valkyrie-evo-update-for-2027/10882270/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-13",
-   "series": "WEC",
-   "title": "Logan Sargeant est \"beaucoup plus à l'aise en Hypercar\" qu'en GT3\"",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/logan-sargeant-plus-aise-hypercar-vs-gt3-ford-2027/10882140/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-13",
-   "series": "IMSA",
-   "title": "WATCH: Corvette Z06 GT3.R EVO Tech Tour",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/13/watch-z06-gt3-r-evo-tech-tour.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-z06-gt3-r-evo-tech-tour"
   }
  ],
  "fr": {},
- "errors": [
-  "DailySportscar: HTTPError"
- ],
- "updated": "2026-12-21T10:06+00:00"
+ "errors": [],
+ "updated": "2026-12-21T13:09+00:00"
 }
