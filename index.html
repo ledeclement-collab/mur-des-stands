@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Mur des stands">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Mur des stands endurance</title>
-<meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque jour : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Chaque voiture a sa fiche de saison : pilotes, résultats course par course, victoires et podiums. Chaque pilote a sa fiche de carrière tirée de Wikipédia. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
+<meta name="claude:search" content="Application de suivi de l'endurance WEC Hypercar et IMSA GTP : course en direct branchée sur le chronométrage officiel (dans l'application de bureau) ou simulée, avec un classement stratégique qui tient compte des arrêts restants, de l'énergie, des pneus et du rythme. Onglet Infos mis à jour chaque semaine : actualités, équipages et calendriers 2027. Onglet Championnat 2027 avec classements pilotes, équipes et constructeurs mis à jour après chaque course. Chaque voiture a sa fiche de saison : pilotes, résultats course par course, victoires et podiums. Chaque pilote a sa fiche de carrière tirée de Wikipédia. Plateau 2027 avec McLaren et Ford, plateau 2026, guide des stratégies, classements complets 2026. Ressemble à un écran de chronométrage de mur des stands.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -331,6 +331,22 @@ td.n,th.n{font-variant-numeric:tabular-nums}
 .bottomnav{background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(20,23,28,.06)}
 .bottomnav [aria-current=page]::before{left:30%;right:30%;height:3px;border-radius:0 0 4px 4px}
 h2{letter-spacing:-.005em}
+.qchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#v-live.idle>*:not(.src):not(#idle){display:none!important}
+#idle h2{font-size:24px;margin:26px 0 10px}
+.idhero{background:var(--night);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:var(--shadow)}
+.idhero h1{margin:8px 0 14px}.idtag{font-size:14px;font-weight:600;color:var(--yel)}
+.idrow{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;font-size:15px;line-height:1.5;color:#B4BBC4;margin-bottom:18px}
+.idrow b{flex:none;font:600 34px/1 var(--mono);color:var(--yel);white-space:nowrap;letter-spacing:-.04em}
+.idhero .idgo{background:#fff;color:#14171C;border:0}.idhero .idalt{background:var(--night2);color:#fff;border:0}
+.idsec,.idlist>*,.idlive{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;text-align:left;text-decoration:none;color:var(--ink);background:var(--panel);border:0;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;font:400 15px/1.4 Inter,sans-serif;min-height:60px}
+.idsec{margin-top:10px}.idsec b,.idlist b,.idlive b{display:block;font-weight:600;font-size:16px}.idlist .note{display:block}.idlist{display:grid;gap:8px}.idlist svg{flex:none}
+.idsec .idj{font:600 20px/1 var(--mono);white-space:nowrap}
+.idlive{background:var(--red);color:#fff;margin-bottom:12px}.idlive>span:nth-last-child(2){flex:1}.idlive>span:last-child{font-weight:600;white-space:nowrap}.idlive .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#fff}
+.idlive.end{background:var(--panel);color:var(--ink)}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--red);text-decoration:underline;font:inherit}
+@media(max-width:600px){.src .wide{display:none}.src{display:flex}.src button{flex:1}}
+@media(min-width:900px){#idle{max-width:760px}}
 .sertabs{box-shadow:0 0 0 10px var(--bg)!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px!important;background:var(--chip)!important;border:0!important;border-radius:999px!important;padding:4px!important}
 .sertabs button{border:0!important;border-radius:999px!important;background:transparent!important;color:var(--mut)!important;font:600 15px/1 Inter,sans-serif!important;min-height:42px;padding:0 18px!important;box-shadow:none!important}
 .sertabs button[aria-selected=true]{background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(20,23,28,.14)!important}
@@ -353,9 +369,9 @@ h2{letter-spacing:-.005em}
   </nav>
 </div></header>
 
-<div id="installBar" hidden style="background:#121417;color:#fff;padding:14px max(16px,4vw);font-size:16px;line-height:1.4">
-  <b>Installer l'app sur votre iPhone :</b> touchez <span aria-label="Partager" style="display:inline-block;border:1.5px solid #fff;border-radius:4px;padding:0 5px;font-weight:700">⇪</span> Partager, en bas de Safari, puis « Sur l'écran d'accueil » et « Ajouter ».
-  <button id="installClose" style="margin-left:8px;min-height:36px;background:#fff;color:#111;border:0">Plus tard</button>
+<div id="installBar" hidden style="background:var(--panel);color:var(--ink);margin:12px 16px 0;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;font-size:15px;line-height:1.45">
+  <b>Installer l'app sur votre iPhone :</b> touchez <span aria-label="Partager" style="display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;font-weight:700">⇪</span> Partager, en bas de Safari, puis « Sur l'écran d'accueil » et « Ajouter ».
+  <button id="installClose" style="margin-left:8px;min-height:44px">Plus tard</button>
 </div>
 <nav class="bottomnav" aria-label="Sections">
   <a href="#live" data-v="live"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Direct</span></a>
@@ -372,18 +388,19 @@ h2{letter-spacing:-.005em}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 17/12/2026 08h36</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 21/12/2026 21h27</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
 
 <section class="view" id="v-live">
   <div class="src" role="group" aria-label="Source des données">
-    <button data-src="demo">Démo</button>
-    <button data-src="imsa"><span class="dot"></span>Direct IMSA</button>
-    <button data-src="wec"><span class="dot"></span>Direct WEC</button>
+    <button data-src="home">Accueil</button>
+    <button data-src="imsa"><span class="dot"></span><span class="wide">Direct </span>IMSA</button>
+    <button data-src="wec"><span class="dot"></span><span class="wide">Direct </span>WEC</button>
     <button data-src="replay">Rejeu</button>
   </div>
+  <div id="idle" hidden></div>
   <div class="livebox" id="livebox">
     <p id="liveMsg"></p>
     <div class="ctrls" id="liveBtns" style="margin-top:8px"></div>
@@ -635,18 +652,25 @@ h2{letter-spacing:-.005em}
 <section class="view" id="v-infos">
   <div class="bar" style="align-items:flex-end"><div><h1 id="infTitle">Ce qui change en 2027</h1><p class="note" id="infUpd" style="margin:6px 0 0"></p><p class="status" id="infLive" style="margin:4px 0 0"></p></div><div class="ctrls" id="infBtns"></div></div>
   <div class="nextrow" id="infNext"></div>
-  <h2 style="margin-top:28px">À la une</h2>
+  <div class="lt" role="tablist" aria-label="Infos" id="infTabs"><button role="tab" data-inf="actu" aria-selected="true">Actualités</button><button role="tab" data-inf="equip" aria-selected="false">Équipages</button><button role="tab" data-inf="cal" aria-selected="false">Calendriers</button></div>
+  <div data-ip="actu">
+  <h2 style="margin-top:20px">À la une</h2>
   <div class="une" id="infUne"></div>
   <div class="cols" style="margin-top:8px">
-    <div><h3>Fil d'actualité</h3><div class="ctrls" id="infFilter" role="group" aria-label="Filtrer" style="margin-bottom:6px"></div><ul class="news" id="news"></ul></div>
+    <div><h3>Fil d'actualité</h3><div class="ctrls" id="infFilter" role="group" aria-label="Filtrer" style="margin-bottom:6px"></div><ul class="news" id="news"></ul><button id="newsMore" hidden style="margin-top:12px;width:100%"></button></div>
     <div><h3>Mouvements de l'intersaison</h3><ul class="moves" id="infMoves"></ul><h3>Encore à annoncer</h3><ul class="moves" id="infPending"></ul></div>
   </div>
-  <h2 style="margin-top:32px">Équipages 2027</h2>
+  </div>
+  <div data-ip="equip" hidden>
+  <h2 style="margin-top:20px">Équipages 2027</h2>
   <p class="note">Mis à jour automatiquement : un nouveau pilote apparaît ici dès que son équipe l'annonce, marqué « nouveau » à votre visite suivante. Couleurs des nouvelles voitures provisoires, en attendant leurs livrées.</p>
   <h3>WEC Hypercar</h3><div class="cards" id="lu-wec"></div>
   <h3>IMSA GTP</h3><div class="cards" id="lu-imsa"></div>
-  <h2 style="margin-top:32px">Calendriers 2027</h2>
+  </div>
+  <div data-ip="cal" hidden>
+  <h2 style="margin-top:20px">Calendriers 2027</h2>
   <div class="cols"><div><h3 style="margin-top:0">WEC</h3><div class="scroll"><table><tbody id="cal-wec"></tbody></table></div></div><div><h3 style="margin-top:0">IMSA (manches GTP)</h3><div class="scroll"><table><tbody id="cal-imsa"></tbody></table></div></div></div>
+  </div>
 </section>
 
 <section class="view" id="v-outil">
@@ -964,7 +988,7 @@ function simVM(){
 const TRACKS=[['qatar','Lusail (Qatar)',/qatar|lusail|losail/i,100,68],['imola','Imola',/imola/i,92,62],['silverstone','Silverstone',/silverstone/i,100,62],['spa','Spa-Francorchamps',/\bspa\b|francorchamps/i,127,66],['lemans','Le Mans',/^(?!.*(petit|lone star)).*(le mans|sarthe)/i,208,78],['interlagos','Interlagos (São Paulo)',/s[aã]o paulo|interlagos/i,83,58],['cota','Circuit of the Americas',/lone star|austin|americas|cota/i,108,62],['fuji','Fuji',/fuji/i,91,60],['bahrain','Bahreïn',/bahrain|sakhir/i,108,62],['monza','Monza',/monza/i,98,60],['barcelona','Barcelone',/barcelon|catalunya/i,100,62],['daytona','Daytona',/daytona|rolex/i,96,56],['sebring','Sebring',/sebring/i,108,56],['longbeach','Long Beach',/long beach/i,72,50],['laguna','Laguna Seca',/laguna|monterey/i,78,52],['detroit','Detroit',/detroit/i,78,50],['glen','Watkins Glen',/glen/i,95,56],['roadamerica','Road America',/road america|elkhart/i,112,58],['indy','Indianapolis',/indianapolis|bricks|indy/i,80,56],['atlanta','Road Atlanta (Petit Le Mans)',/atlanta|petit le mans/i,71,52]];
 function trackNow(){const k=$('#lTrack')?.value||'auto';if(k!=='auto')return TRACKS.find(t=>t[0]===k);return TRACKS.find(t=>t[2].test(lstate.session||''))||null}
 function trackDefaults(){const t=trackNow(),F=FEEDS[source]||FEEDS.wec;if(!t)return {name:null,loss:F.loss,stint:F.stint};return {name:t[1],loss:t[4],stint:Math.round((source==='wec'?3000:2850)/t[3])}}
-let desktop=null,source=store.get('mds-src','demo'),live=null,pollTimer=null,liveVM=null;
+let desktop=null,source='demo',live=null,pollTimer=null,liveVM=null;
 const lstate={key:'',cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',okAt:0,err:'',errN:0,remAt:0,rem:0,elapsed:0,session:'',flag:'',top3:''};
 function resetLive(key){Object.assign(lstate,{wx:null,wf:{},lc:{},key,qOrder:[],topSince:0,topPending:'',topLogged:'',yEnd:0,wasY:false,cars:{},pitDur:[],losses:[],yLaps:[],compDeg:{S:[],M:[],H:[],W:[]},log:[],hist:[],leaderLaps:0,lastFlag:'',lastLeader:'',top3:''})}
 function addLive(m){const d=CATCH!=null?new Date(CATCH*1000):new Date();lstate.log.unshift([(RP&&RP.on)?fmtT(RP.t):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'),m]);if(lstate.log.length>120)lstate.log.pop()}
@@ -1167,8 +1191,10 @@ var CATCH=null;var vnow=()=>(RP&&RP.on)?RP.base+RP.t:(CATCH!=null?CATCH:Date.now
 async function poll(){
   if(!live)return;
   if(typeof RP!=='undefined'&&RP.on)return;
-  try{const d=source==='imsa'?await readImsa():await readWec();if(!d.rows.length)throw new Error('aucune voiture '+FEEDS[source].name+' dans le flux (pas de session en cours ?)');ingest(d);wxLive()}
-  catch(e){lstate.err=String(e.message||e);lstate.errN++}
+  try{const d=source==='imsa'?await readImsa():await readWec();if(!d.rows.length)throw new Error('aucune voiture '+FEEDS[source].name+' dans le flux (pas de session en cours ?)');ingest(d);LV.key=lstate.key;LV.t=Date.now();LV.rows=Object.fromEntries(d.rows.map(r=>[r.n,r]));wxLive()}
+  catch(e){const m=String(e.message||e),k=(lstate.errN||0)+1;
+    // chronométrage officiel injoignable depuis l'appareil : on continue avec les relevés du relais (toutes les 15 s)
+    if(await liveCatchUp(source)&&liveVM){lstate.err='';lstate.errN=0;lstate.via=Date.now()}else{lstate.err=m;lstate.errN=k}}
   render();
   clearTimeout(pollTimer);pollTimer=setTimeout(poll,lstate.err?Math.min(30000,5000*lstate.errN):5000);
 }
@@ -1389,7 +1415,7 @@ function renderGap(vm){
 }
 function renderLiveBox(){
   const box=$('#livebox'),msg=$('#liveMsg'),btns=$('#liveBtns');
-  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',(RP&&RP.on)?b.dataset.src==='replay':b.dataset.src===source));
+  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',(RP&&RP.on)?b.dataset.src==='replay':isIdle()?b.dataset.src==='home':b.dataset.src===source));
   $('#demoCtrls').style.display=source==='demo'?'':'none';
   box.classList.toggle('on',source!=='demo');
   $('#srcNote').textContent=source==='demo'?'Démo : le plateau 2027 est réel, les rythmes, arrêts et neutralisations sont simulés. Passez sur « Direct IMSA » ou « Direct WEC » pendant une course.':'Direct : données du chronométrage officiel, mises à jour toutes les 5 secondes. L\'énergie n\'est pas publiée : elle est estimée à partir des tours parcourus depuis le dernier arrêt. Si vous rejoignez une course en cours, chaque voiture devient lisible après son premier arrêt observé.';
@@ -1488,7 +1514,40 @@ function renderWatch(vm){
   if(fav&&out.length<4)out.push(['★',tag(fav)+' : '+fav.tPos+(fav.tPos>1?'e':'re')+' en piste, '+fav.sPos+(fav.sPos>1?'e':'re')+' au vrai classement.'+(fav.inPit?' Au stand.':'')]);
   $('#watch').innerHTML=out.slice(0,4).map(([i,t])=>'<div class="w"><i aria-hidden="true">'+i+'</i><span>'+t+'</span></div>').join('');
 }
+// ================= Accueil hors course =================
+// Quand rien ne roule, on montre la prochaine course et de quoi patienter, jamais une fausse course.
+var idleReady=false,demoOn=false,idleHTML='',idleSt=null,idleAt=0;
+function isIdle(){return source==='demo'&&!demoOn&&!(RP&&RP.on)}
+function renderIdle(){
+  const on=isIdle(),box=$('#idle');$('#v-live').classList.toggle('idle',on);box.hidden=!on;if(!on)return false;if(!idleReady)return true;
+  rpIndex();
+  if(Date.now()-idleAt>60000){idleAt=Date.now();getJson(RELAY_BASE+'/live/status').then(d=>{idleSt=d;if(isIdle())render()}).catch(()=>{})}
+  const D=INF.data||{},season=D.season;
+  const next=['imsa','wec'].map(k=>{const L=(D.calendar&&D.calendar[k])||[],i=L.findIndex(x=>dayDiff(x[1])>=0);return i<0?null:{k,i,name:L[i][0],iso:L[i][1],dd:dayDiff(L[i][1])}}).filter(Boolean).sort((a,b)=>a.dd-b.dd);
+  const lab=k=>k==='wec'?'WEC Hypercar':'IMSA GTP',jj=d=>d===0?'Jour J':'J−'+d;
+  let h='';
+  const run=['wec','imsa'].find(k=>idleSt&&idleSt[k]&&idleSt[k].live);
+  if(run)h+='<button class="idlive" data-idle="join"><span class="dot"></span><span><b>'+((idleSt[run].kind||'race')==='race'?'Course':'Qualifs')+' en cours</b>'+esc(idleSt[run].session||'')+'</span><span>Rejoindre</span></button>';
+  const fin=['wec','imsa'].find(k=>idleSt&&idleSt[k]&&!idleSt[k].live&&(idleSt[k].kind||'race')==='race'&&idleSt[k].age<3*86400);
+  if(fin)h+='<button class="idlive end" data-idle="last:'+fin+'"><span><b>La course vient de finir</b>'+esc(idleSt[fin].session||'')+'</span><span>Revoir l\'analyse</span></button>';
+  const n=next[0];
+  if(n){h+='<div class="idhero"><span class="idtag">Prochaine course · '+lab(n.k)+'</span><h1>'+esc(n.name)+'</h1><div class="idrow"><span>'+esc(fd(n.iso))+'<br>Le direct se lancera tout seul au départ.</span><b>'+jj(n.dd)+'</b></div><div class="ctrls"><button class="idgo" data-race="'+n.k+':'+season+':'+(n.i+1)+'">Avant-course</button><button class="idalt" data-idle="notif">Être prévenu</button></div></div>'}
+  if(next[1]){const m=next[1];h+='<button class="idsec" data-race="'+m.k+':'+season+':'+(m.i+1)+'"><span><span class="note">Puis en '+lab(m.k)+'</span><b>'+esc(m.name)+'</b>'+esc(fd(m.iso))+'</span><b class="idj">'+jj(m.dd)+'</b></button>'}
+  // en attendant : la dernière édition des prochaines courses, à rejouer
+  const rj=next.map(x=>{const tk=trackKeyOf(x.name);return (RPI||[]).filter(r=>r.ser===x.k&&r.track===tk).sort((a,b)=>b.season-a.season)[0]}).filter(Boolean);
+  if(rj.length)h+='<h2>À revoir en attendant</h2><div class="idlist">'+rj.map(r=>'<button data-idle="rp:'+esc(r.key)+'"><span><b>'+esc(r.name)+' '+r.season+'</b><span class="note">'+(r.ser==='wec'?'WEC':'IMSA')+' · rejeu tour par tour, '+Math.round(r.h)+' h de course</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>').join('')+'</div>';
+  const news=[...(D.news||[])].filter(x=>!x.en).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);
+  if(news.length)h+='<h2>Dernières infos</h2><div class="idlist">'+news.map(x=>'<a href="'+esc(safeUrl(x.url))+'"><span><b>'+esc(x.title)+'</b><span class="note">'+esc(fd(x.date))+' · '+esc(x.source)+'</span></span></a>').join('')+'</div><p><a href="#infos">Toutes les infos</a></p>';
+  h+='<p class="note">Pour découvrir l\'écran du direct sans attendre : <button class="lnk" data-idle="demo">lancer une course simulée</button>.</p>';
+  if(h!==idleHTML){idleHTML=h;box.innerHTML=h}
+  return true;
+}
+async function seeLast(ser){stopLive();source=ser;selN=null;prevPos={};liveVM=null;resetLive('');LV.key='';LV.t=0;render();renderLiveBox();
+  if(await liveCatchUp(ser)){addLive('Course terminée : analyse complète à l\'arrivée');render()}else goHome()}
+$('#idle').addEventListener('click',e=>{const b=e.target.closest('[data-idle]');if(!b)return;const [a,...r]=b.dataset.idle.split(':'),v=r.join(':');
+  if(a==='demo')goDemo();else if(a==='notif')openNotif();else if(a==='join')autoLive();else if(a==='last')seeLast(v);else if(a==='rp'){rpStart(v);scrollTo(0,0)}});
 function render(){
+  if(renderIdle())return;
   const vm=source==='demo'?simVM():liveViewModel();
   $('#raceTitle').textContent=vm.title;$('#clk').textContent=vm.clock;$('#rem').textContent=vm.remain;
   const f=$('#flag');f.className='flag'+(vm.fk?' '+vm.fk:'');f.textContent=vm.flag;
@@ -1500,7 +1559,7 @@ function render(){
 let lastReal=performance.now();
 function loop(now){
   const dtReal=Math.min(.5,(now-lastReal)/1000);lastReal=now;
-  if(source==='demo'&&running&&R&&$('#v-live').classList.contains('on')){let d=dtReal*speed;while(d>0){const s=Math.min(1,d);step(s);d-=s}}
+  if(source==='demo'&&demoOn&&running&&R&&$('#v-live').classList.contains('on')){let d=dtReal*speed;while(d>0){const s=Math.min(1,d);step(s);d-=s}}
   requestAnimationFrame(loop);
 }
 let tick=0;
@@ -1526,7 +1585,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-comp]');if
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;store.set('mds-view',view);render()}});
 $('#lTrack').innerHTML='<option value="auto">Détection automatique</option>'+TRACKS.map(t=>'<option value="'+t[0]+'">'+esc(t[1])+'</option>').join('');
 $('#lTrack').value=store.get('mds-track','auto');$('#lTrack').addEventListener('change',e=>{store.set('mds-track',e.target.value);render()});
-document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.src==='replay'){if(!RP.on){$('#livebox').dataset.mode='';rpStart(RP.key);render()}return}if(b.dataset.src===source&&!RP.on)return;if(RP.on){rpStop();$('#livebox').dataset.mode=''}stopLive();source=b.dataset.src;store.set('mds-src',source);selN=null;prevPos={};liveVM=null;resetLive('');$('#lUrl').value=store.get('mds-url-'+source,'');$('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';render();renderLiveBox()}));
+function goDemo(){demoOn=true;render();renderLiveBox();scrollTo(0,0)}
+function goHome(){if(RP.on){rpStop();$('#livebox').dataset.mode=''}stopLive();source='demo';demoOn=false;selN=null;prevPos={};liveVM=null;resetLive('');idleHTML='';render();renderLiveBox()}
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.src==='home'){goHome();return}if(b.dataset.src==='replay'){if(!RP.on){$('#livebox').dataset.mode='';rpStart(RP.key);render()}return}if(b.dataset.src===source&&!RP.on)return;if(RP.on){rpStop();$('#livebox').dataset.mode=''}stopLive();source=b.dataset.src;store.set('mds-src',source);selN=null;prevPos={};liveVM=null;resetLive('');$('#lUrl').value=store.get('mds-url-'+source,'');$('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';render();renderLiveBox()}));
 ['#lLoss','#lStint'].forEach(s=>{$(s).value=store.get('mds'+s,'')||'';$(s).addEventListener('input',e=>{store.set('mds'+s,e.target.value);render()})});
 $('#lUrl').value=store.get('mds-url-'+source,'');$('#lUrl').addEventListener('change',e=>store.set('mds-url-'+source,e.target.value.trim()));
 $('#lRelay').value=WEC_RELAY;$('#lRelay').addEventListener('change',e=>{const v=e.target.value.trim();if(!v||/^https:\/\/[A-Za-z0-9.\-]+\/[A-Za-z0-9._~\/\-]*$/.test(v)){store.set('mds-wec-relay',v);location.reload()}});
@@ -1577,24 +1638,27 @@ const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.',
 const fd=d=>{const p=String(d).split('-');return (p[2]?+p[2]+' ':'')+(MOIS[+p[1]-1]||'')+' '+p[0]};
 
 
-// ================= Infos (fichier infos.json, mis à jour chaque jour) =================
+// ================= Infos (fichier infos.json, mis à jour chaque semaine) =================
 MK.McLaren='#ff8000';MK.Ford='#1a4fa0';
 Object.assign(LIV.wec,{'59':['#ff7a00','#141414','#ffffff','split'],'95':['#141414','#ff7a00','#ffffff','split'],'66':['#0b2a6b','#2f6fd6','#ffffff','gt'],'67':['#2f6fd6','#0b2a6b','#ffffff','gt']});
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'#';
 let infFilter='tout';
 const dayDiff=iso=>{const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)};
+var infMax=12;
 function renderInfos(D){
   if(!D||!D.news)return;
   const seen=store.get('mds-seen',null),first=!seen,seenSet=new Set(seen||[]),ids=[];
   const isNew=id=>{ids.push(id);return !first&&!seenSet.has(id)};
   $('#infTitle').textContent='Ce qui change en '+(D.season||'');
-  $('#infUpd').textContent='Mis à jour le '+fd(D.updated)+' · vérification automatique chaque jour dans la presse spécialisée';
+  $('#infUpd').textContent='Mis à jour le '+fd(D.updated)+' · articles relus toutes les heures, équipages à chaque ouverture';
   $('#infNext').innerHTML=['wec','imsa'].map(k=>{const r=(D.calendar?.[k]||[]).find(x=>dayDiff(x[1])>=0);if(!r)return '';const dd=dayDiff(r[1]);return '<div><span><strong>'+esc(r[0])+'</strong>'+(k==='wec'?'WEC':'IMSA')+' · '+fd(r[1])+'</span><b>'+(dd===0?'Aujourd\'hui':'J−'+dd)+'</b></div>'}).join('');
   const news=[...D.news].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   let nNew=0;const nid=n=>'n:'+n.url;
   $('#infUne').innerHTML=news.filter(n=>n.important).slice(0,4).map(n=>'<a href="'+esc(safeUrl(n.url))+'"><span class="tag">'+esc(n.series)+'</span><span class="note">'+esc(fd(n.date))+'</span><b>'+esc(n.title)+'</b><span class="note">'+esc(n.source)+'</span></a>').join('');
-  $('#infFilter').innerHTML=['tout','WEC','IMSA'].map(f=>'<button data-f="'+f+'" aria-pressed="'+(infFilter===f)+'">'+(f==='tout'?'Tout':f)+'</button>').join('');
-  $('#news').innerHTML=news.filter(n=>infFilter==='tout'||String(n.series).includes(infFilter)).map(n=>{const nw=isNew(nid(n));if(nw)nNew++;return '<li><time>'+esc(fd(n.date))+'</time><div><span class="tag">'+esc(n.series)+'</span><a href="'+esc(safeUrl(n.url))+'">'+esc(n.title)+'</a>'+(n.en?' <span class="note">(en anglais)</span>':'')+(nw?'<span class="new">nouveau</span>':'')+'<div class="note">'+esc(n.source)+'</div></div></li>'}).join('');
+  $('#infFilter').innerHTML=['tout','WEC','IMSA','fr'].map(f=>'<button data-f="'+f+'" aria-pressed="'+(infFilter===f)+'">'+(f==='tout'?'Tout':f==='fr'?'En français':f)+'</button>').join('');
+  const nws=new Set();news.forEach(n=>{if(isNew(nid(n))){nNew++;nws.add(n.url)}});const fl=news.filter(n=>infFilter==='tout'||(infFilter==='fr'?!n.en:String(n.series).includes(infFilter)));
+  const mr=$('#newsMore');mr.hidden=fl.length<=infMax;mr.textContent='Afficher plus ('+(fl.length-infMax)+')';
+  $('#news').innerHTML=fl.slice(0,infMax).map(n=>{const nw=nws.has(n.url);return '<li><time>'+esc(fd(n.date))+'</time><div><span class="tag">'+esc(n.series)+'</span><a href="'+esc(safeUrl(n.url))+'">'+esc(n.title)+'</a>'+(n.en?' <span class="note">(en anglais)</span>':'')+(nw?'<span class="new">nouveau</span>':'')+'<div class="note">'+esc(n.source)+'</div></div></li>'}).join('');
   $('#infMoves').innerHTML=(D.changes||[]).map(c=>'<li><span class="tag">'+esc(c[0])+'</span>'+esc(c[1])+'</li>').join('');
   $('#infPending').innerHTML=(D.pending||[]).map(c=>'<li>'+esc(c)+'</li>').join('')||'<li class="note">Tous les équipages sont connus.</li>';
   ['wec','imsa'].forEach(k=>{
@@ -1603,15 +1667,18 @@ function renderInfos(D){
     $('#cal-'+k).innerHTML=(D.calendar?.[k]||[]).map((r,i)=>{const dd=dayDiff(r[1]);return '<tr class="'+(dd<0?'rx':'')+'"><td class="n">'+(i+1)+'</td><td class="w">'+esc(r[0])+'</td><td>'+esc(fd(r[1]))+'</td><td class="n note">'+(dd<0?'terminé':'J−'+dd)+'</td></tr>'}).join('');
   });
   renderPlateau();renderSeason();
-  const nav=$('#navInfos');nav.innerHTML='Infos'+(nNew?'<span class="dotn">'+nNew+'</span>':'');const bd=$('#bnInfosDot');bd.hidden=!nNew;bd.textContent=nNew;
+  const nav=$('#navInfos');nav.innerHTML='Infos'+(nNew?'<span class="dotn">'+(nNew>9?'9+':nNew)+'</span>':'');const bd=$('#bnInfosDot');bd.hidden=!nNew;bd.textContent=nNew>9?'9+':nNew;
   if(first)store.set('mds-seen',ids);
   INF.ids=ids;
+  if(isIdle())render();
 }
 const INF={data:null,ids:[]};
 try{INF.data=JSON.parse($('#infos-data').textContent)}catch(e){}
 renderInfos(INF.data);
 INF.ready=fetch('infos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.news&&String(d.updated)>=String(INF.data?.updated||'')){INF.data=d;renderInfos(d)}}).catch(()=>{});
-$('#infFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){infFilter=b.dataset.f;renderInfos(INF.data)}});
+$('#infFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){infFilter=b.dataset.f;infMax=12;renderInfos(INF.data)}});
+$('#newsMore').onclick=()=>{infMax+=20;renderInfos(INF.data)};
+$('#infTabs').addEventListener('click',e=>{const b=e.target.closest('[data-inf]');if(!b)return;document.querySelectorAll('#infTabs [data-inf]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('[data-ip]').forEach(x=>x.hidden=x.dataset.ip!==b.dataset.inf)});
 // Analyse le tableau des engagés (Hypercar / GTP) d'une page saison Wikipédia (wikitext)
 const MAKES=['Aston Martin','Toyota','Ferrari','BMW','Cadillac','McLaren','Ford','Genesis','Porsche','Acura','Alpine','Peugeot','Lamborghini'];
 function wikiCell(line){
@@ -1713,7 +1780,7 @@ function renderSeason(){
   document.querySelectorAll('#sSer button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ser===sSer));
   const st=CH.live[sSer]||(D.standings&&D.standings[sSer])||null;
   const done=st?st.rounds.reduce((k,_,i)=>st.drivers.some(r=>r.res[i]&&r.res[i]!=='–')?i+1:k,0):0;
-  $('#sSrc').textContent=st?(CH.live[sSer]?'Classement relu sur Wikipédia à l\'ouverture de l\'app':'Classement de la mise à jour quotidienne')+' · '+done+' manche'+(done>1?'s':'')+' courue'+(done>1?'s':'')+' sur '+cal.length:'Avant-saison : le classement apparaîtra ici dès la première course.';
+  $('#sSrc').textContent=st?(CH.live[sSer]?'Classement relu sur Wikipédia à l\'ouverture de l\'app':'Classement de la mise à jour hebdomadaire')+' · '+done+' manche'+(done>1?'s':'')+' courue'+(done>1?'s':'')+' sur '+cal.length:'Avant-saison : le classement apparaîtra ici dès la première course.';
   const nx=cal.findIndex(r=>dayDiff(r[1])>=0);
   $('#sNext').innerHTML=nx>=0?'<div><span><strong>'+esc(cal[nx][0])+'</strong>Manche '+(nx+1)+' sur '+cal.length+' · '+fd(cal[nx][1])+'</span><b>'+(dayDiff(cal[nx][1])===0?'Aujourd\'hui':'J−'+dayDiff(cal[nx][1]))+'</b></div>':'<div><span><strong>Saison terminée</strong></span></div>';
   try{$('#sProg').innerHTML=nx>=0?'<button class="pri" data-race="'+sSer+':'+season+':'+(nx+1)+'" style="margin:4px 0 8px">Avant-course : '+esc(cal[nx][0])+' →</button>'+progHTML(sSer,cal[nx][0],cal[nx][1]):''}catch(e){}
@@ -1892,7 +1959,7 @@ async function refreshInfos(manual){
   }
   INF.data=D;renderInfos(D);
   const h=new Date();
-  st.innerHTML=done.length?'<span class="ok">Actualisé à '+String(h.getHours()).padStart(2,'0')+'h'+String(h.getMinutes()).padStart(2,'0')+'</span> : '+esc(done.join(', '))+(errs?' · certaines sources n\'ont pas répondu':''):'<span class="err">Actualisation impossible</span> (pas de connexion ?) : infos de la dernière mise à jour quotidienne.';
+  st.innerHTML=done.length?'<span class="ok">Actualisé à '+String(h.getHours()).padStart(2,'0')+'h'+String(h.getMinutes()).padStart(2,'0')+'</span> : '+esc(done.join(', '))+(errs?' · certaines sources n\'ont pas répondu':''):'<span class="err">Actualisation impossible</span> (pas de connexion ?) : infos de la dernière mise à jour hebdomadaire.';
   refreshing=false;
 }
 async function setupRefresh(){
@@ -1902,7 +1969,7 @@ async function setupRefresh(){
     btns.innerHTML='<button id="infRef">Actualiser</button>';$('#infRef').onclick=()=>refreshInfos(true);
     if(perm==='granted')refreshInfos();else st.textContent='Cliquez « Actualiser » une première fois pour autoriser l\'application ; ensuite les infos se mettront à jour seules à chaque ouverture.';
   }else if(STANDALONE){btns.innerHTML='<button id="infRef">Actualiser</button>';$('#infRef').onclick=()=>refreshInfos(true);refreshInfos()}
-  else st.textContent='Dans cette page web, les infos viennent de la mise à jour quotidienne. Dans l\'application de bureau ou sur iPhone, elles s\'actualisent à chaque ouverture.';
+  else st.textContent='Dans cette page web, les infos viennent de la mise à jour hebdomadaire. Dans l\'application de bureau ou sur iPhone, elles s\'actualisent à chaque ouverture.';
 }
 // une fois l'onglet Infos ouvert, ce qui était nouveau devient lu (badges visibles jusqu'à la prochaine visite)
 function markSeen(){if(INF.ids.length)store.set('mds-seen',[...new Set([...(store.get('mds-seen',[])||[]),...INF.ids])]);$('#navInfos').textContent='Infos';$('#bnInfosDot').hidden=true}
@@ -2560,7 +2627,7 @@ let lastRef=Date.now();document.addEventListener('visibilitychange',async()=>{if
   if(live&&!(RP&&RP.on)){clearTimeout(pollTimer);await liveCatchUp(source);poll()}else autoLive();if((STANDALONE||canDesk())&&Date.now()-lastRef>10*60*1000){lastRef=Date.now();refreshInfos()}});
 setup($('#raceSel').value);
 $('#fcyBtn').textContent=R.s==='WEC'?'Neutraliser (FCY)':'Neutraliser (voiture de sécurité)';
-route();render();renderLiveBox();requestAnimationFrame(loop);
+idleReady=true;route();render();renderLiveBox();requestAnimationFrame(loop);
 
 // Bandeau d'installation sur iPhone (version hébergée ouverte dans Safari)
 if(STANDALONE&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!store.get('mds-install-later',false)){$('#installBar').hidden=false;$('#installClose').onclick=()=>{$('#installBar').hidden=true;store.set('mds-install-later',true)}}

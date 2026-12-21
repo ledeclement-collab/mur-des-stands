@@ -359,6 +359,12 @@ async function record(env) {
       if (!f || !f.key || f.key === "|" || !f.rows.length) return;
       const kind = qKind(f.sname || f.session); if (kind === "fp") return;   // courses, qualifs et Hyperpole ; pas les essais libres
       f.kind = kind;
+      // séance finie : on note encore 20 minutes (derniers passages sur la ligne), puis on laisse dormir l'enregistreur
+      if (flagKind(f.flag) === "c" && env.MDS) {
+        const fin = await kvGet(env, "fin:" + ser, null);
+        if (!fin || fin.key !== f.key) await env.MDS.put("fin:" + ser, JSON.stringify({ key: f.key, t: Date.now() }));
+        else if (Date.now() - fin.t > 20 * 60000) return;
+      }
       await rec(env).fetch("https://rec/keep?ser=" + ser, { method: "POST", body: JSON.stringify(f) });
     }
   };
