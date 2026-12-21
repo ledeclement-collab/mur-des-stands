@@ -53,3 +53,14 @@ fichiers, logique métier dans un module testé par `node --test`.
 privée claude.ai, comme son application de suivi de thèse. Remplace l'IndexedDB et le mode hors connexion :
 fiches dans la base de la page (lecture et écriture réservées au propriétaire), fichiers dans son stockage,
 exports par le téléchargement de la plateforme. Accessible depuis tous ses appareils ; 24 Mo par fichier.
+
+## Créer un audit : à la main ou depuis une norme (21/12/2026)
+- **À la main** : référentiels facultatifs, référentiel personnel saisi sur place, documents nécessaires un par ligne.
+- **Depuis une norme** : nom de la norme, ou son PDF. Claude propose l'édition, les chapitres avec leur attendu
+  reformulé (jamais le texte de la norme), puis les documents attendus, en réutilisant ceux du registre.
+- Rien n'est créé avant validation par l'utilisateur, qui décoche ce qui ne convient pas.
+- La recherche web ne reçoit que le nom de la norme ; les titres du registre partent dans une seconde demande, sans recherche.
+- L'onglet de l'audit affiche les attendus chapitre par chapitre, couverts ou non.
+- **Répondre à une exigence** : soit une explication sans document (pratique, entretien, observation, logiciel),
+  soit un document du registre, soit le document conseillé par Claude. Une réponse écrite vaut couverture.
+  Elle est gardée d'un cycle à l'autre ; l'archive fige la réponse telle qu'elle était.

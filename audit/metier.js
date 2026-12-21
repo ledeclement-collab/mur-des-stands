@@ -123,7 +123,10 @@ export function lireChapitres(texte) {
   const vus = new Set(), res = [];
   for (const l of texte.split('\n')) {
     const m = l.trim().match(/^(\S+)\s*(.*)$/);
-    if (m && !vus.has(m[1])) { vus.add(m[1]); res.push({ num: m[1], titre: m[2].trim() }); }
+    if (!m || vus.has(m[1])) continue;
+    vus.add(m[1]);
+    const [titre, ...attendu] = m[2].split('|'), a = attendu.join('|').trim();
+    res.push({ num: m[1], titre: titre.trim(), ...(a ? { attendu: a } : {}) });
   }
   return res;
 }
@@ -133,7 +136,10 @@ export function enregistrerReferentiel(etat, { id, code, nom, chapitres }) {
   if (etat.referentiels.some(r => r.id !== id && cle(r.code) === cle(code))) throw new Error(`${code} existe déjà.`);
   if (!chapitres.length) throw new Error('Ajoute au moins un chapitre.');
   if (!id) { const r = { id: nouvelId(), code, nom, chapitres }; etat.referentiels.push(r); return r; }
-  const r = Object.assign(trouver(etat.referentiels, id, 'Référentiel'), { code, nom, chapitres });
+  const ancien = trouver(etat.referentiels, id, 'Référentiel'), avant = new Map(ancien.chapitres.map(c => [c.num, c]));
+  // La saisie en texte ne porte ni les réponses ni les conseils : on les reprend par numéro.
+  for (const c of chapitres) for (const k of ['reponse', 'conseil']) if (c[k] === undefined && avant.get(c.num)?.[k]) c[k] = avant.get(c.num)[k];
+  const r = Object.assign(ancien, { code, nom, chapitres });
   const nums = new Set(chapitres.map(c => c.num));
   for (const d of etat.documents) if (d.couvre[id]) {
     d.couvre[id] = d.couvre[id].filter(n => nums.has(n));
@@ -167,11 +173,11 @@ export function couverture(etat) {
     let couverts = 0;
     for (const c of r.chapitres) {
       const docs = etat.documents.filter(d => d.statut !== 'Obsolète' && d.couvre[r.id]?.includes(c.num));
-      const couvert = docs.some(d => d.versions.length && d.statut === 'Applicable');
+      const couvert = !!c.reponse || docs.some(d => d.versions.length && d.statut === 'Applicable');
       if (couvert) couverts++;
       const k = c.num + '\n' + cle(c.titre);
-      if (!lignes.has(k)) lignes.set(k, { num: c.num, titre: c.titre, cellules: {} });
-      lignes.get(k).cellules[r.id] = { couvert, docs };
+      if (!lignes.has(k)) lignes.set(k, { num: c.num, titre: c.titre, attendu: c.attendu || '', cellules: {} });
+      lignes.get(k).cellules[r.id] = { couvert, docs, reponse: c.reponse || '' };
     }
     taux[r.id] = { couverts, total: r.chapitres.length };
   }
@@ -187,13 +193,37 @@ function documentsDepart(etat, source, refs) {
   const garder = source === 'registre' ? null : new Set(trouver(etat.audits, source, 'Audit').attendus);
   return etat.documents.filter(d => d.statut !== 'Obsolète' && (!garder || garder.has(d.id))).map(d => d.id);
 }
-export function creerAudit(etat, { nom, type, date, auditeur, refs, source }) {
+const parTitre = (etat, titre) => etat.documents.find(d => cle(d.titre) === cle(titre));
+function lier(doc, refId, nums) {
+  if (nums.length) doc.couvre[refId] = [...new Set([...(doc.couvre[refId] || []), ...nums])];
+}
+export function creerAudit(etat, { nom, type, date, auditeur, refs = [], source, documents, monRef }) {
   nom = net(nom);
   if (!nom) throw new Error("Donne un nom à l'audit.");
   if (!date) throw new Error("Indique la date de l'audit.");
-  if (!refs?.length) throw new Error('Choisis au moins un référentiel.');
-  const a = { id: nouvelId(), nom, type: type || 'Interne', date, auditeur: net(auditeur), refs: [...refs], attendus: documentsDepart(etat, source, refs), constats: [], statut: 'ouvert', archiveLe: null, precedentId: null, suivantId: null, instantane: null };
+  if (monRef && (net(monRef.code) || net(monRef.chapitres))) refs = [...refs, enregistrerReferentiel(etat, { code: monRef.code, nom: '', chapitres: lireChapitres(monRef.chapitres) }).id];
+  const saisis = (documents || '').split('\n').map(net).filter(Boolean).map(t => (parTitre(etat, t) || enregistrerDocument(etat, { titre: t })).id);
+  const a = { id: nouvelId(), nom, type: type || 'Interne', date, auditeur: net(auditeur), refs: [...refs], attendus: [...new Set([...documentsDepart(etat, source, refs), ...saisis])], constats: [], statut: 'ouvert', archiveLe: null, precedentId: null, suivantId: null, instantane: null };
   etat.audits.push(a);
+  return a;
+}
+// Norme et documents proposés par Claude, puis validés à l'écran. Un référentiel déjà présent est complété, pas doublé.
+export function creerAuditNorme(etat, champs, norme, documents) {
+  let ref = etat.referentiels.find(r => cle(r.code) === cle(norme.code));
+  if (!ref) ref = enregistrerReferentiel(etat, { code: norme.code, nom: norme.nom, chapitres: norme.chapitres.map(c => ({ ...c })) });
+  else for (const c of norme.chapitres) {
+    const x = ref.chapitres.find(y => y.num === c.num);
+    if (!x) ref.chapitres.push({ ...c }); else for (const k of ['attendu', 'conseil']) if (!x[k] && c[k]) x[k] = c[k];
+  }
+  ref.chapitres.sort((a, b) => compareNum(a.num, b.num));
+  const nums = new Set(ref.chapitres.map(c => c.num)), ids = [];
+  for (const d of documents) {
+    const doc = etat.documents.find(x => x.id === d.existant) || parTitre(etat, d.titre) || enregistrerDocument(etat, { titre: d.titre, type: d.type, contenu: d.contenu, couvre: {} });
+    lier(doc, ref.id, d.chapitres.filter(n => nums.has(n)));
+    ids.push(doc.id);
+  }
+  const a = creerAudit(etat, { ...champs, refs: [ref.id], source: 'lies' });
+  a.attendus = [...new Set([...a.attendus, ...ids])];
   return a;
 }
 export function modifierAudit(etat, id, champs) {
@@ -201,7 +231,6 @@ export function modifierAudit(etat, id, champs) {
   ouvert(a);
   if (!net(champs.nom)) throw new Error("Donne un nom à l'audit.");
   if (!champs.date) throw new Error("Indique la date de l'audit.");
-  if (!champs.refs?.length) throw new Error('Choisis au moins un référentiel.');
   return Object.assign(a, { nom: net(champs.nom), type: champs.type, date: champs.date, auditeur: net(champs.auditeur), refs: champs.refs });
 }
 const ouvert = a => { if (a.statut !== 'ouvert') throw new Error('Cet audit est archivé : il ne peut plus être modifié.'); };
@@ -226,6 +255,32 @@ export function nomSuivant(nom, date) {
   const annee = date.slice(0, 4), re = /(?<![:\d-])20\d\d(?!\d)/;
   return re.test(nom) ? nom.replace(re, annee) : `${nom} ${annee}`;
 }
+// Une exigence est couverte par un document disponible, ou par une explication écrite.
+export function etatExigence(etat, audit, ref, c, auj) {
+  const docs = etat.documents.filter(d => audit.attendus.includes(d.id) && d.couvre[ref.id]?.includes(c.num));
+  return { docs, etat: docs.some(d => etatDocument(d, auj) === 'disponible') ? 'couvert' : c.reponse ? 'reponse' : docs.length ? 'preparation' : 'rien' };
+}
+export const ETATS_EXIGENCE = { couvert: 'Couvert', reponse: 'Répondu sans document', preparation: 'En préparation', rien: 'Sans réponse' };
+export function repondreExigence(etat, auditId, refId, num, { reponse, docId, nouveau, contenu, retirer }) {
+  const audit = trouver(etat.audits, auditId, 'Audit');
+  ouvert(audit);
+  const c = trouver(etat.referentiels, refId, 'Référentiel').chapitres.find(x => x.num === num);
+  if (!c) throw new Error('Chapitre introuvable.');
+  c.reponse = net(reponse);
+  if (c.reponse && retirer) for (const d of etat.documents) {
+    if (d.versions.length || !audit.attendus.includes(d.id) || !d.couvre[refId]?.includes(num)) continue;
+    d.couvre[refId] = d.couvre[refId].filter(n => n !== num);
+    if (!d.couvre[refId].length) delete d.couvre[refId];
+    if (!audit.refs.some(r => d.couvre[r])) audit.attendus = audit.attendus.filter(x => x !== d.id);
+  }
+  const ajouts = [];
+  if (docId) ajouts.push(trouver(etat.documents, docId, 'Document'));
+  if (net(nouveau)) ajouts.push(parTitre(etat, nouveau) || enregistrerDocument(etat, { titre: nouveau, contenu: net(contenu), couvre: {} }));
+  for (const d of ajouts) {
+    lier(d, refId, [num]);
+    if (!audit.attendus.includes(d.id)) audit.attendus.push(d.id);
+  }
+}
 const actionActive = (etat, docId) => etat.actions.some(a => a.docId === docId && (a.statut === 'afaire' || a.statut === 'encours'));
 
 export function validerAudit(etat, auditId, options, auj) {
@@ -245,6 +300,10 @@ export function validerAudit(etat, auditId, options, auj) {
       return { docId: d.id, ref: d.ref, titre: d.titre, type: d.type, statut: d.statut, echeance: d.echeance, etat: etatDocument(d, auj), versionId: v?.id || null, num: v?.num || '', date: v?.date || '', fichier: v?.fichier ? { ...v.fichier } : null, lien: v?.lien || '' };
     }),
   };
+  audit.instantane.exigences = etat.referentiels.filter(r => audit.refs.includes(r.id)).flatMap(r => r.chapitres.map(c => {
+    const x = etatExigence(etat, audit, r, c, auj);
+    return { ref: r.code, num: c.num, titre: c.titre, reponse: c.reponse || '', etat: x.etat, documents: x.docs.map(d => d.titre) };
+  }));
   audit.statut = 'archive'; audit.archiveLe = auj;
 
   // 2. Plan d'action, et documents à créer inscrits au registre
@@ -252,13 +311,12 @@ export function validerAudit(etat, auditId, options, auj) {
   const action = (c, docId) => etat.actions.push({ id: nouvelId(), auditId: audit.id, auditNom: audit.nom, type: c.type, description: c.description, chapitre: libelle(c.chapitre), cause: c.cause || '', action: c.action || '', responsable: c.responsable || '', echeance: c.echeance || null, statut: 'afaire', commentaire: '', docId: docId || null, creeLe: auj, realiseeLe: null });
   for (const c of audit.constats) {
     if (c.type !== 'creer') { action(c); continue; }
-    let doc = etat.documents.find(d => cle(d.titre) === cle(c.description));
+    let doc = parTitre(etat, c.description);
     if (!doc) {
       doc = enregistrerDocument(etat, { titre: c.description, responsable: c.responsable, couvre: {} });
     }
     if (c.chapitre && codes[c.chapitre.refId]) {
-      const n = doc.couvre[c.chapitre.refId] ||= [];
-      if (!n.includes(c.chapitre.num)) n.push(c.chapitre.num);
+      lier(doc, c.chapitre.refId, [c.chapitre.num]);
     }
     crees.push(doc.id);
     if (!actionActive(etat, doc.id)) action(c, doc.id);

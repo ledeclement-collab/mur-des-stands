@@ -213,3 +213,74 @@ test('formats de fichier acceptés', () => {
   assert.match(M.refusFichier('a.pdf', 25 * 1024 * 1024), /24 Mo/);
   assert.match(M.refusFichier('a.pdf', 0), /vide/);
 });
+test('audit à la main : sans norme, référentiel et documents saisis sur place', () => {
+  const { e, doc } = base();
+  const a = M.creerAudit(e, { nom: 'Client X', date: AUJ, refs: [], source: '', documents: ' politique QSE \nPlan de contrôle\n\n', monRef: { code: 'Cahier client X', chapitres: '1 Traçabilité | Lots identifiés' } });
+  const r = e.referentiels.at(-1);
+  assert.deepEqual(r.chapitres, [{ num: '1', titre: 'Traçabilité', attendu: 'Lots identifiés' }]);
+  assert.deepEqual(a.refs, [r.id]);
+  assert.equal(a.attendus[0], doc.id);
+  assert.equal(e.documents.length, 2);
+  assert.deepEqual(M.creerAudit(e, { nom: 'Libre', date: AUJ }).refs, []);
+});
+const NORME = { code: 'iso 9001:2015', nom: 'Qualité', chapitres: [{ num: '5.2', titre: 'Autre titre', attendu: 'Politique écrite et diffusée' }, { num: '8.5.1', titre: 'Maîtrise', attendu: 'Conditions maîtrisées' }] };
+test('audit depuis une norme déjà connue : complétée, documents réutilisés', () => {
+  const { e, r9, doc } = base();
+  const n = r9.chapitres.length;
+  const a = M.creerAuditNorme(e, { nom: 'Certif', date: AUJ, type: 'Certification' }, NORME, [
+    { titre: 'Politique', existant: doc.id, chapitres: ['5.2'], contenu: 'x' },
+    { titre: 'Plan de contrôle', type: 'Formulaire', chapitres: ['8.5.1', '99'], contenu: 'Points contrôlés' }]);
+  assert.deepEqual(a.refs, [r9.id]);
+  assert.equal(r9.chapitres.length, n + 1);
+  const c = r9.chapitres.find(x => x.num === '5.2');
+  assert.equal(c.titre, 'Politique'); assert.equal(c.attendu, 'Politique écrite et diffusée');
+  assert.deepEqual(doc.couvre[r9.id], ['5.2']);
+  assert.equal(doc.versions.length, 1);
+  const cree = e.documents.at(-1);
+  assert.deepEqual(cree.couvre[r9.id], ['8.5.1']); assert.equal(cree.contenu, 'Points contrôlés');
+  assert.equal(M.etatDocument(cree, AUJ), 'manquant');
+  assert.deepEqual(a.attendus, [doc.id, cree.id]);
+});
+test('audit depuis une norme nouvelle : référentiel créé', () => {
+  const { e, r9 } = base();
+  const a = M.creerAuditNorme(e, { nom: 'Env', date: AUJ }, { ...NORME, code: 'ISO 50001:2018' }, []);
+  assert.equal(e.referentiels.at(-1).code, 'ISO 50001:2018');
+  assert.notEqual(a.refs[0], r9.id);
+});
+test('répondre à une exigence sans document', () => {
+  const { e, r9, audit } = base();
+  const manque = M.enregistrerDocument(e, { titre: 'Plan de com', couvre: { [r9.id]: ['7.4'] } });
+  const large = M.enregistrerDocument(e, { titre: 'Manuel', couvre: { [r9.id]: ['7.4', '4.4'] } });
+  audit.attendus.push(manque.id, large.id);
+  M.repondreExigence(e, audit.id, r9.id, '7.4', { reponse: ' Réunion chaque lundi ', retirer: true });
+  const c = r9.chapitres.find(x => x.num === '7.4');
+  assert.equal(c.reponse, 'Réunion chaque lundi');
+  assert.ok(!audit.attendus.includes(manque.id));
+  assert.ok(audit.attendus.includes(large.id));
+  assert.deepEqual(large.couvre[r9.id], ['4.4']);
+  assert.equal(M.etatExigence(e, audit, r9, c, AUJ).etat, 'reponse');
+  assert.equal(M.couverture(e).lignes.find(l => l.num === '7.4').cellules[r9.id].couvert, true);
+  // gardée au cycle suivant et figée dans l'archive
+  const { archive } = M.validerAudit(e, audit.id, {}, AUJ);
+  M.repondreExigence(e, archive.suivantId, r9.id, '7.4', { reponse: 'Autre' });
+  assert.equal(archive.instantane.exigences.find(x => x.num === '7.4').reponse, 'Réunion chaque lundi');
+  assert.throws(() => M.repondreExigence(e, archive.id, r9.id, '7.4', { reponse: 'x' }), /archivé/);
+});
+test('répondre avec un document du registre ou un document conseillé', () => {
+  const { e, r9, doc, audit } = base();
+  M.repondreExigence(e, audit.id, r9.id, '5.1', { docId: doc.id });
+  assert.ok(doc.couvre[r9.id].includes('5.1'));
+  assert.equal(M.etatExigence(e, audit, r9, { num: '5.1' }, AUJ).etat, 'couvert');
+  M.repondreExigence(e, audit.id, r9.id, '7.4', { nouveau: 'Plan de communication', contenu: 'Qui, quoi, quand' });
+  const n = e.documents.at(-1);
+  assert.equal(n.contenu, 'Qui, quoi, quand');
+  assert.ok(audit.attendus.includes(n.id));
+  assert.equal(M.etatExigence(e, audit, r9, { num: '7.4' }, AUJ).etat, 'preparation');
+  assert.equal(M.etatExigence(e, audit, r9, { num: '9.3' }, AUJ).etat, 'rien');
+});
+test('modifier un référentiel garde réponses et conseils', () => {
+  const { e, r9 } = base();
+  Object.assign(r9.chapitres[0], { reponse: 'R', conseil: { document: 'D', contenu: '', sansDocument: 'S' } });
+  M.enregistrerReferentiel(e, { id: r9.id, code: r9.code, nom: '', chapitres: M.lireChapitres('4.1 Nouveau titre') });
+  assert.equal(r9.chapitres[0].reponse, 'R'); assert.equal(r9.chapitres[0].conseil.document, 'D'); assert.equal(r9.chapitres[0].titre, 'Nouveau titre');
+});
