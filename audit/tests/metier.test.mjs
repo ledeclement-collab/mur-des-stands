@@ -186,3 +186,16 @@ test('un nouveau cycle conserve documents, versions et fichiers', () => {
   doc.statut = 'Obsolète';
   assert.deepEqual(M.creerAudit(e, { ...c, source: audit.id }).attendus, [libre.id]);
 });
+test('valider un audit garde la V1 et sa date limite, qui s’active ensuite', () => {
+  const { e, doc, audit } = base();
+  const { suivant } = M.validerAudit(e, audit.id, {}, AUJ);
+  const d = e.documents.find(x => x.id === suivant.attendus[0]);
+  assert.equal(d.versions.length, 1);
+  assert.equal(M.versionCourante(d).num, 'V1');
+  assert.equal(d.echeance, '2027-06-01');
+  assert.equal(M.echeance(d.echeance, '2027-05-01').niveau, 'ok');
+  assert.equal(M.echeance(d.echeance, '2027-05-02').niveau, 'bientot');
+  assert.equal(M.echeance(d.echeance, '2027-06-02').niveau, 'retard');
+  assert.equal(M.etatDocument(d, '2027-06-02'), 'perime');
+  assert.equal(M.versionCourante(d).num, 'V1');
+});
