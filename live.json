@@ -44,6 +44,22 @@
    "url": "https://www.motorsport.com/wec/news/mclaren-humble-approach-hypercar-debut-2027/10883728/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
   },
   {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Humilité maximale chez McLaren : \"Toute autre attitude serait arrogante\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Remplacé chez Garage 59, Antares Au ne reviendra pas en WEC en 2027",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/remplace-chez-garage-59-antares-au-ne-reviendra-pas-en-wec-en-2027.html",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-20",
    "series": "WEC",
    "title": "Pourquoi Peugeot mérite de la compassion après son retrait du WEC",
@@ -81,13 +97,6 @@
    "title": "Baker Racing, Stallion Sets TCR  Driver Lineups",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/baker-racing-stallion-motorsports-sets-driver-lineups/"
-  },
-  {
-   "date": "2026-12-19",
-   "series": "WEC · IMSA",
-   "title": "Watch ‘Gen M Voices: Vincent Vosse’",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/watch-gen-m-voices-vincent-vosse/"
   },
   {
    "date": "2026-12-19",
@@ -142,6 +151,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "WEC · IMSA",
+   "title": "Watch ‘Gen M Voices: Vincent Vosse’",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-gen-m-voices-vincent-vosse/"
   },
   {
    "date": "2026-12-18",
@@ -567,23 +583,9 @@
    "title": "Doonan: IMSA Still “Closely Involved” in 2030 Regs Process",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/doonan-imsa-still-closely-involved-in-2030-regs-process/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Triarsi Commits to Endurance Cup; Factory Lineup in GTD Pro",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/triarsi-commits-to-full-endurance-cup-with-ferrari/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "Eng Joins Aston Martin as Factory Driver for 2027",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/sro/world-challenge-europe/eng-joins-aston-martin-as-factory-driver-for-2027/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-21T14:59+00:00"
+ "updated": "2026-12-21T15:55+00:00"
 }
