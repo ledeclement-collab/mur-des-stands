@@ -1,6 +1,6 @@
 // Seul fichier qui parle au compte Claude : fiches dans `db`, fichiers dans `assets`, exports par `downloads`.
 // Une fiche par élément. Les écritures ne sont pas groupées par la plateforme : en cas d'échec, on défait.
-export const COLLECTIONS = ['referentiels', 'documents', 'audits', 'actions'];
+export const COLLECTIONS = ['referentiels', 'documents', 'audits', 'actions', 'processus'];
 const NATIFS = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const ext = nom => nom.split('.').pop().toLowerCase();

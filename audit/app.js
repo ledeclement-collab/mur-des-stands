@@ -1,6 +1,7 @@
 import * as M from './metier.js';
 import { ouvrir, natif } from './stockage.js';
 import * as IA from './ia.js';
+import { ecransProcessus } from './processus.js';
 import { creerZip, lireZip, creerXlsx } from './archive.js';
 
 const $ = s => document.querySelector(s);
@@ -161,18 +162,18 @@ function pageArchive(a) {
   ${carte('Constats', table(COLS_CONSTAT, a.constats.map(c => ligneConstat(c, a.instantane.chapitres[c.id], false)), 'Aucun constat.'))}
   ${a.instantane.exigences?.length ? carte('Réponses aux exigences', table(['§', 'Exigence', 'Réponse au moment de la validation'], a.instantane.exigences.map(x => `<tr><td class="nb"><b>${esc(x.num)}</b></td><td>${esc(x.titre)}<div class="petit doux">${esc(x.ref)}</div></td><td>${etiqExigence(x.etat)}${x.reponse ? `<div class="texte">${esc(x.reponse)}</div>` : ''}${x.documents.map(t => `<div class="petit">${esc(t)}</div>`).join('')}</td></tr>`), '')) : ''}`;
 }
-const route = () => { const h = location.hash.slice(1), m = h.match(/^(audit|archive)-(.+)$/); return m ? [m[1], m[2]] : [h]; };
+const route = () => { const h = location.hash.slice(1), m = h.match(/^(audit|archive|processus)-(.+)$/); return m ? [m[1], m[2]] : [h]; };
 const auditOuvert = () => E.audits.find(a => a.id === route()[1]);
 function afficher() {
   if (!E) return;
-  const [p, id] = route(), a = E.audits.find(x => x.id === id);
+  const [p, id] = route(), a = E.audits.find(x => x.id === id), proc = p === 'processus' && E.processus.find(x => x.id === id);
   // Un lien vers un audit suit son état : ouvert ou archivé
   if (a && p === (a.statut === 'archive' ? 'audit' : 'archive')) { location.replace(`#${a.statut === 'archive' ? 'archive' : 'audit'}-${id}`); return; }
-  const pages = { tableau: pageTableau, documents: pageDocuments, plan: pagePlan, referentiels: pageReferentiels, archives: pageArchives };
+  const pages = { tableau: pageTableau, documents: pageDocuments, processus: proc ? () => PROC.pageUn(proc) : PROC.page, plan: pagePlan, referentiels: pageReferentiels, archives: pageArchives };
   const vue = a ? () => (a.statut === 'archive' ? pageArchive : pageAudit)(a) : pages[p] || pageTableau;
   const cour = a ? (a.statut === 'archive' ? 'archives' : id) : pages[p] ? p : 'tableau';
   const lien = (k, t, h = k, n = 0) => `<a href="#${h}"${k === cour ? ' aria-current="page"' : ''}>${esc(t)}${n ? ` <span class="pastille" title="En retard">${n}<span class="sr"> en retard</span></span>` : ''}</a>`;
-  $('#nav').innerHTML = lien('tableau', 'Tableau de bord') + lien('documents', 'Documents', 'documents', docsEnRetard().length) + lien('plan', "Plan d'action", 'plan', actionsEnRetard().length) + lien('referentiels', 'Référentiels') + lien('archives', 'Archives');
+  $('#nav').innerHTML = lien('tableau', 'Tableau de bord') + lien('documents', 'Documents', 'documents', docsEnRetard().length) + lien('processus', 'Processus') + lien('plan', "Plan d'action", 'plan', actionsEnRetard().length) + lien('referentiels', 'Référentiels') + lien('archives', 'Archives');
   $('#audits').innerHTML = '<span class="petit">Audits</span>' + E.audits.filter(x => x.statut === 'ouvert').sort((x, y) => x.date.localeCompare(y.date)).map(x => lien(x.id, x.nom, 'audit-' + x.id)).join('') + '<button data-act="audit-form">+ Nouvel audit</button>';
   for (const n of document.querySelectorAll('nav')) { const c = n.querySelector('[aria-current]'); if (c && (c.offsetLeft < n.scrollLeft || c.offsetLeft + c.offsetWidth > n.scrollLeft + n.clientWidth)) n.scrollLeft = c.offsetLeft - 16; }
   const foc = document.activeElement?.closest?.('main') && document.activeElement.id, sel = foc && document.activeElement.selectionStart;
@@ -444,6 +445,8 @@ function excel() {
   return S.telecharger(new Blob([creerXlsx([
     { nom: 'Documents', colonnes: [T(14, 'Référence'), T(38, 'Titre'), T(18, 'Type'), T(20, 'Responsable'), T(14, 'Statut'), T(13, 'État'), T(10, 'Version'), T(13, 'Date version'), T(15, 'Date limite'), T(44, 'Répond à')],
       lignes: E.documents.map(d => { const v = M.versionCourante(d), e = M.etatDocument(d, j); return [d.ref, d.titre, d.type, d.responsable, d.statut, { texte: M.ETATS_DOC[e], style: { disponible: 'ok', avalider: 'bientot' }[e] || 'retard' }, v?.num, D(v?.date), D(d.echeance, sty(d.echeance)), Object.entries(d.couvre).map(([r, n]) => `${refCode(r)} : ${n.join(', ')}`).join('\n')]; }) },
+    { nom: 'Processus', colonnes: [T(30, 'Processus'), T(14, 'Famille'), T(20, 'Pilote'), T(40, 'Finalité'), ...['Entrées', 'Activités', 'Sorties', 'Ressources', 'Risques et opportunités'].map(t => T(36, t)), T(40, 'Indicateurs : cible et dernier relevé'), T(30, 'Fiche')],
+      lignes: E.processus.map(p => { const d = E.documents.find(x => x.id === p.ficheId); return [p.nom, M.FAMILLES[p.famille] || 'À classer', p.pilote, p.finalite, ...M.LISTES_PROC.map(k => p[k].join('\n')), p.indicateurs.map(i => `${i.nom} : cible ${i.cible === null ? 'non fixée' : `${i.sens === 'max' ? 'au plus' : 'au moins'} ${i.cible} ${i.unite}`}, ${i.mesures.length ? `relevé ${i.mesures.at(-1).valeur} ${i.unite} le ${fr(i.mesures.at(-1).date)}` : 'pas de relevé'}`).join('\n'), d ? `${d.titre} ${M.versionCourante(d)?.num || ''}` : '']; }) },
     { nom: 'Versions', colonnes: [T(14, 'Référence'), T(38, 'Titre'), T(10, 'Version'), T(13, 'Date'), T(20, 'Auteur'), T(44, 'Modification'), T(34, 'Fichier ou lien')],
       lignes: E.documents.flatMap(d => d.versions.map(v => [d.ref, d.titre, v.num, D(v.date), v.auteur, v.modif, v.fichier?.nom || v.lien])) },
     { nom: 'Matrice', colonnes: [T(10, 'Chapitre'), T(42, 'Intitulé'), T(60, 'Attendu'), ...E.referentiels.map(r => T(34, r.code))],
@@ -481,7 +484,7 @@ $('#fRest').addEventListener('change', async e => {
         }
         const neuf = structuredClone(o);
         M.remplacerFichiers(neuf, ids);
-        await changer(e => { for (const c of ['referentiels', 'documents', 'audits', 'actions']) e[c] = neuf[c]; });
+        await changer(e => { for (const c of ['referentiels', 'documents', 'audits', 'actions', 'processus']) e[c] = neuf[c]; });
       } catch (e) { S.supprimerFichiers(ids.values()); throw e; }
       location.hash = '#tableau'; avis('Sauvegarde restaurée.', true);
     });
@@ -489,7 +492,12 @@ $('#fRest').addEventListener('change', async e => {
 });
 /* Actions des boutons */
 const supprimer = async (fn, texte) => { await changer(fn); fermer(); avis(texte, true); };
+const PROC = ecransProcessus({
+  etat: () => E, sample: () => sample, stockage: () => S, esc, fr, pl, etiq, carte, table, champ, zone, liste, coche, opts, fenetre, changer, avis, auj, pieces, etatDoc, limite, titreDoc, supprimer,
+  erreurs: IA.messageErreur, bouton: () => $('#dlg .b.p'), demande: () => demandeEnCours = new AbortController(), demandeFinie: () => { demandeEnCours = null; },
+});
 const ACTES = {
+  ...PROC.actes,
   fermer, excel, sauver,
   volet: b => { f.volet = b.v; afficher(); }, 'filtre-ex': b => { f.ex = b.v; afficher(); },
   deplier: b => { if (!deplies.delete(b.chap)) deplies.add(b.chap); afficher(); },

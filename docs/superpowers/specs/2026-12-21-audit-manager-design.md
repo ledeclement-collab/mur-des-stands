@@ -71,6 +71,10 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
 - **Sous-points** : un chapitre peut porter `points`, `ecrit` (trace écrite exigée) et `sous` (5.1.1, 5.1.2…), dépliés
   au clic. Ils informent ; la réponse reste au niveau du chapitre. Les résumés sont rédigés avec nos mots et vivent dans
   les données privées, jamais dans ce dépôt public.
+- **Processus** : cartographie (pilotage, réalisation, support), une page par processus (finalité, entrées, activités,
+  sorties, ressources, risques, indicateurs avec cible et relevés). La fiche est un document du registre, donc versions et
+  date limite s'appliquent ; elle peut répondre au § 4.4. Import de plusieurs fiches ; Claude peut proposer le contenu à
+  partir du Word ou du PDF, à relire avant d'enregistrer.
 - **Ergonomie** : l'audit se lit en trois volets (Exigences, Documents, Constats) avec leur avancement ; une exigence
   a une action principale, « Répondre », puis un seul choix (avec un document, sans document, non applicable) ;
   « Enregistrer et répondre à la suivante » enchaîne ; filtres par état ; le rouge est réservé aux retards et aux

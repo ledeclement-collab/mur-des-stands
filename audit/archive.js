@@ -54,6 +54,30 @@ export function lireZip(o) {
   return res;
 }
 
+/** Texte d'un fichier Word (.docx), sans les parties supprimées ni les codes de champ. */
+export async function lireDocx(o) {
+  const v = new DataView(o.buffer, o.byteOffset, o.byteLength), illisible = () => new Error("Ce fichier Word n'a pas pu être lu.");
+  let fin = o.length - 22, octets = null;
+  while (fin >= 0 && v.getUint32(fin, true) !== 0x06054B50) fin--;
+  if (fin < 0) throw illisible();
+  try {
+    let p = v.getUint32(fin + 16, true);
+    for (let k = v.getUint16(fin + 10, true); k > 0; k--) {
+      const ln = v.getUint16(p + 28, true), debut = v.getUint32(p + 42, true);
+      if (dec.decode(o.subarray(p + 46, p + 46 + ln)) === 'word/document.xml') {
+        const d = debut + 30 + v.getUint16(debut + 26, true) + v.getUint16(debut + 28, true), brut = o.slice(d, d + v.getUint32(p + 20, true));
+        octets = v.getUint16(p + 10, true) ? new Uint8Array(await new Response(new Blob([brut]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()) : brut;
+        break;
+      }
+      p += 46 + ln + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    }
+  } catch { throw illisible(); }
+  if (!octets) throw illisible();
+  const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+  return dec.decode(octets).replace(/<mc:Fallback[\s\S]*?<\/mc:Fallback>|<w:(delText|instrText)\b[^>]*>[\s\S]*?<\/w:\1>/g, '').replace(/<w:(tab|br)\b[^>]*\/>/g, ' ').replace(/<\/w:tc>/g, ' | ').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, h, d, n) => h ? String.fromCodePoint(parseInt(h, 16)) : d ? String.fromCodePoint(+d) : ENT[n] ?? m).replace(/[ \t]+/g, ' ').replace(/\n[\s|]*\n/g, '\n').trim();
+}
+
 const x = t => String(t ?? '').replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const col = i => (i >= 26 ? col(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + i % 26);
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';

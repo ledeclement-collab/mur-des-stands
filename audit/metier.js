@@ -45,7 +45,7 @@ export function etatInitial() {
   return {
     format: 'audit-manager', version: 1, sauvegardeLe: null,
     referentiels: [{ id: nouvelId(), code: 'ISO 9001:2015', nom: 'Qualité', chapitres: ch(CH_9001) }],
-    documents: [], audits: [], actions: [],
+    documents: [], audits: [], actions: [], processus: [],
   };
 }
 
@@ -116,6 +116,7 @@ export function supprimerDocument(etat, id) {
   etat.documents = etat.documents.filter(d => d.id !== id);
   for (const a of etat.audits) a.attendus = a.attendus.filter(x => x !== id);
   for (const a of etat.actions) if (a.docId === id) a.docId = null;
+  for (const p of etat.processus) { p.docs = p.docs.filter(x => x !== id); if (p.ficheId === id) p.ficheId = null; }
 }
 
 /* Référentiels */
@@ -410,15 +411,100 @@ export function fichiersUtiles(etat) {
   return m;
 }
 export function verifierEtat(o) {
+  if (o && typeof o === 'object') o.processus ??= []; // sauvegardes d'avant les processus
   const L = Array.isArray, id = x => x && typeof x.id === 'string', texte = x => typeof x === 'string';
   const valide = o && o.format === 'audit-manager' && o.version === 1
     && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre) && [c, ...(L(c.sous ?? []) ? c.sous ?? [] : [null])].every(s => s && L(s.points ?? []))))
     && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
     && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
-    && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut]);
+    && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut])
+    && L(o.processus) && o.processus.every(p => id(p) && texte(p.nom) && L(p.docs) && LISTES_PROC.every(k => L(p[k]) && p[k].every(texte)) && L(p.indicateurs) && p.indicateurs.every(i => id(i) && texte(i.nom) && (i.cible === null || Number.isFinite(i.cible)) && L(i.mesures) && i.mesures.every(m => m && texte(m.date) && Number.isFinite(m.valeur))));
   // Les identifiants finissent dans la page et dans des chemins : on n'accepte que des caractères sûrs.
-  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
-  const surs = x => x === null || typeof x !== 'object' || Object.entries(x).every(([k, v]) => cles.has(k) ? bon(v) : k === 'refs' || k === 'attendus' ? L(v) && v.every(bon) : k === 'couvre' ? Object.keys(v).every(bon) && Object.values(v).every(n => L(n) && n.every(texte)) : surs(v));
+  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'ficheId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
+  const surs = x => x === null || typeof x !== 'object' || Object.entries(x).every(([k, v]) => cles.has(k) ? bon(v) : k === 'refs' || k === 'attendus' || k === 'docs' ? L(v) && v.every(bon) : k === 'couvre' ? Object.keys(v).every(bon) && Object.values(v).every(n => L(n) && n.every(texte)) : surs(v));
   if (!valide || !surs(o)) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
   return o;
+}
+
+/* Processus. La fiche est un document du registre : versions, fichier et date limite y sont suivis. */
+export const FAMILLES = { pilotage: 'Pilotage', realisation: 'Réalisation', support: 'Support' };
+export const LISTES_PROC = ['entrees', 'activites', 'sorties', 'ressources', 'risques'];
+const lignes = v => (Array.isArray(v) ? v : String(v ?? '').split('\n')).map(net).filter(Boolean);
+const CH_PROCESSUS = '4.4';
+export function enregistrerProcessus(etat, champs) {
+  const vieux = champs.id ? trouver(etat.processus, champs.id, 'Processus') : null;
+  const p = { famille: '', pilote: '', finalite: '', ficheId: null, docs: [], indicateurs: [], ...Object.fromEntries(LISTES_PROC.map(k => [k, []])), ...(vieux || {}), ...champs };
+  p.nom = net(p.nom); p.pilote = net(p.pilote); p.finalite = net(p.finalite);
+  if (!p.nom) throw new Error('Donne un nom au processus.');
+  if (etat.processus.some(x => x.id !== p.id && cle(x.nom) === cle(p.nom))) throw new Error(`Le processus « ${p.nom} » existe déjà.`);
+  if (!FAMILLES[p.famille]) p.famille = '';
+  for (const k of LISTES_PROC) p[k] = lignes(p[k]);
+  if (vieux) return Object.assign(vieux, p);
+  p.id = nouvelId();
+  etat.processus.push(p);
+  return p;
+}
+export const chapitreProcessus = r => r.chapitres.some(c => c.num === CH_PROCESSUS);
+// Range la fiche au registre et la relie au processus. « relier » : elle répond au § 4.4 et entre dans les audits en cours.
+export function ajouterFiche(etat, procId, version, { echeance: limiteDoc, relier } = {}) {
+  const p = trouver(etat.processus, procId, 'Processus');
+  if (etat.documents.some(d => d.id === p.ficheId)) throw new Error(`« ${p.nom} » a déjà une fiche. Ajoute une nouvelle version depuis sa page.`);
+  const refs = relier ? etat.referentiels.filter(chapitreProcessus) : [];
+  const d = enregistrerDocument(etat, { titre: `Fiche processus ${p.nom}`, type: 'Processus', responsable: p.pilote, echeance: limiteDoc, couvre: Object.fromEntries(refs.map(r => [r.id, [CH_PROCESSUS]])) });
+  ajouterVersion(etat, d.id, version);
+  p.ficheId = d.id;
+  for (const a of etat.audits) if (a.statut === 'ouvert' && refs.some(r => a.refs.includes(r.id))) a.attendus.push(d.id);
+  return d;
+}
+export function importerFiches(etat, fiches, options) {
+  return fiches.map(({ nom, famille, version }) => {
+    const p = etat.processus.find(x => cle(x.nom) === cle(nom)) || enregistrerProcessus(etat, { nom, famille });
+    ajouterFiche(etat, p.id, version, options);
+    return p;
+  });
+}
+export function supprimerProcessus(etat, id) { etat.processus = etat.processus.filter(p => p.id !== id); }
+// « FP-02_Fiche processus Achats V3.docx » devient « Achats »
+export function nomDeFiche(fichier) {
+  const brut = fichier.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').trim();
+  const n = brut.replace(/^[A-Z]{1,5}[- ]?\d+[\s.-]*/i, '').replace(/\b(fiche|processus|process)\b/gi, ' ').replace(/\b(v|version|rev|indice)\s?\.?\d+([.,]\d+)*\s*$/i, '').replace(/^\s*(de la|de l['’]|du|des|de|d['’])\s*/i, '').replace(/\s+/g, ' ').replace(/^[\s.-]+|[\s.-]+$/g, '');
+  return n ? n[0].toLocaleUpperCase('fr') + n.slice(1) : brut;
+}
+// La fiche garde le numéro de version écrit dans son nom ; sinon, V1
+export const versionDeFiche = fichier => { const m = fichier.replace(/\.[^.]+$/, '').match(/(?:^|[\s_.-])(?:v|version|rev|indice)[\s_.]?(\d+(?:[.,]\d+)*)\s*$/i); return m ? 'V' + m[1].replace(',', '.') : 'V1'; };
+export function familleProbable(nom) {
+  if (/direction|pilot|strat|am[ée]lior|qualit|manag|audit/i.test(nom)) return 'pilotage';
+  if (/achat|ressource|\brh\b|humain|formation|comp[ée]tence|maintenance|m[ée]trologie|informati|document|infrastruct|compta|financ|fournisseur|[ée]quipement/i.test(nom)) return 'support';
+  return /analy|production|r[ée]alis|prestation|vente|commerc|client|livraison|[ée]chantillon|pr[ée]l[èe]vement|logisti/i.test(nom) ? 'realisation' : '';
+}
+// Ce que demande le § 4.4 et qui n'est pas encore renseigné
+export function manquesProcessus(etat, p) {
+  return [[p.famille, 'famille'], [p.pilote, 'pilote'], [p.finalite, 'finalité'], [p.entrees.length, 'entrées'], [p.activites.length, 'activités'], [p.sorties.length, 'sorties'], [p.ressources.length, 'ressources'], [p.risques.length, 'risques et opportunités'], [p.indicateurs.length, 'indicateur'], [etat.documents.some(d => d.id === p.ficheId && d.versions.length), 'fiche']].filter(([v]) => !v).map(([, t]) => t);
+}
+export const nombre = v => { const t = net(v).replace(/\s/g, '').replace(',', '.').replace(/%$/, ''); return t && Number.isFinite(+t) ? +t : null; };
+export function enregistrerIndicateur(etat, procId, champs) {
+  const p = trouver(etat.processus, procId, 'Processus'), nom = net(champs.nom), cible = nombre(champs.cible);
+  if (!nom) throw new Error("Donne un nom à l'indicateur.");
+  if (net(champs.cible) && cible === null) throw new Error('La cible doit être un nombre.');
+  const x = { nom, cible, sens: champs.sens === 'max' ? 'max' : 'min', unite: net(champs.unite), frequence: net(champs.frequence) };
+  const vieux = p.indicateurs.find(i => i.id === champs.id);
+  if (vieux) return Object.assign(vieux, x);
+  const n = { id: nouvelId(), ...x, mesures: [] };
+  p.indicateurs.push(n);
+  return n;
+}
+export function releverIndicateur(etat, procId, id, { date, valeur }) {
+  const i = trouver(trouver(etat.processus, procId, 'Processus').indicateurs, id, 'Indicateur'), v = nombre(valeur);
+  if (v === null) throw new Error('Donne la valeur relevée, en chiffres.');
+  if (!date) throw new Error('Indique la date du relevé.');
+  i.mesures = [...i.mesures.filter(m => m.date !== date), { date, valeur: v }].sort((a, b) => a.date.localeCompare(b.date));
+}
+export function supprimerIndicateur(etat, procId, id) {
+  const p = trouver(etat.processus, procId, 'Processus');
+  p.indicateurs = p.indicateurs.filter(i => i.id !== id);
+}
+export function etatIndicateur(i) {
+  const m = i.mesures[i.mesures.length - 1];
+  if (!m || i.cible === null) return 'sans';
+  return (i.sens === 'max' ? m.valeur <= i.cible : m.valeur >= i.cible) ? 'atteint' : 'rate';
 }

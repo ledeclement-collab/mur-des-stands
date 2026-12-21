@@ -342,3 +342,35 @@ test('sous-points gardés quand on modifie ou duplique le référentiel', () => 
   const f = structuredClone(e); f.referentiels[0].chapitres[0].sous = 'faux';
   assert.throws(() => M.verifierEtat(f));
 });
+test('processus : fiches importées, reliées au 4.4, complétude', () => {
+  const { e, r9, audit } = base();
+  const [p] = M.importerFiches(e, [{ nom: 'Achats', famille: 'support', version: { num: 'V1', date: AUJ } }], { echeance: '2027-01-01', relier: '1' });
+  const d = e.documents.at(-1);
+  assert.equal(p.ficheId, d.id); assert.equal(d.type, 'Processus'); assert.equal(d.echeance, '2027-01-01');
+  assert.deepEqual(d.couvre, { [r9.id]: ['4.4'] }); assert.ok(audit.attendus.includes(d.id));
+  assert.throws(() => M.importerFiches(e, [{ nom: ' achats', version: { num: 'V1' } }], {}), /déjà une fiche/);
+  assert.ok(!M.manquesProcessus(e, p).includes('fiche') && M.manquesProcessus(e, p).includes('pilote'));
+  M.enregistrerProcessus(e, { id: p.id, nom: 'Achats', entrees: 'Besoin\n\n Devis ' });
+  assert.deepEqual(p.entrees, ['Besoin', 'Devis']); assert.equal(p.famille, 'support');
+  assert.throws(() => M.enregistrerProcessus(e, { nom: 'ACHATS' }), /existe déjà/);
+  assert.doesNotThrow(() => M.verifierEtat(structuredClone(e)));
+  M.supprimerDocument(e, d.id); assert.equal(p.ficheId, null);
+  const vieux = structuredClone(e); delete vieux.processus; assert.deepEqual(M.verifierEtat(vieux).processus, []);
+  const faux = structuredClone(e); faux.processus[0].docs = ['"><img>']; assert.throws(() => M.verifierEtat(faux));
+});
+test('nom et famille proposés à partir du fichier', () => {
+  for (const [f, n] of [['FP-02_Fiche processus Achats V3.docx', 'Achats'], ['Fiche_processus_du_management.pdf', 'Management'], ['Processus de la réalisation des analyses.docx', 'Réalisation des analyses'], ['RH.docx', 'RH'], ['processus.docx', 'processus']]) assert.equal(M.nomDeFiche(f), n);
+  assert.deepEqual(['FP Achats V3.docx', 'Achats_v1.2.pdf', 'Achats 2026.docx', 'ISO V8 achats.docx'].map(M.versionDeFiche), ['V3', 'V1.2', 'V1', 'V1']);
+  assert.equal(M.familleProbable('Achats'), 'support'); assert.equal(M.familleProbable('Réalisation des analyses'), 'realisation'); assert.equal(M.familleProbable('Zzz'), '');
+});
+test('indicateurs : cible minimum ou maximum, relevés', () => {
+  const { e } = base(), p = M.enregistrerProcessus(e, { nom: 'X' });
+  const a = M.enregistrerIndicateur(e, p.id, { nom: 'Délai', cible: '2,5', sens: 'max' });
+  assert.equal(M.etatIndicateur(a), 'sans');
+  M.releverIndicateur(e, p.id, a.id, { date: '2026-12-01', valeur: '3' }); assert.equal(M.etatIndicateur(a), 'rate');
+  M.releverIndicateur(e, p.id, a.id, { date: '2026-12-15', valeur: '2,5' }); assert.equal(M.etatIndicateur(a), 'atteint');
+  M.releverIndicateur(e, p.id, a.id, { date: '2026-12-15', valeur: '4' }); assert.equal(a.mesures.length, 2);
+  M.enregistrerIndicateur(e, p.id, { id: a.id, nom: 'Délai', cible: '95 %' }); assert.equal(a.cible, 95); assert.equal(a.mesures.length, 2);
+  assert.throws(() => M.releverIndicateur(e, p.id, a.id, { date: AUJ, valeur: 'abc' }), /chiffres/);
+  assert.throws(() => M.enregistrerIndicateur(e, p.id, { nom: 'Y', cible: 'beaucoup' }), /nombre/);
+});
