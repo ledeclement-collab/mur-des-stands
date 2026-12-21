@@ -71,7 +71,8 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
 - **Sous-points** : un chapitre peut porter `points`, `ecrit` (trace écrite exigée) et `sous` (5.1.1, 5.1.2…), dépliés
   au clic. Ils informent ; la réponse reste au niveau du chapitre. Les résumés sont rédigés avec nos mots et vivent dans
   les données privées, jamais dans ce dépôt public.
-- **Processus** : cartographie (pilotage, réalisation, support), une page par processus (finalité, entrées, activités,
+- **Processus** : plusieurs cartographies, une par activité ou site ; un même nom de processus peut exister dans
+  chacune, et un processus se déplace de l'une à l'autre. Chaque cartographie a trois familles (management, réalisation, support), une page par processus (finalité, entrées, activités,
   sorties, ressources, risques, indicateurs avec cible et relevés). La fiche est un document du registre, donc versions et
   date limite s'appliquent ; elle peut répondre au § 4.4. Import de plusieurs fiches ; Claude peut proposer le contenu à
   partir du Word ou du PDF, à relire avant d'enregistrer.

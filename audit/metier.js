@@ -45,7 +45,7 @@ export function etatInitial() {
   return {
     format: 'audit-manager', version: 1, sauvegardeLe: null,
     referentiels: [{ id: nouvelId(), code: 'ISO 9001:2015', nom: 'Qualité', chapitres: ch(CH_9001) }],
-    documents: [], audits: [], actions: [], processus: [],
+    documents: [], audits: [], actions: [], processus: [], cartographies: [],
   };
 }
 
@@ -411,32 +411,54 @@ export function fichiersUtiles(etat) {
   return m;
 }
 export function verifierEtat(o) {
-  if (o && typeof o === 'object') o.processus ??= []; // sauvegardes d'avant les processus
+  if (o && typeof o === 'object') { o.processus ??= []; o.cartographies ??= []; } // sauvegardes plus anciennes
   const L = Array.isArray, id = x => x && typeof x.id === 'string', texte = x => typeof x === 'string';
   const valide = o && o.format === 'audit-manager' && o.version === 1
     && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre) && [c, ...(L(c.sous ?? []) ? c.sous ?? [] : [null])].every(s => s && L(s.points ?? []))))
     && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
     && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
     && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut])
+    && L(o.cartographies) && o.cartographies.every(c => id(c) && texte(c.nom))
     && L(o.processus) && o.processus.every(p => id(p) && texte(p.nom) && L(p.docs) && LISTES_PROC.every(k => L(p[k]) && p[k].every(texte)) && L(p.indicateurs) && p.indicateurs.every(i => id(i) && texte(i.nom) && (i.cible === null || Number.isFinite(i.cible)) && L(i.mesures) && i.mesures.every(m => m && texte(m.date) && Number.isFinite(m.valeur))));
   // Les identifiants finissent dans la page et dans des chemins : on n'accepte que des caractères sûrs.
-  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'ficheId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
+  const cles = new Set(['id', 'docId', 'auditId', 'refId', 'versionId', 'ficheId', 'cartoId', 'precedentId', 'suivantId']), bon = v => v === null || (typeof v === 'string' && /^[\w-]+$/.test(v));
   const surs = x => x === null || typeof x !== 'object' || Object.entries(x).every(([k, v]) => cles.has(k) ? bon(v) : k === 'refs' || k === 'attendus' || k === 'docs' ? L(v) && v.every(bon) : k === 'couvre' ? Object.keys(v).every(bon) && Object.values(v).every(n => L(n) && n.every(texte)) : surs(v));
   if (!valide || !surs(o)) throw new Error("Ce fichier n'est pas une sauvegarde d'Audit Manager.");
   return o;
 }
 
 /* Processus. La fiche est un document du registre : versions, fichier et date limite y sont suivis. */
-export const FAMILLES = { pilotage: 'Pilotage', realisation: 'Réalisation', support: 'Support' };
+export const FAMILLES = { pilotage: 'Management', realisation: 'Réalisation', support: 'Support' };
 export const LISTES_PROC = ['entrees', 'activites', 'sorties', 'ressources', 'risques'];
 const lignes = v => (Array.isArray(v) ? v : String(v ?? '').split('\n')).map(net).filter(Boolean);
 const CH_PROCESSUS = '4.4';
+// Une cartographie par activité (laboratoire, centrale à béton…). Sans cartographie, un processus est « à ranger ».
+export const cartoDe = (etat, p) => etat.cartographies.find(c => c.id === p.cartoId) || null;
+export const processusDe = (etat, cartoId) => etat.processus.filter(p => (cartoDe(etat, p)?.id ?? null) === (cartoId || null));
+export function enregistrerCartographie(etat, { id, nom }) {
+  const n = net(nom), vieux = id ? trouver(etat.cartographies, id, 'Cartographie') : null;
+  if (!n) throw new Error('Donne un nom à la cartographie.');
+  if (etat.cartographies.some(c => c.id !== id && cle(c.nom) === cle(n))) throw new Error(`La cartographie « ${n} » existe déjà.`);
+  if (vieux) return Object.assign(vieux, { nom: n });
+  const c = { id: nouvelId(), nom: n };
+  etat.cartographies.push(c);
+  return c;
+}
+// Les processus restent, à ranger ailleurs
+export function supprimerCartographie(etat, id) {
+  const pris = new Set(processusDe(etat, null).map(p => cle(p.nom)));
+  const double = processusDe(etat, id).find(p => pris.has(cle(p.nom)));
+  if (double) throw new Error(`Un processus « ${double.nom} » est déjà à ranger. Range-le d'abord.`);
+  for (const p of processusDe(etat, id)) p.cartoId = null;
+  etat.cartographies = etat.cartographies.filter(c => c.id !== id);
+}
 export function enregistrerProcessus(etat, champs) {
   const vieux = champs.id ? trouver(etat.processus, champs.id, 'Processus') : null;
-  const p = { famille: '', pilote: '', finalite: '', ficheId: null, docs: [], indicateurs: [], ...Object.fromEntries(LISTES_PROC.map(k => [k, []])), ...(vieux || {}), ...champs };
+  const p = { cartoId: null, famille: '', pilote: '', finalite: '', ficheId: null, docs: [], indicateurs: [], ...Object.fromEntries(LISTES_PROC.map(k => [k, []])), ...(vieux || {}), ...champs };
   p.nom = net(p.nom); p.pilote = net(p.pilote); p.finalite = net(p.finalite);
   if (!p.nom) throw new Error('Donne un nom au processus.');
-  if (etat.processus.some(x => x.id !== p.id && cle(x.nom) === cle(p.nom))) throw new Error(`Le processus « ${p.nom} » existe déjà.`);
+  p.cartoId = cartoDe(etat, p)?.id ?? null;
+  if (processusDe(etat, p.cartoId).some(x => x.id !== p.id && cle(x.nom) === cle(p.nom))) throw new Error(`Le processus « ${p.nom} » existe déjà${p.cartoId ? ` dans « ${cartoDe(etat, p).nom} »` : ''}.`);
   if (!FAMILLES[p.famille]) p.famille = '';
   for (const k of LISTES_PROC) p[k] = lignes(p[k]);
   if (vieux) return Object.assign(vieux, p);
@@ -450,7 +472,7 @@ export function ajouterFiche(etat, procId, version, { echeance: limiteDoc, relie
   const p = trouver(etat.processus, procId, 'Processus');
   if (etat.documents.some(d => d.id === p.ficheId)) throw new Error(`« ${p.nom} » a déjà une fiche. Ajoute une nouvelle version depuis sa page.`);
   const refs = relier ? etat.referentiels.filter(chapitreProcessus) : [];
-  const d = enregistrerDocument(etat, { titre: `Fiche processus ${p.nom}`, type: 'Processus', responsable: p.pilote, echeance: limiteDoc, couvre: Object.fromEntries(refs.map(r => [r.id, [CH_PROCESSUS]])) });
+  const d = enregistrerDocument(etat, { titre: `Fiche processus ${p.nom}${p.cartoId ? ` (${cartoDe(etat, p).nom})` : ''}`, type: 'Processus', responsable: p.pilote, echeance: limiteDoc, couvre: Object.fromEntries(refs.map(r => [r.id, [CH_PROCESSUS]])) });
   ajouterVersion(etat, d.id, version);
   p.ficheId = d.id;
   for (const a of etat.audits) if (a.statut === 'ouvert' && refs.some(r => a.refs.includes(r.id))) a.attendus.push(d.id);
@@ -458,7 +480,7 @@ export function ajouterFiche(etat, procId, version, { echeance: limiteDoc, relie
 }
 export function importerFiches(etat, fiches, options) {
   return fiches.map(({ nom, famille, version }) => {
-    const p = etat.processus.find(x => cle(x.nom) === cle(nom)) || enregistrerProcessus(etat, { nom, famille });
+    const p = processusDe(etat, options.cartoId).find(x => cle(x.nom) === cle(nom)) || enregistrerProcessus(etat, { nom, famille, cartoId: options.cartoId });
     ajouterFiche(etat, p.id, version, options);
     return p;
   });

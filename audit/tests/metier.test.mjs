@@ -358,6 +358,19 @@ test('processus : fiches importées, reliées au 4.4, complétude', () => {
   const vieux = structuredClone(e); delete vieux.processus; assert.deepEqual(M.verifierEtat(vieux).processus, []);
   const faux = structuredClone(e); faux.processus[0].docs = ['"><img>']; assert.throws(() => M.verifierEtat(faux));
 });
+test('cartographies : mêmes noms possibles, déplacement, suppression sans perte', () => {
+  const { e } = base(), labo = M.enregistrerCartographie(e, { nom: 'Laboratoire' }), beton = M.enregistrerCartographie(e, { nom: 'Centrale' });
+  assert.throws(() => M.enregistrerCartographie(e, { nom: 'laboratoire ' }), /existe déjà/);
+  const v = { num: 'V1', date: AUJ };
+  const [a] = M.importerFiches(e, [{ nom: 'Achats', version: v }], { cartoId: labo.id }), [b] = M.importerFiches(e, [{ nom: 'Achats', version: v }], { cartoId: beton.id });
+  assert.notEqual(a.id, b.id); assert.equal(e.documents.at(-1).titre, 'Fiche processus Achats (Centrale)');
+  assert.throws(() => M.enregistrerProcessus(e, { id: a.id, cartoId: beton.id }), /existe déjà dans « Centrale »/);
+  assert.equal(a.cartoId, labo.id);
+  M.enregistrerProcessus(e, { id: a.id, nom: 'Achats labo', cartoId: beton.id }); assert.equal(M.processusDe(e, beton.id).length, 2);
+  M.supprimerCartographie(e, beton.id); assert.equal(M.processusDe(e, null).length, 2); assert.equal(e.documents.length, 3);
+  assert.doesNotThrow(() => M.verifierEtat(structuredClone(e)));
+  const vieux = structuredClone(e); delete vieux.cartographies; assert.deepEqual(M.verifierEtat(vieux).cartographies, []);
+});
 test('nom et famille proposés à partir du fichier', () => {
   for (const [f, n] of [['FP-02_Fiche processus Achats V3.docx', 'Achats'], ['Fiche_processus_du_management.pdf', 'Management'], ['Processus de la réalisation des analyses.docx', 'Réalisation des analyses'], ['RH.docx', 'RH'], ['processus.docx', 'processus']]) assert.equal(M.nomDeFiche(f), n);
   assert.deepEqual(['FP Achats V3.docx', 'Achats_v1.2.pdf', 'Achats 2026.docx', 'ISO V8 achats.docx'].map(M.versionDeFiche), ['V3', 'V1.2', 'V1', 'V1']);

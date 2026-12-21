@@ -13,22 +13,30 @@ export function ecransProcessus(o) {
     const f = doc(p.ficheId), rates = p.indicateurs.filter(i => M.etatIndicateur(i) === 'rate').length, m = M.manquesProcessus(E(), p);
     return `<a class="tuile" href="#processus-${p.id}"><b>${esc(p.nom)}</b><span class="petit">${p.pilote ? 'Pilote : ' + esc(p.pilote) : 'Pilote à définir'}</span><span class="marques">${f ? `<span class="petit">Fiche ${esc(M.versionCourante(f)?.num || '')}</span> ${etatDoc(f)}` : etiq('', 'Sans fiche')}${rates ? etiq('bientot', pl(rates, 'cible non atteinte', 'cibles non atteintes')) : ''}</span>${m.length ? `<span class="petit doux">Renseigné à ${10 - m.length} sur 10</span>` : ''}</a>`;
   }
-  function page() {
-    const l = E().processus, tous = l.flatMap(p => p.indicateurs), rates = tous.filter(i => M.etatIndicateur(i) === 'rate').length;
-    const bouton = '<button class="b" data-act="proc-form">Ajouter un processus</button><button class="b p" data-act="proc-import">Importer mes fiches</button>';
-    if (!l.length) return `<div class="tete"><div><h1>Processus</h1><p class="doux">Ta cartographie se construit à partir de tes fiches.</p></div></div>
-      <ol class="etapes carte"><li><b>Importe tes fiches processus</b><span>Tu peux en choisir plusieurs à la fois, en Word ou en PDF. Chacune crée un processus et entre dans le registre avec sa version.</span></li><li><b>Complète chaque processus</b><span>Pilote, entrées, activités, sorties, risques. Claude peut lire ta fiche et te proposer le contenu.</span></li><li><b>Suis tes indicateurs</b><span>Une cible, un relevé de temps en temps, et tu vois ce qui ne tient pas l’objectif.</span></li></ol><div class="filtres"><button class="b p" data-act="proc-import">Importer mes fiches</button><button class="b" data-act="proc-form">Ajouter un processus sans fiche</button></div>`;
-    const bande = (k, t, s) => { const x = l.filter(p => p.famille === k); return x.length || k ? `<section class="bande ${k || 'aclasser'}"><div><h2>${t}</h2><p class="petit">${s}</p></div><div class="tuiles">${x.map(tuile).join('') || '<p class="petit doux">Aucun processus pour le moment.</p>'}</div></section>` : ''; };
-    return `<div class="tete"><div><h1>Processus</h1><p class="doux">${pl(l.length, 'processus', 'processus')}, ${pl(tous.length, 'indicateur')}</p></div>${bouton}</div>
+  let courante = null; // dernière cartographie consultée : « Processus » y revient
+  const ARANGER = 'aranger';
+  function page(voulue) {
+    const cartos = E().cartographies, libres = M.processusDe(E(), null);
+    if (voulue) courante = voulue;
+    if (!cartos.length && !libres.length) return `<div class="tete"><div><h1>Processus</h1><p class="doux">Une cartographie par activité : un laboratoire, une centrale à béton…</p></div></div>
+      <ol class="etapes carte"><li><b>Crée une cartographie par activité</b><span>Chacune a ses propres processus de management, de réalisation et de support.</span></li><li><b>Importe ses fiches processus</b><span>Tu peux en choisir plusieurs à la fois, en Word ou en PDF. Chacune crée un processus et entre dans le registre avec sa version.</span></li><li><b>Complète et suis tes processus</b><span>Pilote, entrées, activités, sorties, risques, indicateurs. Claude peut lire ta fiche et te proposer le contenu.</span></li></ol><div class="filtres"><button class="b p" data-act="carto-form">Créer une cartographie</button></div>`;
+    const c = courante === ARANGER && libres.length ? null : cartos.find(x => x.id === courante) || cartos[0] || null, l = c ? M.processusDe(E(), c.id) : libres;
+    courante = c ? c.id : ARANGER;
+    const onglet = (id, nom, n) => `<a href="#carto-${id}"${id === courante ? ' aria-current="true"' : ''}>${esc(nom)} <span class="petit">${n}</span></a>`;
+    const tous = l.flatMap(p => p.indicateurs), rates = tous.filter(i => M.etatIndicateur(i) === 'rate').length;
+    const bande = (k, t, s) => { const x = l.filter(p => p.famille === k); return x.length || k ? `<section class="bande ${k || 'aclasser'}"><div><h2>${t}</h2><p class="petit">${s}</p></div><div class="tuiles">${x.map(tuile).join('')}${c && k ? `<button class="tuile plus" data-act="proc-form" data-fam="${k}" aria-label="Ajouter un processus : ${t}">+ Ajouter</button>` : ''}</div></section>` : ''; };
+    return `<div class="tete"><div><h1>Processus</h1><p class="doux">Une cartographie par activité</p></div></div>
+      <nav class="onglets" aria-label="Cartographies">${cartos.map(x => onglet(x.id, x.nom, M.processusDe(E(), x.id).length)).join('')}${libres.length ? onglet(ARANGER, 'À ranger', libres.length) : ''}<button data-act="carto-form">+ Nouvelle cartographie</button></nav>
+      <div class="tete"><div><h2>${c ? esc(c.nom) : 'À ranger'}</h2><p class="doux">${c ? `${pl(l.length, 'processus', 'processus')}, ${pl(tous.length, 'indicateur')}` : 'Ouvre chaque processus, puis « Modifier » pour choisir sa cartographie.'}</p></div>${c ? `<button class="b" data-act="carto-form" data-id="${c.id}">Renommer ou supprimer</button><button class="b p" data-act="proc-import">Importer des fiches</button>` : ''}</div>
       ${rates ? `<p class="alerte o">${pl(rates, "indicateur n'atteint pas sa cible", "indicateurs n'atteignent pas leur cible")}.</p>` : ''}
       ${bande('', 'À classer', 'Modifie ces processus pour choisir leur famille.')}
-      <div class="carto">${bande('pilotage', 'Pilotage', 'Fixer le cap et améliorer')}<div class="flux"><p>Besoins des clients</p>${bande('realisation', 'Réalisation', 'Répondre au besoin du client')}<p>Clients satisfaits</p></div>${bande('support', 'Support', 'Fournir les moyens')}</div>`;
+      <div class="carto">${bande('pilotage', 'Management', 'Fixer le cap et améliorer')}<div class="flux"><p>Besoins des clients</p>${bande('realisation', 'Réalisation', 'Répondre au besoin du client')}<p>Clients satisfaits</p></div>${bande('support', 'Support', 'Fournir les moyens')}</div>`;
   }
   function pageUn(p) {
     const f = doc(p.ficheId), v = f && M.versionCourante(f), m = M.manquesProcessus(E(), p), docs = p.docs.map(doc).filter(Boolean);
     const fichier = v?.fichier && /\.(pdf|docx|txt)$/i.test(v.fichier.nom);
     const col = (t, k, vide) => `<section><h3>${t}</h3>${p[k].length ? `<ul>${p[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="petit doux">${vide}</p>`}</section>`;
-    return `<p class="petit"><a href="#processus">Tous les processus</a></p><div class="tete"><div><h1>${esc(p.nom)}</h1><p class="doux">${esc(M.FAMILLES[p.famille] || 'Famille à choisir')}, ${p.pilote ? 'pilote : ' + esc(p.pilote) : 'pilote à définir'}</p></div>${fichier && o.sample() ? `<button class="b" data-act="proc-lire" data-id="${p.id}">Remplir avec Claude</button>` : ''}<button class="b p" data-act="proc-form" data-id="${p.id}">Modifier</button></div>
+    return `<p class="petit"><a href="#carto-${M.cartoDe(E(), p)?.id || ARANGER}">${esc(M.cartoDe(E(), p)?.nom || 'À ranger')}</a></p><div class="tete"><div><h1>${esc(p.nom)}</h1><p class="doux">${esc(M.FAMILLES[p.famille] || 'Famille à choisir')}, ${p.pilote ? 'pilote : ' + esc(p.pilote) : 'pilote à définir'}</p></div>${fichier && o.sample() ? `<button class="b" data-act="proc-lire" data-id="${p.id}">Remplir avec Claude</button>` : ''}<button class="b p" data-act="proc-form" data-id="${p.id}">Modifier</button></div>
       ${m.length ? `<p class="alerte o">Reste à renseigner : ${m.join(', ')}.</p>` : ''}
       ${p.finalite ? `<p class="texte finalite">${esc(p.finalite)}</p>` : ''}
       <div class="carte trajet">${col('Entrées', 'entrees', 'Ce qui déclenche ou alimente le processus.')}${col('Activités', 'activites', 'Les grandes étapes.')}${col('Sorties', 'sorties', 'Ce que le processus produit.')}</div>
@@ -40,12 +48,20 @@ export function ecransProcessus(o) {
   /* Fenêtres */
   const optionsFiche = () => champ('echeance', 'À revoir avant le (facultatif)', '', 'type="date"', false) + (E().referentiels.some(M.chapitreProcessus) ? coche('relier', '1', 'Répond au § 4.4 (processus) : l’ajouter aussi aux audits en cours', true) : '');
   const familles = v => liste('famille', 'Famille', [['', 'À classer'], ...Object.entries(M.FAMILLES)], v);
-  function formProcessus(id, prop) {
-    const p = un(id) || { nom: '', famille: '', pilote: '', finalite: '', entrees: [], activites: [], sorties: [], ressources: [], risques: [], indicateurs: [] };
+  const choixCarto = v => liste('cartoId', 'Cartographie', [...(v ? [] : [['', 'À ranger']]), ...E().cartographies.map(c => [c.id, c.nom])], v || '');
+  const ouverte = () => E().cartographies.find(c => c.id === courante)?.id || E().cartographies[0]?.id || null;
+  function formCarto(id) {
+    const c = E().cartographies.find(x => x.id === id), n = c ? M.processusDe(E(), id).length : 0;
+    fenetre(c ? `Modifier « ${esc(c.nom)} »` : 'Nouvelle cartographie', champ('nom', 'Activité ou site', c?.nom || '', 'autofocus placeholder="Laboratoire"', false) + (n ? `<p class="petit doux">Si tu la supprimes, ${n > 1 ? `ses ${n} processus restent` : 'son processus reste'} dans l’onglet « À ranger ».</p>` : c ? '' : '<p class="petit doux">Elle aura ses propres processus de management, de réalisation et de support.</p>'),
+      c ? 'Enregistrer' : 'Créer', async v => { const r = await changer(e => M.enregistrerCartographie(e, { nom: v.nom, id })); location.hash = '#carto-' + r.id; avis(`Cartographie « ${r.nom} » ${c ? 'enregistrée' : 'créée'}.`, true); },
+      c ? `<button type="button" class="b danger g" data-act="carto-suppr" data-id="${id}">Supprimer</button>` : '');
+  }
+  function formProcessus(id, prop, fam = '') {
+    const p = un(id) || { cartoId: ouverte(), nom: '', famille: fam, pilote: '', finalite: '', entrees: [], activites: [], sorties: [], ressources: [], risques: [], indicateurs: [] };
     const val = k => Array.isArray(p[k]) ? (p[k].length ? p[k] : prop?.[k] || []).join('\n') : p[k] || prop?.[k] || '';
     const inds = (prop?.indicateurs || []).filter(i => !p.indicateurs.some(x => x.nom.toLowerCase() === i.nom.toLowerCase()));
     fenetre(id ? `Modifier ${esc(p.nom)}` : 'Ajouter un processus', (prop ? '<p class="alerte o">Proposition de Claude d’après ta fiche : relis-la avant d’enregistrer. Ce que tu avais déjà rempli n’a pas changé.</p>' : '')
-      + champ('nom', 'Nom du processus', p.nom, 'autofocus placeholder="Achats"', false) + familles(val('famille')) + champ('pilote', 'Pilote', val('pilote')) + zone('finalite', 'À quoi il sert', val('finalite'), 2)
+      + champ('nom', 'Nom du processus', p.nom, 'autofocus placeholder="Achats"', false) + choixCarto(M.cartoDe(E(), p)?.id) + familles(val('famille')) + champ('pilote', 'Pilote', val('pilote')) + zone('finalite', 'À quoi il sert', val('finalite'), 2)
       + '<p class="doux petit">Dans les cases suivantes, écris une idée par ligne.</p>' + zone('entrees', 'Entrées : ce qui déclenche ou alimente le processus', val('entrees'), 3) + zone('activites', 'Activités : les grandes étapes', val('activites'), 4) + zone('sorties', 'Sorties : ce qu’il produit', val('sorties'), 3) + zone('ressources', 'Ressources : personnes, équipements, logiciels, savoir-faire', val('ressources'), 3) + zone('risques', 'Risques et opportunités', val('risques'), 3)
       + (inds.length ? `<fieldset><legend>Indicateurs trouvés dans la fiche</legend>${inds.map((i, n) => coche('ind', n, `${esc(i.nom)}${i.cible !== null ? ` <span class="petit doux">${cible(i)}</span>` : ''}`, true)).join('')}</fieldset>` : ''),
       'Enregistrer', async (v, fd) => {
@@ -79,7 +95,7 @@ export function ecransProcessus(o) {
   }
   const version = (fichier, num) => ({ num, date: auj(), modif: num === 'V1' ? 'Création' : 'Version reprise à l’import', fichier });
   function formImport() {
-    fenetre('Importer mes fiches processus', `<label class="c">Fiches, en Word ou en PDF<input type="file" name="fiches" id="fiches" multiple></label><div id="apercu"><p class="doux petit">Choisis-en plusieurs d’un coup. Tu pourras corriger le nom et la famille avant d’enregistrer.</p></div>${optionsFiche()}`, 'Importer', async (v, fd) => {
+    fenetre('Importer des fiches processus', `${choixCarto(ouverte())}<label class="c">Fiches, en Word ou en PDF<input type="file" name="fiches" id="fiches" multiple></label><div id="apercu"><p class="doux petit">Choisis-en plusieurs d’un coup. Tu pourras corriger le nom et la famille avant d’enregistrer.</p></div>${optionsFiche()}`, 'Importer', async (v, fd) => {
       const x = fd.getAll('fiches').filter(f => f.name), noms = fd.getAll('pnom'), fam = fd.getAll('pfam'), ver = fd.getAll('pver');
       if (!x.length) throw new Error('Choisis au moins une fiche.');
       if (noms.some(n => !n.trim())) throw new Error('Donne un nom à chaque processus.');
@@ -87,7 +103,7 @@ export function ecransProcessus(o) {
       const l = noms.map((nom, i) => ({ nom, famille: fam[i], num: ver[i] }));
       M.importerFiches(structuredClone(E()), l.map(y => ({ ...y, version: version(null, y.num) })), v); // contrôle avant d'envoyer
       await envoyer(x, (e, f) => M.importerFiches(e, l.map((y, i) => ({ ...y, version: version(f[i], y.num) })), v));
-      location.hash = '#processus'; avis(`${pl(x.length, 'fiche importée', 'fiches importées')}.`, true);
+      location.hash = v.cartoId ? '#carto-' + v.cartoId : '#processus'; avis(`${pl(x.length, 'fiche importée', 'fiches importées')}.`, true);
     });
   }
   document.addEventListener('change', e => {
@@ -121,7 +137,8 @@ export function ecransProcessus(o) {
   return {
     page, pageUn,
     actes: {
-      'proc-form': b => formProcessus(b.id), 'proc-import': formImport, 'proc-fiche': b => formFiche(b.id), 'proc-docs': b => formDocs(b.id), 'proc-lire': b => lire(b.id),
+      'carto-form': b => formCarto(b.id), 'carto-suppr': b => o.supprimer(e => M.supprimerCartographie(e, b.id), 'Cartographie supprimée.'),
+      'proc-form': b => formProcessus(b.id, null, b.fam), 'proc-import': formImport, 'proc-fiche': b => formFiche(b.id), 'proc-docs': b => formDocs(b.id), 'proc-lire': b => lire(b.id),
       'proc-suppr': async b => { await o.supprimer(e => M.supprimerProcessus(e, b.id), 'Processus supprimé. Ses documents restent dans le registre.'); location.hash = '#processus'; },
       'ind-form': b => formIndicateur(b.id, b.ind), 'ind-releve': b => formReleve(b.id, b.ind),
       'ind-suppr': b => o.supprimer(e => M.supprimerIndicateur(e, b.id, b.ind), 'Indicateur supprimé.'),
