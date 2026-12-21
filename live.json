@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Au Out of WEC After Losing Garage 59 McLaren Seat",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/au-out-of-wec-after-losing-garage-59-seat/"
+  },
+  {
+   "date": "2026-12-21",
    "series": "IMSA",
    "title": "IMSA Set for First-Ever Rookie Test at Road Atlanta",
    "source": "Sportscar365",
@@ -94,13 +101,6 @@
   {
    "date": "2026-12-19",
    "series": "IMSA",
-   "title": "Baker Racing, Stallion Sets TCR  Driver Lineups",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/impc/baker-racing-stallion-motorsports-sets-driver-lineups/"
-  },
-  {
-   "date": "2026-12-19",
-   "series": "IMSA",
    "title": "WATCH/LISTEN: IMSA Endurance Hour With Gounon & Juncadella",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/19/watch-listen-imsa-endurance-hour-with-gounon-juncadella.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-listen-imsa-endurance-hour-with-gounon-juncadella"
@@ -151,6 +151,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "Baker Racing, Stallion Sets TCR  Driver Lineups",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/impc/baker-racing-stallion-motorsports-sets-driver-lineups/"
   },
   {
    "date": "2026-12-19",
@@ -576,16 +583,9 @@
    "title": "Baker, Stallion Join Forces for Two-Car TCR Effort in 2027",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/impc/baker-stallion-join-forces-for-two-car-tcr-effort-in-2027/"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "IMSA",
-   "title": "Doonan: IMSA Still “Closely Involved” in 2030 Regs Process",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/doonan-imsa-still-closely-involved-in-2030-regs-process/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-21T15:55+00:00"
+ "updated": "2026-12-21T16:55+00:00"
 }
