@@ -1,0 +1,41 @@
+# Audit Manager : conception
+
+## Intention
+Centraliser les audits d'un système de management intégré (SMI) : un document existe une seule
+fois et répond à plusieurs référentiels. Usage individuel, sur un ordinateur.
+
+## Approches
+1. **Page web installable, données sur le poste (retenue).** Ni compte ni serveur, hors connexion.
+   Contrepartie : un seul appareil, sauvegarde à exporter.
+2. Application avec serveur et connexion : multi-appareils, mais plus lourde, et des documents
+   d'entreprise partiraient en ligne.
+3. Classeur Excel : simple, mais pas de fichiers joints, d'archive figée ni de clôture automatique.
+
+## Comportement
+- **Tableau de bord** : documents en retard ou à réviser, actions en retard, avancement des audits.
+- **Documents** : registre unique. Référence, titre, type, responsable, statut, chapitres couverts
+  (plusieurs référentiels), date limite facultative, versions (numéro, date, auteur, modification,
+  fichier ou lien). Rouge si la date est dépassée, orange à 30 jours ou moins.
+- **Audit** : un onglet par audit ouvert. Type, date, auditeur, référentiels, documents attendus
+  (disponible, manquant, périmé), constats (non-conformité majeure ou mineure, point sensible,
+  document à créer).
+- **Validation d'un audit**, après confirmation :
+  1. l'audit est archivé, figé avec les versions des documents à cette date ;
+  2. chaque constat devient une action sur la page Plan d'action ;
+  3. l'audit suivant est créé (même type et mêmes référentiels, date proposée à un an, modifiable),
+     avec les documents attendus repris et les documents à créer ajoutés comme manquants.
+- **Plan d'action** : toutes les actions, tous audits confondus. Origine, type, cause, action,
+  responsable, échéance, statut (à faire, en cours, réalisée, efficacité vérifiée). Filtres.
+- **Référentiels** : ISO 9001, 14001, 45001 au départ, modifiables ; matrice de couverture.
+- **Archives** : audits validés, en lecture seule.
+- **Export Excel** (registre, matrice, plan d'action) ; sauvegarde et restauration complètes.
+
+## Contraintes et exclusions
+- Dépôt public : aucun document ni donnée réelle dedans. Rien n'est envoyé en ligne.
+- Seuls numéros et intitulés courts de chapitres, jamais le texte des normes (droits d'auteur).
+- Pas d'e-mail, de notification, de compte ni de synchronisation.
+- Une version archivée ne change plus et son fichier ne peut plus être supprimé.
+
+## Choix techniques
+Dossier `audit/`, comme `calories/` : HTML et JavaScript sans dépendance, IndexedDB pour données et
+fichiers, logique métier dans un module testé par `node --test`.
