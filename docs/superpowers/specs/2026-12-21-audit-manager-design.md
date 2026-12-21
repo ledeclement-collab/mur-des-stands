@@ -68,6 +68,9 @@ exports par le téléchargement de la plateforme. Accessible depuis tous ses app
   depuis une exigence, on peut aussi étendre le document choisi à d'autres.
 - **Audit depuis un référentiel présent** : premier choix de « Nouvel audit », et bouton sur la page Référentiels ;
   exigences et réponses reprises, documents du dernier audit sur ce référentiel ou, à défaut, ceux qui y répondent.
+- **Sous-points** : un chapitre peut porter `points`, `ecrit` (trace écrite exigée) et `sous` (5.1.1, 5.1.2…), dépliés
+  au clic. Ils informent ; la réponse reste au niveau du chapitre. Les résumés sont rédigés avec nos mots et vivent dans
+  les données privées, jamais dans ce dépôt public.
 - **Ergonomie** : l'audit se lit en trois volets (Exigences, Documents, Constats) avec leur avancement ; une exigence
   a une action principale, « Répondre », puis un seul choix (avec un document, sans document, non applicable) ;
   « Enregistrer et répondre à la suivante » enchaîne ; filtres par état ; le rouge est réservé aux retards et aux

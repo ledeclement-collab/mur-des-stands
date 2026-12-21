@@ -80,7 +80,7 @@ export async function demanderDocuments(sample, norme, registre, signal) {
 export async function demanderConseil(sample, code, c, titres) {
   const r = await sample.json([CONSIGNE,
     `Conseille la personne pour répondre à cette exigence de ${code}. ${CONSEIL} Si un document du registre convient déjà, reprends son titre exact.`,
-    `Exigence : ${JSON.stringify({ num: c.num, titre: c.titre, attendu: c.attendu || '' })}`,
+    `Exigence : ${JSON.stringify({ num: c.num, titre: c.titre, attendu: c.attendu || '', points: c.points, sousPoints: c.sous })}`,
     `Titres du registre : ${JSON.stringify(titres)}`,
     'Réponds uniquement en JSON : {"attendu":"ce que l\'auditeur doit constater, 35 mots au plus","document":"…","contenu":"…","sansDocument":"…"}'].join('\n\n'), { modelTier: 'default' });
   const conseil = lireConseil(r);

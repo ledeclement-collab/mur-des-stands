@@ -331,3 +331,14 @@ test('détacher un document d’une exigence sans le perdre', () => {
   M.repondreExigence(e, audit.id, r9.id, '4.4', { garder: [] });
   assert.ok(!audit.attendus.includes(b.id));
 });
+test('sous-points gardés quand on modifie ou duplique le référentiel', () => {
+  const { e, r9 } = base();
+  const c = r9.chapitres.find(x => x.num === '5.1');
+  c.sous = [{ num: '5.1.1', titre: 'A', points: ['x'] }];
+  M.enregistrerReferentiel(e, { id: r9.id, code: r9.code, nom: '', chapitres: M.lireChapitres(r9.chapitres.map(x => `${x.num} ${x.titre}`).join('\n')) });
+  assert.equal(r9.chapitres.find(x => x.num === '5.1').sous[0].num, '5.1.1');
+  assert.equal(M.dupliquerReferentiel(e, r9.id, 'Copie').chapitres.find(x => x.num === '5.1').sous.length, 1);
+  assert.ok(M.aDetail(r9.chapitres.find(x => x.num === '5.1')) && !M.aDetail(r9.chapitres.find(x => x.num === '4.1')));
+  const f = structuredClone(e); f.referentiels[0].chapitres[0].sous = 'faux';
+  assert.throws(() => M.verifierEtat(f));
+});

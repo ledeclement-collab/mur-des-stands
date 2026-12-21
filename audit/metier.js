@@ -130,6 +130,9 @@ export function lireChapitres(texte) {
   }
   return res;
 }
+// Précisions d'un chapitre : points attendus, trace écrite exigée, sous-points { num, titre, points, ecrit }
+const DETAILS = ['points', 'ecrit', 'sous'];
+export const aDetail = c => !!(c.points?.length || c.ecrit || c.sous?.length);
 export function enregistrerReferentiel(etat, { id, code, nom, chapitres }) {
   code = net(code); nom = net(nom);
   if (!code) throw new Error('Donne un nom au référentiel.');
@@ -138,7 +141,7 @@ export function enregistrerReferentiel(etat, { id, code, nom, chapitres }) {
   if (!id) { const r = { id: nouvelId(), code, nom, chapitres }; etat.referentiels.push(r); return r; }
   const ancien = trouver(etat.referentiels, id, 'Référentiel'), avant = new Map(ancien.chapitres.map(c => [c.num, c]));
   // La saisie en texte ne porte ni les réponses ni les conseils : on les reprend par numéro.
-  for (const c of chapitres) for (const k of ['reponse', 'conseil', 'na']) if (c[k] === undefined && avant.get(c.num)?.[k]) c[k] = avant.get(c.num)[k];
+  for (const c of chapitres) for (const k of ['reponse', 'conseil', 'na', ...DETAILS]) if (c[k] === undefined && avant.get(c.num)?.[k]) c[k] = avant.get(c.num)[k];
   const r = Object.assign(ancien, { code, nom, chapitres });
   const nums = new Set(chapitres.map(c => c.num));
   for (const d of etat.documents) if (d.couvre[id]) {
@@ -213,7 +216,7 @@ export function creerAuditNorme(etat, champs, norme, documents) {
   if (!ref) ref = enregistrerReferentiel(etat, { code: norme.code, nom: norme.nom, chapitres: norme.chapitres.map(c => ({ ...c })) });
   else for (const c of norme.chapitres) {
     const x = ref.chapitres.find(y => y.num === c.num);
-    if (!x) ref.chapitres.push({ ...c }); else for (const k of ['attendu', 'conseil']) if (!x[k] && c[k]) x[k] = c[k];
+    if (!x) ref.chapitres.push({ ...c }); else for (const k of ['attendu', 'conseil', ...DETAILS]) if (!x[k] && c[k]) x[k] = c[k];
   }
   ref.chapitres.sort((a, b) => compareNum(a.num, b.num));
   const nums = new Set(ref.chapitres.map(c => c.num)), ids = [];
@@ -409,7 +412,7 @@ export function fichiersUtiles(etat) {
 export function verifierEtat(o) {
   const L = Array.isArray, id = x => x && typeof x.id === 'string', texte = x => typeof x === 'string';
   const valide = o && o.format === 'audit-manager' && o.version === 1
-    && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre)))
+    && L(o.referentiels) && o.referentiels.every(r => id(r) && texte(r.code) && L(r.chapitres) && r.chapitres.every(c => texte(c.num) && texte(c.titre) && [c, ...(L(c.sous ?? []) ? c.sous ?? [] : [null])].every(s => s && L(s.points ?? []))))
     && L(o.documents) && o.documents.every(d => id(d) && texte(d.titre) && texte(d.ref) && L(d.versions) && d.versions.every(v => id(v) && texte(v.num)) && d.couvre && Object.values(d.couvre).every(L))
     && L(o.audits) && o.audits.every(a => id(a) && texte(a.nom) && texte(a.date) && L(a.refs) && L(a.attendus) && L(a.constats) && a.constats.every(id) && (a.statut === 'ouvert' || (a.statut === 'archive' && L(a.instantane?.documents) && L(a.instantane.referentiels) && a.instantane.chapitres)))
     && L(o.actions) && o.actions.every(a => id(a) && texte(a.description) && STATUTS_ACTION[a.statut]);
