@@ -279,8 +279,14 @@ tr.qout td{color:var(--mut)}
 .prlist{list-style:none;margin:0;padding:0}.prlist li{display:grid;grid-template-columns:2.2em 12px minmax(0,1fr) minmax(5em,9em) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .prrk{font:700 26px/1 "Barlow Condensed",sans-serif;text-align:center}.prmk{width:12px;height:36px;border-radius:3px;background:var(--c)}
 .prname{display:flex;flex-direction:column;gap:2px;min-width:0}.prname b{font:700 21px/1.1 "Barlow Condensed",sans-serif}.prname .note{font-size:13px}
+.prname .qtag{align-self:flex-start;margin-left:0}
 .prbar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}.prbar i{display:block;height:100%;border-radius:5px}
 .prrange{position:relative;height:14px;background:var(--panel);border-radius:7px}.prrange i{position:absolute;top:2px;bottom:2px;border-radius:5px;opacity:.55}.prrange b{position:absolute;top:-2px;width:3px;height:18px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.prrk small{display:block;font:600 10px/1.1 Barlow,sans-serif;color:var(--mut);margin-top:2px}.prlist li.eq .prrk{color:var(--mut)}
+[data-prp] h2{margin-top:24px}#prMode{max-width:100%;overflow-x:auto;scrollbar-width:none}#prMode button{flex:0 0 auto;white-space:nowrap}.nxl{list-style:none;margin:8px 0;padding:0}.nxl li{display:grid;grid-template-columns:1.6em 10px minmax(0,1fr) minmax(4em,10em) 6.6em;gap:0 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.nxl .prmk{width:10px;height:28px}.nxl b{font:700 18px/1.15 "Barlow Condensed",sans-serif}.nxl small{display:block;font:400 12px/1.3 Barlow,sans-serif;color:var(--mut)}.nxr{font:700 18px/1 "Barlow Condensed",sans-serif;text-align:center}.nxv{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.pfw{overflow-x:auto}.pft{width:100%;border-collapse:collapse;font-size:14px}.pft th,.pft td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}.pft th[scope=row]{text-align:left;text-transform:none;letter-spacing:0;color:var(--ink);font:700 16px/1.1 "Barlow Condensed",sans-serif}.pft thead th{font:700 14px/1.2 "Barlow Condensed",sans-serif;vertical-align:bottom;text-transform:none;letter-spacing:0}.pft small{display:block;font:400 12px/1.25 Barlow,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}.pft small.in{display:inline}.pft .prmk{display:inline-block;width:6px;height:16px;margin-right:5px;vertical-align:-3px}
+.pft .prmk{flex:none}.pfs{display:inline-flex;gap:2px}.pfs i{width:7px;height:12px;border-radius:2px;background:var(--line)}.pfs i.on{background:var(--grn)}.unsure .pfs i.on{background:var(--mut)}
+@media(max-width:600px){.nxl li{grid-template-columns:1.3em 8px minmax(0,1fr) 3.4em 6em;gap:0 7px}.pfs i{width:5px}.pft th,.pft td{padding:8px 2px}.pft thead th{font-size:13px}.pft small{font-size:11px}}
 .prlist.fc li{grid-template-columns:2.2em 12px minmax(0,1fr) minmax(5em,10em)}.prwhy{grid-column:3/-1;font-size:14px}.prwhy summary{min-height:30px;font-size:14px;color:var(--red)}.prwhy ul{margin:4px 0;padding-left:18px}
 @media(max-width:600px){.prlist li{grid-template-columns:1.8em 10px minmax(0,1fr) 5.5em}.prsp{grid-column:3/-1}.prlist.fc li{grid-template-columns:1.8em 10px minmax(0,1fr) 6em}}
 .srlist{list-style:none;margin:0 0 12px;padding:0;background:var(--panel);border-radius:10px;padding:2px 10px}.srlist li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}.srcase{display:block;margin-top:3px;font-size:13px;font-style:italic}
@@ -388,7 +394,7 @@ h2{letter-spacing:-.005em}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 21/12/2026 21h27</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 22/12/2026 00h10</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -505,13 +511,21 @@ h2{letter-spacing:-.005em}
 <section class="view" id="v-forces">
   <div class="bar"><div><h1>Power ranking constructeurs</h1><p class="note" style="margin:6px 0 0">Quelle marque est vraiment la plus rapide, course après course ? Pas forcément la première au championnat.</p></div></div>
   <div class="sertabs" role="tablist" aria-label="Championnat" id="prSer"><button role="tab" data-prser="wec" aria-selected="true">WEC Hypercar</button><button role="tab" data-prser="imsa" aria-selected="false">IMSA GTP</button></div>
+  <div class="lt" id="prTabs" role="tablist" aria-label="Partie du power ranking"><button role="tab" data-prt="rang">Classement</button><button role="tab" data-prt="prev">Prévision</button><button role="tab" data-prt="prof">Profils</button><button role="tab" data-prt="pil">Pilotes</button></div>
+  <div data-prp="rang">
   <div class="qchips" id="prYears" role="group" aria-label="Saison"></div>
   <div class="tools" style="margin-top:8px"><h2 style="margin:0">Classement des forces</h2><div class="seg" role="group" aria-label="Mesure" id="prMode"></div></div>
   <p class="note" id="prModeNote" style="margin:4px 0 10px"></p>
   <div id="prNow"></div>
-  <details class="qhelp"><summary>Comment c'est calculé</summary><p>Pour chaque course, on mesure l'écart en % de chaque marque avec la plus rapide, sur trois mesures : le rythme de course (IMSA seulement : moyenne des tours rapides sur toute la course, sous drapeau vert), le meilleur tour en qualifs et le meilleur tour en course. Le rythme compte double. Un écart de plus de 2 % (pluie, incident) est plafonné, pour qu'une course ratée ne fausse pas tout. Le classement fait la moyenne de toutes les courses, en donnant plus de poids aux plus récentes : chaque course plus ancienne compte 20 % de moins. Il suit donc la forme du moment. La petite courbe montre l'indice course par course : en haut, la marque la plus rapide ce jour-là.</p><p class="note">Limites : un meilleur tour ne dit pas tout sur le rythme d'un relais, et la BoP change à chaque course. C'est une mesure de vitesse pure, pas un pronostic de résultats.</p></details>
+  <details class="qhelp"><summary>Comment c'est calculé</summary><p>Pour chaque course, on mesure l'écart en % de chaque marque avec la plus rapide. Le rythme de course compte triple, les qualifs une fois. Quand les tours complets d'une course ne sont pas disponibles, on prend les qualifs et le meilleur tour. Chaque marque est représentée par sa voiture la plus rapide.</p><p>Un écart de plus de 2 % (incident, pluie) est plafonné. Les courses récentes comptent plus : chaque course perd 20 % de son poids à la suivante.</p><p>Vérifié sur 61 courses de 2023 à 2026 : le rythme annonce mieux la hiérarchie de la course suivante que le meilleur tour (erreur moyenne de 0,25 % contre 0,30 %). La BoP change à chaque course : le classement dit qui est rapide avec sa BoP du moment, pas qui a la meilleure voiture dans l'absolu.</p></details>
+  </div>
+  <div data-prp="prev" hidden>
+  <div id="prNext"></div>
   <h2 style="margin-top:26px" id="prFcT">Prévisionnel 2027</h2>
   <div id="prFc"></div>
+  </div>
+  <div data-prp="prof" hidden id="prProf"></div>
+  <div data-prp="pil" hidden id="prPil"></div>
 </section>
 
 <section class="view" id="v-saison">
@@ -2233,7 +2247,7 @@ async function openPreRace(ser,season,rnd){
   let h='<div class="cdHead"><h2 id="cdTitle" style="margin:0;font-size:24px">'+esc(cal.name)+' · '+(imsa?'IMSA GTP':'WEC Hypercar')+'</h2><button id="cdClose" aria-label="Fermer">Fermer</button></div>';
   h+='<p class="note" style="margin:0 0 10px">Avant-course · '+esc(cal.date||'')+(dd!=null&&dd>=0?' · <b>'+(dd===0?'aujourd\'hui':'J−'+dd)+'</b>':'')+'</p>';
   show(h+'<p class="note">Chargement de l\'historique du circuit…</p>');
-  const H=(await loadHisto()||{})[tk]||null,past=H?H[ser]||[]:[];
+  await loadProf();const H=(await loadHisto()||{})[tk]||null,past=H?H[ser]||[]:[];
   // météo prévue (Open-Meteo, jusqu'à 16 jours avant)
   let wxh='<p class="note">Prévisions météo disponibles 16 jours avant la course.</p>';
   if(H&&iso&&dd!=null&&dd>=0&&dd<=15){try{const d=await meteo(H.lat,H.lon,'daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Cweather_code&start_date='+iso+'&end_date='+iso);const D=d&&d.daily;
@@ -2478,20 +2492,28 @@ function rpBox(){
 }
 
 // ================= Power ranking constructeurs =================
-// Indice de vitesse d'une marque sur une course : moyenne de son écart (en %) au meilleur tour en qualifs et au meilleur tour en course.
+// Indice de vitesse d'une marque sur une course : son écart (en %) à la plus rapide, en rythme de course (compte triple) et en qualifs.
+// Sans tours détaillés pour une course, on se rabat sur les qualifs et le meilleur tour en course.
+// profils.json (robot, toutes les heures) : par course et par marque, p = rythme, c = rythme sans la part du pilote, l = meilleur tour, d = usure, s = autonomie, ok/n = voitures sans gros problème.
+let PROF=null,profP=null;
+function loadProf(){if(PROF)return Promise.resolve(PROF);if(profP)return profP;
+  profP=(async()=>{try{const u='profils.json';PROF=canDesk()?JSON.parse(await fetchText('https://ledeclement-collab.github.io/mur-des-stands/'+u,UA_APP)):await fetch((STANDALONE?'':'https://ledeclement-collab.github.io/mur-des-stands/')+u,{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){PROF=null}profP=null;return PROF})();return profP}
+const profRaces=(ser,y)=>((PROF&&PROF.races)||[]).filter(r=>r.ser===ser&&(y==null||String(r.y)===String(y)));
+const avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 // Classement : moyenne pondérée, les courses récentes comptant plus (×0,8 par course d'ancienneté).
 function powerRank(ser,season,mode){
   mode=mode||'all';
   const R=paceTable(ser,season,'race'),Q=paceTable(ser,season,'qualif'),P=paceTable(ser,season,'pace');
-  const rnds=[...new Set([...R.cols,...Q.cols].map(c=>c.rnd))].sort((a,b)=>a-b);
-  const names={};[...R.cols,...Q.cols].forEach(c=>names[c.rnd]=c.name);
-  const makes=[...new Set([...R.makes,...Q.makes].map(m=>m.m))];
+  const PF=Object.fromEntries(profRaces(ser,season).map(r=>[r.rnd,r.m]));const pcal=qCal(ser,season);
+  const rnds=[...new Set([...[...R.cols,...Q.cols].map(c=>c.rnd),...Object.keys(PF).map(Number)])].sort((a,b)=>a-b);
+  const names={};rnds.forEach(r=>names[r]=(pcal[r-1]||{}).name||'');[...R.cols,...Q.cols].forEach(c=>names[c.rnd]=c.name);
+  const makes=[...new Set([...[...R.makes,...Q.makes].map(m=>m.m),...Object.values(PF).flatMap(m=>Object.keys(m))])];
   const CAP=2; // au-delà de 2 % d'écart, c'est un incident ou la pluie : on plafonne pour ne pas fausser la moyenne
   const cap=x=>x==null?null:Math.min(CAP,x);
-  const v=(m,r)=>{const q=cap(Q.cell[m+'|'+r]),l=cap(R.cell[m+'|'+r]),p=cap(P.cell[m+'|'+r]);
+  const v=(m,r)=>{const q=cap(Q.cell[m+'|'+r]),l=cap(R.cell[m+'|'+r]),pf=(PF[r]||{})[m]||{},p=cap(PF[r]?pf.p:P.cell[m+'|'+r]);if(mode==='car')return cap(pf.c);
     if(mode==='qualif')return q;if(mode==='lap')return l;if(mode==='pace')return p;
-    // combiné : le rythme de course compte double quand il est connu (IMSA), sinon qualifs et meilleur tour à parts égales
-    const parts=[[p,2],[q,1],[l,1]].filter(x=>x[0]!=null);if(!parts.length)return null;return parts.reduce((a,x)=>a+x[0]*x[1],0)/parts.reduce((a,x)=>a+x[1],0)};
+    // combiné : le rythme de course compte triple quand il est connu ; sinon qualifs et meilleur tour à parts égales
+    const parts=(p!=null?[[p,3],[q,1]]:[[q,1],[l,1]]).filter(x=>x[0]!=null);if(!parts.length)return null;return parts.reduce((a,x)=>a+x[0]*x[1],0)/parts.reduce((a,x)=>a+x[1],0)};
   const stat=(m,upto)=>{let s=0,w=0,w2=0;const rs=rnds.filter(r=>r<=upto),xs=[];rs.forEach((r,i)=>{const x=v(m,r);if(x==null)return;const k=Math.pow(.8,rs.length-1-i);s+=k*x;w+=k;w2+=k*k;xs.push([x,k])});
     if(!w)return null;const mu=s/w;const vr=xs.reduce((a,[x,k])=>a+k*(x-mu)**2,0)/w;const neff=w*w/w2;return {mu,se:Math.sqrt(vr/Math.max(1,neff))}};
   const last=rnds[rnds.length-1],prev=rnds[rnds.length-2];
@@ -2501,8 +2523,11 @@ function powerRank(ser,season,mode){
   if(rows.length){const mn=Math.min(...rows.map(r=>r.idx));rows.forEach(r=>r.idx-=mn);const pr=rows.filter(r=>r.prevIdx!=null);if(pr.length){const mp=Math.min(...pr.map(r=>r.prevIdx));pr.forEach(r=>r.prevIdx-=mp)}}
   rows.sort((a,b)=>a.idx-b.idx);
   const prevOrder=prev!=null?[...rows].filter(r=>r.prevIdx!=null).sort((a,b)=>a.prevIdx-b.prevIdx).map(r=>r.m):[];
+  // ex æquo : sur 2023-2026, quand l'écart entre deux marques vaut moins de 2,5 fois son incertitude, l'ordre ne se confirme à la course suivante que 6 fois sur 10
+  const tied=(a,b)=>{const d=a.series.map((x,i)=>x==null||b.series[i]==null?null:x-b.series[i]).filter(x=>x!=null);if(d.length<3)return true;const mu=avgOf(d),sd=Math.sqrt(d.reduce((s,x)=>s+(x-mu)**2,0)/(d.length-1));return Math.abs(mu)/Math.max(.05,sd/Math.sqrt(d.length))<2.5};
+  let head=null;rows.forEach((r,i)=>{if(!head||!tied(r,head)){head=r;r.grp=i+1}else r.grp=head.grp});rows.forEach(r=>r.eq=rows.filter(x=>x.grp===r.grp).length>1);
   rows.forEach((r,i)=>{r.rank=i+1;const p=prevOrder.indexOf(r.m);r.move=p>=0?p+1-r.rank:null});
-  return {rows,rnds,names,hasPace:P.cols.length>0};
+  return {rows,rnds,names,nPace:rnds.filter(r=>PF[r]||P.cols.some(c=>c.rnd===r)).length};
 }
 // Prévisionnel 2027 : niveau 2026 (forme de fin de saison et moyenne), corrigé par ce qu'on sait de l'intersaison.
 const FORE27={
@@ -2527,15 +2552,72 @@ function forecast(ser){
   const out=lineup.map(m=>{const it=F.items[m]||{adj:0,unc:.4,why:''};const nc=base[m]==null;let x=nc?F.newcomer:base[m];let why=[nc?'Nouvelle venue : on part d\'un retard type de première saison (+'+F.newcomer.toFixed(2).replace('.',',')+' %, comme Genesis en 2026).':'Niveau 2026 : +'+base[m].toFixed(2).replace('.',',')+' %.'];
     if(F.test&&F.test.gap[m]!=null){x=x*(1-F.test.w)+F.test.gap[m]*F.test.w;why.push('Essai de Daytona : +'+F.test.gap[m].toFixed(2).replace('.',',')+' % (compte pour '+Math.round(F.test.w*100)+' %, car on n\'y montre pas tout).')}
     x+=it.adj||0;if(it.why)why.push(it.why);return {m,x,unc:it.unc,why,src:it.src,nc}});
-  // la BoP rapproche les voitures : l'écart prévu est resserré
-  const mn=Math.min(...out.map(o=>o.x));out.forEach(o=>o.x=(o.x-mn)*.8);
+  // la BoP rapproche les voitures : l'écart prévu est resserré de 40 % (valeur qui se trompe le moins d'une saison à l'autre, 2023-2026)
+  const mn=Math.min(...out.map(o=>o.x));out.forEach(o=>o.x=(o.x-mn)*.6);
   return out.sort((a,b)=>a.x-b.x);
 }
 // Après quelques courses 2027, la prévision cède la place aux chronos : la prévision vaut deux courses.
 function blended(ser,season){const P=powerRank(ser,season);const F=forecast(ser);const k=2;
   return F.map(f=>{const r=P.rows.find(x=>x.m===f.m);const n=r?r.n:0;const x=r?(f.x*k+r.mean*n)/(k+n):f.x;return {...f,x,n,unc:f.unc*k/(k+n)}}).sort((a,b)=>a.x-b.x)}
+// Profil d'une marque : cinq qualités. Le rythme et le tour rapide sont des mesures solides ; l'usure et l'autonomie changent trop d'une course à l'autre.
+const TK_TYPE={lemans:'r',ctmp:'r',monza:'r',daytona:'r',roadamerica:'r',glen:'r',atlanta:'r',spa:'r',sebring:'m',qatar:'m',imola:'m',indy:'m',interlagos:'m',portimao:'m',silverstone:'m',barcelona:'m',fuji:'l',bahrain:'l',cota:'l',laguna:'l',longbeach:'l',detroit:'l'};
+const TYPES=[['r','Rapide','Le Mans, Daytona, Spa, Watkins Glen'],['m','Moyen','Sebring, Imola, Qatar, São Paulo'],['l','Lent','Long Beach, Detroit, Fuji, Bahreïn']];
+const fr1=(x,d)=>{const t=Math.abs(x).toFixed(d);return (+t===0?'':x>0?'+':'−')+t.replace('.',',')};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function profTraits(ser,season){
+  const Y=profRaces(ser,season),Y2=[...profRaces(ser,season-1),...Y],Q=paceTable(ser,season,'qualif');
+  const makes=[...new Set(Y.flatMap(r=>Object.keys(r.m)))];const col=(L,m,k)=>L.map(r=>r.m[m]&&r.m[m][k]).filter(x=>x!=null);
+  const T=[
+    {t:'Un tour',v:m=>{const q=Q.cols.map(c=>Q.cell[m+'|'+c.rnd]).filter(x=>x!=null);return avgOf((q.length?q:col(Y,m,'l')).map(x=>Math.min(2,x)))},f:x=>pct(x),span:.6,sure:true},
+    {t:'Rythme',v:m=>avgOf(col(Y,m,'p').map(x=>Math.min(2,x))),f:x=>pct(x),span:.6,sure:true},
+    {t:'Fiabilité',v:m=>{const n=sum(col(Y,m,'n'));return n?-sum(col(Y,m,'ok'))/n:null},f:(x,m)=>sum(col(Y,m,'ok'))+' / '+sum(col(Y,m,'n')),span:.5,sure:true},
+    {t:'Usure',v:m=>{const a=col(Y2,m,'d');return a.length<3?null:avgOf(a)},f:x=>fr1(x,2)+'\u00a0%',span:.6,sure:false},
+    {t:'Autonomie',v:m=>{const a=col(Y2,m,'s');return a.length<3?null:-avgOf(a)},f:x=>fr1(-x,1)+'\u00a0%',span:8,sure:false}];
+  T.forEach(t=>{t.val={};makes.forEach(m=>t.val[m]=t.v(m));const v=Object.values(t.val).filter(x=>x!=null),lo=Math.min(...v),hi=Math.max(...v,lo+t.span);
+    t.score=m=>t.val[m]==null?null:Math.max(1,Math.min(5,Math.round(5-4*(t.val[m]-lo)/(hi-lo))))});
+  return {makes,T,n:Y.length};
+}
+function typeTable(ser,season){
+  const L=[...profRaces(ser,season-1),...profRaces(ser,season)],now=[...new Set(profRaces(ser,season).flatMap(r=>Object.keys(r.m)))];
+  return now.map(m=>({m,v:TYPES.map(([k])=>{const a=L.filter(r=>TK_TYPE[r.tk]===k&&r.m[m]&&r.m[m].p!=null).map(r=>Math.min(2,r.m[m].p));return {x:avgOf(a),n:a.length}})}));
+}
+// Prochaine course : prévision du moment (70 %) et rythme au même endroit la dernière fois (30 %), dosage choisi sur 36 courses 2024-2026.
+function nextOutlook(ser){
+  const cal=((INF.data&&INF.data.calendar)||{})[ser]||[],today=new Date().toISOString().slice(0,10),nx=cal.find(c=>c[1]>=today);if(!nx)return null;
+  const y=+nx[1].slice(0,4),F=blended(ser,y),tk=trackKeyOf(nx[0]);
+  const H=profRaces(ser).filter(r=>r.tk===tk&&r.y<y&&r.y>=y-2).sort((a,b)=>b.y-a.y)[0];
+  const here=m=>H&&H.m[m]&&H.m[m].p!=null?Math.min(2,H.m[m].p):null;
+  const cm=F.filter(f=>here(f.m)!=null),bF=avgOf(cm.map(f=>f.x))||0,bH=avgOf(cm.map(f=>here(f.m)))||0;
+  const L=F.map(f=>{const h=here(f.m);return {m:f.m,h,nc:f.nc,x:h==null?f.x-bF:.7*(f.x-bF)+.3*(h-bH)}}).sort((a,b)=>a.x-b.x);
+  const mn=L.length?L[0].x:0;L.forEach(l=>l.x-=mn);return {name:nx[0],iso:nx[1],L,H};
+}
+function renderProfils(){
+  const E=['#prNext','#prProf','#prPil'].map(x=>$(x));
+  if(!PROF){const t='<p class="note">'+(profP?'Chargement des profils des marques…':'Les profils ont besoin d\'une connexion internet.')+'</p>';E[0].innerHTML='';E[1].innerHTML=E[2].innerHTML=t;return}
+  const ys=profRaces(prSer).map(r=>+r.y);if(!ys.length){E.forEach(x=>x.innerHTML='');return}
+  const y=profRaces(prSer,prSeason).length?+prSeason:Math.max(...ys);
+  const order=powerRank(prSer,y,'all').rows.map(r=>r.m),pos=m=>{const i=order.indexOf(m);return i<0?99:i};let h='';
+  const name=m=>'<th scope="row">'+mkChip(m)+esc(m)+'</th>';
+  const N=nextOutlook(prSer);
+  if(N&&N.L.length){const mx=Math.max(.4,...N.L.map(l=>l.x));
+    h+='<h2>Prochaine course : '+esc(N.name)+'</h2><p class="note">Le '+fd(N.iso)+'. Vitesse attendue : la prévision du moment (70 %)'+(N.H?' et le rythme au même endroit en '+N.H.y+' (30 %).':'. Pas de course récente sur ce circuit dans nos données.')+'</p><ol class="nxl">'+N.L.map((l,i)=>'<li><span class="nxr">'+(i+1)+'</span>'+mkChip(l.m)+'<b>'+esc(l.m)+(l.nc?' <span class="qtag g">nouveau</span>':'')+'</b><span class="prbar"><i style="width:'+Math.max(4,100*(1-l.x/mx/1.15))+'%;background:'+colOf(l.m)+'"></i></span><span class="nxv">'+(l.x<.005?'référence':pct(l.x))+(N.H?'<small>'+(l.h==null?'pas là en '+N.H.y:N.H.y+' : '+(l.h<.0005?'1re':pct(l.h)))+'</small>':'')+'</span></li>').join('')+'</ol>'}
+  E[0].innerHTML=h;h='';
+  const P=profTraits(prSer,y);P.makes.sort((a,b)=>pos(a)-pos(b));
+  h+='<h2>Profil de chaque marque</h2><p class="note">Saison '+y+', '+P.n+' course'+(P.n>1?'s':'')+' avec les tours complets. Cinq barres = la meilleure du plateau dans cette qualité.</p><div class="pfw"><table class="pft"><thead><tr><th></th>'+P.T.map(t=>'<th scope="col"'+(t.sure?'':' class="unsure"')+'>'+t.t+(t.sure?'':'<small>peu sûr</small>')+'</th>').join('')+'</tr></thead><tbody>'+P.makes.map(m=>'<tr>'+name(m)+P.T.map(t=>{const s=t.score(m);return '<td'+(t.sure?'':' class="unsure"')+'>'+(s==null?'<span class="note">–</span>':'<span class="pfs" role="img" aria-label="'+s+' sur 5">'+[1,2,3,4,5].map(i=>'<i'+(i<=s?' class="on"':'')+'></i>').join('')+'</span><small>'+t.f(t.val[m],m)+'</small>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'
+    +'<details class="qhelp"><summary>Lire ce tableau</summary><p><b>Un tour</b> et <b>Rythme</b> : retard moyen sur la marque la plus rapide, en qualifs et en course. Ce sont les deux mesures solides : une marque rapide sur la moitié d\'une saison l\'est presque toujours sur l\'autre.</p><p><b>Fiabilité</b> : voitures arrivées sans gros ennui (au moins 97 % des tours de la première, moins de 10 minutes perdues en longs arrêts), accidents compris.</p><p><b>Usure</b> : ce que la voiture perd sur le plateau après 18 tours dans un relais ; en dessous de zéro, elle s\'use moins que les autres. <b>Autonomie</b> : durée de ses longs relais par rapport à la moyenne. Ces deux-là sont calculées sur deux saisons et restent <b>peu sûres</b> : sur 61 courses, elles changent d\'une course à l\'autre sans suivre la marque.</p></details>';
+  const TT=typeTable(prSer,y).sort((a,b)=>pos(a.m)-pos(b.m));
+  h+='<h2>Selon le circuit</h2><p class="note">Retard moyen en rythme de course, saisons '+(y-1)+' et '+y+'. Entre parenthèses : le nombre de courses. Rapide : '+TYPES[0][2]+'. Moyen : '+TYPES[1][2]+'. Lent : '+TYPES[2][2]+'.</p><div class="pfw"><table class="pft"><thead><tr><th></th>'+TYPES.map(t=>'<th scope="col">'+t[1]+'</th>').join('')+'</tr></thead><tbody>'+TT.map(r=>'<tr>'+name(r.m)+r.v.map(c=>c.x==null?'<td><span class="note">–</span></td>':'<td style="'+heat(c.x)+'"><b>'+pct(c.x)+'</b> <small class="in">('+c.n+')</small></td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">À lire comme un constat : sur 2023-2026, le type de circuit n\'a pas aidé à prévoir la course suivante, la BoP étant refaite à chaque fois. Le même circuit un an plus tôt aide un peu : c\'est lui qui sert pour la prochaine course.</p>';
+  E[1].innerHTML=h;h='';
+  const D=(PROF.drv||[]).filter(d=>d[5].includes(prSer)).slice(0,10);
+  if(D.length){const mx=Math.max(...D.map(d=>-d[1]));h+='<h2>La part du pilote</h2><p class="note">Ce que chaque pilote gagne au tour par rapport à un pilote moyen de la catégorie, à voiture égale. Calculé en comparant les équipiers entre eux, course après course, depuis 2023.</p><ol class="nxl">'+D.map((d,i)=>'<li><span class="nxr">'+(i+1)+'</span>'+mkChip(d[4])+'<b>'+esc(d[0])+'<small>'+d[3]+' courses</small></b><span class="prbar"><i style="width:'+Math.max(4,100*-d[1]/mx)+'%;background:'+colOf(d[4])+'"></i></span><span class="nxv">'+fr1(d[1],2)+'\u00a0%<small>± '+(2*d[2]).toFixed(2).replace('.',',')+'</small></span></li>').join('')+'</ol><p class="note">Estimation fragile : ces écarts sont souvent plus petits que leur marge (±), et ils ne prédisent qu\'une petite partie des différences entre équipiers. Un pilote dont les équipiers sont très rapides est désavantagé.</p>'}
+  E[2].innerHTML=h;
+}
+let prTab=store.get('mds-prtab','rang');
+function showPrTab(){document.querySelectorAll('#prTabs [data-prt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.prt===prTab)));document.querySelectorAll('#v-forces [data-prp]').forEach(d=>d.hidden=d.dataset.prp!==prTab)}
+$('#prTabs').addEventListener('click',e=>{const b=e.target.closest('[data-prt]');if(b){prTab=b.dataset.prt;store.set('mds-prtab',prTab);showPrTab()}});
+showPrTab();
 let prSer=store.get('mds-prser','wec'),prSeason=null,prMode=store.get('mds-prmode','all');
-const pct=x=>'+'+x.toFixed(2).replace('.',',')+' %';
+const pct=x=>'+'+x.toFixed(2).replace('.',',')+'\u00a0%';
 function spark(vals){const v=vals.map(x=>x==null?null:Math.min(2,x));const W=120,H=28;const n=v.length;if(n<2)return '';const X=i=>4+(W-8)*i/(n-1),Y=x=>3+(H-6)*x/2;let d='',on=false;v.forEach((x,i)=>{if(x==null){on=false;return}d+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1);on=true});
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><line x1="4" x2="'+(W-4)+'" y1="3" y2="3" stroke="var(--grn)" stroke-dasharray="2 3"/><path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'+v.map((x,i)=>x==null?'':'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x).toFixed(1)+'" r="'+(x<.0005?3:2)+'" fill="'+(x<.0005?'var(--grn)':'var(--ink)')+'"/>').join('')+'</svg>'}
 function champPos(ser,season,m){
@@ -2548,25 +2630,29 @@ function renderPR(){
   if(!prSeason||!ys.includes(String(prSeason)))prSeason=qSeasonsFor(prSer).includes(cur)?cur:'2026';
   $('#prYears').innerHTML=ys.map(y=>'<button data-pry="'+y+'" aria-pressed="'+(y===String(prSeason))+'">Saison '+y+'</button>').join('');
   const P=powerRank(prSer,prSeason,prMode);let h='';
-  const modes=[['all','Combiné'],['pace','Rythme de course'],['qualif','Qualifs'],['lap','Meilleur tour']].filter(x=>x[0]!=='pace'||prSer==='imsa');
+  const hasProf=profRaces(prSer,prSeason).length>0,modes=[['all','Combiné'],['pace','Rythme'],['car','Voiture seule'],['qualif','Qualifs'],['lap','Meilleur tour']].filter(x=>x[0]==='pace'?hasProf||prSer==='imsa':x[0]==='car'?hasProf:true);
+  if(!PROF&&!renderPR.asked){renderPR.asked=true;loadProf().then(()=>renderPR())}
+  if(!PROF&&profP&&!modes.some(x=>x[0]===prMode)){renderProfils();return}
   if(!modes.some(x=>x[0]===prMode)){prMode='all';return renderPR()}
   $('#prMode').innerHTML=modes.map(x=>'<button data-prm="'+x[0]+'" aria-pressed="'+(x[0]===prMode)+'">'+x[1]+'</button>').join('');
-  $('#prModeNote').textContent=prMode==='all'?(prSer==='imsa'?'Combiné : le rythme de course compte double, plus les qualifs et le meilleur tour en course.':'Combiné : qualifs et meilleur tour en course. Le WEC ne publie pas ses tours un par un, donc pas de rythme de course.'):prMode==='pace'?'Rythme de course : moyenne des 40 % de tours les plus rapides de la meilleure voiture de chaque marque, sous drapeau vert, hors tours de stand. La mesure la plus juste de la vitesse en course.':prMode==='qualif'?'Qualifs : meilleur tour de la marque sur l\'ensemble des séances de qualif. Vitesse pure : pneus neufs, peu d\'essence.':'Meilleur tour en course : un seul tour, souvent en fin de relais, réservoir presque vide.';
+  const part=P.nPace&&P.nPace<P.rnds.length?' Tours complets disponibles pour '+P.nPace+' course'+(P.nPace>1?'s':'')+' sur '+P.rnds.length+' cette saison'+(prMode==='all'?' ; pour les autres, qualifs et meilleur tour.':'.'):'';
+  $('#prModeNote').textContent=(prMode==='all'?'Combiné : le rythme de course compte triple, plus les qualifs.':prMode==='pace'?'Rythme de course : la moitié la plus rapide des tours, sous drapeau vert, hors stands. Chaque tour est comparé aux autres voitures dans les mêmes 10 minutes : nuit, pluie et piste qui évolue ne faussent plus l\'écart.':prMode==='car'?'Voiture seule : le rythme de course, une fois retirée la part estimée des pilotes. C\'est une estimation.':prMode==='qualif'?'Qualifs : meilleur tour de la marque sur l\'ensemble des séances de qualif. Vitesse pure : pneus neufs, peu d\'essence.':'Meilleur tour en course : un seul tour, souvent en fin de relais, réservoir presque vide. C\'est la mesure la moins fiable.')+(['all','pace','car'].includes(prMode)?part:'');
   if(!P.rows.length)h='<p class="note">Le classement apparaîtra après la première course de la saison '+prSeason+'. En attendant, regardez le prévisionnel ci-dessous.</p>';
   else{
     const mx=Math.max(.5,...P.rows.map(r=>r.idx));const lastName=P.names[P.rnds[P.rnds.length-1]]||'';
     h+='<p class="note" style="margin:0 0 8px">Après '+P.rnds.length+' course'+(P.rnds.length>1?'s':'')+(lastName?' (dernière : '+esc(lastName)+')':'')+'. Mis à jour automatiquement après chaque séance.</p><ol class="prlist">'+P.rows.map(r=>{const cp=champPos(prSer,prSeason,r.m);
-      return '<li><span class="prrk">'+r.rank+'</span>'+mkChip(r.m)+'<span class="prname"><b>'+esc(r.m)+'</b><span class="note">'+(r.idx<.0005?'référence':pct(r.idx)+' (≈ '+(r.idx).toFixed(2).replace('.',',')+' s au tour)'+(r.se>.005&&r.n>1?' ± '+r.se.toFixed(2).replace('.',','):''))+(r.move?' · <span class="'+(r.move>0?'up':'dn')+'">'+(r.move>0?'▲':'▼')+Math.abs(r.move)+'</span>':'')+'</span><span class="note">'+(r.best?r.best+' fois la plus rapide · ':'')+(cp?cp+(cp===1?'er':'e')+' au championnat':'')+(cp&&cp-r.rank<=-2?' · <span class="pb">fait mieux que sa vitesse</span>':cp&&cp-r.rank>=2?' · <span class="dn">moins bien que sa vitesse</span>':'')+'</span></span><span class="prbar"><i style="width:'+Math.max(2,100*(1-r.idx/mx/1.15))+'%;background:'+colOf(r.m)+'"></i></span><span class="prsp">'+spark(r.series)+'</span></li>'}).join('')+'</ol>';
+      return '<li'+(r.eq&&r.grp!==r.rank?' class="eq"':'')+'><span class="prrk">'+r.grp+(r.eq?'<small>ex æquo</small>':'')+'</span>'+mkChip(r.m)+'<span class="prname"><b>'+esc(r.m)+'</b><span class="note">'+(r.idx<.0005?'référence':pct(r.idx)+' (≈ '+(r.idx).toFixed(2).replace('.',',')+' s au tour)'+(r.se>.005&&r.n>1?' ± '+r.se.toFixed(2).replace('.',','):''))+(r.move?' · <span class="'+(r.move>0?'up':'dn')+'">'+(r.move>0?'▲':'▼')+Math.abs(r.move)+'</span>':'')+'</span><span class="note">'+(r.best?r.best+' fois la plus rapide · ':'')+(cp?cp+(cp===1?'er':'e')+' au championnat':'')+(cp&&cp-r.grp<=-2?' · <span class="pb">fait mieux que sa vitesse</span>':cp&&cp-(r.grp+P.rows.filter(x=>x.grp===r.grp).length-1)>=2?' · <span class="dn">moins bien que sa vitesse</span>':'')+'</span></span><span class="prbar"><i style="width:'+Math.max(2,100*(1-r.idx/mx/1.15))+'%;background:'+colOf(r.m)+'"></i></span><span class="prsp">'+spark(r.series)+'</span></li>'}).join('')+'</ol>';
     const fastest=P.rows[0],champ=P.rows.slice().sort((a,b)=>(champPos(prSer,prSeason,a.m)||99)-(champPos(prSer,prSeason,b.m)||99))[0];
-    if(fastest&&champ&&fastest.m!==champ.m&&champPos(prSer,prSeason,champ.m))h+='<div class="qstake">La plus rapide n\'est pas la première au championnat : <b>'+esc(fastest.m)+'</b> est devant au chrono, <b>'+esc(champ.m)+'</b> mène au classement des constructeurs. En endurance, les points se gagnent aussi avec la fiabilité, les arrêts et la stratégie.</div>';
+    if(fastest&&champ&&champ.grp!==1&&champPos(prSer,prSeason,champ.m))h+='<div class="qstake">La plus rapide n\'est pas la première au championnat : <b>'+P.rows.filter(r=>r.grp===1).map(r=>esc(r.m)).join(', ').replace(/, ([^,]*)$/,' et $1')+'</b> '+(fastest.eq?'sont':'est')+' devant au chrono, <b>'+esc(champ.m)+'</b> mène au classement des constructeurs. En endurance, les points se gagnent aussi avec la fiabilité, les arrêts et la stratégie.</div>';
   }
-  $('#prNow').innerHTML=h;
+  if(P.rows.some(r=>r.eq))h+='<p class="note">Ex æquo : écart trop petit ou trop irrégulier pour les départager. Dans ce cas, l\'ordre ne se confirme à la course suivante que 6 fois sur 10, contre 8 à 9 fois sur 10 quand l\'écart est net.</p>';
+  $('#prNow').innerHTML=h;renderProfils();
   // prévisionnel
   const B=String(prSeason)==='2026'?null:blended(prSer,prSeason);const F=B||forecast(prSer);const fmx=Math.max(.6,...F.map(f=>f.x+f.unc));
   $('#prFcT').textContent=B&&B.some(f=>f.n)?'Prévisionnel 2027, corrigé par les courses déjà disputées':'Prévisionnel 2027';
   $('#prFc').innerHTML='<ol class="prlist fc">'+F.map((f,i)=>{const lo=Math.max(0,f.x-f.unc),hi=f.x+f.unc;
-    return '<li><span class="prrk">'+(i+1)+'</span>'+mkChip(f.m)+'<span class="prname"><b>'+esc(f.m)+'</b>'+(f.nc?' <span class="qtag g">nouveau</span>':'')+'<span class="note">'+(f.x<.0005?'référence':'≈ '+pct(f.x))+' · entre '+pct(lo).replace('+0,00 %','0 %')+' et '+pct(hi)+'</span></span><span class="prrange"><i style="left:'+(100*lo/fmx)+'%;width:'+Math.max(2,100*(hi-lo)/fmx)+'%;background:'+colOf(f.m)+'"></i><b style="left:'+(100*f.x/fmx)+'%"></b></span><details class="prwhy"><summary>Pourquoi</summary><ul>'+f.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+(f.src?'<a href="'+esc(f.src)+'">source</a>':'')+'</details></li>'}).join('')+'</ol>'
-    +'<p class="note">Lecture : écart de vitesse prévu avec la marque la plus rapide, et la fourchette probable (barre). Point de départ : le niveau de chaque marque en 2026 (forme de fin de saison et moyenne). Ajouts : les nouveautés annoncées pendant l\'intersaison'+(FORE27[prSer].test?' et l\'essai officiel de Daytona':'')+'. L\'écart est resserré de 20 %, parce que la BoP rapproche les voitures. Ce n\'est pas un pronostic de résultats : la fiabilité, les arrêts et la chance comptent autant que la vitesse. Dès les premières courses, la prévision se mélange aux vrais chronos : elle compte pour deux courses, puis pèse de moins en moins.</p>';
+    return '<li><span class="prrk">'+(i+1)+'</span>'+mkChip(f.m)+'<span class="prname"><b>'+esc(f.m)+'</b>'+(f.nc?' <span class="qtag g">nouveau</span>':'')+'<span class="note">'+(f.x<.0005?'référence':'≈ '+pct(f.x))+' · entre '+pct(lo).replace('+0,00\u00a0%','0\u00a0%')+' et '+pct(hi)+'</span></span><span class="prrange"><i style="left:'+(100*lo/fmx)+'%;width:'+Math.max(2,100*(hi-lo)/fmx)+'%;background:'+colOf(f.m)+'"></i><b style="left:'+(100*f.x/fmx)+'%"></b></span><details class="prwhy"><summary>Pourquoi</summary><ul>'+f.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+(f.src?'<a href="'+esc(f.src)+'">source</a>':'')+'</details></li>'}).join('')+'</ol>'
+    +'<p class="note">Lecture : écart de vitesse prévu avec la marque la plus rapide, et la fourchette probable (barre). Point de départ : le niveau de chaque marque en 2026 (forme de fin de saison et moyenne). Ajouts : les nouveautés annoncées pendant l\'intersaison'+(FORE27[prSer].test?' et l\'essai officiel de Daytona':'')+'. L\'écart est resserré de 40 %, parce que la BoP rapproche les voitures : c\'est le réglage qui s\'est le moins trompé d\'une saison à l\'autre depuis 2023. Ce n\'est pas un pronostic de résultats : la fiabilité, les arrêts et la chance comptent autant que la vitesse. Dès les premières courses, la prévision se mélange aux vrais chronos : elle compte pour deux courses, puis pèse de moins en moins.</p>';
 }
 $('#prSer').addEventListener('click',e=>{const b=e.target.closest('[data-prser]');if(!b)return;prSer=b.dataset.prser;store.set('mds-prser',prSer);prSeason=null;renderPR()});
 $('#prYears').addEventListener('click',e=>{const b=e.target.closest('[data-pry]');if(b){prSeason=b.dataset.pry;renderPR()}});
