@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "series": "IMSA",
+   "title": "Watch the Season Recap of Mustang Challenge",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/videos/watch-the-season-recap-of-mustang-challenge/"
+  },
+  {
    "date": "2026-12-21",
    "series": "WEC",
    "title": "Au Out of WEC After Losing Garage 59 McLaren Seat",
@@ -20,13 +27,6 @@
    "title": "Fenestraz Sees ELMS Move as Stepping Stone to Hypercar",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/elms/fenestraz-sees-elms-move-as-stepping-stone-to-hypercar/"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Watch the Entire Season of Ferrari’s ‘The Red Line’ Series",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/watch-the-entire-season-of-ferraris-the-red-line-documentary/"
   },
   {
    "date": "2026-12-21",
@@ -72,6 +72,13 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/remplace-chez-garage-59-antares-au-ne-reviendra-pas-en-wec-en-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Watch the Entire Season of Ferrari’s ‘The Red Line’ Series",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-the-entire-season-of-ferraris-the-red-line-documentary/"
   },
   {
    "date": "2026-12-20",
@@ -576,16 +583,9 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/porsche-devoile-ses-32-pilotes-sous-contrat-pour-2027.html",
    "lang": "fr"
-  },
-  {
-   "date": "2026-12-14",
-   "series": "WEC",
-   "title": "IDEC Sport Recruits Lomko, Pradel, Quintarelli",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/idec-sport-recruits-lomko-pradel-quintarelli/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-21T22:48+00:00"
+ "updated": "2026-12-22T05:55+00:00"
 }
