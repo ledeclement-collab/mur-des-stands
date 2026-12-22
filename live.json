@@ -30,6 +30,14 @@
   },
   {
    "date": "2026-12-22",
+   "series": "IMSA",
+   "title": "Rétro 2026 – 25 janvier : Porsche, maître des 36 Heures de Floride",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-25-janvier-porsche-maitre-des-36-heures-de-floride.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-22",
    "series": "WEC · IMSA",
    "title": "DSC’s 2026 Prototype Of The Year…",
    "source": "DailySportscar",
@@ -43,41 +51,11 @@
    "url": "https://www.dailysportscar.com/2026/12/22/proton-elms-effort-worthwhile-for-ford-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=proton-elms-effort-worthwhile-for-ford-racing"
   },
   {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Rétro 2026 – 25 janvier : Porsche, maître des 36 Heures de Floride",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-25-janvier-porsche-maitre-des-36-heures-de-floride.html",
-   "lang": "fr"
-  },
-  {
    "date": "2026-12-21",
    "series": "WEC",
    "title": "Au Out of WEC After Losing Garage 59 McLaren Seat",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/au-out-of-wec-after-losing-garage-59-seat/"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "IMSA",
-   "title": "2026 Goodbyes… Paul Miller & DXDT Racing",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/2026-goodbyes-paul-miller-racing-dxdt-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-paul-miller-racing-dxdt-racing"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC · IMSA",
-   "title": "2026 DSC Awards: Prototype Team Of The Year",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/2026-dsc-awards-prototype-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-prototype-team-of-the-year"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Au Explains FIA WEC Exit",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
-   "important": true
   },
   {
    "date": "2026-12-21",
@@ -101,6 +79,28 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/remplace-chez-garage-59-antares-au-ne-reviendra-pas-en-wec-en-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "IMSA",
+   "title": "2026 Goodbyes… Paul Miller & DXDT Racing",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/2026-goodbyes-paul-miller-racing-dxdt-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-paul-miller-racing-dxdt-racing"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: Prototype Team Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/2026-dsc-awards-prototype-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-prototype-team-of-the-year"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Au Explains FIA WEC Exit",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
+   "important": true
   },
   {
    "date": "2026-12-21",
@@ -150,20 +150,6 @@
   },
   {
    "date": "2026-12-19",
-   "series": "IMSA",
-   "title": "WATCH/LISTEN: IMSA Endurance Hour With Gounon & Juncadella",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/19/watch-listen-imsa-endurance-hour-with-gounon-juncadella.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-listen-imsa-endurance-hour-with-gounon-juncadella"
-  },
-  {
-   "date": "2026-12-19",
-   "series": "IMSA",
-   "title": "Random Vandals Racing Announces 2027 Hiatus",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/19/random-vandals-racing-announces-2027-hiatus.html?utm_source=rss&utm_medium=rss&utm_campaign=random-vandals-racing-announces-2027-hiatus"
-  },
-  {
-   "date": "2026-12-19",
    "series": "WEC",
    "title": "Why Aston Martin believes BoP will remain essential in WEC's 2030 Hypercar rules",
    "source": "Motorsport.com",
@@ -186,6 +172,20 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/jenson-button-cru-nascar-24h-mans-erreur-2023/10883863/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "WATCH/LISTEN: IMSA Endurance Hour With Gounon & Juncadella",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/19/watch-listen-imsa-endurance-hour-with-gounon-juncadella.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-listen-imsa-endurance-hour-with-gounon-juncadella"
+  },
+  {
+   "date": "2026-12-19",
+   "series": "IMSA",
+   "title": "Random Vandals Racing Announces 2027 Hiatus",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/19/random-vandals-racing-announces-2027-hiatus.html?utm_source=rss&utm_medium=rss&utm_campaign=random-vandals-racing-announces-2027-hiatus"
   },
   {
    "date": "2026-12-19",
@@ -583,6 +583,8 @@
   }
  ],
  "fr": {},
- "errors": [],
- "updated": "2026-12-22T14:09+00:00"
+ "errors": [
+  "DailySportscar: HTTPError"
+ ],
+ "updated": "2026-12-22T14:57+00:00"
 }
