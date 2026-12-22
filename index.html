@@ -394,7 +394,7 @@ h2{letter-spacing:-.005em}
   <a href="#comprendre">Comprendre la stratégie</a>
   <a href="#championnats">Bilan 2026</a>
   <a href="#outil">Analyser à la main</a>
-<p class="note" style="margin:0;padding:10px 18px">Version du 22/12/2026 00h10</p>
+<p class="note" style="margin:0;padding:10px 18px">Version du 22/12/2026 09h26</p>
 </div>
 <dialog id="carDlg" aria-labelledby="cdTitle"><div class="cdIn" id="cdBody"></div></dialog>
 <main class="wrap">
@@ -2190,7 +2190,7 @@ function progHTML(ser,name,iso){
   if(!w||!(w.sessions||[]).length)return '<p class="note" style="margin:8px 0 0">'+(ser==='wec'?'Programme horaire de '+esc(name)+' : pas encore publié par le WEC. Il apparaîtra ici tout seul, en général un mois avant la course.':'Horaires IMSA : l\'IMSA ne publie pas de programme lisible automatiquement. Date estimée ; l\'heure exacte s\'affiche quand la séance commence dans le Direct.')+'</p>';
   const now=Date.now();let nextDone=false;
   return '<details class="qprog" open><summary>Programme du week-end · heure de Paris</summary><ul class="qsched">'+w.sessions.map(s=>{const st=Date.parse(s[1]),en=Date.parse(s[2]||s[1]);const past=en<now,on=st<=now&&now<=en;let cls=past?'past':on?'on':'';if(!past&&!on&&!nextDone){cls='next';nextDone=true}
-    const big=/qualif|hyperpole|race/i.test(s[0]);return '<li class="'+cls+'"><span class="d">'+esc(dParis(s[1]))+'</span><span class="h">'+esc(hParis(s[1]))+(s[2]?'–'+esc(hParis(s[2])):'')+'</span><span class="s">'+(big?'<b>'+esc(SESS_FR(s[0]))+'</b>':esc(SESS_FR(s[0])))+(on?' <span class="qtag r">en cours</span>':cls==='next'?' <span class="qtag">prochaine</span>':'')+'</span></li>'}).join('')+'</ul><p class="note" style="margin:4px 0 0">Source : <a href="'+esc(w.src||'https://www.fiawec.com')+'">programme officiel du WEC</a>.</p></details>';
+    const big=/qualif|hyperpole|race/i.test(s[0]);return '<li class="'+cls+'"><span class="d">'+esc(dParis(s[1]))+'</span><span class="h">'+esc(hParis(s[1]))+(s[2]?'–'+esc(hParis(s[2])):'')+'</span><span class="s">'+(big?'<b>'+esc(SESS_FR(s[0]))+'</b>':esc(SESS_FR(s[0])))+(on?' <span class="qtag r">en cours</span>':cls==='next'?' <span class="qtag">prochaine</span>':'')+'</span></li>'}).join('')+'</ul><p class="note" style="margin:4px 0 0">'+(w.sessions.some(s=>/qualif/i.test(s[0]))?'':'Essais et qualifs : horaires pas encore publiés, ils apparaîtront ici tout seuls. ')+'Source : <a href="'+esc(w.src||'https://www.fiawec.com')+'">programme officiel du WEC</a>.</p></details>';
 }
 // ================= Fiche course (point 4) =================
 const fmtGapR=g=>{g=String(g||'').trim();if(!g||g==='-')return '';const m=g.match(/(\d+)\s*lap/i);if(m)return '+'+m[1]+' tour'+(+m[1]>1?'s':'');const v=secs(g.replace(/^\+/,''));return v==null?g:'+'+(v>=60?fmtT(v).replace(/^0:/,''):v.toFixed(3).replace('.',','))+(v>=60?'':' s')};

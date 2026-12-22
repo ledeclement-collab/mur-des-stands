@@ -128,21 +128,32 @@ def wec_season(old_by_season):
     return season, out
 
 
-def ics_time(v):
-    m = re.match(r"(?:TZID=([^:]+):)?(\d{8}T\d{6})(Z?)", v)
-    if not m:
-        return ""
-    dt = datetime.datetime.strptime(m.group(2), "%Y%m%dT%H%M%S")
-    if m.group(3) == "Z":
-        dt = dt.replace(tzinfo=datetime.timezone.utc)
-    else:
-        from zoneinfo import ZoneInfo
-        dt = dt.replace(tzinfo=ZoneInfo(m.group(1) or "UTC"))
-    return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+def race_hours(slug):
+    """Durée officielle de la course, tirée de son nom."""
+    m = re.search(r"(\d+)-hours", slug)
+    return int(m.group(1)) if m else 10 if "1812km" in slug else 6
+
+
+def page_sessions(page, slug):
+    """Séances de la page d'une course : [nom, début, fin] en UTC. Les séances « TBC » sont ignorées tant que l'heure n'est pas publiée."""
+    z = lambda t: datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    out = []
+    for part in re.split(r'<div class="fw-bold lh-sm[^"]*">', page)[1:]:
+        label, _, rest = part.partition("</div>")
+        label = txt(label)
+        m = re.search(r'data-timestamp="(\d{9,11})"', rest)
+        if not label or not m or (re.search(r"LMGT3", label) and not re.search(r"HYPERCAR", label)):
+            continue
+        label = re.sub(r"\s*-\s*HYPERCAR", "", label, flags=re.I).strip()
+        t = int(m.group(1))
+        row = [label, z(t), z(t + race_hours(slug) * 3600) if re.match(r"race$", label, re.I) else ""]
+        if row not in out:
+            out.append(row)
+    return sorted(out, key=lambda x: x[1])
 
 
 def wec_schedule(old):
-    """Programme officiel de chaque week-end : fichier iCal publié par fiawec.com pour chaque course."""
+    """Programme officiel de chaque week-end, lu sur la page de la course (fiawec.com)."""
     years = {str(datetime.date.today().year), str(datetime.date.today().year + 1)}
     home = get("https://www.fiawec.com/en/").decode("utf8", "replace")
     slugs = []
@@ -153,33 +164,23 @@ def wec_schedule(old):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     for sl in slugs:
         o = old.get(sl)
-        # programme connu et week-end passé : inutile de relire
-        if o and o.get("sessions") and o["sessions"][-1][2] < now:
+        # week-end passé : inutile de relire
+        if o and o.get("sessions") and (o["sessions"][-1][2] or o["sessions"][-1][1]) < now:
             out[sl] = o
             continue
         try:
             page = get("https://www.fiawec.com/en/race/" + sl).decode("utf8", "replace")
-            cid = re.search(r"/en/race/calendar/(\d+)", page)
-            if not cid:
-                continue
-            ics = get("https://www.fiawec.com/en/race/calendar/" + cid.group(1)).decode("utf8", "replace")
-        except Exception:
+            sess = page_sessions(page, sl)
+        except Exception as e:
+            print("Programme", sl, ":", e, file=sys.stderr)
+            sess = []
+        if not sess:
+            # page illisible ou horaires retirés : on garde ce qu'on savait
+            if o:
+                out[sl] = o
             continue
-        name, sess = "", []
-        for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", ics, re.S):
-            f = dict(re.findall(r"^(SUMMARY|DTSTART[^:]*|DTEND[^:]*):?(.*)$", ev.replace("\r", ""), re.M))
-            summ = next((v for k, v in f.items() if k == "SUMMARY"), "")
-            st = next((k.split(";", 1)[1] + ":" + v if ";" in k else v for k, v in f.items() if k.startswith("DTSTART")), "")
-            en = next((k.split(";", 1)[1] + ":" + v if ";" in k else v for k, v in f.items() if k.startswith("DTEND")), "")
-            if " - " in summ:
-                name, label = summ.split(" - ", 1)
-            else:
-                label = summ
-            if re.search(r"LMGT3", label) and not re.search(r"HYPERCAR", label):
-                continue
-            label = re.sub(r"\s*-\s*HYPERCAR", "", label, flags=re.I).strip()
-            sess.append([label, ics_time(st), ics_time(en)])
-        sess = sorted([x for x in sess if x[1]], key=lambda x: x[1])
+        h1 = re.search(r"<title>(.*?)</title>", page, re.S)
+        name = re.sub(r"\s*(20\d\d)?\s*[:|].*$", "", txt(h1.group(1))) if h1 else ""
         out[sl] = {"name": name or sl, "sessions": sess, "src": "https://www.fiawec.com/en/race/" + sl}
         time.sleep(.4)
     return out
