@@ -10,9 +10,39 @@
   {
    "date": "2026-12-23",
    "series": "WEC · IMSA",
-   "title": "The RACER Mailbag, 23 December",
+   "title": "2026 DSC Awards: Surprise of the Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/23/2026-dsc-awards-surprise-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-surprise-of-the-year"
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "DFYNE Racing Team “Aiming To Win Wherever We Race” After Promising Debut",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/23/dfyne-racing-team-aiming-to-win-wherever-we-race-after-promising-debut.html?utm_source=rss&utm_medium=rss&utm_campaign=dfyne-racing-team-aiming-to-win-wherever-we-race-after-promising-debut"
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, December 23",
    "source": "RACER",
    "url": "https://racer.com/2026/12/22/the-racer-mailbag-23-december"
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "Toyota says move to single Hypercar platform won’t solve all WEC’s problems",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/toyota-says-move-to-single-hypercar-platform-wont-solve-all-wecs-problems/10884538/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "VIDÉO – L’Entretien AUTOhebdo avec Vincent Vosse",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/video-lentretien-autohebdo-avec-vincent-vosse.html",
+   "lang": "fr"
   },
   {
    "date": "2026-12-22",
@@ -41,13 +71,6 @@
    "title": "Aitken: Dual Season Program “Paid Off” for Cadillac",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/aitken-dual-season-program-paid-off-for-cadillac/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Lineup Set for Forbush w/R-ace GP LMP3 Entry",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/vp-racing-sportscar-challenge/lineup-set-for-forbush-performance-w-r-ace-gp-lmp3-entry/"
   },
   {
    "date": "2026-12-22",
@@ -83,6 +106,13 @@
    "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "IMSA",
+   "title": "Lineup Set for Forbush w/R-ace GP LMP3 Entry",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/vp-racing-sportscar-challenge/lineup-set-for-forbush-performance-w-r-ace-gp-lmp3-entry/"
   },
   {
    "date": "2026-12-22",
@@ -550,38 +580,9 @@
    "title": "Forestier Racing by Panis Partners With CLX Motorsport",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/elms/forestier-racing-by-panis-partners-with-clx-motorsport/"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC · IMSA",
-   "title": "Unconventional Racing to Continue With ORECA for 2028",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/unconventional-racing-to-continue-with-oreca-for-2028/"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "Le Mans Classic Reverts To Biennial Format",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/le-mans-classic-reverts-to-biennial-format.html?utm_source=rss&utm_medium=rss&utm_campaign=le-mans-classic-reverts-to-biennial-format"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "Martins Felt Valkyrie’s “Big Potential” in First Aston Test",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/martins-felt-valkyries-big-potential-in-first-aston-test/"
-  },
-  {
-   "date": "2026-12-15",
-   "series": "WEC",
-   "title": "How Mike Rockenfeller fought his way back from DTM exit to Ford WEC Hypercar seat",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/how-mike-rockenfeller-fought-his-way-back-from-dtm-exit-to-fords-wec-hypercar-seat/10882886/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
-   "important": true
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-23T11:27+00:00"
+ "updated": "2026-12-23T18:58+00:00"
 }
