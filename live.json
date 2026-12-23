@@ -1,6 +1,20 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "ASP Targeting Prototype Future in LMP2, Hypercar",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/asp-targets-prototype-future-in-lmp2-hypercar/"
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, 23 December",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/22/the-racer-mailbag-23-december"
+  },
+  {
    "date": "2026-12-22",
    "series": "IMSA",
    "title": "Papasavvas to Make Sports Car Debut With Topp",
@@ -38,9 +52,23 @@
   {
    "date": "2026-12-22",
    "series": "IMSA",
-   "title": "Watch the Season Recap of Mustang Challenge",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/videos/watch-the-season-recap-of-mustang-challenge/"
+   "title": "Hartog To Make Daytona 24H Debut With Kellymoss",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/22/hartog-to-make-daytona-24h-debut-with-kellymoss.html?utm_source=rss&utm_medium=rss&utm_campaign=hartog-to-make-daytona-24h-debut-with-kellymoss"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: Prototype Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/22/dscs-2026-prototype-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-prototype-of-the-year"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "WEC",
+   "title": "Proton ELMS Effort “Worthwhile” For Ford Racing",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/22/proton-elms-effort-worthwhile-for-ford-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=proton-elms-effort-worthwhile-for-ford-racing"
   },
   {
    "date": "2026-12-22",
@@ -75,38 +103,9 @@
   {
    "date": "2026-12-22",
    "series": "IMSA",
-   "title": "Hartog To Make Daytona 24H Debut With Kellymoss",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/22/hartog-to-make-daytona-24h-debut-with-kellymoss.html?utm_source=rss&utm_medium=rss&utm_campaign=hartog-to-make-daytona-24h-debut-with-kellymoss"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "WEC · IMSA",
-   "title": "2026 DSC Awards: Prototype Of The Year",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/22/dscs-2026-prototype-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-prototype-of-the-year"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "WEC",
-   "title": "Proton ELMS Effort “Worthwhile” For Ford Racing",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/22/proton-elms-effort-worthwhile-for-ford-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=proton-elms-effort-worthwhile-for-ford-racing"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "McLaren adopting \"humble\" approach to first WEC Hypercar season: We don't want to be \"arrogant\"",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/mclaren-humble-approach-hypercar-debut-2027/10883728/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Humilité maximale chez McLaren : \"Toute autre attitude serait arrogante\"",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
+   "title": "Watch the Season Recap of Mustang Challenge",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/videos/watch-the-season-recap-of-mustang-challenge/"
   },
   {
    "date": "2026-12-21",
@@ -129,6 +128,21 @@
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
    "important": true
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "McLaren adopting \"humble\" approach to first WEC Hypercar season: We don't want to be \"arrogant\"",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/mclaren-humble-approach-hypercar-debut-2027/10883728/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Humilité maximale chez McLaren : \"Toute autre attitude serait arrogante\"",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
   },
   {
    "date": "2026-12-21",
@@ -565,26 +579,9 @@
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/how-mike-rockenfeller-fought-his-way-back-from-dtm-exit-to-fords-wec-hypercar-seat/10882886/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
    "important": true
-  },
-  {
-   "date": "2026-12-15",
-   "series": "IMSA",
-   "title": "Harper admits edging out longtime teammate Hesse for GTP seat felt \"a bit strange\"",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/harper-admits-edging-out-longtime-teammate-hesse-for-gtp-seat-felt-a-bit-strange/10883025/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-15",
-   "series": "WEC · IMSA",
-   "title": "Ce qui change sur l'Aston Martin Valkyrie Evo pour 2027",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/changements-evolutions-aston-martin-valkyrie-hypercar-2027/10882319/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
   }
  ],
  "fr": {},
- "errors": [
-  "DailySportscar: HTTPError"
- ],
- "updated": "2026-12-23T03:19+00:00"
+ "errors": [],
+ "updated": "2026-12-23T11:27+00:00"
 }
