@@ -9,6 +9,13 @@
   },
   {
    "date": "2026-12-23",
+   "series": "IMSA",
+   "title": "United Autosports Confirms Pin For Rolex 24",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/23/united-autosports-confirms-pin-for-rolex-24.html?utm_source=rss&utm_medium=rss&utm_campaign=united-autosports-confirms-pin-for-rolex-24"
+  },
+  {
+   "date": "2026-12-23",
    "series": "WEC · IMSA",
    "title": "2026 DSC Awards: Surprise of the Year",
    "source": "DailySportscar",
@@ -154,14 +161,6 @@
   {
    "date": "2026-12-21",
    "series": "WEC",
-   "title": "Au Explains FIA WEC Exit",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
-   "important": true
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
    "title": "McLaren adopting \"humble\" approach to first WEC Hypercar season: We don't want to be \"arrogant\"",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/mclaren-humble-approach-hypercar-debut-2027/10883728/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
@@ -173,6 +172,14 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC",
+   "title": "Au Explains FIA WEC Exit",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/au-explains-fia-wec-exit.html?utm_source=rss&utm_medium=rss&utm_campaign=au-explains-fia-wec-exit",
+   "important": true
   },
   {
    "date": "2026-12-21",
@@ -573,16 +580,9 @@
    "title": "The RACER Mailbag, December 16",
    "source": "RACER",
    "url": "https://racer.com/2026/12/15/the-racer-mailbag-december-16"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "Forestier Racing by Panis Partners With CLX Motorsport",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/forestier-racing-by-panis-partners-with-clx-motorsport/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-23T18:58+00:00"
+ "updated": "2026-12-23T23:43+00:00"
 }
