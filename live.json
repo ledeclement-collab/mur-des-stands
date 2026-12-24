@@ -2,11 +2,78 @@
  "news": [
   {
    "date": "2026-12-24",
+   "series": "IMSA",
+   "title": "Thomas Didn’t Think He’d Be Back in IMSA Again",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/thomas-didnt-think-hed-be-back-in-imsa-again/"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "IMSA",
+   "title": "Doonan: IMSA Embracing ‘Rocket Booster’ Verstappen for Rolex 24",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/doonan-imsa-embracing-rocket-booster-verstappen-for-rolex-24/"
+  },
+  {
+   "date": "2026-12-24",
    "series": "WEC",
    "title": "Watch ‘Build to Win’ S1 E8: Year One With Genesis",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/watch-build-to-win-s1-e8-year-one-with-genesis/",
    "important": true
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "2026 Goodbyes… Peugeot’s 9X8",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/24/2026-goodbyes-peugeots-9x8.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-peugeots-9x8"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: GT Team Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/24/dscs-2026-gt-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-gt-team-of-the-year"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "IMSA",
+   "title": "IMSA’s Doonan sees all elements in place for a Rolex 24 for the ages",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/23/imsa-s-doonan-sees-all-elements-in-place-for-a-rolex-24-for-the-ages"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Toyota prévient : la plateforme unique en Hypercar ne réglera pas tous les problèmes",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/toyota-previent-plateforme-hypercar-unique-regle-pas-problemes/10884672/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Rétro 2026 – 16 mai : Un poisson d’avril bien réel au 24 Heures du Nürburgring",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-16-mai-un-poisson-davril-bien-reel-au-24-heures-du-nurburgring.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "IMSA",
+   "title": "Doriane Pin chez United Autosports pour les 24 Heures de Daytona",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/doriane-pin-chez-united-autosports-pour-les-24-heures-de-daytona.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Rétro 2026 – 9 mai : BMW, la délivrance à domicile lors des 6 Heures de Spa-Francorchamps",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-9-mai-bmw-la-delivrance-a-domicile-lors-des-6-heures-de-spa-francorchamps.html",
+   "lang": "fr"
   },
   {
    "date": "2026-12-23",
@@ -69,20 +136,6 @@
   {
    "date": "2026-12-22",
    "series": "IMSA",
-   "title": "Hartog Completes Kellymoss Porsche Lineup for Daytona",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/hartog-completes-kellymoss-porsche-lineup-for-daytona/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Yoluc, Ghiretti, Denning Set for Endurance Cup With RS1",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/yoluc-ghiretti-denning-confirmed-for-endurance-cup-with-rs1/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
    "title": "Hartog To Make Daytona 24H Debut With Kellymoss",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/22/hartog-to-make-daytona-24h-debut-with-kellymoss.html?utm_source=rss&utm_medium=rss&utm_campaign=hartog-to-make-daytona-24h-debut-with-kellymoss"
@@ -104,16 +157,30 @@
   {
    "date": "2026-12-22",
    "series": "IMSA",
-   "title": "Hartog lands Rolex 24 ride at Kellymoss",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/22/hartog-lands-rolex-24-ride-at-kellymoss"
+   "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
    "date": "2026-12-22",
    "series": "IMSA",
-   "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+   "title": "Hartog Completes Kellymoss Porsche Lineup for Daytona",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/hartog-completes-kellymoss-porsche-lineup-for-daytona/"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "IMSA",
+   "title": "Yoluc, Ghiretti, Denning Set for Endurance Cup With RS1",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/imsa/iwsc/yoluc-ghiretti-denning-confirmed-for-endurance-cup-with-rs1/"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "IMSA",
+   "title": "Hartog lands Rolex 24 ride at Kellymoss",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/22/hartog-lands-rolex-24-ride-at-kellymoss"
   },
   {
    "date": "2026-12-22",
@@ -161,13 +228,6 @@
   },
   {
    "date": "2026-12-21",
-   "series": "WEC · IMSA",
-   "title": "2026 DSC Awards: Prototype Team Of The Year",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/2026-dsc-awards-prototype-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-prototype-team-of-the-year"
-  },
-  {
-   "date": "2026-12-21",
    "series": "WEC",
    "title": "McLaren adopting \"humble\" approach to first WEC Hypercar season: We don't want to be \"arrogant\"",
    "source": "Motorsport.com",
@@ -180,6 +240,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: Prototype Team Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/2026-dsc-awards-prototype-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-prototype-team-of-the-year"
   },
   {
    "date": "2026-12-21",
@@ -517,73 +584,9 @@
    "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "Burdon & Kraut Return To JDC-Miller For Part-Time LMP2 Effort",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/burdon-kraut-return-to-jdc-miller-for-part-time-lmp2-effort.html?utm_source=rss&utm_medium=rss&utm_campaign=burdon-kraut-return-to-jdc-miller-for-part-time-lmp2-effort"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "2026 Goodbyes… Ferrari’s 499P",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/2026-goodbyes-ferraris-499p.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-ferraris-499p"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "Kraut, Burdon Set for Limited Season JDC-Miller LMP2 Effort",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/kraut-burdon-set-for-limited-season-jdc-miller-lmp2-effort/"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC · IMSA",
-   "title": "2026 DSC Awards: Amateur Driver Of The Year",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/2026-dsc-awards-amateur-driver-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-amateur-driver-of-the-year"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "Vanier Completes Gradient’s Mustang GT3 Lineup for Rolex 24",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/vanier-completes-gradients-lineup-for-rolex-24/"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "Unconventional Racing Remains With ORECA For 2028 LMP2",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/unconventional-racing-remains-with-oreca-for-2028-lmp2.html?utm_source=rss&utm_medium=rss&utm_campaign=unconventional-racing-remains-with-oreca-for-2028-lmp2"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC · IMSA",
-   "title": "Quinn “Gutted” by Peugeot Exit; “Turning the Page” in IMSA",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/quinn-absolutely-gutted-by-peugeot-exit-turning-page-in-imsa/",
-   "important": true
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "CLX Motorsport To Support Forestier Racing By Panis In 2027",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/16/clx-motorsport-to-support-forestier-racing-by-panis-in-2027.html?utm_source=rss&utm_medium=rss&utm_campaign=clx-motorsport-to-support-forestier-racing-by-panis-in-2027"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "JDC-Miller confirms LMP2 return for 2027",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/16/jdc-miller-confirms-lmp2-return-for-2027"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-24T05:59+00:00"
+ "updated": "2026-12-24T13:48+00:00"
 }
