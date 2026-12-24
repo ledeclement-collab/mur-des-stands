@@ -1,6 +1,14 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Watch ‘Build to Win’ S1 E8: Year One With Genesis",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-build-to-win-s1-e8-year-one-with-genesis/",
+   "important": true
+  },
+  {
    "date": "2026-12-23",
    "series": "WEC",
    "title": "ASP Targeting Prototype Future in LMP2, Hypercar",
@@ -74,13 +82,6 @@
   },
   {
    "date": "2026-12-22",
-   "series": "WEC · IMSA",
-   "title": "Aitken: Dual Season Program “Paid Off” for Cadillac",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/aitken-dual-season-program-paid-off-for-cadillac/"
-  },
-  {
-   "date": "2026-12-22",
    "series": "IMSA",
    "title": "Hartog To Make Daytona 24H Debut With Kellymoss",
    "source": "DailySportscar",
@@ -113,6 +114,13 @@
    "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "WEC · IMSA",
+   "title": "Aitken: Dual Season Program “Paid Off” for Cadillac",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/aitken-dual-season-program-paid-off-for-cadillac/"
   },
   {
    "date": "2026-12-22",
@@ -573,16 +581,9 @@
    "title": "JDC-Miller confirms LMP2 return for 2027",
    "source": "RACER",
    "url": "https://racer.com/2026/12/16/jdc-miller-confirms-lmp2-return-for-2027"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC · IMSA",
-   "title": "The RACER Mailbag, December 16",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/15/the-racer-mailbag-december-16"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-23T23:43+00:00"
+ "updated": "2026-12-24T05:59+00:00"
 }
