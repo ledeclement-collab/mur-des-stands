@@ -54,6 +54,22 @@
   {
    "date": "2026-12-24",
    "series": "WEC",
+   "title": "Rétro 2026 – 14 juin : Toyota fleurit de nouveau aux 24 Heures du Mans",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-14-juin-toyota-fleurit-de-nouveau-aux-24-heures-du-mans.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Rétro 2026 – 17 mai : Max Verstappen, un vrai passionné aux 24 Heures du Nürburgring",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-17-mai-max-verstappen-un-vrai-passionne-aux-24-heures-du-nurburgring.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
    "title": "Rétro 2026 – 16 mai : Un poisson d’avril bien réel au 24 Heures du Nürburgring",
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/endurance/retro-2026-16-mai-un-poisson-davril-bien-reel-au-24-heures-du-nurburgring.html",
@@ -105,18 +121,18 @@
   },
   {
    "date": "2026-12-23",
-   "series": "WEC · IMSA",
-   "title": "The RACER Mailbag, December 23",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/22/the-racer-mailbag-23-december"
-  },
-  {
-   "date": "2026-12-23",
    "series": "WEC",
    "title": "Toyota says move to single Hypercar platform won’t solve all WEC’s problems",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/toyota-says-move-to-single-hypercar-platform-wont-solve-all-wecs-problems/10884538/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
    "important": true
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, December 23",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/22/the-racer-mailbag-23-december"
   },
   {
    "date": "2026-12-23",
@@ -570,23 +586,9 @@
    "title": "IMSA Endurance Hour Podcast: Ep. 46: Gounon & Juncadella",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/imsa-endurance-hour-podcast-ep-46-gounon-juncadella/"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "WEC",
-   "title": "McLaren treating Stephane Ratel’s concerns over GT3 future “very seriously”",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/mclaren-treating-stephane-ratels-concerns-over-gt3-future-very-seriously/10883115/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-16",
-   "series": "IMSA",
-   "title": "Bell, Gurney, Ickx and Miles headline Sebring’s Fourth “Class of 75”",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/bell-gurney-ickx-and-miles-headline-sebrings-fourth-class-of-75-/10883085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-24T13:48+00:00"
+ "updated": "2026-12-24T19:58+00:00"
 }
