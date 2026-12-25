@@ -24,20 +24,6 @@
   },
   {
    "date": "2026-12-24",
-   "series": "WEC",
-   "title": "2026 Goodbyes… Peugeot’s 9X8",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/24/2026-goodbyes-peugeots-9x8.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-peugeots-9x8"
-  },
-  {
-   "date": "2026-12-24",
-   "series": "WEC · IMSA",
-   "title": "2026 DSC Awards: GT Team Of The Year",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/24/dscs-2026-gt-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-gt-team-of-the-year"
-  },
-  {
-   "date": "2026-12-24",
    "series": "IMSA",
    "title": "IMSA’s Doonan sees all elements in place for a Rolex 24 for the ages",
    "source": "RACER",
@@ -92,6 +78,20 @@
    "lang": "fr"
   },
   {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "2026 Goodbyes… Peugeot’s 9X8",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/24/2026-goodbyes-peugeots-9x8.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-peugeots-9x8"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC · IMSA",
+   "title": "2026 DSC Awards: GT Team Of The Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/24/dscs-2026-gt-team-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=dscs-2026-gt-team-of-the-year"
+  },
+  {
    "date": "2026-12-23",
    "series": "WEC",
    "title": "ASP Targeting Prototype Future in LMP2, Hypercar",
@@ -101,9 +101,17 @@
   {
    "date": "2026-12-23",
    "series": "IMSA",
-   "title": "United Autosports Confirms Pin For Rolex 24",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/23/united-autosports-confirms-pin-for-rolex-24.html?utm_source=rss&utm_medium=rss&utm_campaign=united-autosports-confirms-pin-for-rolex-24"
+   "title": "United Autosports confirms Pin for Rolex 24",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/23/united-autosports-confirms-pin-for-rolex-24"
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "Toyota says move to single Hypercar platform won’t solve all WEC’s problems",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/wec/news/toyota-says-move-to-single-hypercar-platform-wont-solve-all-wecs-problems/10884538/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
+   "important": true
   },
   {
    "date": "2026-12-23",
@@ -118,14 +126,6 @@
    "title": "DFYNE Racing Team “Aiming To Win Wherever We Race” After Promising Debut",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/23/dfyne-racing-team-aiming-to-win-wherever-we-race-after-promising-debut.html?utm_source=rss&utm_medium=rss&utm_campaign=dfyne-racing-team-aiming-to-win-wherever-we-race-after-promising-debut"
-  },
-  {
-   "date": "2026-12-23",
-   "series": "WEC",
-   "title": "Toyota says move to single Hypercar platform won’t solve all WEC’s problems",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/wec/news/toyota-says-move-to-single-hypercar-platform-wont-solve-all-wecs-problems/10884538/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
-   "important": true
   },
   {
    "date": "2026-12-23",
@@ -152,6 +152,13 @@
   {
    "date": "2026-12-22",
    "series": "IMSA",
+   "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-22",
+   "series": "IMSA",
    "title": "Hartog To Make Daytona 24H Debut With Kellymoss",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/22/hartog-to-make-daytona-24h-debut-with-kellymoss.html?utm_source=rss&utm_medium=rss&utm_campaign=hartog-to-make-daytona-24h-debut-with-kellymoss"
@@ -169,13 +176,6 @@
    "title": "Proton ELMS Effort “Worthwhile” For Ford Racing",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/22/proton-elms-effort-worthwhile-for-ford-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=proton-elms-effort-worthwhile-for-ford-racing"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Kellymoss completes 2027 Rolex 24 At Daytona lineup with Loek Hartog",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/kellymoss-completes-2027-rolex-24-at-daytona-lineup-with-loek-hartog/10884437/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
   },
   {
    "date": "2026-12-22",
@@ -237,13 +237,6 @@
   },
   {
    "date": "2026-12-21",
-   "series": "IMSA",
-   "title": "2026 Goodbyes… Paul Miller & DXDT Racing",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/21/2026-goodbyes-paul-miller-racing-dxdt-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-paul-miller-racing-dxdt-racing"
-  },
-  {
-   "date": "2026-12-21",
    "series": "WEC",
    "title": "McLaren adopting \"humble\" approach to first WEC Hypercar season: We don't want to be \"arrogant\"",
    "source": "Motorsport.com",
@@ -256,6 +249,13 @@
    "source": "Motorsport.com France",
    "url": "https://fr.motorsport.com/wec/news/mclaren-humilite-maximale-hypercar-eviter-arrogance-2027/10884242/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-21",
+   "series": "IMSA",
+   "title": "2026 Goodbyes… Paul Miller & DXDT Racing",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/21/2026-goodbyes-paul-miller-racing-dxdt-racing.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-paul-miller-racing-dxdt-racing"
   },
   {
    "date": "2026-12-21",
@@ -589,6 +589,8 @@
   }
  ],
  "fr": {},
- "errors": [],
- "updated": "2026-12-24T19:58+00:00"
+ "errors": [
+  "DailySportscar: HTTPError"
+ ],
+ "updated": "2026-12-25T00:13+00:00"
 }
