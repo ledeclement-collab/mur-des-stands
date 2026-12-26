@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-26",
+   "series": "IMSA",
+   "title": "IMSA Endurance Hour Podcast: Ep 47: Zilisch, Taylor, Hyett",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/videos/imsa-endurance-hour-podcast-ep-47-zilisch-taylor-hyett/"
+  },
+  {
    "date": "2026-12-25",
    "series": "IMSA",
    "title": "Full 2027 Rolex 24 at Daytona entry list",
@@ -580,16 +587,9 @@
    "title": "Ford confirms GTD Pro and GTD Rolex 24 line-ups",
    "source": "RACER",
    "url": "https://racer.com/2026/12/17/ford-confirms-gtd-pro-and-gtd-rolex-24-line-ups"
-  },
-  {
-   "date": "2026-12-17",
-   "series": "IMSA",
-   "title": "Browning joins Action Express Cadillac for Rolex 24",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/17/browning-joins-action-express-cadillac-for-rolex-24"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-25T13:41+00:00"
+ "updated": "2026-12-26T05:49+00:00"
 }
