@@ -1,6 +1,13 @@
 {
  "news": [
   {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "Watch ‘ICONS: The Johor Racing Story’",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/watch-icons-the-johor-racing-story/"
+  },
+  {
    "date": "2026-12-27",
    "series": "WEC",
    "title": "WATCH: 20 Years Of GT3",
@@ -582,17 +589,9 @@
    "title": "Watch ‘Hyperspeed: 500 Days to Survive 24 Hours’",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/watch-hyperspeed-500-days-to-survive-24-hours/"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "WRT élue Équipe de l’année en Belgique au terme d’une saison 2026 historique",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/endurance/wrt-elue-equipe-de-lannee-en-belgique-au-terme-dune-saison-2026-historique.html",
-   "lang": "fr"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-27T16:08+00:00"
+ "updated": "2026-12-28T08:04+00:00"
 }
