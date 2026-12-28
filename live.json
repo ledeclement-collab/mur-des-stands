@@ -3,9 +3,75 @@
   {
    "date": "2026-12-28",
    "series": "WEC",
+   "title": "Rockenfeller: ELMS Program “Elevated” Ford Hypercar Effort",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/elms/rockenfeller-elms-program-elevated-ford-hypercar-effort-to-new-level/"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "Pier Guidi: Aero “Biggest Difference” With Ferrari 499 P2",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/pier-guidi-aero-biggest-difference-with-ferrari-499-p2/"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
    "title": "Watch ‘ICONS: The Johor Racing Story’",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/watch-icons-the-johor-racing-story/"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "2026 DSC Awards: Livery of the Year",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/28/2026-dsc-awards-livery-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-livery-of-the-year"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "IMSA",
+   "title": "2026 Goodbyes… Pfaff Motorsports",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/28/2026-goodbyes-pfaff-motorsports.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-pfaff-motorsports"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "WATCH: 2026 FIA WEC Full Race Replays",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/28/watch-2026-fia-wec-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-fia-wec-full-race-replays"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "IMSA",
+   "title": "RACER's Top 5 moments of 2026: IMSA edition",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/racer-s-top-5-moments-of-2026-imsa-edition"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC · IMSA",
+   "title": "From Daytona to Petit Le Mans: Ranking the five best IMSA races of 2026",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/from-daytona-to-petit-le-mans-ranking-the-five-best-imsa-races-of-2026/10885328/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "IMSA",
+   "title": "Dakar, Monte-Carlo, Daytona : les rendez-vous à ne pas manquer en janvier 2027",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/autres-courses/rallye-raid/dakar/dakar-monte-carlo-daytona-les-rendez-vous-a-ne-pas-manquer-en-janvier-2027.html",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "Rétro 2026 – 18 octobre : Toyota, le titre sous la pluie aux 6 Heures de Barcelone",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/wec/retro-2026-18-octobre-toyota-le-titre-sous-la-pluie-aux-6-heures-de-barcelone.html",
+   "lang": "fr",
+   "important": true
   },
   {
    "date": "2026-12-27",
@@ -54,16 +120,16 @@
   {
    "date": "2026-12-26",
    "series": "WEC",
-   "title": "WATCH: 2026 European Le Mans Series Full Race Replays",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/26/watch-2026-european-le-mans-series-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-european-le-mans-series-full-race-replays"
+   "title": "RACER’s Top 5 moments of 2026: WEC edition",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/24/racer-s-top-5-moments-of-2026-wec-edition"
   },
   {
    "date": "2026-12-26",
    "series": "WEC",
-   "title": "RACER’s Top 5 moments of 2026: WEC edition",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/24/racer-s-top-5-moments-of-2026-wec-edition"
+   "title": "WATCH: 2026 European Le Mans Series Full Race Replays",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/26/watch-2026-european-le-mans-series-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-european-le-mans-series-full-race-replays"
   },
   {
    "date": "2026-12-26",
@@ -104,6 +170,21 @@
   },
   {
    "date": "2026-12-24",
+   "series": "IMSA",
+   "title": "IMSA’s Doonan sees all elements in place for a Rolex 24 for the ages",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/23/imsa-s-doonan-sees-all-elements-in-place-for-a-rolex-24-for-the-ages"
+  },
+  {
+   "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Toyota prévient : la plateforme unique en Hypercar ne réglera pas tous les problèmes",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/toyota-previent-plateforme-hypercar-unique-regle-pas-problemes/10884672/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
    "series": "WEC",
    "title": "Watch ‘Build to Win’ S1 E8: Year One With Genesis",
    "source": "Sportscar365",
@@ -124,21 +205,6 @@
    "title": "2026 Goodbyes… Peugeot’s 9X8",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/24/2026-goodbyes-peugeots-9x8.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-peugeots-9x8"
-  },
-  {
-   "date": "2026-12-24",
-   "series": "IMSA",
-   "title": "IMSA’s Doonan sees all elements in place for a Rolex 24 for the ages",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/23/imsa-s-doonan-sees-all-elements-in-place-for-a-rolex-24-for-the-ages"
-  },
-  {
-   "date": "2026-12-24",
-   "series": "WEC",
-   "title": "Toyota prévient : la plateforme unique en Hypercar ne réglera pas tous les problèmes",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/toyota-previent-plateforme-hypercar-unique-regle-pas-problemes/10884672/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
   },
   {
    "date": "2026-12-24",
@@ -190,17 +256,17 @@
   {
    "date": "2026-12-23",
    "series": "WEC",
-   "title": "ASP Targeting Prototype Future in LMP2, Hypercar",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/asp-targets-prototype-future-in-lmp2-hypercar/"
-  },
-  {
-   "date": "2026-12-23",
-   "series": "WEC",
    "title": "Toyota says move to single Hypercar platform won’t solve all WEC’s problems",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/wec/news/toyota-says-move-to-single-hypercar-platform-wont-solve-all-wecs-problems/10884538/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=www",
    "important": true
+  },
+  {
+   "date": "2026-12-23",
+   "series": "WEC",
+   "title": "ASP Targeting Prototype Future in LMP2, Hypercar",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/asp-targets-prototype-future-in-lmp2-hypercar/"
   },
   {
    "date": "2026-12-23",
@@ -524,74 +590,9 @@
    "title": "IndyCar’s Rasmussen joins Dalziel, Milesi and Keating at Era Motorsport for Rolex 24",
    "source": "RACER",
    "url": "https://racer.com/2026/12/18/indycar-s-rasmussen-joins-dalziel-milesi-and-keating-in-era-motorsport-lmp2-for-rolex-24"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "Forbush Partners With R-ace GP for Second LMP3 Entry",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/vp-racing-sportscar-challenge/forbush-partners-with-r-ace-gp-for-second-lmp3-entry/"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "Era Motorsport Reveals Line-Up For Pursuit Of Third Daytona 24H Win",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win.html?utm_source=rss&utm_medium=rss&utm_campaign=era-motorsport-reveals-line-up-for-pursuit-of-third-daytona-24h-win",
-   "important": true
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "Milesi, Rasmussen Complete Era Lineup for Rolex 24",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/milesi-rasmussen-complete-era-lineup-for-rolex-24/"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "R-ace GP Announces 2027 VP Challenge Entry, Targeting LMP2 Future",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future.html?utm_source=rss&utm_medium=rss&utm_campaign=r-ace-gp-announces-2027-vp-challenge-entry-targeting-lmp2-future"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "IMSA",
-   "title": "Ilott Reveals Earlier Talks with BHA w/ PR1 Led To LMP2 Seat",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/ilott-reveals-earlier-talks-with-bha-w-pr1-led-to-lmp2-seat/"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "Team WRT Finalises LMGT3 Roster",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/18/team-wrt-finalises-lmgt3-roster.html?utm_source=rss&utm_medium=rss&utm_campaign=team-wrt-finalises-lmgt3-roster"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "New Genesis Film Reveals Pre-Le Mans Test as “Awful” Moment",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/new-genesis-film-reveals-pre-le-mans-test-as-awful-moment/"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "Vice-champion du monde LMGT3, Riccardo Pera reçoit la Porsche Cup 2026",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/endurance/vice-champion-du-monde-lmgt3-riccardo-pera-recoit-la-porsche-cup-2026.html",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-18",
-   "series": "WEC",
-   "title": "Watch ‘Hyperspeed: 500 Days to Survive 24 Hours’",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/watch-hyperspeed-500-days-to-survive-24-hours/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-28T08:04+00:00"
+ "updated": "2026-12-28T18:59+00:00"
 }
