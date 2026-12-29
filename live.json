@@ -163,6 +163,14 @@
   },
   {
    "date": "2026-12-24",
+   "series": "WEC",
+   "title": "Toyota prévient : la plateforme unique en Hypercar ne réglera pas tous les problèmes",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/wec/news/toyota-previent-plateforme-hypercar-unique-regle-pas-problemes/10884672/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-24",
    "series": "IMSA",
    "title": "Doonan: IMSA Embracing ‘Rocket Booster’ Verstappen for Rolex 24",
    "source": "Sportscar365",
@@ -174,14 +182,6 @@
    "title": "IMSA’s Doonan sees all elements in place for a Rolex 24 for the ages",
    "source": "RACER",
    "url": "https://racer.com/2026/12/23/imsa-s-doonan-sees-all-elements-in-place-for-a-rolex-24-for-the-ages"
-  },
-  {
-   "date": "2026-12-24",
-   "series": "WEC",
-   "title": "Toyota prévient : la plateforme unique en Hypercar ne réglera pas tous les problèmes",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/wec/news/toyota-previent-plateforme-hypercar-unique-regle-pas-problemes/10884672/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
   },
   {
    "date": "2026-12-24",
@@ -594,5 +594,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-28T18:59+00:00"
+ "updated": "2026-12-29T02:23+00:00"
 }
