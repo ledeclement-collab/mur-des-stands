@@ -73,6 +73,13 @@
   },
   {
    "date": "2026-12-29",
+   "series": "WEC · IMSA",
+   "title": "Inside MX-5 Cup: Wallis builds on Mazda Shootout success with Le Mans ambitions",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/inside-mx-5-cup-william-wallis-builds-on-mazda-shootout-success-with-le-mans-ambitions"
+  },
+  {
+   "date": "2026-12-29",
    "series": "IMSA",
    "title": "Will Power replaces Mathieu Jaminet at 13 Autosport for 2027 Rolex 24 At Daytona",
    "source": "Motorsport.com",
@@ -148,20 +155,6 @@
   {
    "date": "2026-12-28",
    "series": "WEC · IMSA",
-   "title": "Inside MX-5 Cup: Wallis builds on Mazda Shootout success with Le Mans ambitions",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/28/inside-mx-5-cup-william-wallis-builds-on-mazda-shootout-success-with-le-mans-ambitions"
-  },
-  {
-   "date": "2026-12-28",
-   "series": "IMSA",
-   "title": "RACER's Top 5 moments of 2026: IMSA edition",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/28/racer-s-top-5-moments-of-2026-imsa-edition"
-  },
-  {
-   "date": "2026-12-28",
-   "series": "WEC · IMSA",
    "title": "From Daytona to Petit Le Mans: Ranking the five best IMSA races of 2026",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/from-daytona-to-petit-le-mans-ranking-the-five-best-imsa-races-of-2026/10885328/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
@@ -173,6 +166,13 @@
    "source": "AutoHebdo",
    "url": "https://www.autohebdo.fr/actualites/autres-courses/rallye-raid/dakar/dakar-monte-carlo-daytona-les-rendez-vous-a-ne-pas-manquer-en-janvier-2027.html",
    "lang": "fr"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "IMSA",
+   "title": "RACER's Top 5 moments of 2026: IMSA edition",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/racer-s-top-5-moments-of-2026-imsa-edition"
   },
   {
    "date": "2026-12-28",
@@ -590,5 +590,5 @@
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-29T18:48+00:00"
+ "updated": "2026-12-30T00:36+00:00"
 }
