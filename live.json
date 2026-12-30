@@ -1,6 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-30",
+   "series": "WEC",
+   "title": "Hypercar Was Always Saucy’s “Goal” After Open-Wheel Switch",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/saucys-goal-was-to-make-it-to-hypercar-following-sports-car-switch/"
+  },
+  {
+   "date": "2026-12-30",
+   "series": "WEC · IMSA",
+   "title": "Stewart & Samantha Cox To Retain Control Of APR In IMSA After Ownership Change",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/30/stewart-samantha-cox-to-stay-on-with-apr-after-ownership-change.html?utm_source=rss&utm_medium=rss&utm_campaign=stewart-samantha-cox-to-stay-on-with-apr-after-ownership-change"
+  },
+  {
+   "date": "2026-12-30",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, December 30",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/29/the-racer-mailbag-december-30"
+  },
+  {
+   "date": "2026-12-30",
+   "series": "IMSA",
+   "title": "Will Power remplace Mathieu Jaminet chez 13 Autosport pour Daytona",
+   "source": "AutoHebdo",
+   "url": "https://www.autohebdo.fr/actualites/endurance/will-power-remplace-mathieu-jaminet-chez-13-autosport-pour-daytona.html",
+   "lang": "fr"
+  },
+  {
    "date": "2026-12-29",
    "series": "IMSA",
    "title": "Power Lands Last-Minute Rolex 24 Drive With 13 Autosport",
@@ -10,7 +39,7 @@
   {
    "date": "2026-12-29",
    "series": "IMSA",
-   "title": "Genesis Driver Jaminet Rejoins Porsche Penske for Enduros",
+   "title": "Jaminet Rejoins Porsche Penske for Enduros",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/iwsc/jaminet-rejoins-porsche-penske-for-gtp-enduros/"
   },
@@ -66,13 +95,6 @@
   },
   {
    "date": "2026-12-29",
-   "series": "IMSA",
-   "title": "Jaminet set to rejoin Porsche Penske's IMSA Endurance Cup program",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/28/jaminet-set-to-rejoin-porsche-penske-s-imsa-endurance-cup-program"
-  },
-  {
-   "date": "2026-12-29",
    "series": "WEC · IMSA",
    "title": "Inside MX-5 Cup: Wallis builds on Mazda Shootout success with Le Mans ambitions",
    "source": "RACER",
@@ -118,18 +140,18 @@
    "lang": "fr"
   },
   {
+   "date": "2026-12-29",
+   "series": "IMSA",
+   "title": "Jaminet set to rejoin Porsche Penske's IMSA Endurance Cup program",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/jaminet-set-to-rejoin-porsche-penske-s-imsa-endurance-cup-program"
+  },
+  {
    "date": "2026-12-28",
    "series": "WEC",
    "title": "Rockenfeller: ELMS Program “Elevated” Ford Hypercar Effort",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/elms/rockenfeller-elms-program-elevated-ford-hypercar-effort-to-new-level/"
-  },
-  {
-   "date": "2026-12-28",
-   "series": "WEC",
-   "title": "Pier Guidi: Aero “Biggest Difference” With Ferrari 499 P2",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/pier-guidi-aero-biggest-difference-with-ferrari-499-p2/"
   },
   {
    "date": "2026-12-28",
@@ -147,17 +169,24 @@
   },
   {
    "date": "2026-12-28",
-   "series": "WEC",
-   "title": "WATCH: 2026 FIA WEC Full Race Replays",
-   "source": "DailySportscar",
-   "url": "https://www.dailysportscar.com/2026/12/28/watch-2026-fia-wec-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-fia-wec-full-race-replays"
-  },
-  {
-   "date": "2026-12-28",
    "series": "WEC · IMSA",
    "title": "From Daytona to Petit Le Mans: Ranking the five best IMSA races of 2026",
    "source": "Motorsport.com",
    "url": "https://www.motorsport.com/imsa/news/from-daytona-to-petit-le-mans-ranking-the-five-best-imsa-races-of-2026/10885328/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "Pier Guidi: Aero “Biggest Difference” With Ferrari 499 P2",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/lemans/wec/pier-guidi-aero-biggest-difference-with-ferrari-499-p2/"
+  },
+  {
+   "date": "2026-12-28",
+   "series": "WEC",
+   "title": "WATCH: 2026 FIA WEC Full Race Replays",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/28/watch-2026-fia-wec-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-fia-wec-full-race-replays"
   },
   {
    "date": "2026-12-28",
@@ -557,38 +586,9 @@
    "title": "Au Out of WEC After Losing Garage 59 McLaren Seat",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/lemans/wec/au-out-of-wec-after-losing-garage-59-seat/"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Remplacé chez Garage 59, Antares Au ne reviendra pas en WEC en 2027",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/endurance/remplace-chez-garage-59-antares-au-ne-reviendra-pas-en-wec-en-2027.html",
-   "lang": "fr"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "IMSA",
-   "title": "IMSA Set for First-Ever Rookie Test at Road Atlanta",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/imsa-set-for-first-ever-rookie-test-at-road-atlanta/"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Fenestraz Sees ELMS Move as Stepping Stone to Hypercar",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/elms/fenestraz-sees-elms-move-as-stepping-stone-to-hypercar/"
-  },
-  {
-   "date": "2026-12-21",
-   "series": "WEC",
-   "title": "Watch the Entire Season of Ferrari’s ‘The Red Line’ Series",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/watch-the-entire-season-of-ferraris-the-red-line-documentary/"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-30T07:53+00:00"
+ "updated": "2026-12-30T16:03+00:00"
 }
