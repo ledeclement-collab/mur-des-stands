@@ -2,6 +2,13 @@
  "news": [
   {
    "date": "2026-12-31",
+   "series": "WEC",
+   "title": "Watch Verstappen’s Best GT3 Moments of Year",
+   "source": "Sportscar365",
+   "url": "https://sportscar365.com/sro/world-challenge-europe/watch-verstappens-best-gt3-moments-of-2026/"
+  },
+  {
+   "date": "2026-12-31",
    "series": "IMSA",
    "title": "IMSA Endurance Hour Podcast: Ep. 48: Laurin Heinrich",
    "source": "Sportscar365",
@@ -9,10 +16,45 @@
   },
   {
    "date": "2026-12-31",
+   "series": "IMSA",
+   "title": "2026 Goodbyes… Acura’s ARX-06",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/31/2026-goodbyes-acuras-arx-06.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-goodbyes-acuras-arx-06"
+  },
+  {
+   "date": "2026-12-31",
+   "series": "WEC",
+   "title": "#TWISC The Week In Sportscars Podcast: End Of Year Specials",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/31/twisc-the-week-in-sportscars-podcast-28-november-2026-2.html?utm_source=rss&utm_medium=rss&utm_campaign=twisc-the-week-in-sportscars-podcast-28-november-2026-2"
+  },
+  {
+   "date": "2026-12-31",
    "series": "WEC",
    "title": "2026 DSC Awards: News Story Of The Year",
    "source": "DailySportscar",
    "url": "https://www.dailysportscar.com/2026/12/31/2026-dsc-awards-news-story-of-the-year.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-dsc-awards-news-story-of-the-year"
+  },
+  {
+   "date": "2026-12-31",
+   "series": "IMSA",
+   "title": "WATCH/LISTEN: IMSA Endurance Hour Podcast Wraps Up 2026",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/31/watch-listen-imsa-endurance-hour-podcast-wraps-up-2026.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-listen-imsa-endurance-hour-podcast-wraps-up-2026"
+  },
+  {
+   "date": "2026-12-31",
+   "series": "IMSA",
+   "title": "WATCH: 2026 IMSA SportsCar Championship Full Race Replays",
+   "source": "DailySportscar",
+   "url": "https://www.dailysportscar.com/2026/12/31/watch-2026-imsa-sportscar-championship-full-race-replays.html?utm_source=rss&utm_medium=rss&utm_campaign=watch-2026-imsa-sportscar-championship-full-race-replays"
+  },
+  {
+   "date": "2026-12-31",
+   "series": "WEC · IMSA",
+   "title": "Racers we lost in 2026",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/racers-we-lost-in-2026"
   },
   {
    "date": "2026-12-31",
@@ -59,17 +101,17 @@
   },
   {
    "date": "2026-12-30",
-   "series": "WEC · IMSA",
-   "title": "The RACER Mailbag, December 30",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/29/the-racer-mailbag-december-30"
-  },
-  {
-   "date": "2026-12-30",
    "series": "IMSA",
    "title": "Daytona confirms infield sellout for Rolex 24",
    "source": "RACER",
    "url": "https://racer.com/2026/12/30/daytona-confirms-infield-sellout-for-rolex-24"
+  },
+  {
+   "date": "2026-12-30",
+   "series": "WEC · IMSA",
+   "title": "The RACER Mailbag, December 30",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/29/the-racer-mailbag-december-30"
   },
   {
    "date": "2026-12-30",
@@ -109,6 +151,36 @@
   },
   {
    "date": "2026-12-29",
+   "series": "IMSA",
+   "title": "Power joins 13 Autosport for Rolex 24",
+   "source": "RACER",
+   "url": "https://racer.com/2026/12/28/power-joins-13-autosport-for-rolex-24"
+  },
+  {
+   "date": "2026-12-29",
+   "series": "IMSA",
+   "title": "Will Power replaces Mathieu Jaminet at 13 Autosport for 2027 Rolex 24 At Daytona",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/will-power-replaces-mathieu-jaminet-at-13-autosport-for-2027-rolex-24-at-daytona/10885463/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
+  },
+  {
+   "date": "2026-12-29",
+   "series": "IMSA",
+   "title": "Jaminet makes surprise return to Porsche Penske for 2027 IMSA endurance rounds",
+   "source": "Motorsport.com",
+   "url": "https://www.motorsport.com/imsa/news/jaminet-makes-surprise-return-to-porsche-penske-for-2027-imsa-endurance-rounds/10885460/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www",
+   "important": true
+  },
+  {
+   "date": "2026-12-29",
+   "series": "WEC · IMSA",
+   "title": "Genesis prête Mathieu Jaminet à Porsche en IMSA",
+   "source": "Motorsport.com France",
+   "url": "https://fr.motorsport.com/imsa/news/genesis-prete-mathieu-jaminet-porsche-lmdh/10885468/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
+   "lang": "fr"
+  },
+  {
+   "date": "2026-12-29",
    "series": "WEC · IMSA",
    "title": "DSC Awards 2026: Prototype Driver Of The Year",
    "source": "DailySportscar",
@@ -138,40 +210,10 @@
   },
   {
    "date": "2026-12-29",
-   "series": "IMSA",
-   "title": "Power joins 13 Autosport for Rolex 24",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/28/power-joins-13-autosport-for-rolex-24"
-  },
-  {
-   "date": "2026-12-29",
    "series": "WEC · IMSA",
    "title": "Inside MX-5 Cup: Wallis builds on Mazda Shootout success with Le Mans ambitions",
    "source": "RACER",
    "url": "https://racer.com/2026/12/28/inside-mx-5-cup-william-wallis-builds-on-mazda-shootout-success-with-le-mans-ambitions"
-  },
-  {
-   "date": "2026-12-29",
-   "series": "IMSA",
-   "title": "Will Power replaces Mathieu Jaminet at 13 Autosport for 2027 Rolex 24 At Daytona",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/will-power-replaces-mathieu-jaminet-at-13-autosport-for-2027-rolex-24-at-daytona/10885463/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www"
-  },
-  {
-   "date": "2026-12-29",
-   "series": "IMSA",
-   "title": "Jaminet makes surprise return to Porsche Penske for 2027 IMSA endurance rounds",
-   "source": "Motorsport.com",
-   "url": "https://www.motorsport.com/imsa/news/jaminet-makes-surprise-return-to-porsche-penske-for-2027-imsa-endurance-rounds/10885460/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-IMSA&utm_term=News&utm_content=www",
-   "important": true
-  },
-  {
-   "date": "2026-12-29",
-   "series": "WEC · IMSA",
-   "title": "Genesis prête Mathieu Jaminet à Porsche en IMSA",
-   "source": "Motorsport.com France",
-   "url": "https://fr.motorsport.com/imsa/news/genesis-prete-mathieu-jaminet-porsche-lmdh/10885468/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-WEC&utm_term=News&utm_content=fr",
-   "lang": "fr"
   },
   {
    "date": "2026-12-29",
@@ -541,52 +583,9 @@
    "title": "Papasavvas to Make Sports Car Debut With Topp",
    "source": "Sportscar365",
    "url": "https://sportscar365.com/imsa/porsche-carrera-cup-na/papasavvas-to-make-sports-car-debut-with-topp/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Hartog Completes Kellymoss Porsche Lineup for Daytona",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/hartog-completes-kellymoss-porsche-lineup-for-daytona/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Yoluc, Ghiretti, Denning Set for Endurance Cup With RS1",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/iwsc/yoluc-ghiretti-denning-confirmed-for-endurance-cup-with-rs1/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Hartog lands Rolex 24 ride at Kellymoss",
-   "source": "RACER",
-   "url": "https://racer.com/2026/12/22/hartog-lands-rolex-24-ride-at-kellymoss"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "WEC · IMSA",
-   "title": "Aitken: Dual Season Program “Paid Off” for Cadillac",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/lemans/wec/aitken-dual-season-program-paid-off-for-cadillac/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "IMSA",
-   "title": "Lineup Set for Forbush w/R-ace GP LMP3 Entry",
-   "source": "Sportscar365",
-   "url": "https://sportscar365.com/imsa/vp-racing-sportscar-challenge/lineup-set-for-forbush-performance-w-r-ace-gp-lmp3-entry/"
-  },
-  {
-   "date": "2026-12-22",
-   "series": "WEC",
-   "title": "Bilan 2026 – Laurin Heinrich : « L’année a été très spéciale pour moi »",
-   "source": "AutoHebdo",
-   "url": "https://www.autohebdo.fr/actualites/endurance/bilan-2026-laurin-heinrich-lannee-a-ete-tres-speciale-pour-moi.html",
-   "lang": "fr"
   }
  ],
  "fr": {},
  "errors": [],
- "updated": "2026-12-31T10:48+00:00"
+ "updated": "2026-12-31T18:42+00:00"
 }
